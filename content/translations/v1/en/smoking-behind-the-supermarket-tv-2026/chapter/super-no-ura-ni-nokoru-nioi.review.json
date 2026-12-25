@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "page": "chapter/super-no-ura-ni-nokoru-nioi",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "1ab4e8384524c0eda737e6a301f1a1639f25ed1258403555bd3ea83e1a7c9d8e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "超市后方的介入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏に残る匂い",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "スーパーの裏と夏の終わり",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "現在の二人の関係が、過去までぐるっとつながります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ただし、「山田は昔から佐々木だと分かっていたのか」というと話は別。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "そこを分けて見ると、この8年前の出会いがさらに尊くなります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "※この記事は2026年8月14日に更新されました 前半では健康診断をきっかけに、佐々木へ禁煙の危機が到来します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "結局は誤診だったのですが、面白いのは佐々木が何を失うことを恐れたかです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 健康診断の結果を受け、禁煙の危機に直面する佐々木。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "煙草そのもの以上に、「田山さんとの一服が終わるかもしれない」ことが効いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "もう完全にスーパー裏の時間が生活の一部なんですよ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "本人だけ相変わらず恋愛方面に鈍い(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "しかも田山との距離は、煙草同士で火を移すほど近い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "派手な告白なんてなくても、一本の煙草だけで二人の距離感を見せる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "この作品、本当にこういうところがうまいです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "そして後半は8年前へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "すでに日常となっていた田山との一服が「最後になるかもしれない」という時間を前に、いつになく真剣な表情を浮かべるふたりだったのだが...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "その彼女の前に現れた名も知らないサラリーマンが、若き日の佐々木。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ここまで来ると6話というより、現在の二人が始まる前を描いた「0話」を見せられた感覚でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "はい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "佐々木と山田は、現在スーパー裏で交流を始める約8年前に一度出会っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "当時の山田は学生アルバイトで、今のように自然な接客ができませんでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "笑顔を作るのが苦手で「スマイル0」と呼ばれるほど。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "仕事そのものは好きなのに接客がうまくいかず、客からきつく当たられてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "その場に居合わせたのが、まだ山田と面識のなかった佐々木でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "佐々木は客との間に入り、山田を助けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "その後も彼女がきちんと仕事に向き合っていることを認め、うまくできない今だけを見て「向いていない」と切り捨てませんでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "その言葉を受けた山田は涙を流し、最後にはそれまで作れなかった自然な笑顔を見せます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ここが6話最大のポイントです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "現在の佐々木にとって、スーパーで見せてくれる「山田さんの笑顔」は、仕事で疲れた自分を救ってくれる癒しです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "ところが、その山田が笑えるようになる過程には8年前の佐々木がいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "佐々木が山田を救い、年月を経て今度は山田の笑顔が佐々木を救っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "本人たちがその因果を意識していないところまで含めて、ヤバいほど綺麗な循環です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "佐々木という人間の優しさを、山田は8年前と現在で二度、別々に受け取っているわけです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そして佐々木も、昔自分が励ました少女だとは知らず、その成長した笑顔に救われている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "お互い無自覚でこんな綺麗な円を描くな。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "オタクがニマニマしてしまうでしょうが(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "「スーパーの裏に残る匂い」は、まずこの作品を象徴する煙草の匂いを指していると読めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "煙草は吸い終われば短くなり、煙も消える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "それでも匂いは服や場所に残る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "山田自身も、以前に煙草の匂いを客から指摘され、そのことで落ち込んでいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "私は「スーパーの裏に残る匂い」というサブタイトルを、煙草の匂いと8年前から残り続けた記憶の両方に重ねています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "これは作中で意味を明言されたわけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ただ、健康診断によって「もう一緒に煙草を吸えなくなるかもしれない」と現在の時間を意識させ、その後に8年前から残っていた記憶を見せる構成はかなり美しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "煙草は消える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "でも、一緒にいた時間まで消えるわけじゃない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "『スーパーの裏でヤニ吸うふたり』って、タイトルだけ見るとヤニ臭そうなのに(笑)、描いているものはずっとこういう人と人との残り香なんですよね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "6話を見たあとで1話の二人を見ると、もう同じ「初対面」には見えません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "スーパーの裏に残る匂い · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "本人たちは知らない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "超市后方的介入",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "f0db87d3d84220e459e28b3e04071617c0128ae67482dbd8ced20b36f303ba02"
+}

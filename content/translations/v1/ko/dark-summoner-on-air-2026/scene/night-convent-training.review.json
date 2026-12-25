@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/night-convent-training",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ko",
+  "source_hash": "0cef0df2d57f14f2500ec8b11e0e9d39e8751a4acf0dd028f1f022c538c56fba",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "第3集：ダークサモナーと〇ーメン怪盗",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "夜晚修道院特训",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗尼",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "80a186f01ea03d664c7ec06e3a994fa5626e3709dd8d0ca1f47a714aa45b1236"
+}

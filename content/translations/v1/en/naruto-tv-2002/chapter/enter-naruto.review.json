@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "page": "chapter/enter-naruto",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "en",
+  "source_hash": "822217cbd9a9f3d752e6340081e8bf5d9ab4d6b3ab6c1f03447cfe0ed252aa82",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Enter: Naruto Uzumaki! · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Naruto Uzumaki is a twelve-year-old troublemaker ninja living in the Hidden Leaf Village under harsh",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Enter: Naruto Uzumaki! · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "His teacher, Iruka Umino, reprimands him for putting graffiti on each face statues, later hearing hi",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "Enter: Naruto Uzumaki · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "Welcome to the Village Hidden in the Leaves, where deadly serious Ninja roam the landscape and the s",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Enter: Naruto Uzumaki! · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "The next day, being held back from graduating the Ninja Academy after a botched Clone Jutsu, Naruto ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Enter: Naruto Uzumaki! · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Iruka intercepts Naruto, before being ambushed by Mizuki.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "Enter: Naruto Uzumaki! · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "He reveals to Naruto that the villagers were ordered not to reveal him a host to a demon fox called ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "Enter: Naruto Uzumaki! · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "Mizuki explains this to be the reasoning Naruto has been isolated, adding that Iruka's parents were ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "Enter: Naruto Uzumaki · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "But when he steals the ancient scroll of sealing, he unleashes a rare power rarely seen in a 12-year",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Enter: Naruto Uzumaki! · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "The remorseful Iruka protects Naruto and tells him that they have a lot in common, spurring Naruto t",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Enter: Naruto Uzumaki! · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "The next day, Iruka gives the headband to Naruto, in order to justify his graduation from school.",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "f00dcafebe98f2f04c65c9d7c24e5420d4dc88391bf11d07f214c1cf7cdbe172"
+}

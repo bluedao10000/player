@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/bread-at-the-lakeside-cottage",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "en",
+  "source_hash": "8a2342339641e7ede36184baa6321839b59bf40fd30fbf9d219a87b4803b2770",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "湖畔的善良魔女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "送到湖边的面包",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "哈里朱",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9ef3fb33d86c7563d04ad844f9e2575589b78fbe86d2bc782b9f43881f8a5b7c"
+}

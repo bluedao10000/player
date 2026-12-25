@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-21-misunderstanding",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ko",
+  "source_hash": "16a2296d13af5fd7881a35eff0417f3352645dd5798eaf318ddec21d224c347f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "無理解",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "冰川小雪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "26bd0b61e44ce32e2a3c7241868f20924cd4de4031c6a0fbfa7b30689ad1c58d"
+}

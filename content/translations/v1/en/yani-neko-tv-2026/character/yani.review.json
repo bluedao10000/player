@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "page": "character/yani",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "82b4df2f192fc1a639006f472664321194d332f14ecfb3833e7e8c8c4e25c48f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/9/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/10/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/11/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "我就是尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "ニャーはボケよりツッコミ寄りにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "尼古喵身边尽是怪人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "秘境烟草村",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "尼古喵的夏天开始又结束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "ニャーも親から生まれたにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/7/title",
+      "source": "ニャーたちも師走は走るにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/8/title",
+      "source": "ニャーの妹ちゃんはモテモテにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/9/title",
+      "source": "ニャーもイベントを楽しむにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/10/title",
+      "source": "ニャーたち in 京都にゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/11/title",
+      "source": "ニャーは最終回でもヤニを吸うにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "屋里该怎么拍",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "公寓屋顶的闲谈",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "烟草村崖边仪式",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "河原帐篷与湿润的告别",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/6/title",
+      "source": "脏乱公寓中的召唤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/7/title",
+      "source": "尼古喵介绍身边人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/9/title",
+      "source": "尼古喵递出包裹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/10/title",
+      "source": "京都喫煙所で罰金を詰められる尼古喵",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/11/title",
+      "source": "尼古喵抱怨穴掘りバイト",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d0dcc0f77e266708f645c3a30defd72f2f57221adb8d8c8a8f79c3fe5e48cbfe"
+}

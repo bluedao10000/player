@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-10",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "en",
+  "source_hash": "e53f7a365dbd6dfb43758789479a0706299ead7c76acc4239ef27dc307bdb400",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 10",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "bc28190acb47b6b0241bd6fcf223c3877391aed739fa4c24c58e2ba95c95662f"
+}

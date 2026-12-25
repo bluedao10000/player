@@ -16,7 +16,11 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func weeklyUpdatesRelay() gin.HandlerFunc {
+func weeklyUpdatesRelay() gin.HandlerFunc { return WeeklyUpdatesRelay("cn") }
+
+// WeeklyUpdatesRelay accepts only the region bound by the deployment. Never
+// forward client-selected or duplicate market parameters to a shared origin.
+func WeeklyUpdatesRelay(region string) gin.HandlerFunc {
 	target := config.WeeklyContentOrigin()
 	unavailable := func(c *gin.Context) {
 		c.Header("Cache-Control", "no-store")
@@ -54,6 +58,12 @@ func weeklyUpdatesRelay() gin.HandlerFunc {
 		},
 	}
 	return func(c *gin.Context) {
+		if values := c.Request.URL.Query()["region"]; len(values) != 1 || values[0] != region {
+			c.Header("Cache-Control", "no-store")
+			c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "invalid weekly region"})
+			return
+		}
+		c.Request.URL.RawQuery = "region=" + region
 		if reader := content.ForRoute(c.Request.Context(), content.Weekly); reader != nil {
 			reader.Weekly(c.Writer, c.Request, works)
 			return

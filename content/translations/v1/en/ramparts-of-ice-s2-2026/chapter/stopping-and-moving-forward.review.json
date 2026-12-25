@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "page": "chapter/stopping-and-moving-forward",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "eee90c034e1ec758214bdd8750ed388238179c1524cce8f60a544dcb249b6e61",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/next_chapter/title",
+      "source": "本心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "学校では、いよいよ文化祭の準備期間が始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "劇の練習など、にぎやかな時間が流れるなか、湊は小雪との距離をもっと縮めようと積極的に近づきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ところが小雪は、「友達としての距離感」を守ろうと意識しすぎて、うまく応えられません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "第16話「停止と進行」あらすじ · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "文化祭の準備が始まり、湊は小雪との距離を締めようとするが、小雪は「友達としての距離感」を意識するあまり、2人はすれ違ってしまい...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "二人とも、相手への気持ちには気づいています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "それでも、ふとした優しさや言葉に心が動くたびに、「また勘違いしそうになった」と自分に言い聞かせてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "好意は確かにあるのに、それを「気のせい」で片づけてしまうため、気持ちはなかなか噛み合いません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "一方、男子から人気の高い桃香は、湊への好意をはっきり向けています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "湊はその気持ちに気づきながらも、きっぱり断りきれません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "小雪と桃香が二人で下校する場面では、湊をめぐる静かな攻防が描かれ、それぞれの過去の恋愛や人間関係の回想も挟まれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "そして桃香は湊に思いを伝え、二人の関係は一つの大きな転機を迎えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "第16話「停止と進行」あらすじ · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "桃香の好意に気づきながらも、はっきり拒絶できずに曖昧な態度でいる湊。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "物語の終盤、桃香から湊との関係を知らされた小雪は、大きなショックを受けます。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "【氷の城壁2期】第16話「停止と進行」 · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "今のバランスがちょうどいい」と思おうとしていた小雪の心が揺さぶられるところで、第16話は幕を閉じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7a3cf5b4d9a450f67c5993a0146faf0906c7da20cbb3baf799903b86c2d51c57"
+}

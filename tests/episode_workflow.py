@@ -267,6 +267,11 @@ def main():
         opening['editorial']['predictions'].append(alternate)
         first_series=publish_series(1,opening)
         verify_publication(1,first_series,opening)
+        read_key={'work':new,'chapter':'episode-1'}
+        assert editor_operation('released-roleplay',read_key)==expect(content,f'/api/v1/knowledge/worlds/{new}/episodes/episode-1/roleplay?region=cn',headers={'Authorization':'Bearer '+token})
+        assert {'workSlug':new,'chapterSlug':'episode-1'} in editor_operation('today-releases',{})
+        for endpoint in ('today-releases','released-roleplay'):
+            expect(p,'/internal/ops/'+endpoint,404,body={},headers={'Authorization':'Bearer '+editor_token})
         run([sys.executable,knowledge/'admin/ops/verify-handoff.py','--approved-change','integration-fixture',
              '--work',new,'--chapter','episode-1','--revision','1','--ops-port',str(service_port),'--content-port',str(content)],ops_env)
         no_guess=create_reader(market,'no-guess@example.invalid')

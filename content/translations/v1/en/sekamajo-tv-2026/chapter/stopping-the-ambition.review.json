@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "page": "chapter/stopping-the-ambition",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "en",
+  "source_hash": "304a3f3993025736f787f8cd92d47faf1b5fde141e3f4b68de1b060102ad4c41",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "阻止野望",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "救世主をやめてみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年10月29日に更新されました 今回のポイント エルフの姫エルナとの出会いから、ローナは隠れ里へ招かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 森の中で思いがけずエルフの姫エルナを救い、隠れ里へと招かれることとなったローナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そこにいたのは、奇病に苦しむエルフたち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "女王エルハゥルも病に倒れており、気軽な旅の寄り道では済まない状況です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "しかしそこで待ち受けていたのは、奇病に苦しむエルフたちの姿だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ローナのよさは、困っている人を前にしてまず助ける方向へ動くところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "力を見せびらかすための冒険ではなく、誰かの困り事に巻き込まれながら能力が発揮される。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "私はこの順番が好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "エルナの側から見れば、病に伏せる母と里の仲間を前に、旅人の少女へ頼るしかない苦しさがある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ローナ本人の気楽さと、助けを必要とする側の切実さ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "この落差が好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ここで単なる新しい仲間の紹介に終わらず、エルフたちの生活や女王の病へ話を広げたことで、ローナの『自由に生きたい』という願いと、周囲から求められる役割の大きさが再びぶつかりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ローナが使うSSSランク級スキル『インターネット』は、異世界の攻略情報や現代の知識を検索できる能力。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "第4話では、その力がエルフの病への対処に使われます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "大げさな詠唱や長い修業ではなく、必要な知識へ一気にたどり着ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "敵を倒すための強さより、助けるための知識が即座に役立つところに、この作品ならではの気持ちよさがあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ただし、病を長く患ってきた側の痛みまで一瞬で解決できるなら、その余韻は短くなります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "あまりに便利な能力を爽快と見るか、危機に重みがなくなると見るか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "今回は両方の感想が成り立ちます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "それでも『知っている』ことと『行動できる』ことは別です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ローナの持つ【インターネット】の知識は、奇病に苦しむエルフたちを救うことができるのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "主治医ザリチェが女王の前に立ちはだかるだけでなく、ローナの「インターネット」は敵側にとって隠しておきたい情報にも迫ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "医者の立場で持つ信頼と、裏に抱えた野望の対比がいやらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "医者という、患者や家族から信頼を託される仕事に就いているだけに、その立場を利用する疑惑は嫌悪感を強めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "病の解決を妨げる側が主治医だとすれば、エルナにとっては二重の裏切りでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "私が面白いと感じたのは、敵の正体や弱点に迫る情報まで攻略サイト経由で見えてしまう点。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "推理劇では秘密を少しずつ追うのが定番ですが、この作品は情報の非対称性をローナ一人でひっくり返してしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "秘密を武器にしている側にとって、何でも調べられるローナは相性最悪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "インターネットの知識を活かして彼らを助けようとするローナだが、そんな彼女の前にエルフの女王・エルハゥルの主治医ザリチェが立ちはだかる!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "知識で病を救い、秘密を暴き、最後は圧倒的な力でひっくり返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ローナの『インターネット』は今回も無法なほど便利でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "それでも私が一番好ましく思うのは、その力がエルナたちのために使われたことです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "【公式サイト・引用・参照】 第4話の感想を最後まで読んでくれてありがとうございます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ローナの知識が誰かの命を救う展開は、やっぱり気持ちがいいですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "主治医の秘密まで検索でバレるのは敵に厳しすぎるにゃ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "隠し事の多い悪役には天敵だにゃ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "野望を止めてみた！ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "エルナとの出会いやローナの強さについて、SNSでシェアする際は、ぜひ自分の感想も添えてみてください。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "c65cc9994b3ca1daf818cef6cd24471fe2320ff478c97d608d390af3ee921e5c"
+}

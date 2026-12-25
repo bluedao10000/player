@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "page": "editorial/person/keeper",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "e88907c8afbe62e6b4d89a2269f61fab2887e1d9aa9fcc28636f66279674d1d5",
+  "review_status": "reviewed",
+  "extras": {
+    "/name": {
+      "source": "守塔人",
+      "target": "灯台守（とうだいもり）"
+    },
+    "/role": {
+      "source": "北岬的守塔人",
+      "target": "北岬の灯台守"
+    }
+  },
+  "originals": [],
+  "review_digest": "12af60c8741a4e7c8193279f00f10d00e6b13bd6269330c372b4125b10581cf1"
+}

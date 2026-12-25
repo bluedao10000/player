@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "page": "chapter/a-girl-named-mimi",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ko",
+  "source_hash": "3924eea1610daef44b42bd8c0c5ff656346524b992c3747b8468072f684ce7da",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "希罗邀请新成员登船",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "少女米米",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "艾尔玛的赔偿危机",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "舞台は交易コロニー・ターメーンプライムの第三区画。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ミミは両親を失い、行き場をなくしたところを悪漢に襲われています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ヒロは彼女を救い、新たなクルーとしてクリシュナへ迎える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "少女・ミミ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "交易コロニー・ターメーンプライムに降り立ったヒロは、第三区画で悪漢に襲われていた少女・ミミを救う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ここでうれしいのは、その場の危機を片づけるだけでは終わらないことです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "相手を助けても、その後に帰れる場所がなければ、安心には届かない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ミミが船で暮らし始める展開に、私はこの主人公の人情を感じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "少女・ミミ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そんなミミを放っておけず、ヒロは新たなクルーとしてクリシュナに迎えることにした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ミミは共同生活に戸惑いながら、エルマの入れ知恵を受け、ヒロと大胆に距離を縮めていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ヒロインがただ待つだけではなく、関係を動かす側に回るのは、この回のわかりやすい見どころです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "救われた相手に親しみを持つ、その気持ちは理解できます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "しかも、頼れる先輩としてエルマが間にいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ヒロとミミだけの閉じた関係にせず、第三者が会話を動かすところには軽快さがあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "少女・ミミ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "ミミは突然始まった宇宙船での共同生活に戸惑いながらも、エルマの入れ知恵もあって大胆な方法でヒロと距離を縮めていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ヒロたちのもとには、宙賊の大規模討伐の報せも届きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "船内で関係が動く一方、船の外には危険な稼業が待っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "第2話ネタバレ感想 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "その取り合わせが、本作の冒険と生活を結びつけています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "少女・ミミ · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そんな中、ヒロたちのもとに宙賊の大規模討伐の報せが舞い込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "希罗邀请新成员登船",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "58e7614529dea18c548c5e1f8ceb682f6fa5f850a997968942a66f44d1f7014d"
+}

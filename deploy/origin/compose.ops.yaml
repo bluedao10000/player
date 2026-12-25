@@ -1,0 +1,109 @@
+# Single-host overlay. Apply after compose.yaml and compose.agent.yaml.
+# Only the host's authenticated HTTPS proxy should access the Ops listener.
+x-operations-auth: &operations-auth
+  KNOWLEDGE_DISCOVERY_TOKEN: ${KNOWLEDGE_DISCOVERY_TOKEN:?private discovery token required}
+  KNOWLEDGE_EDITOR_TOKEN: ${KNOWLEDGE_EDITOR_TOKEN:?private editor token required}
+  FOLIO_PREVIEW_TOKEN: ${FOLIO_PREVIEW_TOKEN:?private rehearsal token required}
+  PLAYER_METRICS_TOKEN: ${PLAYER_METRICS_TOKEN:?private metrics token required}
+
+services:
+  api:
+    env_file: !override
+      - ${READER_ENV_FILE:?reader credentials}
+      - ${FOLIO_AGENT_AUTH_FILE:?private inference token and revision required}
+      - ${FOLIO_CONTENT_DB_FILE:?read and publish DSNs required}
+    environment:
+      <<: *operations-auth
+      FOLIO_CONTENT_READ_MODE: embedded
+      FOLIO_CONTENT_WRITE_MODE: embedded
+      KNOWLEDGE_OPS_LISTEN: 127.0.0.1:4325
+    # The API owns the shared network namespace. The target is Next, not
+    # the API, its private publication listener, or the inference process.
+    ports:
+      - target: 3000
+        published: "${FOLIO_OPS_PROXY_PORT:-4327}"
+        host_ip: 127.0.0.1
+        protocol: tcp
+  inference:
+    env_file:
+      - ${FOLIO_AGENT_OPS_AUTH_FILE:?independent Ops inference token required}
+    environment:
+      # Only the Ops overlay permits the Agent to load the separate RPC token.
+      FOLIO_AGENT_OPS_TOKEN: !reset null
+      MAGPIE_IMAGE_MODEL: ${MAGPIE_IMAGE_MODEL:?approved Magpie image route required}
+  ops:
+    build:
+      context: ../../apps/ops
+      dockerfile: Dockerfile
+    network_mode: service:api
+    depends_on:
+      api: {condition: service_healthy, restart: true}
+      inference: {condition: service_healthy, restart: true}
+    env_file:
+      - ${FOLIO_OPS_ENV_FILE:?Ops application settings required}
+      - ${FOLIO_AGENT_OPS_AUTH_FILE:?independent Ops inference token required}
+    environment:
+      <<: *operations-auth
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      OPS_ORIGIN: ${OPS_ORIGIN:?authenticated HTTPS origin required}
+      OPS_DEMO: "0"
+      OPS_DB_BRIDGE: "0"
+      FOLIO_OPS_READ_MODE: api
+      CONTENT_API_URL: http://127.0.0.1:4311
+      KNOWLEDGE_OPS_URL: http://127.0.0.1:4325
+      FOLIO_PREVIEW_URL: http://127.0.0.1:4311/api/internal/ops/roleplay-preview
+      PLAYER_METRICS_URL: http://127.0.0.1:4311/api/internal/ops/pack-metrics
+      FOLIO_AGENT_OPS_URL: http://127.0.0.1:4326
+      # Keep the Pi template and application credentials, never provider keys
+      # or the old signed-upload adapter. This overlay only uses private RPC.
+      FOLIO_AGENT_TOKEN: ""
+      OPENAI_API_KEY: ""
+      RESEARCH_OPENAI_API_KEY: ""
+      CONTENT_AI_API_KEY: ""
+      EXPLORATION_MODEL_API_KEY: ""
+      MATCH_AI_API_KEY: ""
+      EDITOR_ROLEPLAY_MODEL_API_KEY: ""
+      TYPESAFE_API_KEY: ""
+      DEEPSEEK_API_KEY: ""
+      QIANWEN_API_KEY: ""
+      QIANWEN_TOKEN_PLAN_API_KEY: ""
+      ARK_API_KEY: ""
+      VISION_AI_API_KEY: ""
+      MEDIA_AI_API_KEY: ""
+      GEMINI_API_KEY: ""
+      GOOGLE_API_KEY: ""
+      MAGPIE_R2_IMAGE_BASE_URL: ""
+      MAGPIE_R2_TASK_DIR: ""
+      MAGPIE_STAGING_API_KEY: ""
+      FOLIO_HARNESS_STAGING_API_KEY: ""
+      MAGPIE_API_KEY: ""
+      MAGPIE_BASE_URL: ""
+      MAGPIE_CONTENT_MODEL: ""
+      MAGPIE_IMAGE_MODEL: ""
+      # Keep the existing scheduler as the only writer during cutover.
+      CRON_SECRET: ""
+      OPS_DISCOVERY_MODE: "off"
+      OPS_JAPAN_AUTO: "0"
+      OPS_DISCOVERY_MAIL_ENABLED: "0"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          Promise.all([
+            fetch("http://127.0.0.1:3000/", {redirect:"error"}),
+            fetch("http://127.0.0.1:4325/healthz", {redirect:"error"}),
+            fetch("http://127.0.0.1:4326/internal/ops/v1/models", {
+              redirect:"error",headers:{Authorization:"Bearer "+process.env.FOLIO_AGENT_OPS_TOKEN}
+            })
+          ]).then(([ui,api,agent]) => process.exit([401,403].includes(ui.status) && api.ok && agent.ok ? 0 : 1))
+            .catch(() => process.exit(1))
+      interval: 20s
+      timeout: 8s
+      retries: 5
+      start_period: 30s

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ja",
+  "source_hash": "176a37b8001774dc9ddc4fcd8703cbddc4b22cbccf7d8049c2dbd30d8d3bb0ef",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "ニャーはボケよりツッコミ寄りにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "ニャーも親から生まれたにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "ニャーたちも師走は走るにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "ニャーの妹ちゃんはモテモテにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/9/title",
+      "source": "ニャーもイベントを楽しむにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/10/title",
+      "source": "ニャーたち in 京都にゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/11/title",
+      "source": "ニャーは最終回でもヤニを吸うにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "妹子",
+      "lang": "ja"
+    }
+  ],
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://yanineko-anime.com/",
+  "review_digest": "1863a7c67003329811ab509ef308a5c3e26b3dbc707944364ee0ed93abb975ac"
+}

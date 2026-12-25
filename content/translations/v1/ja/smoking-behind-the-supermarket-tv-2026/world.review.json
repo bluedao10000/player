@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ja",
+  "source_hash": "ce52295323aa7b406dab2209b92d58687a5e662a45ae28059c236f5a76c1f5b6",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/9/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/10/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scenes/11/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/title",
+      "source": "下班后的超市",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "スーパーの裏で贈るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "スーパーの裏で学ぶひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "スーパーの裏でかけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "スーパーの裏に残る匂い",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "スーパーの裏と夏の終わり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "スーパーの裏から見つけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "スーパーの裏で触れるひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/9/title",
+      "source": "スーパーの裏で光るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/10/title",
+      "source": "スーパーの裏で迎える声",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/11/title",
+      "source": "スーパーの裏で続くふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "下班后那盏灯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/2/name",
+      "source": "佐佐木准备回礼",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "雨中等待佐佐木",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "超市后方的介入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "收银台前的担心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/8/name",
+      "source": "喫煙所での冷たい再会",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/9/name",
+      "source": "圣诞喧闹中的橘子",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/11/name",
+      "source": "佐佐木收到中岛退职联络",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "下班后那盏灯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/2/title",
+      "source": "佐佐木准备回礼",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "雨中等待佐佐木",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "超市后方的介入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "收银台前的担心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/8/title",
+      "source": "喫煙所での冷たい再会",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/9/title",
+      "source": "圣诞喧闹中的橘子",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/11/title",
+      "source": "佐佐木收到中岛退职联络",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/chapters/0/title",
+      "source": "下班后的超市",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "下班后那盏灯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "スーパーの裏で贈るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/2/title",
+      "source": "佐佐木准备回礼",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "スーパーの裏で学ぶひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "スーパーの裏でかけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "雨中等待佐佐木",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "スーパーの裏に残る匂い",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "超市后方的介入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "スーパーの裏と夏の終わり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "收银台前的担心",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "スーパーの裏から見つけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/8/chapters/0/title",
+      "source": "スーパーの裏で触れるひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/8/title",
+      "source": "喫煙所での冷たい再会",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/9/chapters/0/title",
+      "source": "スーパーの裏で光るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/9/title",
+      "source": "圣诞喧闹中的橘子",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/10/chapters/0/title",
+      "source": "スーパーの裏で迎える声",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/11/chapters/0/title",
+      "source": "スーパーの裏で続くふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/11/title",
+      "source": "佐佐木收到中岛退职联络",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "71febc55efd00fee901025fd9e99747e473fdd116190fd98724f70312477121f"
+}

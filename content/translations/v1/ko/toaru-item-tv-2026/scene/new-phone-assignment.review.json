@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/new-phone-assignment",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "17046bfa059b5ae7a4ba486f817f97498172a63e1f284d75058ada5cf1159b99",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "道具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "麦野沈利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "4cc0c3aee22d3b80f80e51be7dbd1697066b198fe0b6faa03c5e1e73a6523df3"
+}

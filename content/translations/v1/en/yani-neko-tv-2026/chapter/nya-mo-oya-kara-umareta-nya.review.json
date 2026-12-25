@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "page": "chapter/nya-mo-oya-kara-umareta-nya",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "6cedf082d96459159d445272867c4e32bfdd0d03effa04b610a921874bbdc6d7",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "脏乱公寓中的召唤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "ニャーも親から生まれたにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ニャーたちも師走は走るにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "召喚された悪魔のほうが衛生観念で負けている、というだけの話なのに、この作品の世界観がひととおり説明されてしまうのがすごい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "しかも部屋の汚さが結果として世界を救っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第6話の冒頭が「ライターが切れたにゃ」だったことを思い出すと、この作品はいつも一行目で全部持っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "そこから、今月のタバコ代がやばいという理由でヤニねこが働きに出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 寝相の悪いヤニねこが偶然描き出した魔法陣から「ニコチンの悪魔」召☆喚!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "向かった先はヤクねこが登録していた派遣会社で、「すぐ働いて、お金もたくさん欲しいにゃ」という無茶な条件に対して、本日午後の募集がありますよ、と出てくるのが「誰にでもできる簡単な清掃作業です」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "この言い方が出た時点で、まともな現場ではないことが決まっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "実際の現場は、公式のあらすじが言うとおり怪しい地下施設だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "こんなの割に合わねえよ」「ねえ、あんたもそう思うでしょ」とこぼす声が飛ぶけれど、ヤニねこは相手にしていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "台詞はほとんど無く、画面で見せて終わる作りだったので、ここは見た人だけが得をする場面だと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "そのあと外へ出ると赤とんぼが飛んでいて、「もう秋か」「光陰矢の如しだな」と季節が変わっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "今回いちばん静かに刺さったのが、この短編だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "世界が汚部屋に救われる中、たくさん稼ぎたいヤニねこは派遣会社の紹介で、怪しい地下施設の清掃バイトへ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そしてサブタイトルどおり、実家の場面が来る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ついに本格登場したのが母の静江だ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ヤニ子ちゃんは最近どう?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "と聞かれ、いろいろバイトをやって「全部クビになったにゃ」と答える娘に、「そっか」としか返さない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "そのうえで火を求められてマッチを擦り、「マッチで吸うと一味違うでしょ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "さらに「一本もらっていい?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "と娘のタバコを取っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "これまで描かれてきたとおり、静江は家では禁煙の体裁を守っている人だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "採血のとき手が震えて難しかったと聞いたよ、それ普通に依存症だから、というところから、「それと、このASTの数値の高さ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "GPAと反比例するんだけど」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "検査値と成績を並べて見せる医者の言い方がひどくて笑った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "締めが「お酒やめて大学に来なさい」「卒業前に死ぬよ」だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "その帰り、落ち込んで歩いていたアルねこに声をかけるのが妹子だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "この辺は通学路だから、おうち帰る途中?、もしよかったら一緒に帰らない?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "と誘い、そのまま並んで帰る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "何か嫌なことあった?、うん学校で、というやりとりから、妹子が自分の話を始めるのがよかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "カンサイねこの「古いからよう揺れるわ」「いや長っ」から始まって、地震そのものは軽く流されるのだけれど、被害を受けたのが大家だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "揺れで歪んだのかドアが開かず、部屋に戻れない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "しかもその姿を見られたら社会的に死ぬ、という状態で締め出されている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "本人の判断が「裏に回ってベランダのガラスを割って入るしかねえ」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "そこへ出くわしてしまうのが、通りがかりの住人だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "第一声が「それ仮装ですか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ケンタウロスの」、続けて「いやちょっと違うか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "一方、台風で家を流されたペンペンねこを大家が優しくアパートへ迎え入れようとするが、思わぬアクシデントが発生する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "地下施設からの帰りに飛んでいた赤とんぼと、「春と秋は毎年こんなもんにゃ」で、季節がきちんと一つ進んでいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "今回はニコチンの悪魔から始まって、祖父の一周忌、母のマッチ、映画館の遠い席、並んで帰る帰り道、そして家族みたいなもんじゃねえかまで、全部が誰かの身内の話だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "サブタイトルの「ニャーも親から生まれたにゃ」は、その全部にかかっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "汚部屋で悪魔を追い返す生活をしていても、この猫にも実家があって母がいて、帰れば席を離されるし、タバコを一本取られる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ニャーも親から生まれたにゃ · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "そのことだけを、二十数分かけて言っていた回だったと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "脏乱公寓中的召唤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "f45e526d236e150524c768b87460076771e87097a862de26c79c68ec6c8d96e0"
+}

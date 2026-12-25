@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/guardian-dragon-forest",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ko",
+  "source_hash": "bba906733340f75f667513971398780c6bf241dcf5bee95a88cebad06384ae4b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "『魔物』が現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "卡斯托尔展示阿姆丽塔",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "2453a281888de46de6d6d408dc1ab36f523092c482e7e101d5ef34cd8634bfca"
+}

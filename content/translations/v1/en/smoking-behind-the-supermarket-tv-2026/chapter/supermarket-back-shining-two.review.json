@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "page": "chapter/supermarket-back-shining-two",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "af53e40df8f129ceae6f9faac8e13d168afd40190b0186f52251faa2636f3792",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "圣诞喧闹中的橘子",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で光るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "スーパーの裏で迎える声",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "みかんが一個転がってきただけなのに、そこから190cmの新キャラが人生の哀愁を背負って現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ヤニすう、スーパーの裏に人間ドラマを吸い寄せる磁場でもあるんですか(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> クリスマスの喧騒のなか、佐々木の足元にみかんが一つ転がってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "第10話「スーパーの裏で光るふたり」は、小畑の初登場と佐々木の妙な聞き上手ぶりが効いた回でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "みかんを落とした大柄な店員は、スーパーSの青果部門チーフ・小畑。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "彼は佐々木を店にくる営業マンと勘違いして、ほんの少し悩みを打ち明けるのだが、本当の悩みは他にあるようで――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "本当の悩みは仕事だけではなく、クリスマスを一人で過ごしたくないという寂しさです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "※この記事は2026年9月11日に更新されました 第10話で一番よかったのは、新キャラの小畑を立てながら佐々木の魅力まで見せたことです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "彼は佐々木を店にくる営業マンと勘違いして、ほんの少し悩みを打ち明けるのだが、本当の悩みは他にあるようで――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "佐々木は彼を救う名言を吐くわけでも、仕事の悩みを全部解決するわけでもない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ただ話を聞いて、相手の頑張りを普通に認める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "この「普通」がヤニすうでは強い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "佐々木自身も仕事に疲れ、山田の笑顔や田山との一服に救われている側です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "だから小畑に上から説教せず、同じくちょっと疲れた大人として接することができる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "しかも舞台はクリスマス。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "街中が「楽しい日」を押しつけてくるような時期に、スーパーの裏では大柄な青果チーフが孤独をこぼしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ラブコメのクリスマス回なのに、まず男同士のしょっぱい人生相談から入る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "田山との関係を大きく進める回ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "それでも第三者と話す佐々木を見ることで、田山が普段どれだけ気楽に彼と会話できているのかが逆に分かる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "脇役を入れて二人の空気を見せる構成がうまいです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "第10話で佐々木の前に現れた小畑は、スーパーSの青果部門チーフです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "公式設定では身長190cm。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "後藤店長を尊敬し、彼女から頼られるスタッフになるため真面目に働いています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "公式の追加キャスト発表では、小畑は「人見知りで真面目」な人物とも紹介されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "スーパーの裏で光るふたり · Episode 10",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "デカい、真面目、人見知り。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "圣诞喧闹中的橘子",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d8b24869dc5107ec4bb9348a4f1e92b8760e0cfc400b614ebcdb219580502417"
+}

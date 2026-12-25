@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "page": "chapter/magical-explorer-episode-3",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "en",
+  "source_hash": "3709bcb24e962337be6b13b50d1fc727e602883b459c73933d8dc00f4bd97fba",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "リュディ救出的地下城突入",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "第3集：エロゲには必ずあるもの",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "目的は心眼スキル。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ストールで視界が遮られても問題なく戦えるようになるための力だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "学園長の毬乃の世話になっていると知った雪音は、快く稽古を引き受けてくれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "稽古は滝に打たれながら目を閉じ、体の魔力を活性化させるというもの。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "雑念が見えるぞ」と見抜かれる幸助の姿には思わず笑ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "ゲームでは雪音のもとで3ターンで習得していたはずなのに、現実はそう簡単にはいかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "滝に打たれる修行の場面は、見た目のインパクトもさることながら、強くなるには地道な積み重ねが欠かせないという、この作品の芯の部分を描いていたように思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "エロゲには必ずあるもの · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "エロゲには必ずあるもの 幸助は心眼スキルの習得のため、風紀会副隊長であり、水魔法の使い手の水守雪音に稽古を申し込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "まずは簡単なものから覚えてみては、という助言を受けて幸助が選んだのは、自分の魔力を他人に渡す雑用魔法だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "魔力量の多い幸助なら、うまく使いこなせるかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "強く欲したときに発現しやすいという教えは、幸助の最後の誓いにもつながっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "強くなりたいと本気で願うことが、幸助を前へ進ませる原動力になるのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "実験台になったのはリュディ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "ラーメンをおごるという条件で引き受けたものの、魔力を受け取るとくすぐったいと言い出し、次第に様子がおかしくなっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "まさか雑用魔法にあんな副作用があったとは、と反省する幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "使う場所を考えようという結論が、この作品らしいオチになっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ところが、ラーメン屋に着く前にリュディが連れ去られてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "嫌な予感がする、今すぐ一緒に来てほしい、と雪音に頼み込む幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "向かった先は、寂れた洋風の屋敷のダンジョンだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "これは邪神教イベントだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "学園に入学した後、リュディのストーリーを進める中で起きるはずだった出来事が、今起きている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "その理由は、どう考えても幸助自身の存在だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "物語を知っているから有利なはずなのに、「知っているからこそ焦りを生んでいる」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "エロゲには必ずあるもの · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "そんな鍛錬の日々の一方、リュディとラーメンを食べに街にでるとリュディ拉致事件が発生!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "未来を知っているということは、裏を返せば、自分の行動で未来が変わってしまう恐ろしさも知っているということだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "助けたいという気持ちが強いほど焦りが増していく姿は、ゲームの知識を持つ転生者ならではの苦しさを映していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "足を止めてしまったな、行こう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "雪音はそれ以上問いつめず、幸助と並んで進むことを選ぶ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "俺にも戦わせてください」と前に出た幸助は、稽古の成果である心眼スキルを発揮し、魔物を次々と倒していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "もう心眼スキルを体得したのか、と驚く雪音の反応が、幸助の成長を物語っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "ようやくたどり着いたリュディの前に立ちはだかったのは、本来なら物語の中盤で戦うはずのダンジョンボスだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "序盤程度の実力しかない幸助やリュディが勝てる相手ではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "リュディを背にかばう幸助の姿は、これまでのどこか軽い言動とは別人のようだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ゲームの序盤ではありえない強敵を前にしても逃げない覚悟が、主人公ではない幸助を、確かにヒーローに見せていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "もっと強くなっていれば使わずに済んだのに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "そう悔しがりながらも、幸助はゲームの知識を逆手に取って勝負に出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "落ちた先は、本来なら別の目的で用意された仕掛けの部屋。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "命が尽きるのが先か、魔力が尽きるのが先か、我慢比べといこうじゃないか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ゲームの理不尽な仕掛けを武器に変える発想が、幸助らしい戦い方だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "エロゲには必ずあるもの · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "本来まだ先のイベントであるイレギュラーな展開に、幸助は雪音と共にリュディ救出のためダンジョンへ向かう――",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "主人公ではないと自覚したうえで、それでも誰よりも強くなると決めた幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "その覚悟は、軽口の多い普段の姿からは想像できないほど真剣だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ゲームの知識は武器にもなるが、今回のように物語を前倒しにしてしまう危うさもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "だからこそ、知識に頼るだけでなく、雪音のもとで一歩一歩強くなろうとする幸助の姿勢が大切になってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "知っているからこそ背負う責任を、幸助がどう果たしていくのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "邪神教の残党も残る中、学園生活の始まりがますます楽しみになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "また、今回は雪音とリュディという二人のヒロインそれぞれとの関係が一歩深まった回でもあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第3話 感想｜前倒しされた拉致事件と最強への誓い · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "稽古を通じて信頼を得た雪音と、ラーメンの約束から距離が縮まったリュディ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "リュディ救出的地下城突入",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "b3d40e37aae143af034dab310feb98a9b8bf4faab12f4a8cc2cdb62e3efaa21d"
+}

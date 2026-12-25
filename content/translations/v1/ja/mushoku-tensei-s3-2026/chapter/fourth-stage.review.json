@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "page": "chapter/fourth-stage",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "1a647289153e7930981d1f8a6d7f27168eced6987f523e2b02f697ee77fd9de3",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "甲龙王之名揭示",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "第四段階",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "空中城塞",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "無職転生III第7話「第四段階」。",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ラノア魔法大学の卒業式を迎える中、リニアとプルセナは族長の座をかけた決闘に挑みます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ラノア魔法大学の卒業式、リニアとプルセナが卒業生として出席。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "一方、ナナホシの召喚魔術研究はついに次の段階へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "宴の終わりに明かされる、ゼニスの記憶喪失を治す手がかりを握るかもしれない人物の名前とは――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "本記事では無職転生III第7話のあらすじ・キャスト情報から見どころ、考察、次回予告までをまとめて解説します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "第6話までの流れをおさらいしたい方向けに前回の振り返りも掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "この記事を読むとわかること Contents 📋 基本情報 サブタイトル:第四段階 区分:ルーデウス青年期編(日常編ラスト) 放送:毎週日曜24:00 TOKYO MX・BS11ほか 配信:ABEMA",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "次回から新章「ケイオスブレイカー編」が始まることもあり、日常編の集大成として楽しめる内容になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "📢 PR 🎬 無職転生III第7話を今すぐ視聴!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ナナホシは別世界からの物体召喚の研究に邁進し、ノルンはアリエルから生徒会に誘われるなど、ルーデウスの周囲の人たちも次第に次の道へと進んでいく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ナナホシは別世界からの物体召喚の研究に邁進し、ノルンはアリエルから生徒会に誘われるなど、ルーデウスの周囲の人たちも次第に次の道へと進んでいく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そんな中、ナナホシがルーデウスにある提案をする......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "※公式サイト発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ドルディア族の族長を決めるべく、リニアとプルセナが激しい取っ組み合いの決闘を繰り広げます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "舌戦から始まり、なんでもありの喧嘩へと発展する泥沼のバトルは、無職転生III第7話屈指のインパクトあるシーン。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "勝者プルセナが治癒魔術を拒否し、傷を「名誉の負傷」として残す選択をする場面も印象的です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "キャベツを狙ったはずが、ナナホシの故郷の食べ物である「スイカ」が召喚されるという実験結果。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ナナホシは別世界からの物体召喚の研究に邁進し、ノルンはアリエルから生徒会に誘われるなど、ルーデウスの周囲の人たちも次第に次の道へと進んでいく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "狙った種類(野菜)の呼び出しに成功したことで、対象を細かく指定できる第四段階への道筋が見えてきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "転移事件を彷彿とさせる光の演出に、ルーデウスが一瞬身構える描写もリアリティがあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "アリエルから生徒会に誘われたノルンを、最初は心配するルーデウスでしたが、既に1年近く両立してきた実績を知り応援に転じます。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "頑張っているからこそ結果を出せる」というルーデウスの発言には、前世を思うと感慨深い成長が感じられ、無職転生III第7話の静かな見どころのひとつです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ナナホシがルーデウスに提案したのは、召喚術の研究協力と引き換えに、ゼニスの記憶喪失を治す手がかりを持つかもしれない人物への紹介。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "その名は400年前のラプラス戦役で活躍した三英雄の一角「甲龍王ペルギウス」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "無職転生III第7話最大の引きとなるこの一言で物語は締めくくられます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "無職転生III第7話のラストで名前が挙がる甲龍王ペルギウスは、400年前に起きたラプラス戦役で人族を勝利に導いた「魔人殺しの三英雄」のひとりとされる人物です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "日常編を締めくくるにふさわしい構成であり、次回からの新章「ケイオスブレイカー編」への橋渡しとしても機能しているエピソードといえるでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "シリーズ全体の展開が気になる方はアニメ公式サイトもあわせてご覧ください。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "🔍 主要キャスト ルーデウス・グレイラット:内山夕実 ナナホシ・シズカ:若山詩音 ノルン・グレイラット:会沢紗弥 シルフィエット・グレイラット:茅野愛衣 ロキシー・ミグルディア・グレイラット:小原好美",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "監督は渋谷亮介さん、アニメーション制作はスタジオバインドです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "次回、第8話「空中城塞」からは新章「ケイオスブレイカー編」が開幕。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "あわせて予習しておくとより楽しめます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "✏️ ruru的コメント 無職転生III第7話は、リニアとプルセナの決闘のインパクトが強すぎて笑ってしまいましたが、その裏でナナホシの研究やノルンの成長といった静かな見どころもしっかり描かれていて満足",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "そんな中、ナナホシがルーデウスにある提案をする...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "特にラストの「甲龍王ペルギウス」の名前が明かされる瞬間は、ゾクッとする引きの強さでしたね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "日常編の集大成として、ここまでの積み重ねがしっかり効いている構成だと感じました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "次回からの新章「ケイオスブレイカー編」がどんな展開になるのか、今から楽しみです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "次回、第8話「空中城塞」からは新章「ケイオスブレイカー編」が開幕します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "無職転生III第7話で名前が明かされた甲龍王ペルギウスとの邂逅が描かれる見込みで、物語のスケールが一段と大きくなる展開が予想されます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "あらすじ・先行カットの解禁後にあらためて詳しくお伝えします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "Q1.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "第四段階 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "リニアとプルセナの決闘はどちらが勝った?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "甲龙王之名揭示",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3fdfa3be3a6b74c4d784c03922b819e2c6437021453de9cdf40a1d6c9e275e23"
+}

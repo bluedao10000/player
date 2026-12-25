@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "page": "chapter/being-a-witch",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "en",
+  "source_hash": "e7474f09cb543fe2a8e5851eaee78d3da1bdf2ef0b7bb9de0df051250e53dcb8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "罗泽拒绝哈里朱更多帮助",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "魔女と約束の惚れ薬",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "幼い日のロゼは、黙々と薬を調合する老婆のそばで、ティエンの膝に抱かれながら魔女の昔話を聞いていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "時は移り、ティエンが新たな依頼でロゼの庵を訪れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "お茶を淹れ、テーブルクロスを使うようになったロゼの暮らしぶりに、ティエンは成長を感じ取ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 新たな薬の依頼でロゼの庵を訪れたティエン。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "大量の発注を受けたロゼは、材料の買い出しで街へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ティエンからの発注を受けて、ロゼは材料の買い出しで街に出かける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "その帰り道、ロゼは魔女の住処を探っていた子供たちに泥を投げつけられます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "駆けつけたハリージュは子供たちを捕らえて叱責し、集まった大人たちにも反省を求めました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "外套を借りて庵へ戻ったロゼは、ハリージュのそれ以上の申し出を断ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "そしておよそ1週間後、眠らずに最後の調整を終え、惚れ薬を完成させました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "結論から言えば、冒頭の回想は第5話の「答え合わせの鍵」です。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "魔女にいいも悪いもない」と言い切った幼いロゼは、その理由を「魔女はただそこにいて、対価に望みを返すだけ」と続けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "この一文が、ラストのモノローグでほぼそのまま繰り返されるのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "「どうして対価ももらわずに、その子にドレスと馬車をあげたの?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "シンデレラの話を聞いた子どもが、まず引っかかるのが「タダで与えたこと」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "しかも最初の推理は「後払いだった?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "魔女であること · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "罗泽拒绝哈里朱更多帮助",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d3e244262d616b5e69c42bf5a5abf725afe6ec5764b102c126a931b1b3d00d1d"
+}

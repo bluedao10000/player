@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "page": "chapter/work-in-the-capital",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ko",
+  "source_hash": "897f074df85548ed9d11c7ba60e0b36bffb1f937a2e5e0c1f404cd096e0b5efc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "镜头前的排练",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "王都的工作",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "舞台落幕后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ニアは劇団「氷結薔薇(アイスローズ)」の新人女優シャロの相手役に抜擢され、王都へやってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "初主演に気負うシャロは空回りし、ニアを素人扱い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "それでもニアは侍女リノキスを宥めながら稽古を続けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "第2話「王都での仕事」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "劇団「氷結薔薇(アイスローズ)」の新人女優シャロの相手役に抜擢され、王都へやってきたニア。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "シャロも単なる嫌味役ではなく、初主演への焦りが先に立っている人物として置かれています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ニアが挑発に乗らないぶん、二人の関係が「敵対」ではなく、仕事を通じてどう変化するかへ興味が向く構成でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "公演を前に、ニアとシャロはマジックビジョンで宣伝番組を撮影します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "剣と魔法の世界なのに、映像メディア、番宣、タレント活動が普通に仕事として存在する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "この妙な現代感が『ニア・リストン』の個性です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "第2話「王都での仕事」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "公演間近、ニアとシャロはマジックビジョンで宣伝番組を撮影することになるが、現場近くでマフィアに絡まれる事件が発生。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "宣伝番組の撮影現場近くでマフィアに絡まれると、ニアは正当防衛を理由に男たちを圧倒します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "公式あらすじがわざわざ「嬉々として」と書くくらいなので、本人にとっては災難よりご褒美に近い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『凶乱令嬢ニア・リストン』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "はい、本性が出ました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "镜头前的排练",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "33a6f08e551a1a904cef4db4c838f1ae7fee887b0eb66f3c65adb39a8d79be04"
+}

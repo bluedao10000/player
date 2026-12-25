@@ -66,6 +66,16 @@ func httpRoutes(raw, token string) (map[Route]bool, error) {
 // OpenReader leaves the existing per-route configuration in effect unless the
 // operator explicitly selects embedded reads. Never infer a DSN from DATABASE_URL.
 func OpenReader(ctx context.Context, mode, dsn, token string) (*Reader, error) {
+	return openReader(ctx, mode, dsn, token, "cn", "CONTENT_DATABASE_URL")
+}
+
+// OpenGlobalReader uses the same published projections for international
+// episode traffic. Translated worlds still live in the global reader store.
+func OpenGlobalReader(ctx context.Context, mode, dsn, token string) (*Reader, error) {
+	return openReader(ctx, mode, dsn, token, "global", "GLOBAL_CONTENT_DATABASE_URL")
+}
+
+func openReader(ctx context.Context, mode, dsn, token, region, dsnName string) (*Reader, error) {
 	routes := os.Getenv("FOLIO_CONTENT_HTTP_ROUTES")
 	switch mode {
 	case "":
@@ -78,25 +88,28 @@ func OpenReader(ctx context.Context, mode, dsn, token string) (*Reader, error) {
 		return nil, errors.New("invalid FOLIO_CONTENT_READ_MODE")
 	}
 	if strings.TrimSpace(dsn) == "" {
-		return nil, errors.New("embedded content reads require CONTENT_DATABASE_URL")
+		return nil, errors.New("embedded content reads require " + dsnName)
 	}
 	remote, err := httpRoutes(routes, token)
 	if err != nil {
 		return nil, err
 	}
+	if region == "global" && (remote[Worlds] || remote[Latest]) {
+		return nil, errors.New("global HTTP routes must be weekly or roleplay")
+	}
 	cfg, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
-		return nil, errors.New("invalid CONTENT_DATABASE_URL")
+		return nil, errors.New("invalid " + dsnName)
 	}
 	cfg.ConnConfig.RuntimeParams["default_transaction_read_only"] = "on"
 	db, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
 		return nil, errors.New("cannot open content reader")
 	}
-	reader := published.NewReader(db, strings.TrimSpace(token))
+	reader := published.NewReader(db, strings.TrimSpace(token), region)
 	if err := reader.Check(ctx); err != nil {
 		db.Close()
-		return nil, errors.New("cannot read published content from CONTENT_DATABASE_URL")
+		return nil, errors.New("cannot read published content from " + dsnName)
 	}
 	return &Reader{Reader: reader, httpRoutes: remote}, nil
 }

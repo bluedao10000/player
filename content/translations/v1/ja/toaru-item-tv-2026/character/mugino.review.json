@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "page": "character/mugino",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ja",
+  "source_hash": "2c36ebbb54a04b85b9701e49e872b9d66108c3627837824289fffed2ff73019b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "道具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "華野超美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "警策看取",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "潜入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "Colosseum.",
+      "lang": "en"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "アイテムvsアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/7/title",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "麦野沈利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "麦野决定绑走委托方常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "追查保险公司常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "麦野制定服务器追查计划",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "390589baded9c730e39ae90f09518d00259f94d7d0e1b9d06d2ec78e19891a6d"
+}

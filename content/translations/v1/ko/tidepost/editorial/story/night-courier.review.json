@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/night-courier",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "92798a49332cd68256773ab6a6a19e0b674df787731e63679165e2191aefcb0e",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "邮差阿澪抱着一摞信，站在海滨邮筒旁",
+      "target": "바닷가 우체통 곁에서 편지 한 아름을 안고 선 배달부 미오"
+    },
+    "/category": {
+      "source": "角色手记",
+      "target": "인물 수기"
+    },
+    "/intro": {
+      "source": "白帆港寄丢的信，最后多半会落到阿澪手里。",
+      "target": "흰돛 항구에서 길을 잃은 편지는 대개 돌고 돌아 미오의 손에 들어온다."
+    },
+    "/location": {
+      "source": "白帆港",
+      "target": "흰돛 항구"
+    },
+    "/options/0": {
+      "source": "陪她去渡口问问",
+      "target": "미오와 함께 나루터에 가서 물어본다"
+    },
+    "/options/1": {
+      "source": "看看信背面的鱼鳞",
+      "target": "편지 뒷면의 물고기 비늘을 살펴본다"
+    },
+    "/replies/0": {
+      "source": "你们赶到渡口时，船长还没收起跳板。他看了一眼信封，悄悄从驾驶室取出一本旧航海日志。",
+      "target": "나루터에 다다르니 선장은 아직 승선교를 거두지 않았다. 그는 봉투를 한 번 보더니 조타실에서 오래된 항해 일지 한 권을 가만히 꺼내 온다."
+    },
+    "/replies/1": {
+      "source": "蓝色鱼鳞在落日中变得透明。阿澪把信举到眼前，你和她同时读出一个藏在纸纹里的地名。",
+      "target": "저무는 햇살에 푸른 비늘이 투명해진다. 미오가 편지를 눈앞에 들어 올리자, 당신과 미오는 종이 결에 숨은 지명을 동시에 읽어 낸다."
+    },
+    "/scene": {
+      "source": "阿澪在红邮筒旁停下，把没有邮票的信翻给你看。“你觉得，我们该先去哪里？”",
+      "target": "미오가 빨간 우체통 곁에 멈춰 서서 우표 없는 편지를 뒤집어 보여 준다. “우리, 어디부터 가 볼까?”"
+    },
+    "/title": {
+      "source": "海风里的夜班邮差",
+      "target": "밤편지 배달부"
+    }
+  },
+  "originals": [],
+  "review_digest": "24f73b147dd9456511b52126061875b73493f1dc45b4f5edf41dbbef27d1a39b"
+}

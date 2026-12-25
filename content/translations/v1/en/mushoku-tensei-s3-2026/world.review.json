@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "938d70cfeab1b7dadbaf773b1471fb033d40e0b8f11e0c44f421715bebe1e1e1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/9/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/10/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/11/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/12/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/13/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/10/title",
+      "source": "ターニングポイント4",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/10/chapters/0/title",
+      "source": "ターニングポイント4",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "11e8e741608acfad675899c052363ee3ba4bbabb0e411306737f5c43fa837dc2"
+}

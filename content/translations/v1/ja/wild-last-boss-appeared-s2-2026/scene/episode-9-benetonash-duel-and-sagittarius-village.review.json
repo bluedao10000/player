@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-9-benetonash-duel-and-sagittarius-village",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "4246e125bbf7ac5a03152cb72271290c1e67bce19acb335aae02b23f3a9e1091",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "吸血姫ベネトナシュが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "露法斯抵达常夜国",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d662f6ae0ac9e3e223ed3786fa50c4a612f86fdeaefebd6a6d36bc83994fa089"
+}

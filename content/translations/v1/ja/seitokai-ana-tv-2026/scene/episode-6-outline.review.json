@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-6-outline",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ja",
+  "source_hash": "2a44818f8c246cf6c655d90c6237031246485933f4626d867c3a37abbf8ed69e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "やっちゃった／梅と先生／こまろの世界",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "小麻吕清晨独自上学",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "陆奥小麻吕",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "661471868816c73bcda91e5abd1df9549f8b00fefe65d74fec9731f99334d9fa"
+}

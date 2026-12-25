@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/milet-scouting-return-ambush",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ko",
+  "source_hash": "0e325fb454d26d8f69123011831677a79f8e4cc7049f7f2830280a7bc7ccd89c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "密命归路遭袭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "bc902782fa7174a963fde5b4f36e3676c94711e2bc1a6cc104afae9d8e0a0b79"
+}

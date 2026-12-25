@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "40f42fae968dec029ab2c057e747f16d26c8d10659d02afc9992d8141a46e50c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "6bf0a07e659b167b5e8c026199dbb90ad4350cf56f2fa6f622c13404fa9bb6bb"
+}

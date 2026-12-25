@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "page": "character/ryoga",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "4ac5f3b493675fc1f4b9eefdf9209d5a7612fcce21681aa02837d55922eb9362",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "めざせ、和風男溺泉",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "良牙 家に帰る",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "响良牙",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "良牙决定回家",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7fd40f2db8f707f6381a2e3a0fb7a26b266505bc67680c51c1c698e8f617782f"
+}

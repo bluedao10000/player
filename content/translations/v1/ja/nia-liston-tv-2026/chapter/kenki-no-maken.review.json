@@ -1,0 +1,495 @@
+{
+  "schema": 1,
+  "page": "chapter/kenki-no-maken",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "ed35390479b5b8ea470ea28f2fd06ddfa1dc6e8915b9daca75945bad3e34c122",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "倪亚闯入生死危局",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "剣鬼の魔剣",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『凶乱令嬢ニア・リストン』第8話「剣鬼の魔剣」は、前回のラストの続きから始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "リノキスが剣鬼に腕を斬られ、さらにとどめを刺されようとしたその瞬間、ニアが「待ちなさい」と割って入った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "倒れたリノキスに向けた「あっぱれだわ」、「悪くはない」という言葉には、師匠としての誇らしさがにじむ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "それでも「やはりまだまだね」と付け加えるあたりが、いかにもニアらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "剣鬼は「ここは闇闘技場」、「殺しも容認されている」、「やめる理由はない」と取り合わない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "ニアも「でもそこを曲げてほしいの」と食い下がる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> リノキスと剣鬼アスマの闘い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "リノキスの踏み込みに反応した剣鬼の腕前を認めたうえで、「彼女はこれからもっと強くなる」、「だから今死ぬのはもったいない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "弟子の命を惜しむ理由が、強くなる伸びしろを失うのが惜しいからというのは、どこまでも武人の目線だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "応急の手当てとして「斬られた右腕に内気を集中しなさい」とリノキスに言い聞かせると、ニアはいよいよ剣鬼の前に立つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "手にしているのは剣ではなく、空のワインボトル。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "これは褒美よ」、「高みを見せてあげるわ」と言い放つ姿は、六歳の子どもとはとても思えない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "なぜ瓶なのかと問われての答えが、またふるっている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "素手の子供に負けるのと」、「武器を持った子供に負けるのでは」、「周囲に与える印象が全然違うでしょ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "絶体絶命の危機に、ついにニアが闘いに乱入。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "瓶の一撃で剣鬼は崩れ落ち、ニアはあっさりと「もういいかしら」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "前回、あれほど不気味な強さを見せていた剣鬼が、ここまで手も足も出ないとは思わなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "リノキスとの実力差を見せつけられた直後だけに、ニアの強さの底知れなさがいっそう際立っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "戦いの後はリノキスの治療だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "治療を担う女医は、斬られた腕を見て「縛ってもいないのに血が止まっているし」と、その腕がふつうの状態ではないことに気づく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "ニアの頼みは、その腕に流れている力を貸すこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "治療費の話を振られても「いくらかかっても構わないわ」と即答するあたりに、弟子を想う気持ちがはっきり出ていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ワインボトルの一撃であっさりと剣鬼を倒してしまったニアは、女医の回復魔法と「氣」を合わせリノキスの腕を繋ぐ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ガンドルフにリノキスを任せて先に帰らせ、ニアは一人で黒服たちと向き合う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "剣鬼の試合には多額の金が賭けられていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "それを台無しにした損失を埋めろというのが、男たちの言い分だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ニアは自分が一方的に乱入したことを認め、素直に謝ってみせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "けれど相手は「ごめんなさいじゃ通用しないんだよ」と引き下がらない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "そこでニアが持ち出したのが、「世の中関わらない方がいい人っているじゃない」、「私がそれだと思うんだけど」という理屈だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "脅しではなく親切な忠告のつもりなのが、かえって怖い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "その帰り道、ニアの前に、闇闘技場で大金を賭けた試合を台無しにされた闇社会の男たちが現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "最初に見た刀とは別の、こちらこそが人の意識を乗っ取る本物の魔剣だったらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "紫の気をまとって襲いかかる剣鬼の動きは、作画の迫力もあって見応えがあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "けれどニアの評価は「いまいちね」のひと言。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "心の声では「黒服たちを相手にしている方が楽しかったな」とまで思っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "魔剣に頼って得た強さは、ニアにとって何の魅力もないのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "最後は武器を壊して剣鬼を沈め、「武器に使われる程度の武人には」十分付き合ったと切り捨てた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "前回、武をただの暴力や殺しの技に貶める魔剣に憤っていたニアの思いが、ここで形になった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "強さを得るために意識まで明け渡すのは、ニアの考える武とは正反対だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "魔剣に意識を預けて強さを手に入れようとした剣鬼と、腕を斬られても自分の力でニアを守ろうとしたリノキス。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ニアが剣鬼にはがっかりし、リノキスには称賛の言葉をかけたのは、強さの大きさではなく、その強さが誰のものなのかを見ていたからだと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "弟子に対して甘いのか厳しいのか分からないニアの態度も、根っこにあるのはこの価値観なのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "そして、謝罪から添い寝までの流れで、師弟であり主従でもある二人の関係がまた一歩深まった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ニアはまだ、自分と対等に渡り合える強敵に出会えていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "剣鬼が魔剣に頼らず強くなって戻ってくるのか、それとも別の強者が現れるのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "剣鬼の魔剣 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "ニアが本気を出せる相手との出会いを、楽しみに待ちたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "倪亚闯入生死危局",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fa5bdb2f6115fd2e8714f42f54f2ae17432d98ed39f0f0ec5378061740e0a1f6"
+}

@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "page": "chapter/upper-limit-interest-please",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "en",
+  "source_hash": "94cef137a17417d515305e6f755b2ae80f07eaa85cadcd65083632e2db00db70",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "上限金利でお願いね♡",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "前回、土下座してまで萌智子に頼み込んだ芽吹ですが、今回はいよいよ、信じる相手を間違えたツケが回ってきたといった感じのお話でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "窮地に立たされた芽吹は、萌智子に助けを求め、100万円を貸してほしいと土下座する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "萌智子は、芽吹にお金を貸すこと自体は承諾するものの、提示した条件は年109.5%という、個人間融資における上限金利。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "萌智子は個人間融資の上限金利である年利109.5%を突きつけ、さらに返済のためには高収入の仕事が必要だと告げて、ある求人広告を見せるのだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "さらに、貸す金額が金額なだけに、万が一失敗しても返済できるようにと、仕事先まで提案してきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "一見すると、返済のことまで考えてくれている親切な対応にも見えますが、その実態は芽吹を助けようというよりも、彼女をどこまでも追い詰めたいという気持ちが透けて見えるもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "今回、安子が言っていた通り、本当に芽吹を助けたいのであれば、まずは今すぐFXを辞めるように伝えるはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ところが、萌智子はお金を貸すことで、さらにFXで勝負を続けさせようとしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "しかも、自分はきちんと利益を確保できるように高い金利を設定し、返済が滞らないよう仕事まで斡旋。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "さらには逃げられないように家族の住所まで確保するという抜け目のなさ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "萌智子は、芽吹を救いのないFX戦士という地獄に突き落とすために全力を傾けているようですが、やはり気になるのは、時折挟まれる彼女の回想。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "どうやら萌智子にも、幸せそうな家庭を持つ芽吹に対して思うところがあっての行動のようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ただ、現時点で見ている分には、ひたすら気に食わない相手を玩具にしているだけにも見えてしまい、シンプルに怖い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "お金を貸す側として利益を得るだけなら、ここまで芽吹の人生に踏み込む必要もないはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "それなのに、仕事や家族のことまで把握し、逃げ道を塞ぐような手回しをしているあたり、単純にお金の問題だけではない執着を感じさせます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そんな中、安子は芽吹を見つけて声をかけることもできましたが、時すでに遅しといった感じなのがつらいところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "芽吹が仕事をするという話も、安子は単にアルバイトをする程度のニュアンスで捉えていたようで、どうにも大切な部分が伝わっていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "芽吹がどこまで追い詰められていて、どれほど危険な状況に足を踏み入れようとしているのか、安子にはまだ十分に伝わっていないように見えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "安子としては、芽吹のことを心配して何とかしたいと思っているのでしょうが、当の本人が萌智子の提示した条件を受け入れてしまっている以上、簡単には止められそうにありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "とはいえ、今回の安子は萌智子に対して何か話を持ち掛ける様子も見せていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "芽吹に対しては一方的に条件を突き付けている萌智子ですが、安子に対しては、芽吹と比べると対等に扱おうとしているようにも見えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "彼女の中で安子はどういう立ち位置なのか、そして安子が何を持ち掛けようとしているのか、次回のやり取りが気になるところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "芽吹を直接助けることが難しい状況だからこそ、安子が萌智子にどう向き合うのかが重要になってきそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "そして、もう一つ気になるのが、最近は芽吹の失敗や転落が中心に描かれている一方で、くるみの方はかなり順調に進んでいるように見えること。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "もちろん、芽吹の状況がここまで悪化しているからこそ、くるみの好調さが際立っているという面もあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "上限金利でお願いね♡ · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "芽吹は、ここで退けばこれまでの努力も、溶かした学費もすべて無駄になると追い込まれ......。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "cdc6f1a0a9395060d0a8006178cbe97c6e96740cd6434773b70a518ca7d04ee4"
+}

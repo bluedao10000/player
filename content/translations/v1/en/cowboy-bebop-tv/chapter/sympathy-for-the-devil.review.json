@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "page": "chapter/sympathy-for-the-devil",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "cf7cd6ae82ac5f1a3fcefc71a3cab92a3b58c51136c30ffab7bc720cc2f4e0d1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Sympathy for the Devil · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "With the food situation scarce (thanks to a hungry Faye), Jet and Spike are eager to nab another bou",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Sympathy for the Devil · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "There's a chase, with Jet offering some distraction for Spike to pursue Giraffe to a hotel but Spike",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "悪魔を憐れむ歌 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "スパイクたちが追う賞金首のジラフが何者かに殺された。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Sympathy for the Devil · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Before dying, Giraffe gives Spike a ring and urges him not to be fooled by the way \"he looks\".",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Sympathy for the Devil · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Jet learns from an old bounty hunter friend that Giraffe was friends with someone named Zebra, who s",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "悪魔を憐れむ歌 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "調査を開始したスパイクは、ジラフが探していたゼブラという車椅子の男に辿り着く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Sympathy for the Devil · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "It's soon discovered this child has not aged for over 30 years due to a hyperspace singularity event",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Sympathy for the Devil · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "The child can never die or age unless exposed to the stone on the ring, which was formed from the sa",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Sympathy for the Devil · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "Spike fashions the stone into a bullet and finally manages to break the unaging curse with a single ",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "ee9b06fabf6fa3132181c117e41be101807541e09c9086fb4677499aba8782ef"
+}

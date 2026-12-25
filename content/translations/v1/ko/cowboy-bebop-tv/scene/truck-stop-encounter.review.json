@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/truck-stop-encounter",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "4e40de4689d0c056bc4ae196f8f94aadbd9646d91896e1c20e84279d51d546f8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "4b34fda83aa694489281425c2ca06fc82b5eb29033dde7727a0e263276f4e4a2"
+}

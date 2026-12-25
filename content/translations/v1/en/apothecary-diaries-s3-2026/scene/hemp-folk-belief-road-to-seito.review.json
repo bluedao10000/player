@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "scene/hemp-folk-belief-road-to-seito",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "5c191bad94f9468621569d711b4c67b3dc60eefdd5018b0afcac962c362c11c4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "7329610d41126b9e1ac6b29a36a3dcf13b7d1a4581aaaa63ad139449a771bf5d"
+}

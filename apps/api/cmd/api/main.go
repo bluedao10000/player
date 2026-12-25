@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"folio.local/apps/api/content"
+	"folio.local/apps/api/global"
 	"folio.local/apps/api/internal/config"
 	"folio.local/apps/api/internal/handler/reader"
 	"folio.local/apps/api/internal/observability"
@@ -97,16 +98,29 @@ func migrateOnly() error {
 	return nil
 }
 
+// Select the deployment before opening a pool, registering routes or starting
+// a worker. Headers, client locale and host names cannot select a database.
+func runMarket(migrate bool) error {
+	switch os.Getenv("FOLIO_MARKET") {
+	case "", "cn":
+		if os.Getenv("GLOBAL_DATABASE_URL") != "" || os.Getenv("GLOBAL_CONTENT_DATABASE_URL") != "" {
+			return errors.New("global database settings require FOLIO_MARKET=global")
+		}
+		if migrate {
+			return migrateOnly()
+		}
+		return run()
+	case "global":
+		return global.Run(migrate)
+	default:
+		return errors.New("invalid FOLIO_MARKET: expected cn or global")
+	}
+}
+
 func main() {
 	migrate := flag.Bool("migrate-only", false, "apply reader schema migrations and exit")
 	flag.Parse()
-	if *migrate {
-		if err := migrateOnly(); err != nil {
-			log.Fatal(err)
-		}
-		return
-	}
-	if err := run(); err != nil {
+	if err := runMarket(*migrate); err != nil {
 		log.Fatal(err)
 	}
 }

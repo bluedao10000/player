@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "page": "scene/chinatown-chase",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "a13844070390a4951f99c9d167477dee15ecb52164784a04179cbe1671f28ae7",
+  "review_status": "reviewed",
+  "extras": {
+    "/chapter/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "반려동물 가게에서 가방 밖으로 고개를 내민 코기"
+    },
+    "/chapter/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene/image_caption": {
+      "source": "追逐开始前，斯派克牵着爱因穿过唐人街",
+      "target": "추격이 시작되기 전, 아인을 데리고 차이나타운을 걷는 스파이크"
+    },
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "Stray Dog Strut · episode summary",
+      "lang": "en"
+    },
+    {
+      "path": "/attribution/1/locator",
+      "source": "storybox #2 .storytxt",
+      "lang": "en"
+    },
+    {
+      "path": "/chapter/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/1/original_name",
+      "source": "アイン",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/2/original_name",
+      "source": "アブドゥル・ハキム",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "fadeb21eb43da5aa01f8bdb939d48e0caad64501397828743438114c0b3a88c2",
+  "title_attribution": "이 페이지에 쓰인 영문 원제에 대응하는 한국어 제목은 ‘떠돌이 개의 스트럿’입니다."
+}

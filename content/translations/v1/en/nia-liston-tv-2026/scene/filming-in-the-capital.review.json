@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/filming-in-the-capital",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "en",
+  "source_hash": "c6d32623ae81343dbc4a588de3a300f38c9a119dc9b56466f84084a5ea3fbd92",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "王都的工作",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "镜头前的排练",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "2bd323e9c34d3d59da48b3c26140a6654ff6f8f770b1eaf26d7ec8ed16a26749"
+}

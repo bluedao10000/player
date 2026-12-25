@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "page": "chapter/nyas-in-kyoto-nya",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "9e454b999bbd923d6918ff6b61da43e68333b796db4dc0d1df65d6e024636ca2",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "京都喫煙所で罰金を詰められる尼古喵",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "ニャーたち in 京都にゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ニャーは最終回でもヤニを吸うにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "公式サイトのあらすじは、見覚えのあるキャッチコピーの形で始まり、アパートの面々が京都と奈良へ出かけると続く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "締めは「我々はどこから来たのか、そしてどこへ行くのか」という語りが「唐突に終わりを告げる」というもので、理由は「抗いがたい便意によって」と書かれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "あらすじの側が、この回のいちばん深い話がどう終わるかまで先に明かしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "担当は脚本があおしまたかし、絵コンテと演出が板庇迪、総作画監督が能海知佳と曾品喬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "絵コンテと演出を一人が兼ねるのは、第1話の木村拓、第4話の名和宗則、第7話の米田光宏に続いて四人目になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "板庇迪は第5話の演出以来の登板で、コンテを持つのは初めてだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "総作画監督は第10話に続いて松浦力の名前が無く、曾品喬は初登板になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "おちんぽ達郎の突然の提案で、アパートの面々は京都・奈良旅行へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "なんか京都って喫煙所多いね」「年間何千万人も来る観光地だしな」と言い合い、「路上喫煙」は「罰金千円だって」と読み上げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そこから「お姉ちゃん連想した」と言葉が続き、「今お姉ちゃんが怪我とか病気とかしたらどうにもできない」「かといってお母さんも」と不安が漏れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "返ってきたのは「せっかくの修学旅行だしさ」「家のことは置いとこうぜ」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "いちばん本気の心配が、旅行という理由で引き取られずに終わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "その直後、同じ場所に当人がいる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "京都は喫煙所多くて助かるにゃん」と言うヤニねこに、連れは「お前関係ないやろが」「建て替えた千円帰ったら払え」と詰める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "妹ちゃんが心配していた相手が、罰金を立て替えてもらった側として画面に出てくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "猫力車を乗り回し、鹿からせんべいを奪い、御神体にヤニ押し付けて、やりたい放題のヤニねこは、奈良公園で古の知恵を残し人語を語る「鹿の王」と遭遇する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "旅行に行かなかった側の場面が差し込まれる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "奴らがいないとこんなに快適なんだな」と言い、「温めすぎちまった」と手元を直し、「今頃旅館で酒盛りしてんだろうな」と想像する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "静かになった部屋の説明が、いない人たちの話から始まっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "見ているのは「配信者が廃墟を訪れた時の」動画だ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "20年前の殺人現場がこの部屋らしいぞ」「え怖え」と登場人物の声を当て、「今時心霊番組とか珍しいじゃないの」と自分の感想もはさむ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "配信者の一人が部屋の隅に置かれた仏壇へ近づく」「その時」とナレーションまで付けておいて、落ちは「しょうもねえまんまCGじゃねえか」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "そのうえで「こんなのでリアクション取らなきゃならん」「出演者も大変」と出演者をねぎらう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "役を全部ひとりで引き受けているので、誰もこの実況を聞いていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "そこへ「そのせんべいは我々のものだ」「この汚らしい獣人め」と声がかかり、「私は鹿の王」「ここは我らの縄張りだ」と名乗る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "それでも「せんべい欲しいにゃ」と迫られると、「おいやめろ」「それを私の前に」「体が勝手に」と、王のほうが折れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "名乗りのあとに来るのが、せんべい一枚に負ける体だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "語りはそこから長くなる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "かつて我々は誇り高き生物であった」「生態系の頂点に君臨できるほどの知性と誇りを全員が持ち」「お前たち獣人と覇権を争っていた時期もあった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "ところが「だが一人また一人と知性を失っていき」「観光客から浅ましくせんべいをねだるだけの」ものに「なり下がった」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "お前たち獣人よりよほど賢かった我々が」「今ではもう知性を持った個体は私一人」で、「それも日ごと曖昧な時間の方が増えていっている」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "我々はどこから来たのか、そしてどこへ行くのか――獣たちの深淵な語りは、しかし唐突に終わりを告げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ところが聞いていたはずの相手は席を外していて、戻ってきた本人の報告は「なんかキモい鹿がいたにゃ」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "作中でいちばん長い語りが、いちばん短い一言で片付けられている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "帰り道の電話がとどめになる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "抗いがたい便意によって...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "おかげでバシバシアイデアが浮かびました」「京都取材大成功大変満足です」と報告し、「次の展開もいい感じに思いついて」「先祖たちの戦いを描きたいなと」まで話したところで、「ああ伝え忘れていたんですけど」「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "資料館で見てきた歴史を描く予定が、その場でなくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "取材が成功したことと、その取材が要らなくなったことが同じ電話の中で並んでいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "妹ちゃんの土産も同じ形をしている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "お母さんへのお土産」かと聞かれて「ううんお姉ちゃんに」「役除けにいいんだって」と答え、「なんか重いな」と言われると「いつ死んでもおかしくないからね」と返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "言われた側の反応は「そんな澄んだ眼差しで」だけだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "本気の心配が、また受け取られないまま軽口として流されている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ニャーたち in 京都にゃ · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "この回は同じ形が何度も出てくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "京都喫煙所で罰金を詰められる尼古喵",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3a74cb553419b34e9127e9b2741d946f99f0880738225f9e13f7e9efb26e430d"
+}

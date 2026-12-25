@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/lily-faces-phosphorescent-dragon",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "55b3f3836f86957953daa4439a6ec235635a572d2eb7e208a35c5e36e6c66b84",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "莉莉",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6b71b703df71543e287b0dd456901a1cf05d29c110152e52a8101e5e54b86c5d"
+}

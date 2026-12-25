@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/goblins-kneel-before-amona",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "en",
+  "source_hash": "670b6919f80c2d40eb269b56d89c83fec63fad06570a234c28159ee5ce1b3b77",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "黑暗召唤师与哥布圈公主",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "哥布林跪拜阿莫娜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "阿莫娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "5bad44fc9a2c73a916bb3c4df6ec14fce0c402496007de1e319cce6d1e7194e5"
+}

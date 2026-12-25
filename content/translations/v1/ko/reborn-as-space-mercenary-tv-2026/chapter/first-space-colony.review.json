@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "page": "chapter/first-space-colony",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ko",
+  "source_hash": "df6cdcd99761e97da135e99a23e8a8ac07a38b69d9545d67a9d58ee10b949cef",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "克里希纳号靠港",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "初访太空殖民地",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "少女米米",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "会社員の佐藤孝弘が目を覚ました先は、SFゲームそっくりの宇宙。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "しかも手元には、最強の宇宙船クリシュナがあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "未知の世界へ放り出される不安に、頼れる道具がある安心感を組み合わせた導入ですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "はじめてのスペースコロニー · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "退屈な日々を送っていた会社員・佐藤孝弘が目を覚ますと、目の前に広がるのは SF ゲームそっくりの宇宙だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "第1話では、その圧倒的な性能を持つ船で宙賊との初戦闘を切り抜けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "装備の強さを説明だけで終わらせず、実際に行動を可能にする力として置く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "タイトルの約束を初回から確かめられる点は、入りやすいと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "はじめてのスペースコロニー · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "圧倒的な性能を誇る宇宙船を操り、宙賊との初戦闘を切り抜けた孝弘は、「キャプテン・ヒロ」として交易コロニー・ターメーンプライムへ向かう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "戦闘を切り抜けた後、向かう先が交易コロニーなのも好きな流れです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "勝って終わるのではなく、人のいる場所へ入っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "タイトルにある自由な傭兵生活を、船の外でも始めようとする区切りになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "孝弘は初戦闘の後、キャプテン・ヒロとして交易コロニー・ターメーンプライムへ向かいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "名前と活動の場が切り替わることで、突然の出来事に巻き込まれた会社員から、新しい世界で動く主人公へと重心が移ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ターメーンプライムでは軍人や、先輩傭兵の宇宙エルフと出会います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "宇宙を進むだけなら一人と一隻の話ですが、人が加わると、土地の空気や仕事のつながりにも目が向く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "初回の行き先として、コロニーはいい区切りです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "軍人と先輩傭兵という、立場の違う相手に出会うのも興味を引くところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ヒロが同じ宇宙にいても、相手が変われば関わり方も変わりそう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "船の性能を頼りにした戦闘から、人とのやり取りへ、楽しみの焦点が移ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "はじめてのスペースコロニー · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そこで出会ったのは、美貌の軍人や先輩傭兵の宇宙エルフ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "克里希纳号靠港",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9a769b4b0022bcc6f61ec2d9bc196184de191e435af765bc3f4f68c072d03a95"
+}

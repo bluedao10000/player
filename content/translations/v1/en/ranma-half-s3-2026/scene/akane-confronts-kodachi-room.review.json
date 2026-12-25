@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/akane-confronts-kodachi-room",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "en",
+  "source_hash": "13c483edfa4aa19c0f8fec4e160c5fb240d40e90cc1fe1cac2148a1586ef1c02",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "c504567bc981a9faae68bf825d638071e1c90d567f55d8e7e2ab14ed15ccd395"
+}

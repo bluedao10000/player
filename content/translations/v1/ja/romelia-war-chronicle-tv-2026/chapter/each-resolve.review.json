@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "page": "chapter/each-resolve",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ja",
+  "source_hash": "1bff36908564c6cb2b799cd8785ff226f130129ffe5f8728c849d613a9552a35",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "密命归路遭袭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "椅子争夺游戏",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年11月8日に更新されました 討伐隊失踪の噂が残るミレトの街で、ロメリアと兵士たちは傷を癒やします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "過酷な戦いのあとに描かれるのは、勝利の祝宴ではなく、人々の関係が変わっていく時間です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第5話では負傷者を抱えた部隊に対し、ロメリアが「誰一人切り捨てない」という方針を貫いていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 討伐隊失踪の噂が広がる中、ロメリアと兵士たちはミレトの街で傷を癒していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "生き延びるための指示が積み重なった先に、第6話の「守るべき指揮官」という認識がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ここが私は好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "指揮官を守るのは兵士の仕事だ、と言ってしまえばそれまで。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "しかし、ロメリアへの信頼は階級を与えられた瞬間に生まれたものではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "危険な状況で何を優先したのかを、部下たちが見てきた結果です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "彼女自身が敵を薙ぎ倒すのではなく、仲間の力を束ねる。『",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ロメリア戦記』が婚約破棄から始まった物語でありながら、単純な仕返しに流れない理由はこの積み上げにあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "兵士たちはすっかりロメリアに心を許し、彼女を「守るべき指揮官」として信頼を深めていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ところが、グランとラグンだけはロメリアに小さな疑念を残しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "二人の幼い頃からの悩みは、周囲の人が自分たちを正しく見分けてくれなかったことでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "見分けられないという出来事は、一度なら些細な失敗で済むでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "でも、それが何年も続けば「自分たちの違いを誰も見ようとしない」という不信へ変わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "二人の警戒心には、そうした積み重ねがあるのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "兵士たちがロメリアを受け入れていく中、二人だけを「まだ素直になれない」と片づけるのは乱暴だと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "組織の一体感は大切ですが、それを理由に個人の傷を無視すれば、信頼はかえって遠のく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "しかし、双子の兵士であるグランとラグンだけは、未だにロメリアに小さな不信感を抱いていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ロメリアは、まだ不信を抱くグランとラグンに密命を与え、自分と共にミレトの商人のもとへ偵察に向かいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "任務の内容が戦場での突撃ではなく、情報を得るための行動なのが面白い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "敵の位置を知ることも、物資の流れを見極めることも、軍を率いる者には欠かせません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "冒険者のように目の前の敵を倒すだけでは、傷ついた町や兵士の暮らしは立ち直らないからです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "そして私が注目したいのは、その仕事を二人に任せること。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "まだ心を開いていない相手を、最初から使えない部下として排除するのではなく、同じ目的に向かう仲間として扱う選択に見えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "この任務を二人への信頼の表れとして読むと、ロメリアの人の使い方がいっそう面白くなります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ロメリアはそんな二人に密命を託す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "偵察を終えた一行は、帰路で盗賊に襲われます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ロメリアの方針と双子の警戒心がぶつかりそうな場所へ、外からの危険が割り込んでくる構図です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "人間関係の話をずっと会話だけで進めるのではなく、危機の中で何を選ぶかに結びつける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "戦記ものとして筋の通った組み合わせだと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "本当に信用できる指揮官かどうかは、安全な場所での親切な言葉より、危険な局面で部下をどう扱うかに表れるはずです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "逆にロメリアの側も、二人の動きを見て新たに知ることがあるでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "第5話の「誰一人切り捨てない」という信念を踏まえると、ここでも単に敵を退ける以上の意味が生まれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "それぞれの覚悟 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "しかし、帰路の途中で一同は盗賊に襲われてしまい......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "密命归路遭袭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a43c3f69f5c1d354f3b40e244f2c2fdce0ffc2639aee500b3ed9248a91b4f839"
+}

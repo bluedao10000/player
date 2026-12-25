@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-10",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ko",
+  "source_hash": "8e501f9fd545811271eabd33b1dcc605968dfa7b314fb87908e71785ca8f3a07",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 10",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "a2b3d4661bf1f764266f3157270554dc8a3f7e71d805f6b19f56546b4a867bf0"
+}

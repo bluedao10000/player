@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "page": "chapter/item-vs-item",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "en",
+  "source_hash": "3563e533273de6701bf6cf22daff87f32474fcc8d0d6354536e82862cf8152d1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "アイテムvsアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "女貞木小路楓との対面で、第六位を名乗ること自体がアイテムを揺さぶる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "麦野たちは肩書きだけで相手を測れない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "麦野は楓の話をすぐには受け入れない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "第7話 アイテム VS アイテム コロシアムで麦野たちの前に立ちはだかったのは、学園都市第六位――暗部の天敵を名乗る少女・女貞木小路楓。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "一方、これまでの勝利と仕事の割り振りが無関係だとも言い切れない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "常盤台の制服を着た楓が、学園都市の上澄みと暗部が隔絶しているという見方を揺さぶる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "楓はアイテムに五人目がいることに触れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "肩書きの応酬から、実際に動く人数の話へ議論が移る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "常盤台中学の制服に身を包んだ彼女は、麦野たちアイテムはこれまで勝てる仕事だけを与えられてきた哀れな生贄(ビギナー)だとうそぶく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "麦野たちは会話の場を離れ、施設の通路へ走る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "襲撃者は対戦相手だけでなく、場所の管理側にも先回りしていた可能性がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "後手に回る麦野たちの前に、女貞木小路のもとに集った、もうひとつのアイテムが次々と立ちふさがる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "敵対チームとの駆け引きで、有用な方が正式なアイテムになるという論理が現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "存続を決める尺度が、当事者の誇りとぶつかる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "味方と敵が別の場所に分かれ、担当や戦力の割り振り自体が挑発の材料になる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "どちらが暗部にとって有用なチームなのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "緑の明かりに照らされた場内で、観客が戦いを見ている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "当事者は、危険を興行に変える仕組みにも囲まれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "舞台上で目立たない挙動をしたマイク。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "その小さな不可解さが、相手の力を考える手がかりになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "壊れた場内の設備が転がるなか、相手は梃子のように扱える物を武器と見る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "安全な背景だと思ったものが戦力へ変わる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "緑の明かりの下で、絹旗たちは一人ずつの勝負ではなく、その場にいる人数を使った駆け引きをする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "席も足場も崩れた場所で、麦野は武器そのものと別に、張られた線へ気づく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "楓はこの世界にいる限り麦野たちに勝ち目はないと語る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "その口ぶりは個人同士の勝負では終わらないことを示す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "騒がしかった場内から離れた場所で、麦野に向けた謝罪が届く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "大きな序列の言葉の後、具体的な一人との約束が揺れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "アイテムvsアイテム · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "アイテムの名前と地位、互いの誇りをかけた戦いが始まる――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7157cc0a4023021f20034cda7d01a16f0a9c6d4eec67ee8e8cb908fedf0708ea"
+}

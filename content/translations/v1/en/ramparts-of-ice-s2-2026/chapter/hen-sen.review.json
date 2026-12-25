@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "page": "chapter/hen-sen",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "de12bddb980357cf74bef0cf6391e2118df9b04a6acb8ee61a44136f27d22f52",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "変遷",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "文化祭",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『氷の城壁 第2期』第19話「変遷」は、アミューズメント施設に遊びに来た4人の一日を、美姫、湊、桃香の三つの視点から順番にたどっていく回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "陽太の気持ち、小雪の気持ち、そして湊に彼女ができたこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ここ数か月でいろいろなことがあったのに、4人はボウリングやゲームで笑い合い、「全然、普通に友達してる」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "その穏やかさの下で、それぞれの心の中では別々の変化が起きていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "同じ場面が視点を変えるたびに違う意味を帯びていく構成が、とても見応えがあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "誰かにとっての安心が、別の誰かにとっての不安になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "その重なり方を、一人ずつ振り返っていきたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ミューズメント施設に遊びに来た4人。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ところが当の小雪は、驚くほど自然に笑っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "友達としか思われていないと分かったから、気持ちを戻せるうちに切り替えるという言葉も聞こえてきて、美姫は二人にとってはこれでよかったのかもしれないと思い直す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "それでも小雪の顔をのぞき込んでしまう美姫に、「ミキ、露骨に気にしすぎ」と声がかかる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "違うと慌てる美姫がかわいらしく、心配性な幼なじみの姿がよく出ていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "帰り道、美姫は思い切って、本当に無理していないのかと小雪に尋ねる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "返ってきた答えは、全然吹っ切れていないというものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "湊が桃香と付き合って、選択肢が友達しかなくなったら、むしろ前よりも自分の気持ちをはっきり自覚してしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "小雪と湊の関係を案じる美姫だったが、小雪は驚くほど自然に振る舞っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "友達的な好きと恋愛的な好き」、どちらかを選んだらもう片方が消えるわけではなく、「どっちも私にとって大切って思うから」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "たまに悲しくなることはあっても、「それでも不幸ではないなって」と言える小雪の言葉に、静かな強さを感じた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "小雪が口にした、陽太もこんな気持ちだったのかなという一言も印象に残る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "かつて自分に向けられていた気持ちを、今度は自分が抱える側になって初めて分かることがある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "何もしないという選択は逃げではなく、気持ちと向き合ったうえで出した答えなのだと伝わってきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "美姫は、てっきり今相談される流れだと思っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "けれど小雪はすでに月子に相談を済ませ、自分の中で結論まで出している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "もともと小雪が自分から美姫に相談することは少なかったと気づき、ちょっと悲しいとこぼす美姫。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "違う違うと必死に打ち消す美姫の姿に、彼女自身の心にも何かが芽生え始めているのが見えて、思わず頬がゆるんだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "続いては湊の視点。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "幼い頃の湊の家は、兄と姉がいつもぶつかり合っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "昔から、自分自身がどう思っているかよりも、目の前にいる人が今どういう感情なのかを考えていることの方が多かったという湊。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "家族からかけられる「ミナトだけはおとなしくて助かるわ」という言葉は、湊にとってほめ言葉であると同時に、役割を決められてしまう言葉でもあったように思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "家を出てまで進みたい学校があった兄は、親と激しく言い争い、家族の中で浮いた存在になっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "感情的になってまで通したい気持ちとは何なのか、幼い湊には分からなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "帰り道、小雪の話を聞いた美姫は、心の中にある変化が生まれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "恋愛感情がないと分かったからこその安心感だと湊は受け止める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "あのまま突き進んで玉砕していたら、4人でまた遊びに行くことはなかっただろう。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "今のこのバランスが崩れなくてよかった」という心の声は、湊なりの安堵だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "湊は桃香に今誰といるかを報告するため、4人の写真を撮って送る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "そばにいた友人からは、お前の彼女になる子はだいたい重いと言われ、さらに「お前が信頼されてないからやぞ」とまで突っ込まれてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "湊は分かっていると答え、今度は不安にさせない、ちゃんと付き合うからと心に決める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "誠実なはずの決意なのに、どこか危うく聞こえてしまうのがこの作品らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "一方で、湊の中でも何かが変わろうとしていて――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "小雪は自分の気持ちを抱えたまま友達でいることを選び、湊は今のバランスが崩れないことに安堵し、桃香は湊が自分からは手を離せないと知って、決して振らないことを選んだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "同じ一日を視点を変えて見せることで、笑い合う4人の姿がまったく違う色に見えてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "小雪の成長がまぶしいほど、湊の優しさの危うさが浮かび上がり、桃香の不安が痛いほど伝わってくる構成が見事だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "副題の「変遷」は、関係が劇的に動くことではなく、それぞれの気持ちの受け止め方が少しずつ移り変わっていくことを指しているように思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "小雪は強くなり、美姫は自分の心に気づき始め、湊は鍵をかけたまま、桃香はその鍵ごと抱きしめようとしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "誰か一人が正しいわけでも、誰か一人が悪いわけでもない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "だからこそ、この薄氷のようなバランスがいつか崩れてしまうのではないかと心がざわつく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "変遷 · Episode 19",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "それぞれの想いがどこへ向かうのか、静かに見守りたい一話だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c3c4dd7b4da227080b9c889322b5b58e227e8118bf0f92c163c90871e8f881ac"
+}

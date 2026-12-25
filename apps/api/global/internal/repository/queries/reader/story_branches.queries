@@ -1,0 +1,88 @@
+-- name: List
+SELECT id::text,version_id,revision,parent_id::text,parent_revision
+FROM story_branches WHERE (reader_id,work,session_id)=($1,$2,$3) ORDER BY created_at,id
+
+-- name: Branch
+SELECT branch_pk,id::text,version_id,revision,parent_id::text,parent_revision,state
+FROM story_branches WHERE (reader_id,work,session_id,id)=($1,$2,$3,$4)
+
+-- name: Lock
+SELECT branch_pk,id::text,version_id,revision,parent_id::text,parent_revision,state
+FROM story_branches WHERE (reader_id,work,session_id,id)=($1,$2,$3,$4) FOR UPDATE
+
+-- name: Create
+INSERT INTO story_branches(reader_id,work,session_id,id,version_id,parent_id,parent_revision,initial_state,state)
+VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$8)
+ON CONFLICT(reader_id,work,session_id,id) DO NOTHING
+
+-- name: CreateRootScope
+SELECT w.version_id FROM exploration_sessions s JOIN published_worlds w ON w.slug=s.work
+WHERE (s.reader_id,s.work,s.session_id)=($1,$2,$3)
+
+-- name: Restore
+SELECT initial_state FROM story_branches WHERE branch_pk=$1 AND $2::bigint=0
+UNION ALL SELECT state_after FROM story_branch_turns WHERE (branch_pk,revision)=($1,$2)
+
+-- name: Source
+SELECT run_id::text,cards FROM exploration_turns
+WHERE (reader_id,work,session_id,version_id,client_id)=($1,$2,$3,$4,$5) AND status='completed'
+ AND jsonb_array_length(cards)>0
+
+-- name: Replay
+SELECT t.id::text,t.revision,t.question,t.scene,t.finalization,s.client_id::text,t.state_after,t.memory_request
+FROM story_branch_turns t JOIN exploration_turns s ON s.run_id=t.source_run
+WHERE t.branch_pk=$1 AND t.id=$2
+
+-- name: Append
+INSERT INTO story_branch_turns(branch_pk,id,revision,question,scene,finalization,source_run,state_after,memory_request)
+VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)
+
+-- name: Advance
+UPDATE story_branches SET revision=revision+1,state=$2 WHERE branch_pk=$1
+
+-- name: History
+WITH RECURSIVE origins AS (
+ SELECT b.branch_pk,b.reader_id,b.work,b.session_id,b.version_id,b.parent_id,b.parent_revision,b.revision AS until,0 depth
+ FROM story_branches b WHERE b.branch_pk=$1
+ UNION ALL
+ SELECT p.branch_pk,p.reader_id,p.work,p.session_id,p.version_id,p.parent_id,p.parent_revision,o.parent_revision,o.depth+1
+ FROM origins o JOIN story_branches p ON (p.reader_id,p.work,p.session_id,p.version_id,p.id)=(o.reader_id,o.work,o.session_id,o.version_id,o.parent_id)
+)
+SELECT b.id::text,t.id::text,t.revision,t.question,t.scene,t.finalization,s.client_id::text,t.memory_request
+FROM origins o JOIN story_branches b USING(branch_pk)
+JOIN story_branch_turns t ON t.branch_pk=o.branch_pk AND t.revision<=o.until
+JOIN exploration_turns s ON s.run_id=t.source_run
+WHERE ($2::uuid IS NULL OR (b.id,t.id)=($2,$3::uuid)) ORDER BY o.depth DESC,t.revision
+
+-- name: Enqueue
+INSERT INTO story_scene_jobs(branch_pk,id,expected_revision,question,source_turn_id,credit_period_start) VALUES ($1,$2,$3,$4,$5,$6)
+ON CONFLICT DO NOTHING
+
+-- name: Status
+SELECT expected_revision,question,source_turn_id::text,status,coalesce(error_code,''),diagnostic
+FROM story_scene_jobs WHERE branch_pk=$1 AND id=$2
+
+-- name: ClaimJob
+WITH picked AS (
+ SELECT branch_pk,id FROM story_scene_jobs WHERE status IN ('queued','running') AND (lease_until IS NULL OR lease_until<=now())
+ ORDER BY lease_until NULLS FIRST,branch_pk,id FOR UPDATE SKIP LOCKED LIMIT 1
+), claimed AS (
+ UPDATE story_scene_jobs j SET status='running',lease_until=now()+interval '9 minutes',attempts=attempts+1
+ FROM picked p WHERE (j.branch_pk,j.id)=(p.branch_pk,p.id) RETURNING j.*
+)
+SELECT b.reader_id::text,b.work,b.session_id::text,b.id::text,c.branch_pk,c.id::text,c.expected_revision,c.question,c.source_turn_id::text,c.attempts,c.failures
+FROM claimed c JOIN story_branches b USING(branch_pk)
+
+-- name: FenceJob
+SELECT 1 FROM story_scene_jobs WHERE branch_pk=$1 AND id=$2 AND attempts=$3 AND status='running' FOR UPDATE
+
+-- name: FinishJob
+UPDATE story_scene_jobs SET status=$4,error_code=$5,failures=$6,diagnostic=$7,lease_until=CASE WHEN $4='queued' THEN now()+$8::int*interval '1 second' END
+WHERE branch_pk=$1 AND id=$2 AND attempts=$3 AND status='running'
+
+-- name: Pending
+SELECT EXISTS(SELECT FROM story_scene_jobs WHERE branch_pk=$1 AND (status IN ('queued','running') OR id=$2))
+
+-- name: RawExploration
+SELECT client_id::text,status,question,answer,chapter,scene FROM exploration_turns
+WHERE (reader_id,work,session_id,version_id)=($1,$2,$3,$4) ORDER BY created_at,run_id

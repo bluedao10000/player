@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-9",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "en",
+  "source_hash": "80dda5ed109a5792b901bb76a27777005d22c5217af13bc411daf8b695f9dec2",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 9",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "5be9901811ebb4d4fbb3fc7d47acd09093e22c8b57493ea3127e0c3a9cd81c47"
+}

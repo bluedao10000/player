@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "dcac222af0d2e532dcab01b09303b594b3a698e5509923326af8fd44180c7aa0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/3/title",
+      "source": "魔女も知らない騎士の任",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "魔女と約束の惚れ薬",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "魔女と婚礼の祝祭",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "23b9ab01982d990859ab78d39fb9248a918ca1689e9fa5093b0f2d07d6f6ba8d"
+}

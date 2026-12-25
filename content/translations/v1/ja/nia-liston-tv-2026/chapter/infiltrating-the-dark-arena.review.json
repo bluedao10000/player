@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "page": "chapter/infiltrating-the-dark-arena",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "171f902bf980bee2a3a7cbcaf27bca53c6cef32f061498052c0dfe4830bc4270",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "倪亚走向擂台",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "剣鬼の魔剣",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "学院武闘大会の放送が流れる夜、ニアはリノキスの目を盗んで寮を抜け出します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "待ち合わせたのは、すっかりニアを「師匠」と慕うようになったガンドルフです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 学院武闘大会の放送で学院中が盛り上がる夜。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "2人は親子に扮装し、裏社会の闇闘技場への潜入を果たします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "場内では賭け金が飛び交い、給仕のバニーガールたちが客の間を縫って歩き、リングでは死闘が繰り広げられています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "学院の平和な武闘大会では満たされなかった渇望が、ここではようやく満たされそうなのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "観客席に堂々と座るニアの目は、らんらんと輝いていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "親子に扮装し、念願だった裏社会の「闇闘技場」への潜入を果たす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "血湧き肉躍る死闘を鑑賞するニアでしたが、リングに現れた謎の仮面闘士の戦いぶりを見て驚愕します。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ミス・サーバント」と名乗るその闘士は、相手を一撃で沈めるほどの実力の持ち主でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ところがニアは、その正体に気づいていません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "血湧き肉躍る死闘を鑑賞するニアだったが、リングに現れた「ミス・サーバント」と名乗る謎の仮面闘士の戦いぶりを見て驚愕する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "仮面の下の人物こそ、ニアを危険から守るため密かに先回りして出場していたリノキスだったのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "観客の誰もが気づく中、ニアだけが気づかないという、なんとも可笑しいすれ違いが続きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "やがてリングに現れたのは、七つの魔剣の使い手とされる剣鬼アスマでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "アスマは「王の力」を口にしながら、ミス・サーバントを対戦相手に指名します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "その一撃は凄まじいものでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "その正体は、ニアを危険から守るため密かに先回りして出場していた、リノキスの変装した姿だったのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "アスマの剣がリノキスの腕を斬り落とし、会場は騒然となります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "侍女として、弟子として、ニアを守るためにリングに立ったリノキスが、命がけの戦いの代償を払うことになったのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "その正体は、ニアを危険から守るため密かに先回りして出場していた、リノキスの変装した姿だったのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "腕を失ったリノキスを見て、ニアはついに我慢の限界を迎えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "観客席からリングへ、嬉々として足を踏み入れるニア。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "果たして彼女は、このまま剣鬼アスマと対峙することになるのでしょうか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "第7話は、ニアがリングに立つところで幕を閉じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "次回への引きとして、これ以上ない衝撃の結末でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "次に、凶乱令嬢ニア・リストン7話を実際に見た感想を述べます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "今回いちばん面白かったのは、ミス・サーバントの正体をめぐるすれ違いです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "潜入、闇の闘技場 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "般若の面を被った闘士がどう見てもリノキスなのに、ニアだけが気づかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "倪亚走向擂台",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9b3a65dc54f93973cedc44fb015563aed4f83735b9bef33b571c1638d5e5ce0a"
+}

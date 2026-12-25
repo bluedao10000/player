@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "page": "character/nia",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "ja",
+  "source_hash": "a181728a483befb46b4a961aa5e94d9bb3c38356733f6790ec7672e3f42c9cfd",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/1/title",
+      "source": "王都的工作",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "舞台落幕后",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "少女たちの出会い",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "魔法映像普及活動会議",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "学院武斗大会开播",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/7/title",
+      "source": "剣鬼の魔剣",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "镜头前的排练",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "舞台落幕后调查",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "倪亚入学来到王都",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "倪亚走向擂台",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/6/title",
+      "source": "倪亚闯入生死危局",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8dd34040752c0b040e559f00741b7516e2864ae7e44d0626328f490b63df1c8e"
+}

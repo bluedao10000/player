@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "page": "chapter/using-the-internet",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ko",
+  "source_hash": "08107e9b262d188c40e13e3b3afda7d41943740e9e5339c316a5ecec347b4f39",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "森林里的攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ローナは名門ググレカース家に生まれながら、授かったスキル【インターネット】を役立たずと判断されて追放されます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "普通ならここで家族への恨みや孤独をじっくり描きそうなところですが、本作はそんな湿度を長く抱えません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "第1話『インターネットを使ってみた！』あらすじ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "名門ググレカース家に生まれるも、ハズレスキルを発現したとして理不尽に追放されてしまった15歳の少女・ローナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "なぜなら、このスキルがあまりにも無法だからです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "世界に存在する情報を検索・閲覧できるうえ、森で「攻略wiki」にたどり着けば、危険地帯も強力な装備の場所も先回りできる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "異世界で一人だけ攻略サイトを見ながら遊んでいるようなものです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "第1話『インターネットを使ってみた！』あらすじ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "それでもポジティブに外の世界を満喫しようと旅に出るが、彼女のスキル【インターネット】は、この世界の全てを自由に検索・閲覧できる、SSSランク級の神能力だった!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "第1話で一番好きなのは、能力の価値を小出しにしなかったところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "公式あらすじでも、ローナは攻略wikiを頼りに森を進み、その時点で最強級のチート武器へあっさり到達します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "第1話『インターネットを使ってみた！』あらすじ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "さっそく『攻略wiki』の通りに森を進んでいくと、現環境最強のチート武器をあっさりゲット!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "放送直後の感想記事では、攻略情報で合言葉を知り、序盤から最強アイテムを手にする流れをゲーム的な面白さとして受け止め、ローナの可愛さにも言及しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『世界最強の魔女、始めました』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "第1話の「追放の悲惨さより、攻略の楽しさが前へ出る」という作りが、そのまま刺さった反応です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "森林里的攻略",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6a85e4c4257ad8438637de32ed7f1a3b0821ca463ea21cca4cda2d3c7fd738cf"
+}

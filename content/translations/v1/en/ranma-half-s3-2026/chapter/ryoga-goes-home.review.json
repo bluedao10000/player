@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "page": "chapter/ryoga-goes-home",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "en",
+  "source_hash": "a94f2d9d9f78793b55030a74d4d3ae00341bd08a849f948e2541690715bd796f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "良牙が家に帰る回で、シロクロの出産まで描かれてて、おかえりなおにいちゃんって言われてるの見てなんかちょっと泣きそうになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> テレビ番組「尋ね人コーナー」に良牙の愛犬 ・シロクロが出演。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "不幸者じゃなくて幸せ者って言葉、今日の自分にはすごく刺さったなぁ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "子犬が生まれたので行方不明のご主人様を探していると聞き、良牙は久しぶりに家に帰ることを決心する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "あかねちゃんが「楽しいですか?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "子犬を見たがるあかねの様子を見て、家に誘う絶好のチャンスと意気込む良牙だったが家に帰る道がわからない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "って聞いて乱馬がバタバタするあのやり取り、テンポ良すぎて笑いっぱなしだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "違う!!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "って叫ぶの最高にランマらしいし、こういう小ネタが次々来るのがこの作品のいいところだよね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ブラウン管テレビやペナントが出てくる部屋の風景が懐かしくて、令和で同じ声優さんの演技を聞けたのが本当に嬉しいって言ってた人にもうんうんって頷いちゃった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "シロクロが姿が違ってもご主人だと分かる賢さも可愛くて、次回も気になりながらNetflixで確認しに行こうかな。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "良牙 家に帰る · Episode 33",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "果たして良牙は家に帰ることができるのか...!?",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "309aeb7b9f93635a5654f366332745f1229f34705f3b033097382c2a90edce77"
+}

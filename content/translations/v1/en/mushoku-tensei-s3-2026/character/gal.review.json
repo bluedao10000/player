@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "page": "character/gal",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "c94966efbce5637fdb6045357c05da5fcc60ff2a9753b733c34409a98a693c9d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "f27ae3c8e0c7d4a812d6bbf982d6ddbcd85da0cdc0d372a9eb49beb993d0e9ae"
+}

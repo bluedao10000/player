@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "page": "chapter/floating-fortress",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ko",
+  "source_hash": "2574a84518eac494a53aec05f63e9d77aba0a02367cabad834d87b174b7e5093",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "無職転生III第8話「空中城塞」から新章「ケイオスブレイカー編」が開幕。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "母ゼニスを回復させる方法を知るため、ルーデウスはナナホシの紹介で空中城塞ケイオスブレイカーに住まう魔神殺しの三英雄のひとり、甲龍王ペルギウスに謁見することになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "本記事では無職転生III第8話のあらすじ・キャスト情報から見どころ、考察、次回予告までをまとめて解説します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "第7話までの流れをおさらいしたい方向けに前回の振り返りも掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "この記事を読むとわかること Contents 📋 基本情報 サブタイトル:空中城塞 区分:新章「ケイオスブレイカー編」開幕回 放送:毎週日曜24:00 TOKYO MX・BS11ほか 配信:ABEMA",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "伝説的存在ペルギウスとの謁見を軸に、エリナリーゼの重い過去や、ナナホシの体調急変という衝撃の引きまで、物語のスケールが一気に広がる展開になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "📢 PR 🎬 無職転生III第8話を今すぐ視聴!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "このたび、新章【ケイオスブレイカー編】の開幕となる第8話「空中城塞」のあらすじ&先行場面カットが公開されました!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "第7話「第四段階」では、リニアとプルセナの族長決闘やナナホシの召喚魔術研究が描かれ、宴の終わりにナナホシが「甲龍王ペルギウス」の名前を挙げるところで幕を閉じました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "詳しい振り返りは無職転生III第7話「第四段階」の記事で解説しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 母ゼニスが回復する方法を知るために、ルーデウスはナナホシの紹介で空中城塞ケイオスブレイカーに住まう魔神殺しの三英雄のひとり、“甲龍王”ペルギウスに謁見",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "無職転生III第8話は、そのペルギウスとの謁見が実際に描かれる、新章「ケイオスブレイカー編」の開幕回です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "母ゼニスが回復する方法を知るために、ルーデウスはナナホシの紹介で空中城塞ケイオスブレイカーに住まう魔神殺しの三英雄のひとり、”甲龍王”ペルギウスに謁見することになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "圧倒的な存在感を放ち、ゼニスの話を聞いたペルギウスは意外な人物の名前を挙げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "※公式サイト発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "アリエル・ルーデウス・ザノバ・シルフィと、それぞれ厳しい視線を向けられながらペルギウスとの謁見に臨む一行。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "圧倒的な存在感を放ち、ゼニスの話を聞いたペルギウスは意外な人物の名前を挙げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "特にルーデウスの魔力がラプラスを彷彿とさせると指摘される場面は、無職転生III第8話における大きな伏線として注目されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "迷宮から救出され記憶を失った過去、呪いによる衝動、夫を失った悲しみ――エリナリーゼが語る200年前の重い過去は、無職転生III第8話屈指のシリアスなパートです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "それでも呪いと折り合いをつけながら前を向いてきた彼女の強さが伝わる場面になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "王権争いへの後ろ盾目的と疑われかけたザノバでしたが、自動人形と紋章の関連性を的確に指摘したことで、一転してペルギウスに「芸術が理解できる相手」として認められます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "狂龍王カオスの作品を見せてもらう約束を取り付けるくだりは、無職転生III第8話の中でも温かみのある見どころです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "終盤、体調不良を訴えたナナホシにシルフィが解毒魔術をかけるも症状は悪化し、まさかの吐血。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そのまま気を失って倒れてしまうという衝撃的な引きで無職転生III第8話は幕を閉じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "異世界に召喚されたナナホシの帰還の夢がどうなるのか、緊張感のある展開です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "無職転生III第8話で、空虚のシルヴァリルからルーデウスとシルフィに投げかけられる「ヒトガミという名前に聞き覚えがありますか?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "という問い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "ルーデウスの脳裏には、1期第21話「ターニングポイント2」で同じ問いに迂闊に答え、龍神オルステッドに殺されかけた記憶が蘇ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "今回はシルフィが「いえ、ありません」ととっさに答えたことで難を逃れましたが、この一連のやり取りは、シリーズを通じて語られる「ヒトガミ」という存在の重要性を改めて印象づける場面になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "📢 PR 📦 Amazon Prime Videoでも視聴できます 最速配信対応のAmazon Prime Videoなら、1期・2期もまとめて見放題。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "次回、第9話「慟哭」ではナナホシの身体を蝕む病気の治療法を探すべく、ルーデウスが再び魔大陸へと向かう展開が描かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "無職転生III第8話の衝撃的なラストからどう物語が動いていくのか、あらすじ・先行カットの解禁後にあらためて詳しくお伝えします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "Q1.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "甲龍王ペルギウスとはどんな人物?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "A.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "400年前のラプラス戦役で人族を勝利に導いた「魔神殺しの三英雄」の一角です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "12体の使い魔と共に空中城塞ケイオスブレイカーを復活させラプラスを封印し、その功績から現在の暦「甲龍歴」の由来にもなっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "空中城塞 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "Q2.",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "2a37b040729688fac10dd6d7d8ea9ed39ad97e76b61bf5b4d232f37ccb929c34"
+}

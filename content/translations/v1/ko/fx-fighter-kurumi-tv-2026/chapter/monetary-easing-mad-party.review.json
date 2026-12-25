@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "page": "chapter/monetary-easing-mad-party",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ko",
+  "source_hash": "3fac799cf6f35433121d71732ea12ec70cdee96aba8656a828aacff20d6626e2",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "金融緩和は狂乱パーティ♪",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "上限金利でお願いね♡",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "前回の時点でもなかなかひどい状況になっていた芽吹でしたが、日銀による追加金融緩和を受けた円安により一気に状況が悪化。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "日銀の追加金融緩和をきっかけに、ドル円相場は急騰。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "強制ロスカットを受けてFX口座のお金はなくなり、既に手を付けてはいけないお金にまで手を付けてしまっていた彼女は、いよいよ借金をしてまでDXを始めてしまうという、くるみの母親が辿った道を、芽吹き進んでい",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "芽吹の姿を見ていて感じるのは、自分なら大丈夫という根拠のない万能感の元に動いている点がとても不穏。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "確かに挑戦するうえで、無謀ともいえる自信は必要な時はあるかもしれません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ただ、彼女の場合、その自信と根拠のない理屈を盾にひたすら突き進んでしまっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "失敗しても、なぜ失敗したのかを学ばず、頼ってしまうのは自分が理解できるオカルトのような簡単な理屈のみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "今回の件も、なぜこんな変動が起きたのかを調べもせずに、同じ立ち位置で突っ込んでいく様は、もはや無謀としかいいようがないものでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "反対に、ショートに固執した芽吹は、資金をすべて失ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そんな芽吹は、くるみから100万円を借りようと頼み込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "しかし、くるみの回答は、お金は貸さず、FXを辞めたほうがいいというもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "このあたり、二人の相手への理解の違いからくるすれ違いまで起きている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "芽吹からの説得力がないという話は、くるみがFXで母親を失ったことも知らず、萌智子からくるみは借金をして勝った、から。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "くるみからの気軽に辞めればいいという話は、芽吹の事情を把握しているのは萌智子のみで、ここまでどん底になっていることを知らないがゆえ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "芽吹が自分の母親と同じような状況になりかけている事を知っていれば、もっとくるみも本気で止めていたのではないか、と思えてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "追い詰められた彼女は、クレジットカードで30万円を入金し、再びドル円売りで勝負へ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "今回のラストでは、、頼る当てがなくなった芽吹は、萌智子に頼ることを選びましたたが、芽吹を見る萌智子の表情はなかなか険しいもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "完全に追い詰められた芽吹に対して、彼女がこうなるだろうことを予想していただろう、萌智子は果たしてどのような態度を見せるのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "だが、「勝つまで借金すればいい」という考えに取り憑かれていき......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そんな今回、芽吹とは対照的な行動をとっているのが安子。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "彼女は、前回話していた漫画の件を進め、完全にFXから縁を切りそちらに力を入れることを宣言する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "彼女は彼女で結構危なっかしい行動をとっているようにも見えますが、借金をするわけでもなく、あくまで自分ができる範囲のお金で動いている点は大きな違い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "何より、自分自身の感覚という不確かなものではなく、実際に周りから評価を受けた作品に力を入れる、というスタンスは、芽吹とは真逆の物のように思えました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "投機が物語の軸にある本作ですが、その中で安子だけは、堅実といっていいかは少し怪しいものの、実直に自分の絵に投資している姿があり、唯一安心してみていられる癒しのような存在になっていますね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "金融緩和は狂乱パーティ♪ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "2026年秋アニメ、『FX戦士くるみちゃん』の8話『金融緩和は狂乱パーティ♪』の感想記事でした。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "f83866501f7363c4242866fbdf2c76b7d73e753593d882221bce8823c6019369"
+}

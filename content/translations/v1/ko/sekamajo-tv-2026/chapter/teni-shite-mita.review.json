@@ -1,0 +1,435 @@
+{
+  "schema": 1,
+  "page": "chapter/teni-shite-mita",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ko",
+  "source_hash": "fb6ebb801969340b3afea10d0a7bc01104af8005fc53cec9e218c7042b395112",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "罗娜用快速旅行返回伊佛内镇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "転移してみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ラインハルテとエリミナが消耗している状況ですから、普通のファンタジーなら主人公の劇的な帰還を描く絶好の機会です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "新たに手に入れたスキル『ファストトラベル』でイフォネの町へ戻ったローナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "しかし、ローナが手に入れたのは勇者としての使命ではなく、移動を便利にする能力なんですよね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "旅の途中で立ち寄った町が危機に陥っていたという、この目的と結果のズレが実に本作らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "RPGでファストトラベルを解禁すると、以前は遠かった町が途端に身近になります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ローナにとっても、かつて関わった人たちのところへ気軽に戻れるようになったことには、戦闘力の向上とは違う価値があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "自由に旅をしても、以前築いた人間関係が切れてしまうわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "移動の自由が人とのつながりを保つ力にもなるというのは、この少女の生き方に合った能力だと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "町へ戻ったローナですが、魔法反射スキルを有効にしたまま戦闘に入り込んでしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "敵が強いほど反射能力が効果を発揮する一方で、味方との連携にまで影響しかねないのが厄介なところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "反射魔法と聞くと、『ドラゴンクエスト』のマホカンタを連想します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "便利な防御手段でも、味方の呪文との相性を考えずに使うと困ることがある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ゲーム経験者なら思い当たる失敗です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ローナの強さは、いつも計算し尽くされたものではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "スキルの効果は知っていても、使いっぱなしにしたことまで完璧に管理できるわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "疲弊したラインハルテやエリミナが絶体絶命 の状況に陥る中、ローナはうっかり魔法反射スキルを張りっぱなしで戦闘に割り込んでしまい!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "最強とドジが両立するからこそ、戦闘の結末を単純な無双にしないのが好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "エリミナは真剣に危機へ立ち向かう側の人物です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "彼女の努力があるから、ローナの規格外の行動が面白くなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "誰もがローナと同じ価値観で動いていたら、このギャグは成立しません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "放送時の掲示板実況では、強敵の技まで反射できることへの驚きや、ローナに気に入られたエリミナの不運を面白がる反応がありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "エリミナを単なる引き立て役ではなく、彼女自身の魅力として楽しんでいるのが伝わります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "後半では、ガチャやリセマラを連想させる展開が登場します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "強い装備を攻略サイトで入手するところから始まった物語が、今度は仲間をめぐるゲーム的な仕様にまで踏み込むのが面白いですね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "けれど、キャラクターが生きている世界では、同じ存在が二人並ぶこと自体が大事件です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "双子のように見えたルルが、実はガチャの重複で二人になっていたというオチ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "人間関係を予想していたところへ、まったく別のゲームの理屈を持ち込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "この発想には笑ってしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "実況では限界突破を期待する声が出る一方、二人をそのまま仲間にする展開にも反応がありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "視聴者まで異世界をゲームとして攻略し始めているのが本作ならではです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "長縄まりあさんが演じるルル・ル・リエーも、こうした奇妙な仲間の増え方を楽しむうえで注目したいキャラクターです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "可愛らしい存在がゲームの都合で増えるという、見た目と理屈の落差がたまりません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "今回の魔法反射もガチャの重複も、攻略する側から見れば便利な仕様です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "でもローナの周囲にいる人たちにとっては、それが自分たちの生きる現実なんですよね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "屋内で移動魔法を使う失敗に対しても、掲示板実況では前回と同じ失敗を繰り返すローナへのツッコミがありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "前回の移動魔法のオチが今回にもつながるところは、ゲームネタの繰り返しとして楽しい反面、新鮮味を損なう部分でもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ローナはインターネットという能力で得た知識を、その都度、自分なりに使っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "だから攻略法を知ることと上手に扱うことの間に隙が生まれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "私はこの隙が好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "転移してみた！ · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "またしてもローナに翻弄されるエリミナの運命はいかに!",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "罗娜用快速旅行返回伊佛内镇",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fc543c475a5f3551e9a24413bea9bbeef3c70c21bc874702b6af81b0e455d4c8"
+}

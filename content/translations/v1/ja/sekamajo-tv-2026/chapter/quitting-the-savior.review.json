@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "page": "chapter/quitting-the-savior",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ja",
+  "source_hash": "ea18db0bc4213b379a54a0dfa9955ec5cb646afb3ce0df09fd7f92402119ebac",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "雨宿りの廃墟での遭遇",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "救世主をやめてみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "罗娜在港町造防壁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ローナが実家の悪事を謝る場面で、エルナたちが温かく旅立ちを見送る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "この別れが好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第5話「救世主をやめてみた!」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "は、エルフの里を救ったローナに、エルナたちが、好きなところへ行っていいと態度で伝える回でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "※この記事は2026年11月5日に更新されました ザリチェから里を救ったローナは、ググレカース家の悪事についてエルフたちに謝ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "里の側からすれば助けてくれた恩人です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "ザリチェの魔の手からエルフの里を救ったローナは、実家ググレカース家の悪事を謝罪するが 、エルナたちは気にせず温かく旅立ちを見送ってくれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "それでも、家の名前が絡んだ以上、自分の口で話しておきたかったのでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "能力の値踏みで家を追われた子が、今度は家の名を理由に自分から頭を下げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "そのいじらしさに、ローナがどれだけ実家を気にして生きてきたかがにじみます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そこでエルナたちは、彼女の素性を知ったうえで旅立ちを温かく見送る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "エルナにとってローナは、家の名前を聞く前から、自分を助けてくれた人です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "謝罪を聞くころには、エルナはローナがどういう人か、自分の目で見てきています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "助けられた側にも、自分の言葉や態度で相手を楽にしてあげることはできる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ローナがエルナにしてあげたことと同じ種類の恩返しが、ここにあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ググレカース家には、女王エルハゥルが自ら乗り込み、父ブラウを成敗します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "娘が謝ったあとで、父には父自身の行いの報いが来る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "筋の通った決着で、ここは素直に気持ちいい!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "追放ものでは、元の家族が主人公の強さを知って悔しがるところに快感があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "この話で私が好きなのは、里を預かる人が、被害を受けた側の怒りを引き受けて動くところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "女王が出向くから、エルフの里で何が起きたかという話に戻ってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ブラウの処遇にローナが延々とかかわる構成だと、自由に生きる話なのに、ずっと父親の顔を見ていることになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "一方、怒りの女王はググレカース家へ乗り込み、父親ブラウを容赦なく成敗!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "実家の後始末を女王に任せられるおかげで、ローナはようやく自分の都合で道を選べます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "旅を再開したローナが立ち寄った廃墟には、世界の滅亡をたくらむ六魔司教がいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "こっちは雨をしのぎたいだけなのに、向こうは世界を終わらせる気でいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "入口の用事と中で起きていることの差がひどい(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "『救世主をやめてみた!』",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "という題で、いきなり世界規模の厄介事にぶつけるのも意地が悪くて好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "勇者が使命を受けて敵地へ向かう話なら、覚悟の大きさで引っ張れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ローナの場合、道を歩いているだけで場違いな大事件に出会ってしまうところからもう面白い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "晴れて自由な旅を再開したローナだったが、雨宿りのために立ち寄った廃墟で、世界滅亡を目論む不気味な黒ローブ集団「六魔司教」と遭遇してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "雨が降らなければ通り過ぎていた場所に、次の騒動が待っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "エルフの里では事件を解決する側だったローナが、廃墟に入るときは事情を知らない通りすがりです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "本人は旅を仕切り直したばかりなのに、観客にはもう平穏に済む気がしません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "里の一件の余韻をもう少し味わいたくもなりますが、廃墟への寄り道には旅ものらしい楽しさがあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "次に助けが必要な人がいたとき、肩書きから解放されたローナが自分から何をするのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "そこを楽しみにしています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "救世主をやめてみた！ · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "【公式サイト・引用・参照】",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "雨宿りの廃墟での遭遇",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "f613b2cdd678af450e9b520f411cd4a7cbe52d14045a7bdf49f114ff4ecd2bc4"
+}

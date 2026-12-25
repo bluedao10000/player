@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/romelia-supports-wounded-troop",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "en",
+  "source_hash": "13650f79579820477b350117ba9425a195d8d4069900e2f6cc0126d597fe1fa7",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "罗梅莉亚支撑负伤的罗梅队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "50797618e4fe6e1a80828b3f9cecc3b63ce62e5ac2b8c46bb102672e7460ea53"
+}

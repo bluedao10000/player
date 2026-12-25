@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/wedding-and-birthday-celebration",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "f0e75dd447893b47352199eb79ba8be63de54bcb311e492081bf6e4f368abd18",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "お祝い",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "主要演员信息展示",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7ddeebc81a9850c69b1bdff76fcfa32f32ee41311d1ce0672595608c3a5df22c"
+}

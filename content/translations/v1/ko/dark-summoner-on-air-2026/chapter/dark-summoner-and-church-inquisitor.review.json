@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "page": "chapter/dark-summoner-and-church-inquisitor",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ko",
+  "source_hash": "39c4e6a3c6a0ff0d356ab02ea66f0b6baa8972d10b4b7f0e0438a0292b2875ca",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "罗尼看信傻笑",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "ダークサモナーと教会の審問官",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『ダークサモナーとデキている』第8話「ダークサモナーと教会の審問官」は、手紙を読んでにやにやしているロニの姿から始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "何事かと尋ねるアモナに、ロニは「ついに 教会から 正式な神官への 辞令が降りたんだ」と大喜び。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "今までは偽神官だったのかと聞き返すアモナに、ロニは見習い神官の事情を説明する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "ある日、受け取った手紙を見てにやにやするロニを見つけるアモナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "神官学校を卒業した見習いは、しばらく冒険者として派遣されることが義務づけられ、「報奨金を 何割か教会へ寄付し続けて」、「ノルマを達成すれば 正式な神官として認められるんだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "それを聞いて返ってきた感想は、ひと言「クソブラックじゃん」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "教会という神聖な組織に、妙に生々しい仕組みがあるのが可笑しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "それでも、短い期間で正式な神官になれるのはすごいことだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "地位も人望もある職業に就けるとなれば、ロニがはしゃぐのも無理はない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "真面目に冒険者として働き続けてきたロニの努力が、ようやく形になった瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ところが、仲間たちの反応は少し複雑だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "話を聞くとついに正式な神官への辞令が下りたようだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ロニがいなくなるかもしれない、という焦りが、ついこんな質問をさせたのだと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そしてアモナは、ほっとしているロニに釘を刺す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "もしパーティーを抜けてぬるい神官職に就こうとしたら、二人の関係を教会にばらしてやる、と。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "さらにとんでもないあだ名まで考えて脅し、「だから簡単にパーティーを抜けられるなんて思うなよ」、「私をこんなにしたくせに」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "脅し文句のようでいて、その中身は行かないでほしいという気持ちそのもの。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "私をこんなにしたくせに」という一言には、ロニと出会って変わってしまった自分への照れと、責任を取ってほしいという甘えが詰まっていて、思わずにやけてしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ところが、当のロニはきょとんとしている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "パーティーを抜けるって何の話だ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ほっとしたのもつかの間、教会からもう一通の手紙が届く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "それを読んだロニは青ざめ、「不貞殺しが来る」と震え出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "やって来るのは、かつての師であり、審問官の中でも特に厳格だと言われる人物だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "現れたのは、物腰の柔らかな美しい女性。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "弟子のロニがいつもお世話になっております」と丁寧に挨拶する姿に、仲間たちも拍子抜けする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "名前はベルエル。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "今日はロニの正式な任命を兼ねて、仲間たちへの挨拶に来たのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "喜ばしいことの半面、アモナとの関係が協会にバレてしまい、『不貞殺し』がやってくることに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ロニが腕立てをしている間、ベルエルはアモナに声をかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "気を使って姿を隠していたことから、ロニの相手がアモナだと見抜いたのだ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "弟子がまさかシンなんかと関係持ってたなんて」と身構えるアモナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ところが、ベルエルの目からこぼれたのは涙だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "いえ、嬉しいのです」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "ベルエルは語る。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ロニは昔から教えに厳格でしたが」、「潔癖が過ぎて人付き合いに問題がありました」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "神官学校を出てからも、それだけが心残りだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "教会の審問官が、ダークサモナーに弟子を託す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "立場を越えて、二人の関係を認めてくれた瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "第8話は、正式な神官になったロニが、パーティーとアモナとの関係をどう続けていくのかを描いた回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "抜けるつもりがないとあっさり答えるロニと、ひとりで焦っていたアモナの温度差。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "そして、恐ろしい審問官と思われていたベルエルが、実は誰よりも弟子の幸せを願う人だったという意外さ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "前半も後半も、アモナとロニの絆を確かめる話になっていたのが心地よかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "振り返ってみると、この回のアモナはずっと不安と隣り合わせだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ダークサモナーと教会の審問官 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "果たしてロニとアモナの運命はいかに...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "罗尼看信傻笑",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "f0d68ba887a1579394fed1d862908b0955f296eed1894d2fb2fde4d1f08ca642"
+}

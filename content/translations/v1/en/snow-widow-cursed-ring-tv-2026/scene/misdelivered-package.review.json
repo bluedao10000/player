@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/misdelivered-package",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "en",
+  "source_hash": "29ce4828116ce7accdc54090d18d1d9da0e124a735d579cbbe6c2463beed5034",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "荷物",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "误送包裹后的随口邀请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "高桥悟",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "133b33170b5ca37ca477c761913b23e139e972b9fa9ab6514834ac9b6fbc3768"
+}

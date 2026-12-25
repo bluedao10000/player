@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/furinkan-girls-changing-room",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ko",
+  "source_hash": "70af8619e8a29a740dec7a5dc54f68038c3e126948d19c7b7b6a9b21ec729e56",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "b2045ab9bb4692ec0fc9b71bd567b7ee2face1b2cfa521c34091c256c74bf8f8"
+}

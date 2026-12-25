@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "page": "chapter/kakuto-sado-dosu",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "9d249757fa02b10fad668b4dd606c51e300cacfedb80dab24749bcedf1b4b8f3",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "茜闯入大文字宅邸",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "格斗茶道的离谱婚事",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "黑玫瑰曲奇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "雨の日の商店街に、気絶した男を乗せた暴れ馬が突っ込んでくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "危ないところを止めたのは女のらんまだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "助けられた男は「お礼に一服差し上げます」と、その場でお茶を点てる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "礼を言われるほどのこっちゃねーが」と口にしたお茶の正体は、なんと「痺れ薬どす」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "目を覚ましたらんまが着せられていたのは、真っ白な花嫁衣装だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "三日二晩走り回って、ようやく強い娘に巡り会えたと喜ぶ男の言葉に、らんまはあきれるしかない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "今日さらっておいて何をぬかしやがってんだ」と怒って帰ろうとするらんまを、男は必死に引き留める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "出会いから誘拐、花嫁衣装までがあっという間に進む冒頭のテンポのよさに、思わず笑ってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "助けた相手に一服盛られるという展開は理不尽そのものだが、煎太郎に悪気がまったくないのがこの回の面白さだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "本人はいたって真剣に、自分の未来を守るための最善策だと信じている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "だからこそ、らんまの怒りと煎太郎の必死さがかみ合わず、会話のたびに笑いが生まれていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ある雨の日、商店街に突如現れた暴れ馬に乗った男にさらわれたらんま。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そこで自分が選んだ娘が格闘茶道で縁談相手を打ち負かせば、破談に持ち込めると考えたのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そこへ現れた家元のおばあさまは、日本最強の格闘茶道の使い手を相手に、どこの馬の骨とも分からない娘では無理だと言い放つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "黙っていられないのがらんまだ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "格闘と名のつく者に負けたことはねえんだ」、「この勝負受けてやろうじゃねえか」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "売られたけんかは必ず買う、らんまの負けず嫌いが、話をますますややこしくしていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "勝てば煎太郎の嫁として認めると言われ、らんまがきょとんとする顔もおかしかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "格闘茶道という言葉の響きだけで、もう面白い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "跡目相続のための縁談をめぐって、格闘茶道の戦いの幕が切って落とされる!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "らんまがさらわれたことを知り、屋敷に乗り込んできたのはあかねだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "手には、煎太郎がどこかでなくした茶杓。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "あかねは自分がらんまの代わりに試合に出ると申し出る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "茶道の心得ならある、「習ったことあるもん」と胸を張るあかねの姿に、煎太郎もすっかり心を奪われてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "けれど、らんまはそれを許さない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "俺が試合に出るからよ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そして続けて「この日本一不器用な女を」「鍛え上げる自信があんのか」と言い放ち、あかねに「誰が日本一不器用だ」と怒られる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "口は悪いが、あかねを危ない試合に出させたくないという気持ちが透けて見えて、なんともらんまらしい守り方だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "格闘茶道の基本は正座。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "すべての戦いは正座の姿勢で行われます」という説明どおり、煎太郎は正座のまま驚くほどの速さで細長い部屋を移動していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "手を使って追いかけるらんまに、いざという時に手が使えないと苦労すると忠告が飛ぶ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "秘密は「足の指の力で」動くこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "コツをつかんだらんまが喜ぶのもつかの間、「地獄の特訓じゃ」と厳しい稽古が始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "正座のまま足の指の力だけで素早く移動するという格闘茶道の基本は、言葉にすると冗談のようだが、らんまが本気で身につけようとする姿には妙な説得力がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "どんな奇妙な格闘技でも、真正面から向き合って自分のものにしてしまうのがらんまの強さだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "特訓の場面は笑いどころでありながら、らんまという武道家の根っこの部分をしっかり見せてくれていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ここで本物の縁談相手が姿を現し、すべての真相が明らかになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "お見合いの日を心待ちにしていたのに、いざ当日になると恥ずかしくなって替え玉を立てたのだという。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "猿を身代わりに立てるほうがよっぽど恥ずかしいわ」というあかねのツッコミが、視聴者の気持ちをそのまま代弁していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "替え玉という真相が明かされたことで、それまでの騒動がすべてひっくり返るのも気持ちがいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "猿を相手に本気で特訓し、本気で戦ったらんまの苦労はなんだったのかと思う一方で、誰も傷つかずに丸く収まる結末は、この作品らしいやさしさでもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "笑いの裏にある温かさが、最後まで心地よかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "本物の縁談相手は「わたくしでよければ」と応え、煎太郎もすっかり心を奪われる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "格闘茶道どす · Episode 28",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "縁談はめでたくまとまり、名前を呼び合う二人の姿で騒動は一件落着。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "茜闯入大文字宅邸",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "4986797c5df671ed576e211386e9717d0acdb2e4f0f444b9ad04d937aaec8159"
+}

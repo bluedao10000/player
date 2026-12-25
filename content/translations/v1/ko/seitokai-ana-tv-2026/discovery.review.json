@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "locale": "ko",
+  "source_hash": "65e352d2c7eb18eae5560962a4587c26eb2747a8d94dae0e2f930735bf10bbc4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [],
+  "review_digest": "92da04665abd8e6b8e009a9a63cf579b4caffe6c5171138824cd2d538497a8b7"
+}

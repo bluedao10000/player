@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "page": "chapter/flying-handsome-man-appears",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "8a394f5ac2eca851d0ee3fb1d003c55caf101c2b37575c752a2f5065e1617766",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "露法斯得知斯科尔皮乌斯被操控",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "空飛ぶイケメンが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "鍛冶王ミザール",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "いい攻撃だ、もう少し速度を上げるぞ、と戦いを進めるルファスの姿は、まさに覇王そのものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "けれど、戦いが激しくなるにつれて、ルファスの言葉は少しずつ変わっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "200年間、ただ遊んでいたわけではあるまい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "せっかくの再会なのだ、余をもっと楽しませてみせろ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "スコルピウスが女神に操られていると知ったルファスは、配下を奪われた怒りを露わにする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "戦いそのものを楽しみ始めるルファスの表情に、見ている側も思わずぞくりとさせられた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そこでルファスは我に返る。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "落ち着け俺」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "これじゃただの戦闘狂だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "戦いの目的を見失ってどうする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "今はスコルピウスをおとなしくさせるのが先決だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ルファスに飲まれていたのか、という心の声が、この作品の根っこにある設定をあらためて突きつける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "しかし、女神に強化されたスコルピウスとの激闘の中で、戦いを楽しむ感覚に呑まれそうになるルファスは、自らが本来のルファスの意識を封じる存在なのだとあらためて思い知る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "カルキノスによれば、今のスコルピウスは200年前の七英雄と同じ状態で、女神の支配を受けているらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "特に負の感情が異様なまでに増幅されていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ディーナが調べたところ、スコルピウスはルファスへの独占欲を無理やり伸ばされていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "本来は意中の相手に決して攻撃を加えない、良識的なヤンデレなのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ヤンデレに良識もなにもないだろう、と心の中で突っ込むルファスとのやりとりが、緊迫した展開の中でほっとできる場面になっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "愛情が深いからこそ、その感情を増幅されると暴走してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "女神の思考誘導の恐ろしさが、スコルピウスの姿を通してよく分かる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "一方そのころ、ブルートガングの内部では、アリエスとリーブラが魔神族に対処していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "魔神族の側では、七曜のマルスとユピテルがやられ、ルーナが焦りを募らせていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "これ以上しくじるわけにはいかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そんなルーナに、魔神王の息子テラは、無茶をするなと言い聞かせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "七曜は仮初めの指揮官でしかない、隠密と攪乱にだけ精進せよと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "けれどその言葉は、ルーナの胸をかえって締めつける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "かわいそうなルーナ、このままでは永遠に彼の隣に並ぶことはできない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そうささやく謎の声に、ブルートガングを落とすような大きな功績が必要だとそそのかされ、ルーナは動き出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "一方、アイゴケロスは騒動の裏で暗躍する魔神族「七曜」月のルーナと対峙する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "今、七曜は、いや魔神族全体が、ある者の意志によって操られている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "父はそれを知っていて止めようともしない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "魔神族の中でも数少ない信頼できる存在として、無駄死にはしないでくれと語るテラの姿は、まさに王子様だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "テラの言葉は、第15話でもっとも不穏な情報だったかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "七曜を、そして魔神族全体を操る何者か。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "女神の思考誘導と、魔神族を操る意志。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "二つの見えない力が、ルファスの周りの者たちを少しずつ動かしているように見える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "テラが魔神王の息子でありながら父に疑いを向けていることも、今後の大きな火種になりそうだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "そしてラストには、ブルートガングの王室エリアへルファスを案内するゴーレムが登場する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "待っているのは、ゴーレムたちの制作者でもある鍛冶王ミザール。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ミザール、まさか生きてんの」と驚くルファスの言葉で幕を閉じる展開に、七英雄との再会がどんな形になるのか期待が高まった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "女神、ディーナ、魔神族を操る何者か。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "空飛ぶイケメンが現れた！ · Episode 15",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "いくつもの思惑が交差するブルートガングで、ルファスがどんな答えを出すのか見届けたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "露法斯得知斯科尔皮乌斯被操控",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6f575fc0676504a43e0b4c5383b3e7abf6b3e8bfc326538b83c8acc5798bd16e"
+}

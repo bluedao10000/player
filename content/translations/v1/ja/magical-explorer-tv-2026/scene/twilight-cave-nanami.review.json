@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/twilight-cave-nanami",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "78799810fedc98e0aa69480c7a759d882c22bccba453312c4c231a2ffb34801c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "薄明的岫与七海加入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ccec967ca354da8db277a76113c8f6be2c5050edc2ed4b70646b5f11ecdeb799"
+}

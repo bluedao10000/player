@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "character/konohamaru",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ja",
+  "source_hash": "15c3ebcb4eed502c37904cd301ce950ac91f5128caa5379800dc98b532eb5f67",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "review_digest": "71cb988e76590ec853450494669ef3d7efe42abe08845135dc18d8b8213151c8"
+}

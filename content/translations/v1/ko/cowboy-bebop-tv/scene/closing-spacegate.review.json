@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "page": "scene/closing-spacegate",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "dd5eb697716f229875f419cd8a2b05b58e2740c0c317c65eff49c5f3963d2aac",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "Gateway Shuffle",
+      "lang": "en"
+    },
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "0b12b4fcf97bda80fdd503662696d8267b4a1ca5584605cebf61b8a46d536665",
+  "title_attribution": "이 페이지에 쓰인 영문 원제에 대응하는 한국어 제목은 ‘게이트웨이 셔플’입니다."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "character/kinuhata",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "1ee8d19eef8becf0949804ce617541aa2f64bfde1b738e7e28eff185b5e0b673",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "道具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "新人的第一件衣服",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "52b42f37f8f0d26d7a383bd758608f4d9d4b9ec774bd515ff1480f5d718c5a68"
+}

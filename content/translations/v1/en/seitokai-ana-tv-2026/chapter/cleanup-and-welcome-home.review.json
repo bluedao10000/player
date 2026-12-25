@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "page": "chapter/cleanup-and-welcome-home",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "en",
+  "source_hash": "bb27af75327f6ce98de3948e923ea0fd1a8acaa3c0118a5a60f43ec3deb3ed07",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "泳池清扫与久别重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "1本目は、水泳部との合同のプール掃除です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "会長ははりきって準備をしますが、張り切るほど空回りするのがこの生徒会。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "こまろは転んで鼻血を出し、照井先輩が大切に集めていたヤゴは、こまろの洗剤で全滅してしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "最後は、こわれた水道から水が勢いよく噴き出して、たんがお仕置きとして水車のように回される大騒ぎで幕を閉じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "2本目では、風邪で学校を休んだたんのもとへ、照井先輩に言われた梅がお見舞いに行きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "いつものように梅をからかうたんに、梅はおかゆを食べさせ、早々に帰ろうとします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ところが、たんの親はほとんど家に帰らず、ひとりで暮らしていると知って、梅の足が止まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "3本目は、定期考査に向けた勉強会です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "公式のキャラクター紹介どおり、梅は国語が得意で、理系は大の苦手。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "一方で、照井先輩は化学、たんは情報、こまろは数学が得意と、まわりは理系の秀才ぞろいです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "総合1位の会長は、教える出番がなくなってしまい、けん玉をいじっていじけてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "4本目「よかったな」では、梅の姉・松が登場します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "海外から帰ってきた松は、弟が大好きすぎる姉。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そこへ、ケーキを届けに照井先輩とこまろがやって来て、3人による“梅のことをどれだけ知っているか”の勝負が始まります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "話はどんどん誤解を招く方向へ進みますが、3人は梅の話をするうちに打ち解けていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "「プール掃除で水着回」 「よかったな」 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "梅が帰宅すると、家の中に怪しい人影――その正体は実の姉・水之江松だった!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "2人を送り出したあと、松はしみじみと一言をつぶやきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "弟のそばに、こんなふうに本気で張り合える仲間がいることへの安心が、その一言にこめられていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "アニメ【生徒会にも穴はある】3話 · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "もっとも、最後の最後にはもうひと笑いのオチが用意されていて、しんみりで終わらせないのがこの作品です。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "04c3f5b0e7b93722a2a7a55a0c5f73241691742c8e3dfa1b652d0fe2367ebb0d"
+}

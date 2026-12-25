@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-9",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "en",
+  "source_hash": "45bab450d90c2147bc8c56ed76dc16a2e3e6b6cd90256f13583fd43cacdafc48",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 9",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "7eea062c87e670e122317b41e3f4da57e07880f2c4cb4c6fc65678f69f101e4e"
+}

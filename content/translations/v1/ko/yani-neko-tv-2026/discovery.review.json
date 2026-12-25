@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "176a37b8001774dc9ddc4fcd8703cbddc4b22cbccf7d8049c2dbd30d8d3bb0ef",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [],
+  "review_digest": "99a4018dfa7afc2cff5fc258ca5ab69beaccff4b2440805e11a21eeace85fbb1",
+  "title_attribution": "Folio 한국어판은 골초 고양이로 표기합니다. 애니플러스 소개 제목은 담배 고양이입니다. https://news.aniplustv.com/news/828"
+}

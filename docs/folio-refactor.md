@@ -16,12 +16,28 @@
 
 ## P1 切换与回退
 
-根目录只有一份 go.mod 和一份 npm 锁文件。先按[部署说明](../deploy/README.md)核对私有配置路径、镜像和原有数据卷。读者库与内容库继续独立迁移，旧的内容服务和发布命令仍可单独运行。以下选项默认关闭。
+根目录只有一份 go.mod。Agent、Web 和共享包共用根 npm 锁文件，Ops 使用独立锁文件。先按[部署说明](../deploy/README.md)核对私有配置路径、镜像和原有数据卷。读者库与内容库继续独立迁移，旧的内容服务和发布命令仍可单独运行。以下选项默认关闭。
 
 - 在 API 私有环境文件中设置 `FOLIO_CONTENT_READ_MODE=embedded` 和 `CONTENT_DATABASE_URL`。后者应使用仅可读取已发布页面和发布记录的账号，不能复用读者库或发布账号。保留站点配置的 `CONTENT_ROLEPLAY_TOKEN` 和各试点范围。应用连接默认只读。
 - 小流量切换前先保留旧服务地址。通过 `FOLIO_CONTENT_HTTP_ROUTES=weekly,latest,worlds,roleplay` 指定继续走 HTTP 的入口，逐项移除并重启 API。周更与最新可聊使用 WEEKLY_CONTENT_API_URL，作品使用 CONTENT_API_URL，开聊和进度使用 ROLEPLAY_CONTENT_API_URL。失败不会自动切换来源。回退时加回对应入口，全部回退时同时移除两个开关。
 - 发布单独切换。先暂停旧写入口并核对未完成回执，再启用 `FOLIO_CONTENT_WRITE_MODE=embedded`，私有环境文件提供 CONTENT_PUBLISH_DATABASE_URL 和互不相同的 KNOWLEDGE_DISCOVERY_TOKEN、KNOWLEDGE_EDITOR_TOKEN。运营 API 只绑定 KNOWLEDGE_OPS_LISTEN 指定的回环或私网 IP，默认 127.0.0.1:4325。容器回环只对同一网络命名空间可用。跨主机必须经受控私网和加密入口访问，禁止从公网反代该端口。回退时先停新写入口，恢复独立 knowledge-ops，沿用原回执键核对未决请求。
 - 生产版 deploy/origin/compose.yaml 使用 READER_ENV_FILE。站点的 CONTENT_ROLEPLAY_TOKEN 和三个旧服务地址仍由 Compose 的环境变量注入。API 的两个监听器共同启动，任一端口占用则整个实例启动失败。切换前用隔离库运行两轮分集测试并确认私网可达。
+
+## P3 运营工作台
+
+[Ops](../apps/ops/README.md) 迁入后继续单独构建。用 `npm run dev:ops` 启动本机样例。私网模式通过统一 API 获取发布材料、当天可用版本和读者指标，试演与编辑操作使用不同权限。新旧读写路径分别运行 [发布撤回联调](../tests/episode_workflow.py)，覆盖读者与 iOS 接口。工作台数据库只存储运营数据。
+
+部署前阅读[工作台接入](ops-deploy.md)和[推理网关限制](../apps/ops/docs/AGENT_GATEWAY.md)。文字和制图共用私网 Agent，运营调用使用独立鉴权与并发限制。旧版 newsroom 依赖 R2 签名直传，继续由原环境单独调度。新部署默认关闭定时任务、自动发布和发信。切换前确认唯一的写入来源，原仓库保留用于回退。
+
+## P3 国际站
+
+源版本为[删除前最后一版](https://github.com/bluedao10000/player/tree/8be51742c6df22fb80bfa04320caa5a881152156/folio-global-reader)。恢复四语 Web、Google、PayPal、Base USDC、剧情问答与角色会话。只迁入兼容源码和测试，不带回旧仓库层级、独立 Go 模块或旧 Agent 压缩包。
+
+- 国内站保留现有路由与首屏，使用 `apps/web/sites/cn` 的域名配置。国际站在 `apps/web/sites/global` 构建静态资源、Worker 和 Node 中继。复用同一套基础组件。路由、登录、订单、支付回调、翻译与旧版会话类型仍分开实现。
+- 同一个 `apps/api/cmd/api` 二进制按环境启动，默认国内。国际实例要求 `FOLIO_MARKET=global` 和独立读者库。两边均校验迁移历史。禁用从客户端参数、语言或请求头切换市场。角色试聊的配额预留、私有推理和发布内容读取复用现有模块，旧角色和探索协议保留在 `apps/agent/compat/global`。
+- 国际读者库只导入国际版作品与发布快照。选择内嵌内容读取时，周更和角色开聊依据国际发布时间及撤回记录。国际站快照、翻译 KV 和支付账本单独备份。读者接口和语言资产的部署见[国际站部署与回退](global-deploy.md)。
+- 旧版英日韩译文和审校记录保留在 [content/translations](../content/translations)。源文本或修订变化时按原规则回退原文。运行 `npm run check:global` 检查翻译、站点、Worker 和中继。只有配置并验证独立 KV 后才启用覆盖。旧版逐页英文写入工具位于 [publish-translation](../apps/api/global/cmd/publish-translation)，仅接收国际写入账号。批量译文任务沿用受控的 Ops 翻译入口，禁止新旧任务同时发布。
+- 用 [tests/global-reader.mjs](../tests/global-reader.mjs) 在本地独立库执行迁移和只校验启动，随后用打包的 Worker、中继和 Go API 验证四种语言的 OAuth 发起、取消和重复回调失效。第三方身份交换和支付成功、退款、重复请求用本地模拟测试。启用生产前另验真实回调域名、供应商沙盒、账本和跨区延迟。
 
 ## 目标目录
 

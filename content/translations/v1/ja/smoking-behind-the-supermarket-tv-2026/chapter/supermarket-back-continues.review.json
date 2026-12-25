@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "page": "chapter/supermarket-back-continues",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ja",
+  "source_hash": "309a2f2720501cb776c42b23693e34ba5e32dbdd0f4e3b7c406f1170127509e5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "佐佐木收到中岛退职联络",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で続くふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "年が明けて仕事が始まっても、佐々木はどこか上の空である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "店に来て何を買いに来たのか忘れてしまい、山田さんに心配される場面まである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "いつもは周りの様子によく気がつく人が、自分のことで手いっぱいになっている様子が最初に丁寧に描かれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "帰っていく佐々木の背中をじっと見送る山田さんに、同僚が気になるのかと聞く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "返ってきたのは「車に轢かれないか見てるの」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "冗談のようでいて、本気で心配しているのが伝わる一言である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "山田さんとして店にいるときも、田山さんとして喫煙所にいるときも、佐々木を見る目は変わらないのだと分かる場面でもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "かつての上司であり、恩師でもある中島から定年退職の連絡が届いた佐々木。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "以前の職場で一緒に働いていた上司が、本部に移るときに引き抜いてくれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そのときに「記念だって」渡されたものだという。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "面倒見のいいお人よしでね」と語る顔は穏やかである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "田山さんの「どっかの誰かと一緒」という返しが、その上司と佐々木の似ている部分をさらりと言い当てている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "その上司が「今月退職されるらしい」「定年退職だって」と佐々木は言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "田山さんは退職祝いに飲みに行かなきゃと返すが、佐々木は「いやいいんだ」と断る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "会いに行く話がすぐ出てくる田山さんと、断る理由を先に探してしまう佐々木の違いがはっきり見える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "連絡の文面には「久しぶりに会わないか」という旨が書かれており、佐々木は本社時代の苦い記憶を思い出す――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "この回で二人の関係がいちばん揺れる場面である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "これまで穏やかなやりとりが続いてきた喫煙所で、初めてはっきりとした言い争いが起きる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "田山さんは、相手もそう思っているなら連絡なんかよこさないでしょうと言い、「佐々木さんが大げさなんだ」と言い切る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "それでも佐々木は、あの人には気分よく退職してほしいからと、行かない理由を重ねる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "相手を思っての遠慮に見えて、実は自分が傷つかないための言い訳になっていることを、田山さんは見抜いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "そして田山さんは「今の佐々木さんと吸ってても全然楽しくない」と言い、「すっきりするまでここには来ないで」と告げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "突き放しているようで、行きたい気持ちに正直になれと背中を押している言葉である。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "帰り道、佐々木は上の空で失礼なことをしたと反省しかけて、すぐに思い直す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "事情を細かく聞かずに察して動く鈴木の格好よさが、最終回でしっかり描かれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "一方で、佐々木は喫煙所にも店にも来なくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "自分で「来ないで」と言った田山さんのほうが、落ち着かなくなっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "佐々木の側から見れば言われたとおりにしているだけなのに、待つ側には不安だけが積もっていくという、すれ違いの描き方がうまい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "田山さんは、本当に来なくなったことに焦り、あの言い方は余計なお世話だった、もっといい言い方があったと考え込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "突き放した側が後悔している様子を、そのまま見せてくれるのがこの作品の優しさである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "それでも田山さんは、自分では気づかない気持ちを見つけて「何でもないような顔して教えてくるくせに」と佐々木を思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "そんな人が横で自分の気持ちを我慢しているのは寂しい、と。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "公式のあらすじが書く本社時代の苦い記憶に、ここで一つの区切りがつく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "昔に戻ったみたいだと言い合う二人の姿は、佐々木が恐れていたものとはまるで違っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "佐々木は自分のことを、中島さんの悪い思い出の代表みたいなものだと言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "中島の返事は「いい思い出の方が僕ら多かったろ」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "佐々木がずっと抱えてきた負い目を、相手のほうはまったく違う形で覚えていたという答えである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "佐々木は、分かっていたのに「彼女に叱ってもらうまでビビってたんです」と打ち明ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "中島は、そんな女性が近くにいるのか、その人は君の何なんだと聞き返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "最終回で初めて、佐々木が田山さんのことを他人に説明しなければならなくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "大事な言葉を交わしたあとに、いつもの取るに足らない会話へ戻っていくのが、副題の「続くふたり」そのものである。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "最近はラーメンが半分で足りるようになったという話に、返ってくるのは「それっておじさんだから」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "最後の台詞まで、いつもの二人の軽いやりとりで締めているのが心地いい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "しんみりした言葉で終わらせず、ちょっとした軽口で幕を引くのがこの二人らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "第12話は、佐々木が過去の負い目と向き合う話を通して、田山さんとの関係に「大切な関係」という言葉が与えられる最終回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "これまでは佐々木が田山さんの気持ちに気づき、何でもない顔で背中を押してきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "最終回では立場が入れ替わり、田山さんと鈴木が佐々木の背中を押す側に回っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "スーパーの裏で続くふたり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "その入れ替わりが、二人の関係が対等になったことを示している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "佐佐木收到中岛退职联络",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "bb064896cfe5aeb69cf961622703d8131a42fff5336ff5ab08c89ab1e2d71dd6"
+}

@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "page": "chapter/loss-cut-crisis",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "en",
+  "source_hash": "a15c70164a0b2cc4c2ad99b95c9a17f5fda010f540850362477f35c43da367b9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "止损危机中的久留美",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "強制ロスカットにおびえる中で、お父さんのタンス預金に手を付けてしまったくるみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "もはや破滅しか見えないなスタートを切った今回のお話で描かれたのは、くるみのFXに向ける才能のなさ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "父・郁夫のタンス預金300万円を入金し、くるみは強制ロスカットの危機を回避。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "これを才能という一言で片づけてよいものなのかはわかりませんが、損をしてもまだ上がるかもしれないという希望だけを胸に、自分で定めていた戦略すらも捨ててひたすらに泥沼に足を踏み込んでいく姿を見ていると、や",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "損を損と認められず、如何に手早く危ない局面から抜けられるかという点では、最悪の選択を取り続けているようにも見え、結果的にずるずると下がっていくのをひたすらに見つめ続けるだけになっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "FXに限らず、何かに挑戦するうえでは、自分なりのルールを決めておくことも大切なはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "しかし、いざ自分のお金が減っていく場面に直面すると、そのルールを守ること自体が難しくなってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "くるみの場合、損失を確定させることを避けたいという気持ちが強くなりすぎて、いつの間にか当初の考えを捨ててしまっているのが怖い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "今は損をしていても、もう少し待てば上がるかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ここで売ってしまえば、その直後に値上がりして後悔することになるかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "そんな考えが頭をよぎるほど、損切りという選択肢はどんどん遠ざかっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "損失を小さく抑えるために必要な判断が、損失を認めたくないという感情によってできなくなってしまうわけです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "もちろん、相場が反発する可能性そのものはあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "しかし、上がるかもしれないという期待だけで判断を続けていけば、どこまで損失が膨らむのかもわからなくなってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "くるみの姿を見ていると、FXに向いていないというよりも、少なくとも今の彼女は、自分の感情を制御しながら取引を続けられる状態ではないのだと感じさせられます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "今回のお話、描かれているのはひたすらにグラフが上下し、それを見つめるくるみの姿が描かれているだけ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "しかし、なまじお金という身近にある大切なものががあっという間に溶けていく、その感覚はなぜか見ているだけでもじりじりと心に刺さってくるようで、下手なホラー作品より身に染みる怖さを感じられるお話となってい",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "今回、くるみが失おうとしているのは、自分で稼いだお金だけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "とうとう手を付けてしまったのは、お父さんが残していたタンス預金。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "自分の判断だけで失ってよいものではないお金にまで手を出してしまったことで、今回の取引は単なる失敗では済まされないものになっており、その姿はかつて父に内緒でFXに挑み、失敗した母親とそっくり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "次は上がるかもという希望の元、どんどん下がっていくところにお金を注ぎ込んだくるみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "しかし、それでも下がり続けていく現実を前に、親の金300万すらも全て溶かしかけた瞬間に彼女が撮ったのは、その大きな損失からの逃避。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "それまで必死に画面を見つめ、何とかしようともがいていた時間には救いがなく、とうとう現実から目を背けたところで、ようやく状況が好転する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "くるみが利益を出し、何とか首の皮一枚でつながったという展開は、あまりにも皮肉なものに感じられました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "結果的にはモニターを切り現実から逃避した瞬間が、その後の反発のギリギリのタイミングだったが故に、利益を出すことに繋がったようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "今回の過程とその結果は、くるみ自身も、それまでの自分が運に恵まれていただけで、ただ調子が良かっただけなのだと自覚することに繋がったはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "そうであるなら、いっそここでFXと距離を取ってしまえれば彼女にとっても幸せだったのはないかと思える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "そんな中、くるみは攻めの姿勢に転じ、追加ロングを実行する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "今回のくるみは、まさに運だけで助かったようなもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "それなのに、最後に利益を出せてしまったことで、危険な取引を続けた先にも成功があると思い込んでしまう可能性がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ナレーションが語った不幸という言葉を考えると、今回の一件は破滅を回避した出来事であると同時に、くるみがさらに深い泥沼へと進んでしまうきっかけにもなりそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "そんなくるみを見ていた、萌智子の態度もなかなか怖い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "一見すればくるみを励まし、応援しているようにも見えますが、結局彼女が見たいのは、くるみがFXで失敗し、破滅する姿のようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "今回は、たまたまうまくいったくるみですが、信頼している相手が、そういう態度でいる以上、これからも危ない橋を渡ろうとするときに止めてくれるのではなく、背中を押して来そう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "くるみがいざ困り果てて頼ったら助けてくれるどころか、あっさり見捨てて距離をおくようにしかみえない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "損切りしなきゃ、だめ......？ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "ここまでたちの悪い友人を信頼してしまっている、それこそがくるみにとっての一番の不幸なのかもしれません。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "9c9f62597bc074f3db908e383f7be2c382a098e5f763387a9bbd532a7ea15cca"
+}

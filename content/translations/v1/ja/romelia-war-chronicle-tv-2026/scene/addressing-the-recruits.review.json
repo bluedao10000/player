@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/addressing-the-recruits",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ja",
+  "source_hash": "c0deac9bff6049af98a1a999713d794a7c2fe2b0f5545206732a87e2b96a84d4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "卡尔鲁斯堡的讨伐队",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3c86ae4f9ca2aed3f095ec2ad86708611203a3afdd66803f2df9a4ad1ab16d67"
+}

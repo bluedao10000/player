@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "page": "chapter/anti-space-pirate-independent-fleet",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ja",
+  "source_hash": "232a43042eff242ad4c7b8e0648d88658ca59b72850e5f2e59476354827b985d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "対宙賊独立艦隊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "眠り姫",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年11月16日に更新されました 今回のポイント セレナから宙賊討伐の助言を求められたヒロは、帝国軍の常識に収まらない奇策で戦果を挙げていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "敵を打ち負かす能力だけでなく、勝てる状況を用意する発想に、この主人公の面白さが出ていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "大艦隊を率いる軍人と、一隻で商売をする傭兵とでは、戦い方の発想が違う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "宙賊に対して相手の出方を利用する戦法を選ぶことで、ヒロの経験が艦隊の戦術に変わっていく流れが気持ちいいんです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "ヒロが万能なのは愛機クリシュナの性能だけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "相手の行動を読んで、無駄な危険を減らし、報酬につながる結果を出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "そこに傭兵という職業の説得力があります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> セレナから宙賊討伐のアドバイザーを頼まれたヒロは、奇策を駆使して目覚ましい戦果を挙げていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "制服を脱いでも剣を持ち歩く堅さと、ヒロを特別扱いしたい気持ちが同居している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "凛々しい指揮官が恋と酒には不器用という落差がいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ヒロはミミとエルマも連れて参加します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "二人きりの食事にならないあたりが、ヒロらしい慎重さ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "セレナとエルマが互いを意識する空気も、食卓の華やかさに一段とややこしさを添えてくれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "そして酒が進むにつれ、セレナは軍人としての責任や、普段は表に出せない不満をこぼします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "酔っぱらって拗ねる姿には笑ってしまうのに、その背景にある窮屈さまで想像すると、彼女の真面目さも見えてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "任務の合間には彼女から夕食に誘われ、普段の凛々しさからは想像できない一面を知る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ヒロは軍の仕事に必要な協力はしても、誰かの専属になって自由を失うつもりはありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "だからセレナが近づくほど警戒する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "その反応がまた、彼女の闘争心に火をつけるのが厄介です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "セレナは強引なのに、仕事に対しては真面目で、好意を向けた相手の一言には一喜一憂する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "公私の切り替えが下手なところまで含めて魅力的で、軍人としての有能さを崩さずに可愛げを足せているのがうまい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "別れ際のやりとりでも、ヒロが完全に突き放せない優しさを見せます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ヒロの気遣いを前向きに受け取るセレナとの温度差には笑ってしまうけれど、相手を雑に扱わない主人公だからこそ、この関係を嫌味なく楽しめます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ようやくバカンスへ向かおうとしたヒロを、今度は港湾管理局の救援要請が呼び止めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "そちらを片づけた直後、イナガワテクノロジーからも緊急依頼。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "休む暇のない展開が、傭兵稼業の過酷さを容赦なく突きつけます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "現場を制圧した直後、今度はイナガワテクノロジーから緊急依頼が。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "しかも待ち受けるのは宇宙船同士の砲撃戦ではなく、正体不明のクリーチャーの群れ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ヒロはパワーアーマーで現場へ向かい、至近距離で敵に対処します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "クリシュナの火力で一掃する戦闘とは違い、巨大な装備を体で動かす迫力がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "格闘で大暴れする姿には、ロボットものの醍醐味を感じました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "機体に搭載された武器をどれだけ使うかよりも、ヒロ本人が「動かして戦う」ことを楽しんでいるような勢いが印象的です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "異様な個体への対処にはプラズマグレネードを用いるなど、最終的には冷静な判断も見せます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "怪物とヒロの遺伝子情報の関係を疑う視聴者の考察も出ていますが、第7話だけで原因が断定されたわけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "パワーアーマーで急行したヒロを待っていたのは、正体不明のクリーチャーの大群だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "エンドロール後に現れる新たな人物を思わせる描写も含め、休暇のつもりが次の騒動へ進んでいく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "その忙しなさごと、この宇宙生活を楽しみたいです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "【公式サイト・引用・参照】 最後まで読んでいただき、ありがとうございます!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "セレナ少佐の本音とヒロの戦いぶりが光る第7話でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "酔ったセレナの破壊力は宇宙艦隊級だにゃ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "ヒロのバカンスはどこへ行ったにゃ?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "戦術やパワーアーマー戦の感想も、SNSでシェアするときにぜひ添えてください!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "対宙賊独立艦隊 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "アニメオタク歴25年、年間150本以上を視聴するアニメ好き。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "052212d8f08224b2b9122ba3930970ba15d0dcbcf220b31dab16aa93ae29483e"
+}

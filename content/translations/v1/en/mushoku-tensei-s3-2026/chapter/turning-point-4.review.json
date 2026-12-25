@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "page": "chapter/turning-point-4",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "6a0bed1c597ab1aec42263b3cb5625abc030581497e1ef6a918aefb7ab2e02ae",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ターニングポイント4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "無職転生III第11話は、そのアトーフェラトーフェとの激しい戦いの決着から始まる展開です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "アトーフェラトーフェの追撃を振り切り、「ドライン病」に効果があるとされるソーカス草を手に入れたルーデウスたち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> アトーフェラトーフェの追撃を振り切り、「ドライン病」に効果があるとされるソーカス草を手に入れたルーデウスたち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "果たしてナナホシの病気を治せるのか――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そしてルーデウスが久しぶりの我が家に帰宅した夜、ヒトガミが現れ助言を行う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ルーデウスがその助言に従おうとすると、謎の人物が現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "※公式発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "不死魔王アトーフェラトーフェの猛追を振り切り、ペルギウスの助力も得ながら、ついに「ドライン病」に効果があるとされるソーカス草を手に入れたルーデウスたち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "前話からの緊張感がひとまず解ける瞬間であり、ナナホシを救う旅にようやく光が見え始める重要な展開です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "魔大陸での激しい戦いを終えたルーデウスたちは、空中城塞ケイオスブレイカーへと帰還します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "果たしてナナホシの病気を治せるのか...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "激動の魔大陸編を終え、ルーデウスは久しぶりに我が家へ帰宅します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "先行カットではシルフィに抱きつくルーデウスの姿も公開されており、シリアスな展開が続いた直後だからこそ、家族との再会シーンにより一層の安心感と温かさが感じられそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "穏やかな帰宅の夜、シリーズを通じてルーデウスの運命を左右してきた存在「ヒトガミ」が現れ、助言を行います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ルーデウスがその助言に従おうとしたところに、謎の人物が現れるという引きで無職転生III第11話は幕を閉じる見込みです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "サブタイトル「ターニングポイント4」の名の通り、物語が大きく動く予感を残す展開といえるでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ヒトガミは、シリーズを通じてルーデウスたちに助言を授ける一方、その言葉に安易に従うと痛い目を見ることでも知られる不可解な存在です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "1期第21話「ターニングポイント2」では、ルーデウスがヒトガミの名前を口にしたことで龍神オルステッドに殺されかけた過去があり、「ターニングポイント」というサブタイトルが冠される回は、シリーズの中でも特",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "そしてルーデウスが久しぶりの我が家に帰宅した夜、ヒトガミが現れ助言を行う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "今回の「ターニングポイント4」というタイトルも、ヒトガミの助言がルーデウスたちの運命をどう動かすのか、これまで以上に緊張感を持って見守りたいポイントです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "過去の「ターニングポイント」回を予習するなら Amazon Prime Videoで1期・2期を見る 公式のあらすじで最も気になるのは、ヒトガミの助言にルーデウスが従おうとした瞬間に現れる「謎の人物」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "ヒトガミの動きを察知して現れるという構図から、ヒトガミと敵対する、あるいは監視する立場にある人物である可能性が高いと考えられます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "シリーズのこれまでの展開を踏まえると、龍神オルステッド周辺の人物や、ヒトガミの使徒に関わる存在が絡んでくることも予想され、ケイオスブレイカー編の次なる山場に直結する伏線となりそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "また、ソーカス草によってナナホシの「ドライン病」が本当に治療できるのかどうかも、まだ描かれていない重要な部分です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "前話までの緊迫した展開から一転、家族との再会という穏やかな時間の中に不穏な要素が差し込まれる構成は、無職転生IIIらしい緩急のつけ方といえるでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "これまでのシリーズを振り返ると、「ターニングポイント」を冠する回は決まってルーデウスの選択が大きな分岐点となってきました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ターニングポイント4 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "ルーデウスがその助言に従おうとすると、謎の人物が現れる――。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "cf119dd42a48b9771de701135272b9b697cb4a7f443bd6c98d9078032059567f"
+}

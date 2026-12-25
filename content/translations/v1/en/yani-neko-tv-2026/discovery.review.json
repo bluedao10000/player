@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "en",
+  "source_hash": "176a37b8001774dc9ddc4fcd8703cbddc4b22cbccf7d8049c2dbd30d8d3bb0ef",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "title_attribution": "English title from the Netflix release.",
+  "review_digest": "67df46902f7b3dca920b8f21fb4613ac76220d998f6de854d8145fd25c708dca"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/rudeus-asks-roxy-to-teach-water-king-magic",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "16065ce7912c0f3c7b27754d6cadde16f7dd432198ca79594b52039b6d50e948",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "水王級魔術師",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8b2173881e5ad479005bf65d56108b31274f8b64b97ca4fb383950ba66222d2f"
+}

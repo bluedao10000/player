@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/light-dragon-ruins-entry",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "en",
+  "source_hash": "5ff6333a5789b2308f42954985b4c2aa4cd5a6bf851ef8eeb8cda21faaf758bd",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "光龙遗迹洞窟崩塌",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雷恩",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "76561f046e5c43c325aec7fd6af8bb7b004c0d46ecadf1b7ad49fcba4f4eb4ae"
+}

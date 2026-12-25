@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/kurumi-watches-smartphone",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "en",
+  "source_hash": "04aaf41aab4aaf14f1cbd04816c7991794b5ca1dc25fa09adcf89b36d2e8915d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "久留美盯着手机交易",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b1323c66fb1e632cc868d68167e759b8618a462385c9f4dc5ab320f8ece7fe28"
+}

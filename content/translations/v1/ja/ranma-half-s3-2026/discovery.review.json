@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "794be8788f9f1fba956f66d01a4ba05951a245dcf3b7ddfded96f27092414f0c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/6/title",
+      "source": "めざせ、和風男溺泉",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "突撃！紅つばさ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "良牙 家に帰る",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "388477e422afaa1827e74a15e0d255d7ccb085d9eda3b4e904e77dc3eb77244e"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "page": "character/hakim",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "d182b6eda2368c7be358e1599ce5406f8f2f20b005d0103a4b01927c78ef8d82",
+  "review_status": "reviewed",
+  "extras": {
+    "/appearances/0/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "반려동물 가게에서 가방 밖으로 고개를 내민 코기"
+    },
+    "/appearances/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/0/image_caption": {
+      "source": "追逐开始前，斯派克牵着爱因穿过唐人街",
+      "target": "추격이 시작되기 전, 아인을 데리고 차이나타운을 걷는 스파이크"
+    },
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/0/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/character/original_name",
+      "source": "アブドゥル・ハキム",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "0868dc7b7bfc164886fa4e727b9fe112106274a3e1afefd7bd97e2eb1feb4ae6",
+  "title_attribution": "이 페이지에 쓰인 영문 원제에 대응하는 한국어 제목은 ‘떠돌이 개의 스트럿’입니다."
+}

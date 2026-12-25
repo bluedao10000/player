@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "page": "character/fran",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "en",
+  "source_hash": "bdb381a0eb1415cebb67716819f8abe9d5997c8a4aa9d2541ba8ceee38e7a350",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "飘在空中的是座岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "アンデッドはガチガチでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "別れの時は笑顔でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "初めての砂浜は塩味でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "海の魔獣はデカすぎでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "海洋国家はフクザツでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "天空中的岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "浮岛迷宫里的遗迹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "芙兰承受重击受伤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "芙兰被怨念逼入绝境",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "夕暮れ路地",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "芙兰迎击海贼船团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/6/title",
+      "source": "芙兰同行前往海盗据点",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a9fc2a0afe2a21a6fca7a6123a85d40d70d3ad0c23fe881f7b012f51d02309ed"
+}

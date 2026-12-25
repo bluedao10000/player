@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/pengpeng-riverside-tent",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "004b9983b51fc7e11241c22f86ae7d75b2c197535b7ffdc4f6511c2efcc09b26",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "尼古喵的夏天开始又结束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "河原帐篷与湿润的告别",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "33096680230ff51f3850faf079184c419cd614e5e31ff0abb91013d80ca2a0af"
+}

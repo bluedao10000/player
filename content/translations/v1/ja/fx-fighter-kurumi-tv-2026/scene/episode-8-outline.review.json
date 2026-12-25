@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/episode-8-outline",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "e043fc295d55a7b489d68630cf601fc1f606aa49513ce4339a0c931fa88a7126",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "金融緩和は狂乱パーティ♪",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "785d1deb7fc297c08e8d264954887cdc6ebc7183fdeca75c9163e7c60b006e39"
+}

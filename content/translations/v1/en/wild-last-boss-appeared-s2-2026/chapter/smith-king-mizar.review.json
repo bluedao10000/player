@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "page": "chapter/smith-king-mizar",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "en",
+  "source_hash": "a9efcad3b5f77be3a9f64cc009a4fe6f591046bb2fceb9f9cd4e3d8a5f7ede7f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "露法斯与锻冶王重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "鍛冶王ミザール",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "狩猎祭中的自信与相遇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "冒頭、魔神族の側では、テラが七曜の一人として潜り込んでいたディーナを問い詰めていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "天と魔、二つの素質がなければ発動しない古の秘術を使える者が、魔神族であるはずがない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "テラはルーナを伴い、これまでの不可解な出来事を一つずつ突きつけていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "アリエスの存在をマルスに教え、先走らせたこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "ギャラルホルンの火種をユピテルに吹き込み、アイゴケロスを連れて行くよう誘導したこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "ルーナのブルートガング潜入に合わせてスコルピウスを動かし、事を大きくしたこと。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "どこの世界に潜入任務を派手にする奴がいるか」というテラの怒りはもっともで、ここまで並べられると、これまでの事件の多くが一本の糸でつながっていたことに驚かされる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "そしてテラは、そもそもの始まりにまで踏み込む。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "現れたのは「量産型リーブラ3号機と申します」と名乗るゴーレムたちだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "オリジナルを前に、ようこそブルートガングへ、と礼儀正しく歓迎する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ところが当のリーブラは、「これはどうもご丁寧にリーブラと申します」とあいさつを返すだけ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "えっリアクションそれだけ」、「驚くほどに淡白だな」とルファスが突っ込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "自分そっくりの量産型が三体並んでいても動じないリーブラの淡白さが、いかにも彼女らしくて笑ってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "一方、アイゴケロスは大きなヤギの姿で黄昏れていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "申し訳ありませんでした我が主」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "七曜を生け捕りにする任を果たせなかったのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ルファスと再会したのは、ゴーレムとなった鍛冶王ミザールだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ブルートガングは彼が残した守りであると同時に、彼自身でもあったのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ゴーレム好きも大概だな、と呆れるルファスに、「それは褒めてるのか」と返すミザール。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "二人の軽口から、かつての友情の深さが伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ミザールは語る。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "あの時のミザールは何かに動かされていた」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "人格を移したコピーである自分のほうが本当のミザールに近く、本物のはずのミザールが別人になってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "スコルピウスを制したルファスたち一行は、量産型リーブラたちに導かれ、「ブルートガング」を治める「七英雄」鍛冶王・ミザールと対面する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ミザールが伝えたのは、女神の情報だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "魔神族と女神はつながっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そして魔神族の正体は、と言いかけたところで、ルファスが先に答える。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "魔法だな」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "魔神族は生き物ではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "生き物であるかのように作られた魔法であり、だから疑いもなく人類を襲う。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "あれは女神から放たれた人類への攻撃魔法なのだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ルファスとの再開を懐かしむミザールは、200年前の最終決戦の真実・魔神族と女神の関係や魔神族の正体、さらには驚くべき女神の情報を語り出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "完成したのは、リーブラの新たな武装アストライア。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "火力最大、全攻撃一点集中の一撃は、山を一発で消し飛ばしてしまう。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "これを打ち込める敵はどこですか」と目を輝かせるリーブラに、ルファスは「こいつ火力与えちゃダメなタイプだ」と頭を抱える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "田中もミザールの素材でレベル400にパワーアップし、ひと回り大きくなった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "次の目的地はアルフヘイムに決まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "ラストでは、十二星天のカストールが魔神王と対峙する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "魔神王が求めるのは、船に隠された「天へ至る鍵」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "鍛冶王ミザール · Episode 16",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "カストールは「天へ至るのは我が主一人だけ」と退け、英霊たちの軍勢を呼び出して魔神王を迎え撃つ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "露法斯与锻冶王重逢",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9f41da6a9f699648591512bbd1a55a6361ebdd2125846c9e90f1ec9561380bc6"
+}

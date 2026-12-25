@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/yukine-faces-her-sisters-shadow",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "a2a4099db1ae5eada8016e529b3a6ee3c866e44f547a9f7ca61cbbb761d82247",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "869d1d1fbd5484a57b689e01de335d7b695082efe55cb1f8dec70edbfaa6e4a3"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/lily-and-rein-rematch-decision",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "36c4aaf0cea7e5974f387f1c73294c3ae3647bc0e0e0c9fe688750050676a97f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "莉莉与玛格丽特的旧怨再燃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "莉莉决定再赴ガドレーザ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "莉莉",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/1/name",
+      "source": "雷恩",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "233f118b6da1a9a9ad5e8926ad79f3ede16e98e503a56f64a26c0059e9bfa40f"
+}

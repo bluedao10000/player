@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "page": "chapter/waltz-for-venus",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "8d9e4a3319d6ab1131f223b495d809fe7ab761444d2d332a2da0ceb0f3e61c0b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Three ship hijackers on their way to Venus get intercepted by the Bebop crew and the bounty is colle",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "A man named Rocco, carrying a wrapped package, spots Spike and tries to rush at him.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "Rocco is impressed when he gets knocked down and asks for Spike's mentoring and knowledge on how to ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Spike reluctantly teaches him to be more fluid in his fighting and after a sudden face-off with some",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ワルツ・フォー・ヴィーナス · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "その逃走中、スパイクと出会ったロコは、薬草をスパイクに託し、姿を消してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "At the Bebop, they find out the package contains a rare plant that can cure Venus sickness.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "Faye wants to sell it but Jet thinks it's too dangerous to sell something so recently stolen.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Spike finds out Rocco stole the plant to sell and pay for surgery to restore his sister's eyesight.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ワルツ・フォー・ヴィーナス · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "金星病で視力を失った妹ステラのため、自分の所属するピカロ一味から、金星病の薬草「グレイアッシュ」を持ち逃げした青年ロコ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "The gang he stole from come after him and after an intense gunfight where Rocco manages to successfu",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "Waltz for Venus · Episode 8",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "Luckily, a few seeds were hidden away in a music box that Rocco's sister kept, and thus, even in dea",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ワルツ・フォー・ヴィーナス · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "最後に流れるオルゴールの音色が静かに哀しみを強調する。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "24f25be572203cc99412f03424c35ba50773be5575cebb5b50c60b6d1fdd9542"
+}

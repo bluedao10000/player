@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/romelia-trade-and-memory",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ko",
+  "source_hash": "2175dc1dcfd731f0626842eb472e7676867afcc03245e0f9ad8ef064461d37f4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "目指す先",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "以ギリエ金矿作为交易筹码",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fe868a9a1e07e3a03567f06fdf86ba7f1e983c5f95a853e05502201d8f4e94d0"
+}

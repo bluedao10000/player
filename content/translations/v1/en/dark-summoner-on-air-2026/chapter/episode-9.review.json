@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-9",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "en",
+  "source_hash": "9c2596109dc00b911d5d390cc32493884eb80d621b611cbd90fc00bade8bcb49",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 9",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "d5784a213a0d12f53cfa92432aa8efd21f553fb9d2c1fe53ed69e2a23af897ce"
+}

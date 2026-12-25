@@ -188,8 +188,8 @@ func validateEpisode(p roleplay.Publication) error {
 		return errors.New("provide an episode number and at least one regional air time")
 	}
 	for region, airedAt := range p.Regions {
-		if (!validMarket(region) && !(region == "jp" && len(p.Regions) == 1)) || airedAt.IsZero() {
-			return fmt.Errorf("invalid air time for region %q; use cn or the JP source schedule", region)
+		if (region != "cn" && region != "global" && !(region == "jp" && len(p.Regions) == 1)) || airedAt.IsZero() {
+			return fmt.Errorf("invalid air time for region %q; use cn, global or the JP source schedule", region)
 		}
 	}
 	if len(p.Scenes) == 0 {

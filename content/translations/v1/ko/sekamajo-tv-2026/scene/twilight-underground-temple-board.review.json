@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/twilight-underground-temple-board",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ko",
+  "source_hash": "c6f8c45f1ac64d68ac38873f86da78734af55432c7a97242fc1650ebbfc1d740",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "掲示板を見てみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "黄昏地下神殿的掲示板攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0babbf89744bf41fb83fbfe078ccd553daedd8799063249b3c71b42b90d949e4"
+}

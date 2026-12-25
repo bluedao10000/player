@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/rose-rejects-harij-help",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ko",
+  "source_hash": "3e165114584a1b2fae5c525df1373160b8a9968fec2923135ab7227891630155",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "罗泽拒绝哈里朱更多帮助",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗泽",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/1/name",
+      "source": "哈里朱",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3b325a5d58fe411381c32c2a3c4246021236a71c90cac3754024c33c55871884"
+}

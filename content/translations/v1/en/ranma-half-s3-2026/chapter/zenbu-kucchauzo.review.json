@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "page": "chapter/zenbu-kucchauzo",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "en",
+  "source_hash": "1fe9272806891b0d5f3aed8e84856addbf8f8d5b1e8d970e6656c289bf7dd4e3",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "五寸釘に隠し撮りされた小太刀との写真をめぐり、乱馬は証拠を消そうと奮闘する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ところが肝心のネガは、九能家の池で飼われているミドリガメくん、もといワニの首輪の中。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "一方のあかねは、焼いたクッキーをなかなか食べようとしない乱馬の様子から、小太刀に弱みを握られているのではと疑い始めていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "前の話から続く騒動の発端は、たった一枚の隠し撮り写真だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "乱馬にしてみれば身に覚えのない話なのに、写真という証拠がある以上、言い訳はなかなか通じない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "しかもネガを握っているのが小太刀となれば、まともな交渉が成り立つはずもない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "この時点で、ただでは終わらない予感がひしひしと伝わってきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 五寸釘に隠し撮りされた小太刀との写真をめぐって証拠隠滅すべく奮闘する乱馬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "あかねは小太刀の部屋に乗り込み、「何をネタに乱馬を脅してんの」と問い詰める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "小太刀は「乱馬様と私はもはや恋人同士」と言い放ち、あかねは「何寝ぼけてんのよ」と一蹴する。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "あんたに常識について説教されるとは思わなかったわ」というあかねの返しも鋭かった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "乱馬が何かを隠していると察して、自分から真相を確かめに行くあかねの行動力は頼もしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "ただ、その勢いの裏には、乱馬が小太刀に取られてしまうのではという不安もにじんでいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "強気な言葉の端々から、あかねの複雑な気持ちが透けて見えるのが、この場面の味わいだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "小太刀の部屋という敵地に一人で乗り込むのは勇気のいることだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "けれどあかねは、相手が誰であろうとひるまない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "首輪は形状記憶合金で、外すにはお湯につけるしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "そこで女の姿のらんまが九能先輩を誘い、首輪ごと風呂へ連れ込もうとするのだった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "お互い高校生らしく清く正しい男女交際をすべきではないのか」と言いながら、結局は誘いに乗ってしまう九能先輩の調子のよさに笑ってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "女の姿になれば九能先輩を思いどおりに動かせるという乱馬の作戦は、何度見ても身もふたもない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "けれど、その作戦が毎回それなりに成功してしまうのが、九能先輩という人物の面白さでもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "おさげの女にめっぽう弱い九能先輩と、それを利用する乱馬の攻防は、このシリーズの定番の笑いどころだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ネガを取り戻すためなら、どんな手段も選ばない乱馬の必死さも笑いを誘う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "写真ひとつでここまで右往左往するのは、それだけあかねに誤解されたくないという気持ちの裏返しなのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "口づけを交わす直前の模様です」と見せつけられたのは、乱馬と小太刀の唇が触れそうな一枚だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "合成写真だ」と弁解する乱馬だが、あかねは聞く耳を持たない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "小太刀に「私とあかねとどっちを取るの?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "とまで迫られ、事態は収拾がつかなくなっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "小太刀の言い分を信じるなら、乱馬は浮気をしていたことになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "けれど乱馬からすれば、まったく身に覚えのない合成写真だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "互いの言い分が真っ向から食い違う中で、誰の言葉を信じるのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "一方、あかねは乱馬に手作りクッキーを食べさせようと勝負を挑むが、それどころではない乱馬の様子から小太刀に何か弱みを握られているのではないかと探りはじめる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "鍵を探すため、乱馬は小太刀の手料理を夢中で食べ始める。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "わたしのクッキーは」、「食べなかったくせに」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "あかねの小さなつぶやきが、心にちくりと刺さった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "鍵を探すためとはいえ、目の前で別の女の子の手料理をおいしそうに食べる乱馬の姿は、あかねにとってこれ以上ないほどつらいものだったはずだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "自分のクッキーは食べてもらえなかったのに、という悔しさ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "料理が苦手なあかねだからこそ、その一言に込められた思いの重さが伝わってきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "一方の乱馬も、好きで小太刀の料理を食べているわけではない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "乱馬は証拠隠滅のためネガを手に入れられるのか...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "そして全部食べた乱馬は、案の定具合を悪くしてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "それでもあかねの気持ちを受け取るために食べきった乱馬の不器用な優しさが、副題の一言にぎゅっと詰まっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "いらないと突っぱねたあかねも、本当は食べてほしかったに違いない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "乱馬もそれを分かっていたからこそ、わざと全部食べるという形で受け取ったのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "言葉では素直になれなくても、行動で気持ちを伝え合う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "二人らしい仲直りの仕方に、思わずこちらまで笑顔になってしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "あかねの料理の腕前が相変わらずなのも、この作品らしい落としどころだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "全部食っちゃうぞ · Episode 30",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "おいしいと言わせる展開を期待させておいて、結局は具合を悪くしてしまう。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "fb95f31598add77687f826abfbf6c3147182e5e1709a329a49cd4a790fdf6b61"
+}

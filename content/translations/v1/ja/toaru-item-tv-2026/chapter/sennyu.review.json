@@ -1,0 +1,495 @@
+{
+  "schema": 1,
+  "page": "chapter/sennyu",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ja",
+  "source_hash": "78df61a4513b78ee9722dfb5346e3e77940355e6a2abe4871f6b8273a983f3f5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "麦野制定服务器追查计划",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "潜入",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "Colosseum.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "この記事の作品: コロシアムの情報が暗部のどこからも手に入らず、足踏みを続ける麦野たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "最後の手段は、保険会社の中央サーバーから保険金の流れを追うことだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "外からがダメなら内側から。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "変装の専門家である華野が、常務になりすましてビルへ堂々と乗り込む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "華野の変装、常務へのなりすまし、そしてアイテムのにぎやかな日常まで、第5話「潜入」をじっくり振り返る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "『とある暗部の少女共棲(アイテム)』第5話は、華野の変装の腕が初めて本格的に描かれた回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "冒頭から、華野は鏡の前でひとりの中年男性を作り上げていく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "第5話 潜入 コロシアム関連の情報は、暗部のどこから探っても入手できず、足踏み状態の麦野たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そこで麦野が考えたのが、保険会社本店の中央サーバーから、誰から誰へ高額の保険金が支払われているのかを探り出す作戦だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "▼ ネットの反応 #とある暗部の少女共棲 5話リアタイ完了華野超美、とあるどころか令和のルパン三世だった...",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "彼女は自分の体すら「素体」という道具として扱っているんですよだから #アイテム に召集されたとか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "フレンダが自分でフレ/ンダの予言2回位してたし麦野沈利と滝壺理后がワンパンマンみたいな顔してました 元のツイートを見る サーバーをハックする技なんて持っていないと慌てる華野に、返ってきた答えは明快だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "最後の手段として、保険会社のサーバー情報から保険金の流れを追うことに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "外からハックできるような 代物じゃないのよ」、「だからこそ あんたってこと」、「常務に化けて 正面玄関から堂々と潜る」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "外側からが無理なら内側から。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "暗部らしい大胆な発想に、華野の特技がぴたりとはまっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "▼ ネットの反応 さぁ〜(⁠≧⁠▽⁠≦⁠)TOKYOMXで〜 #とある暗部の少女共棲 第5話 「潜入」の〜始まりだ〜#少女共棲 #アイテム #とある 元のツイートを見る 作戦前の車内では、いつもの軽口",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "いつもなら自分の役目だと言わんばかりのフレンダに、「でも変装の専門家が手に入ったんだから」、「そっち使った方がいいでしょ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "仕事を取られたと悔しがるフレンダに、「麦野は フレンダが心配なんだよ」、「ハニートラップみたいな 危険なことするのが」とフォローが入るのも微笑ましい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "一方の華野は、本物の常務のことを気にかける。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "変装と潜入の専門家たる華野を投入し、保険会社の常務に成り代わって会社のサーバーから情報を引き出す策を打つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "重役出勤の時間帯を狙い、華野は常務として保険会社のビルへ入っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "受付で疑われても、「私を誰だと思っているんだね」と堂々とした態度で押し切る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "見た目だけでなく声や態度まで完璧になりきる姿は、まさに変装の専門家だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "無断欠勤が続いていた常務に疑いの目が向いても、下手に突けばまずい話が出てきかねないので、誰も正面からは問いただせない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "そんな会社の空気まで読み切っているのが面白い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "▼ ネットの反応 結局、アイスをペロペロする麦野沈利が一番サービスしてるってわけ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "日常を知れば知るほど可愛いなこの人...",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "#アイテムリアタイ #とある暗部の少女共棲 5話 元のツイートを見る ただ、モニター越しに見守るアイテムの面々は気楽なものだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ここで初めて、コロシアムに近づくための具体的な道筋が見えてきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "守りの固い黒幕ではなく、守られていない末端から糸をたどる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "その発想の切り替えの速さに、リーダーとしての麦野の頼もしさを感じた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "帰りはさらに大変だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "騒ぎでエレベーターは止まり、「階段で降りてこい いい運動になるだろ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "途中で警備チームに出くわしても、華野はすかさず警備員に変装して切り抜ける。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "緊急モード用で警備チームの変装を用意しておいてよかったです」、「こういう時はやっぱり勢いが物を言いますね」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "ギリギリのラインで成功した麦野たちは、コロシアムにつながるかすかな手がかりを見つける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "そしてついに、高額の保険金をかけられ、今夜コロシアムに出場する選手が姿を現す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "にぎやかな日常から一転、物語は本題へと踏み込んでいく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "▼ ネットの反応 #とある暗部の少女共棲#アイテムリアタイ フレンダエッ 元のツイートを見る 第5話でいちばん心に残ったのは、華野がアイテムにとって欠かせない存在だと証明されたことだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "これまでの華野は、麦野たちの強さに振り回されてばかりだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "けれど今回は、外からは決して破れない中央サーバーへ、常務になりすまして正面から入り込んでみせた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "戦う力とは違う形で、アイテムに新しい選択肢をもたらしたのは間違いなく華野だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "▼ ネットの反応 #とある暗部の少女共棲 5話視聴ここまでずっとアイテムに振り回されていてあまり暗部っぽさが無かった華野だけど、変装技術の高さを見てやっぱり彼女も暗部の一員なのだなと思った。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "潜入 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "少しずつ華野がアイテムの一員として打ち解けてきたと感じれる日常パートも良い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "麦野制定服务器追查计划",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "3f4f4a48416bf7a344becf65f212ec1131936ae0f2c19c3a54761ccbe4a2cc1e"
+}

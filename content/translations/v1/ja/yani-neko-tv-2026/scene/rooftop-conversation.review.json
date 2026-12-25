@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/rooftop-conversation",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ja",
+  "source_hash": "63126dd5ce820a7ce2e1b7db5d253547cb6bc285849b18092fa93776e6699f50",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "公寓屋顶的闲谈",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e44ed0941b3477ef58f76e7290de5b4f4d4dabf180c9b2aad38b93c74a30cfab"
+}

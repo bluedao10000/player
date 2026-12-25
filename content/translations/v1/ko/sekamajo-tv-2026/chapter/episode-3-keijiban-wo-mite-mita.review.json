@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-3-keijiban-wo-mite-mita",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ko",
+  "source_hash": "b5208032446464e15e5bd4e84bd50cad79a93c559452f67a1a755f648f28da0c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "黄昏地下神殿的掲示板攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "掲示板を見てみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "阻止野望",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年10月22日に更新されました 冒険者ギルドのエリミナがローナに挑ませたのは、絶対攻略不可能と言われる「黄昏の地下神殿」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "絶対攻略不可能と言われる「黄昏の地下神殿」へ送り込まれたローナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "常識的な冒険者なら尻込みする場所ですが、ローナはスキル「インターネット」で仕掛けや進み方を調べていきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "この対比が好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ダンジョンを命がけで踏破する側と、攻略wikiを片手に最短ルートを進む側。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "片方は重厚なファンタジー、もう片方は休日にゲームを遊ぶ感覚なんですよ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "ローナは苦労して英雄になりたいわけではなく、好きなことをしながら自由に暮らしたい少女。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "だからこそ、困難の解決策が「根性」ではなく「検索」なのがキャラクターと噛み合っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ただ、毎回調べれば無条件に勝てるだけでは先が単調になる危険もあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "今回のように情報の読み方そのものをギャグにできるかが、この作品の面白さを左右するでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "地下神殿の最深部には凶悪ボス「終末竜ラグナドレク」が待っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "いかにも決戦らしい状況なのに、ローナの端末を邪魔するのは偽ウイルス警告や架空請求のポップアップ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "異世界でまであの手の画面を見たくない!(",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "笑) ゲーム好きなら、難しいボスを攻略するときに動画や掲示板から安全な立ち位置や攻略手順を探した経験があるはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "本作はそれを魔法の才能として成立させ、ボス戦の緊張感を一気に脱力系コメディへ引きずり込みます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "面白いのは、インターネットを万能の神託として描ききらないこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "欲しい攻略情報に届くまで余計な情報が混ざるという、現実のネットの面倒くささがちゃんと再現されているんです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "インターネットを駆使してトラップを回避し最深部へ辿り着くが、そこには凶悪ボス『終末竜ラグナドレク』が待ち受けていた!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "掲示板の書き込みにまで頼るローナの姿は、伝説の魔女というより徹夜でゲームを攻略するネット住民。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "『掲示板』の神々の言葉を頼りに、ピンチを切り抜けられるのか!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "圧倒的な火力より、情報にアクセスできることの方が恐ろしい世界です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "前回からローナの魔力量に怯えていたギルドマスター・エリミナ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "彼女が課した試験の難度と、ローナが突破してしまう結果の落差が今回の笑いを支えています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ローナに悪意はないのに、エリミナの側にはその善意が恐怖として届く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "10月21日の放送実況では、ローナがエリミナの将来に関わる情報を知る流れに驚く書き込みも見られました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "本人は役に立つつもりで口にしていても、相手が自分の圧倒的な実力を知っていたら、それは未来予知なのか脅迫なのか区別がつかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ローナの無邪気さとエリミナの悲壮感の落差が、控えめに言って最高です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "エリミナを単なる悪役として処理せず、怯えながら状況に対応する人物として見せるのもいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ローナが攻略できないのは、むしろ他人の心なのでは。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "最強の魔法より、エリミナを安心させる言い方を検索してあげてほしいところです(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "掲示板を見てみた！ · Episode 3",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "【公式サイト・引用・参照】",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "黄昏地下神殿的掲示板攻略",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "986dbf283f584836ff27aa03827e70310ef655e088e13be45c0578a075a74736"
+}

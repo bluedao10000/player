@@ -1,0 +1,41 @@
+-- name: FindRoleplaySession
+SELECT scene,publication_revision,state FROM reader_roleplay_sessions
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND id=$4
+
+-- name: CheckEpisodeWatched
+SELECT EXISTS (SELECT FROM reader_episode_watches WHERE reader_id=$1 AND work=$2 AND chapter=$3)
+
+-- name: ListRoleplaySessions
+SELECT id::text,scene FROM reader_roleplay_sessions
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 ORDER BY updated_at DESC,id LIMIT 40
+
+-- name: ConfirmEpisodeWatched
+INSERT INTO reader_episode_watches(reader_id,work,chapter)
+VALUES($1,$2,$3) ON CONFLICT DO NOTHING
+
+-- name: CreateRoleplaySession
+INSERT INTO reader_roleplay_sessions(reader_id,work,chapter,id,scene,publication_revision)
+VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING
+
+-- name: SaveRoleplayTurn
+UPDATE reader_roleplay_sessions SET state=$5,updated_at=now()
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND id=$4
+
+-- name: LockRoleplaySession
+SELECT scene,publication_revision,state FROM reader_roleplay_sessions
+WHERE reader_id=$1 AND work=$2 AND chapter=$3 AND id=$4 FOR UPDATE
+
+-- name: WeeklyEpisodeWatches
+WITH requested AS (
+    SELECT w.work,w.chapter,w.work || '/' || w.chapter AS key,
+        EXISTS (
+            SELECT FROM reader_roleplay_sessions s
+            WHERE (s.reader_id,s.work,s.chapter)=(w.reader_id,w.work,w.chapter)
+              AND jsonb_path_exists(s.state,'$.turns[*] ? (@.answer.type() == "string" && @.answer != "")')
+        ) AS chatted
+    FROM reader_episode_watches w
+    WHERE w.reader_id=$1 AND w.work || '/' || w.chapter=ANY($2)
+)
+SELECT coalesce(array_agg(key ORDER BY work,chapter), ARRAY[]::text[]),
+       coalesce(array_agg(key ORDER BY work,chapter) FILTER (WHERE chatted), ARRAY[]::text[])
+FROM requested

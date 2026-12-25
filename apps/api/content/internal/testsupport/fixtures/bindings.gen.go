@@ -129,6 +129,7 @@ var embedded_contentQueries = resources.Statements(embedded_contentSource)
 var (
 	SeedEmbeddedContent     = embedded_contentQueries["SeedEmbeddedContent"]
 	WithdrawEmbeddedContent = embedded_contentQueries["WithdrawEmbeddedContent"]
+	SetEpisodeRegions       = embedded_contentQueries["SetEpisodeRegions"]
 )
 
 //go:embed exploration_runtime.queries

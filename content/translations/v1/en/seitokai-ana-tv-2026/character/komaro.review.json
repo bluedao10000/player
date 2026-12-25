@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "page": "character/komaro",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "en",
+  "source_hash": "b34a4a4ff2f9afe2dd5989bebc3395f36a9458bd8ae565c6925945a70986392e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/1/title",
+      "source": "泳池清扫与久别重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "生徒会合宿与照井先辈的秘密",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "やっちゃった／梅と先生／こまろの世界",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "こまろの挑戦",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "陆奥小麻吕",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "小麻吕清晨独自上学",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "小麻吕提出成本价饭团",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "1bfea24d85aeabe00109f0fb8af39a175e0d39017bc879eebe4c8b61e553c761"
+}

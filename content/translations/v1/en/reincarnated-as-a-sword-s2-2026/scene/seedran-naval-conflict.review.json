@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/seedran-naval-conflict",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "en",
+  "source_hash": "e9931148b8c63022ce1ef118112a84da2acd861d7105eda07aa5bceaa42c9beb",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "海洋国家はフクザツでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "芙兰同行前往海盗据点",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "80065794058f4d6b38b86675e73ac4791cee61990363fc6888014c197aca1dd2"
+}

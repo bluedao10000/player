@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/akane-love-pill-seaside",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "ea07815825a34479475e3e836ec35265f0a3a0b41b8a4c9db8e49ba60b69123e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "海边惚れ药风波",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "茜误饮惚れ药后的海边对峙",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "天道茜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0d3a758f66c2a82593d9d6004f6ca52c65362c365baf952edd0ed93ca6cc1cca"
+}

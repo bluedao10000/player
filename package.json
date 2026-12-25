@@ -4,6 +4,7 @@
   "workspaces": [
     "apps/agent",
     "apps/web",
+    "apps/web/sites/global",
     "packages/*"
   ],
   "engines": {
@@ -16,11 +17,20 @@
     "dev:agent": "npm run dev -w folio-agent",
     "build:web": "npm run build -w @anime/web",
     "check:imports": "node tools/check-imports.mjs",
-    "check:sql-bindings": "python3 apps/api/internal/repository/queries/generate.py --check && python3 apps/api/content/internal/repository/queries/generate.py --check",
-    "check:node": "npm run check:sql-bindings && npm run check:imports && FOLIO_SITE_DOMAIN=${FOLIO_SITE_DOMAIN:-example.org} VITE_IMAGE_PUBLIC_ORIGIN=${VITE_IMAGE_PUBLIC_ORIGIN:-https://img.example.org} VITE_MEDIA_PUBLIC_ORIGIN=${VITE_MEDIA_PUBLIC_ORIGIN:-https://media.example.org} npm run build:web && npm run check --workspaces --if-present",
+    "check:sql-bindings": "python3 apps/api/internal/repository/queries/generate.py --check && python3 apps/api/content/internal/repository/queries/generate.py --check && python3 apps/api/global/internal/repository/queries/generate.py --check",
+    "check:node": "npm run check:sql-bindings && npm run check:imports && FOLIO_SITE_DOMAIN=${FOLIO_SITE_DOMAIN:-example.org} VITE_IMAGE_PUBLIC_ORIGIN=${VITE_IMAGE_PUBLIC_ORIGIN:-https://img.example.org} VITE_MEDIA_PUBLIC_ORIGIN=${VITE_MEDIA_PUBLIC_ORIGIN:-https://media.example.org} npm run build:web && npm run check -w folio-agent -w @anime/shared -w @anime/web",
     "check:go": "go vet ./... && go test ./...",
     "check": "npm run check:node && npm run check:go",
-    "knowledge:import": "docker compose run --rm -T knowledge-import"
+    "knowledge:import": "docker compose run --rm -T knowledge-import",
+    "build:global": "FOLIO_WORKER_FULL_SITE=true npm run build -w @anime/global-web && npm run build:reader-api -w @anime/global-web && npm run build:worker -w @anime/global-web",
+    "check:global": "node tools/global/copy-check.mjs && npm run build:global && npm run check -w @anime/global-shared -w @anime/global-web && node --test apps/web/sites/global/test/reader-api-smoke.mjs",
+    "dev:global": "FOLIO_WORKER_FULL_SITE=true npm run dev -w @anime/global-web",
+    "check:all": "npm run check && npm run check:global && npm run build:reader-api -w @anime/web && npm run check:ops && npm run test:ops-handoff",
+    "dev:ops": "node apps/ops/start.mjs",
+    "install:ops": "node apps/ops/start.mjs --install-only",
+    "build:ops": "npm --prefix apps/ops run build",
+    "check:ops": "npm --prefix apps/ops run verify",
+    "test:ops-handoff": "npm --prefix apps/ops run test:handoff && npm --prefix apps/ops run test:handoff -- --embedded"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

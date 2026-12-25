@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/an-evening-by-the-back-door",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ko",
+  "source_hash": "bf3d7aef25fbb0609f89e988184f30fb93ae6f006e9fc8dd7dcb8f02f13ec010",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a80a5bba265461a3ddd28899cb8f9d89d28dc35bd8befd8e9b42e5e2401e308f"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/old-rudeus-diary",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "8bd4af312e04d8724022d252be1bfe0c9c04b065b0e508d13a7ad957ebebe7cc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "日記",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "鲁迪乌斯打开日记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "73d7fdb3e95ee14d7863d1df23453d06a7f79caa68d94ed57b92e5559b4a1d3e"
+}

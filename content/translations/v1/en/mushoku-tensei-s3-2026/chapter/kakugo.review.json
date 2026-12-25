@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "page": "chapter/kakugo",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "8c5ccd6572d98c945bcfb5acfe1f7333cec2147c94f7b8ae33077a64f8e4d577",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第13話で老ルーデウスの日記を読み終えたルーデウスは、ふとした瞬間に日記の中の光景を思い出してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "この回の「覚悟」は、最初から勇ましいものとして描かれるのではなく、怖さを抱えたまま少しずつ固まっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "家族の顔を見るたびに、守らなければという思いと、失うかもしれないという不安が同時に押し寄せてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "様子のおかしいルーデウスに、シルフィは「いつでも僕が慰めてあげるよ」と寄り添う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "ルーデウスの心の声は「こんな優しいシルフィーを」「未来の俺は裏切るのだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "そのうえで「もしかするとすっごく辛い時」「嫌なこととか言ったりしちゃうかもしれない」と打ち明け、「いなくならないでください」と頼む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 老ルーデウスの日記を読み終えたルーデウスは、愛する家族を守るために、悲惨な未来を回避するために行動を開始する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "シルフィの答えは、喧嘩になってしまうかもしれないと認めたうえでの「でも仲直りできるよね」「もちろんできるよ」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "日記の未来で壊れてしまった関係を、今のうちに「仲直りできる」という約束で結び直している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ルーデウスが恐れているのは敵だけではなく、未来の自分自身なのだということがよくわかる場面だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ルーデウスは日記に残された言葉をもとに、やるべきことを整理していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "ロキシーには「ロキシーにはぜひとも長生きしてほしい」と伝える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "ロキシーは「種族の寿命で考えれば 私はルディより長生きですからね」「ルディの方こそ長生きしてくださいよ」と笑って返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "ルーデウスの心の中では「二人がまだ生きている」「あの日記の内容は絶対に回避しなくては」という思いが強くなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "シルフィエットとロキシーに老ルーデウスの存在や詳細を隠しながら、家族に危険が及ぶかもしれないということを伝える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ルーデウスが挙げたのは「ナナホシに相談」「ヒトガミを疑い」「でも敵対はしない」「そしてエリスに手紙を送る」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "第13話の公式あらすじに並んでいた老ルーデウスの言葉が、そのまま行動の指針になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "エリスは、ルーデウスにとって「俺の初めての相手で」「好きだった相手で」「そして俺の前から突然いなくなってしまった相手」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "複雑な思いを抱える相手に手紙を出すと決めたうえで、ルーデウスは「この手紙はシルフィーとロキシーに相談してから出そう」と考える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "一人で決めずに妻たちに相談するという手順が、日記の未来とは違う道を選ぶ最初の一歩になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "食卓では、アイシャが張り切って食事を用意している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "ノルンは学校の様子を聞かれて「生徒会は頑張っています」と答え、リーリャからは、アイシャがルーデウスを「元気づけようと張り切っていましたので」と明かされる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "ルーデウスは「今日の食事はやけに美味しく感じるな」と噛みしめる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "日記で失われた未来を知ってしまったからこそ、何気ない食卓の一つひとつが、守るべきものとして目に映っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ルーデウスは二人を部屋に呼び、話を切り出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ルーデウスは老ルーデウスのことを伏せ、「先日俺は未来を予知する巫女という感じの人と出会ったんだ」「その巫女によると我々家族を狙う奴がいるらしい」と話す。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "でも最悪 死者が出るんだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "シルフィは「でも またルディが外で危険な目に遭うんでしょ」「それはなんか 嫌だな」と本音をこぼす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "ロキシーは「ルディが留守にしている間は 私が家族を守ります」と言い、「ルディは自分より 家族に不幸がある方が悲しみますからね」と続ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そして最後は「ルディは後ろを振り向かず」「思う存分好きなことをしてください」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "止めるのではなく、家族を守る役を自分が引き受けて送り出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "もしかするともう一人妻が増えるかもしれません」「エリスという人です」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "シルフィは「その人ルディが病気になっちゃった原因の人だよね」と、かつてのルーデウスの苦しみを思い出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "それでもルーデウスは「でもだからこそ エリスと向き合いたいと思えたんだ」と言う。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "エリスは俺のために 今までずっと修行してたらしい」「それなのに拒絶されたら 俺と同じ思いをさせてしまう気がするんだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "拒絶される痛みを知っているからこそ、同じ思いを相手にさせたくない、という理由がルーデウスらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "シルフィは「嫌とかそういうんじゃなくて」「心配なんだよ」「ルディがまた傷つくんじゃないかって」と気持ちを明かす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "そこへ「実際にエリスさんに会ってから」決めてはどうか、という提案が出て、シルフィの考えも少しずつ変わっていく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "そして「エリス」の存在についても...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ヒトガミは「未来から来るなんて反則じゃないか」「せっかくうまくいきそうだったのにさ」と不機嫌さを隠さない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ルーデウスは「俺は敵対するつもりはない」「だから家族には手を出さないでほしいんだ」と切り出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ヒトガミの言い分は「僕の目的が世界平和だって言ったら信じるかい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "オルステッドについては「あいつの最終目的はこの世界を滅ぼすことなんだ」と語り、「この世界は僕が死ぬとバラバラになり消滅してしまう」と説明する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ヒトガミの話は筋が通っているように聞こえるが、日記を読んだルーデウスにとっては、疑ってかかるべき言葉でもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "ヒトガミによれば、オルステッドは「そういう呪いを受けている」ため一人で、「一人では決して僕には勝てはしない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "ところが「君と君の子孫には」「オルステッドの呪いが効かない」らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "覚悟 · Episode 14",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "そして「将来僕はオルステッドと君の子孫らに」「打ち倒されてしまうのさ」。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "66a13b2aa63a56bf2d6df7d92c199ad0ed069e5ec44eb4712881ef07f41cf369"
+}

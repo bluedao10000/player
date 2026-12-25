@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/romelia-returns-home",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ko",
+  "source_hash": "768249b701aa6d8994cf215fa108ee9f3d6e09ddef466f1654c6a4cb3877b61c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "名叫罗梅莉亚的少女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "不参加凯旋的人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "76855cb4c45558a4f4d5bc61de71405ec27d493d99dbfbd46e947dd706c1d3c5"
+}

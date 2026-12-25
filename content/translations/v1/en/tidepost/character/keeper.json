@@ -1,0 +1,17 @@
+{
+  "work": "tidepost",
+  "page": "character/keeper",
+  "locale": "en",
+  "revision": 1,
+  "strings": {
+    "当光束消失，整座港口第一次听见了海的回音。": "When the beam goes out, the whole harbor hears the sea answer for the first time.",
+    "剧情片段": "Story excerpt",
+    "灯塔熄灭的七分钟": "Lighthouse",
+    "守塔人": "Lighthouse Keeper",
+    "北岬的守望者": "Watchkeeper at North Point",
+    "港口人物": "People of the Harbor",
+    "原创短篇集 · 白帆港": "Original short fiction · White Sail Harbor",
+    "跟着夜班邮差阿澪，从街角的红邮筒走到最后一班渡船。": "Follow Mio, the night courier, from the red postbox on the corner to the last ferry out.",
+    "潮汐邮局": "Tidepost"
+  }
+}

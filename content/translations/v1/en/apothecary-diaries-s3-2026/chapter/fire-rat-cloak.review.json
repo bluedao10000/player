@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "page": "chapter/fire-rat-cloak",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "227f75ff17c1ba50b168d7357d41bc019ead208eadcc2ae3b51324016d24703d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "The Fire-Rat Cloak · Episode 50",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Jinshi ignores publications attacking Loulan and receives a message from Maomao.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "The Fire-Rat Cloak · Episode 50",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "While shopping with Chou-u, Maomao discovers a foreign style robe embroidered with disguised foreign",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "第50話「火鼠の皮衣」 · Episode 50",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "古服店で商品を見繕っていると、一緒に来ていた趙迂が壁にかけられた一枚の白い衣に興味を示す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "The Fire-Rat Cloak · Episode 50",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Connecting the tale with the skills and knowledge necessary to make the robe, the unrest in the west",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "The Fire-Rat Cloak · Episode 50",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Jinshi visits Maomao at the Verdigris, where they discuss the likelihood of an upcoming plague.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "The Fire-Rat Cloak · Episode 50",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "She believes another insect volume of the notes by the Shi Clan's previous apothecary might have imp",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "The Fire-Rat Cloak · Episode 50",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "Noticing Jinshi's fatigue, Maomao has him rest at the Verdigris, and at his request, she sings him a",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "3fd96e8a77b23dd76b189635a4d6eae3ae948c84813c19318a98fb6cfcb4ce54"
+}

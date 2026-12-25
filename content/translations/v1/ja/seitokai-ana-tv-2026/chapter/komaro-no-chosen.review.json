@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "page": "chapter/komaro-no-chosen",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ja",
+  "source_hash": "0cce3407a04b569fab7b83fd81a8d4500aaafa59dcaa2e13af19aea679c264d3",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "小麻吕提出成本价饭团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "こまろの挑戦",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "第8話「さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "7話のサブタイトルは「こまろの挑戦」です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "TOKYO MXで11月14日(土)24:30から放送されました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "3本立てだった6話とちがい、7話は30分まるごと1つの話です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "公式のあらすじによると、目安箱に投書が入り、それを見たこまろが、生徒のために安いおにぎりを売りたいと言い出します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "生徒とこまろの夢をかなえるために、生徒会が動き出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "公式のお知らせでは、7話に会長・古都吹寿子の母、古都吹真幸が登場し、声を日笠陽子さんが担当しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "4話からこまろの担当になった目安箱に、学校で売っている食べ物が高い、安いものがほしい、という投書が入ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "第7話 「こまろの挑戦」 目安箱に投書があった!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "こまろが言い出したのは、もうけはいらない、材料の分だけで売りたい、という作戦でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "自分の暮らしも楽ではないのに、まず人のことを考える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ひびの入った窓のある、とても質素なこまろの部屋が描かれたあとだけに、もうけゼロでいいのかとつっこむ声と、こまろらしいと胸を打たれる声が同時に上がりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "話を聞いた会長は、家が食堂なので、うちで試作しようとさそいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "梅が家に来ると知った会長が、自分の部屋を必死に掃除するいつもの空回りも見どころです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "そしてここで登場するのが、会長の母・真幸でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "真幸は、会長が家で梅の話ばかりしていることをあっさりばらし、2人の仲を大胆にたずね、会長の小さいころの写真まで見せてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "それを見て、生徒のために安価なおにぎり販売をしたいと言い出したこまろ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "値段と具も決まり、いよいよ販売へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ところが、学校の事務員の三枝が、生徒会が食べ物を売るのは筋がちがうと、衛生や出入りの業者との契約を理由に断ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "生徒とこまろの夢を叶えるために、生徒会が動き出す!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "試作のおにぎりを野球部に差し入れると、あっというまになくなるほどの人気なのに、売ることはできない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "こまろは、自分のせいだとあやまります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "お色気とギャグの作品なのに、ここで泣きそうになったという声が少なくありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "梅はこまろの手を取り、なんとかすると約束しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ここで動いたのが、有栖とたんです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "悪い顔で奥の手を持ちかける有栖と、調べものを受け持つたん。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "たどり着いたのは、三枝が、割高な業者を学校に入れる見返りに、金券を受け取っていたという裏の顔でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "開き直って生徒会をおどし返す三枝ですが、たんが裏のアカウントまでつきとめ、有栖がお色気まじりのギャグで言いふくめて、三枝は降参。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そのまま生徒会の使い走りになり、呼び捨てで呼ばれる立場に落ちます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "本物の悪人が出てきたことにおどろく声と、有栖がこまろのために手段を選ばない姿を頼もしいと笑う声が、放送中にいちばん重なった場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "購買の横にできた売り場には、三世代おにぎりの文字。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "真幸、会長、そして“孫”のこまろの三世代、というしゃれと見られます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "集金係は、あの三枝です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "野球部は泣きながらおにぎりにかぶりつき、お金が足りない生徒の分は、軽音部のこうきが立てかえる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ほかの生徒と笑顔で話すこまろの最後の表情に、この笑顔を守りたいという声が集まりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ここからは、作中の場面をもとにした2次元オタク編集部の考察です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "公式の情報ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "6話で、こまろの両親がすでに亡くなっていることが明かされました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "その次の7話が、会長の家族の食卓で、こまろが“孫”としてかわいがられる回だったこと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "ここには、こまろに家族の時間を手わたすねらいがあったと読めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "こまろが最後に見せた笑顔は、おにぎりが売れたからだけではなく、自分のまわりに人が集まったことへの笑顔でもある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "こまろの挑戦 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "7話は、6話で明かされたこまろのさみしさに、作品が1つの答えを返した回だと考えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "小麻吕提出成本价饭团",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9b28d34052a4f2c9a1b5d1d5aa47c095a06037d90e61916070fd62b251f08181"
+}

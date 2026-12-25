@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "page": "scene/casino-chip",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "df9cad329a90023605bc9226db436166866659804afecb2bf0c6efb2ad7cd53f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "Honky Tonk Women",
+      "lang": "en"
+    },
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "1d24f004aeb569578559f269bb71f85ee3228737a2471b28bb700026050d2d05",
+  "title_attribution": "이 페이지에 쓰인 영문 원제에 대응하는 한국어 제목은 ‘홍키 통크 우먼’입니다."
+}

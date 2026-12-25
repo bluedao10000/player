@@ -10,6 +10,10 @@ on:
       - apps/web/src/reader-api.ts
       - packages/shared/**
       - apps/api/internal/handler/reader/**
+      - apps/api/content/**
+      - apps/api/global/**
+      - apps/web/sites/global/**
+      - apps/ops/**
   pull_request:
     branches: [main]
     paths:
@@ -19,6 +23,10 @@ on:
       - apps/web/src/reader-api.ts
       - packages/shared/**
       - apps/api/internal/handler/reader/**
+      - apps/api/content/**
+      - apps/api/global/**
+      - apps/web/sites/global/**
+      - apps/ops/**
   workflow_dispatch:
 
 permissions:
@@ -26,7 +34,8 @@ permissions:
 
 jobs:
   discovery:
-    runs-on: macos-15
+    # Keep the same simulator and StoreTests on the Intel runner pool.
+    runs-on: macos-15-intel
     timeout-minutes: 25
     defaults:
       run:

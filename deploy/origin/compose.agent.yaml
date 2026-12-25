@@ -1,20 +1,53 @@
 # Guangzhou. The two processes share loopback only for their private RPC.
 # Apply this instead of compose.magpie.yaml. No host port is published.
+# Explicit empty values override legacy credentials in service env_files.
+# Empty entries (KEY:) would inherit credentials from the host shell.
+x-no-provider: &no-provider
+  OPENAI_API_KEY: ""
+  RESEARCH_OPENAI_API_KEY: ""
+  CONTENT_AI_API_KEY: ""
+  EXPLORATION_MODEL_API_KEY: ""
+  MATCH_AI_API_KEY: ""
+  EDITOR_ROLEPLAY_MODEL_API_KEY: ""
+  TYPESAFE_API_KEY: ""
+  DEEPSEEK_API_KEY: ""
+  QIANWEN_API_KEY: ""
+  QIANWEN_TOKEN_PLAN_API_KEY: ""
+  ARK_API_KEY: ""
+  VISION_AI_API_KEY: ""
+  MEDIA_AI_API_KEY: ""
+  GEMINI_API_KEY: ""
+  GOOGLE_API_KEY: ""
+  MAGPIE_R2_IMAGE_BASE_URL: ""
+  MAGPIE_R2_TASK_DIR: ""
+  MAGPIE_STAGING_API_KEY: ""
+  FOLIO_HARNESS_STAGING_API_KEY: ""
+x-no-gateway: &no-gateway
+  <<: *no-provider
+  MAGPIE_API_KEY: ""
+  MAGPIE_BASE_URL: ""
+  MAGPIE_CONTENT_MODEL: ""
+  MAGPIE_IMAGE_MODEL: ""
+  FOLIO_AGENT_OPS_TOKEN: ""
+x-no-inference: &no-inference
+  <<: *no-gateway
+  FOLIO_AGENT_TOKEN: ""
+
 services:
   api:
     env_file: !override
       - ${READER_ENV_FILE:?reader credentials}
       - ${FOLIO_AGENT_AUTH_FILE:?private inference token and revision required}
     environment:
+      <<: *no-gateway
       CONTENT_AI_MODE: agent
       FOLIO_AGENT_URL: http://127.0.0.1:4326
-      OPENAI_API_KEY: ""
-      RESEARCH_OPENAI_API_KEY: ""
-      CONTENT_AI_API_KEY: ""
-      EXPLORATION_MODEL_API_KEY: ""
-      MATCH_AI_API_KEY: ""
-      EDITOR_ROLEPLAY_MODEL_API_KEY: ""
-      MAGPIE_API_KEY: ""
+  image:
+    environment: *no-inference
+  release-sender:
+    environment: *no-inference
+  release-receiver:
+    environment: *no-inference
   inference:
     build:
       context: ../..
@@ -28,6 +61,9 @@ services:
       - ${MAGPIE_ENV_FILE:?Silicon Valley gateway credentials required}
       - ${FOLIO_AGENT_AUTH_FILE:?private inference token and revision required}
     environment:
+      <<: *no-provider
+      FOLIO_AGENT_OPS_TOKEN: ""
+      MAGPIE_IMAGE_MODEL: ""
       CONTENT_AI_MODE: magpie-only
       FOLIO_AGENT_LISTEN: 127.0.0.1:4326
     read_only: true

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/night-courier",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "92798a49332cd68256773ab6a6a19e0b674df787731e63679165e2191aefcb0e",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "邮差阿澪抱着一摞信，站在海滨邮筒旁",
+      "target": "海辺のポストのそばに、手紙の束を抱えた配達人ミオが立っている。"
+    },
+    "/category": {
+      "source": "角色手记",
+      "target": "人物の手記"
+    },
+    "/intro": {
+      "source": "白帆港寄丢的信，最后多半会落到阿澪手里。",
+      "target": "白帆港で行き先をなくした手紙は、たいてい最後にはミオの手に渡る。"
+    },
+    "/location": {
+      "source": "白帆港",
+      "target": "白帆港にて"
+    },
+    "/options/0": {
+      "source": "陪她去渡口问问",
+      "target": "一緒に船着き場へ行って聞く"
+    },
+    "/options/1": {
+      "source": "看看信背面的鱼鳞",
+      "target": "手紙の裏のうろこを調べる"
+    },
+    "/replies/0": {
+      "source": "你们赶到渡口时，船长还没收起跳板。他看了一眼信封，悄悄从驾驶室取出一本旧航海日志。",
+      "target": "二人が船着き場に駆けつけると、船長はまだ渡し板を片づけていなかった。封筒にちらりと目をやり、操舵室から古い航海日誌をそっと持ち出した。"
+    },
+    "/replies/1": {
+      "source": "蓝色鱼鳞在落日中变得透明。阿澪把信举到眼前，你和她同时读出一个藏在纸纹里的地名。",
+      "target": "夕日を透かして、青いうろこが透明になった。ミオが手紙を目の高さまで持ち上げると、紙の繊維に隠れていた地名を、二人は同時に読み上げた。"
+    },
+    "/scene": {
+      "source": "阿澪在红邮筒旁停下，把没有邮票的信翻给你看。“你觉得，我们该先去哪里？”",
+      "target": "ミオは赤いポストのそばで足を止め、切手のない手紙を裏返して見せた。「ねえ、まずはどこへ行こうか？」"
+    },
+    "/title": {
+      "source": "海风里的夜班邮差",
+      "target": "夜便の配達人"
+    }
+  },
+  "originals": [],
+  "review_digest": "7ce2fa1d72011f7c8fa9b00c1e6a0bd2d3c81408d12691fe6d30c539af3bdc21"
+}

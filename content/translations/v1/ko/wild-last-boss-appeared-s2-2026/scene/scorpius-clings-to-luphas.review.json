@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/scorpius-clings-to-luphas",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ko",
+  "source_hash": "9b0332ede0a1655adb9d9e3f7bc7ab354250ba3dce552255727e45881a866026",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "狩猎祭中的自信与相遇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "斯科尔皮乌斯黏着露法斯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/1/name",
+      "source": "斯科尔皮乌斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c2dfe553f91b8b4c75c96ab8e461823a1fbe61f5f4f79cad30033027bde35ecf"
+}

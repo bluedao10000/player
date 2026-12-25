@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/rudeus-resolve-and-family",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "653a827e0934d621728fa2c07574434d1e08d1e0452f9e4f118ca3b04ab5de6c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "覚悟",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "鲁迪乌斯整理今后方针",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c54c58fd6461d95f30283df0e46519f4ebc06763b6d364dadebd95e9b04c970b"
+}

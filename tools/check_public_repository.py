@@ -15,10 +15,14 @@ EXAMPLE_NETWORKS = tuple(map(ipaddress.ip_network, (
 # Boundary literals in the Agent listener policy and its negative tests.
 BIND_RANGES = {"10.0.0.0", "172.16.0.0", "192.168.0.0", "100.64.0.0", "fc00::"}
 FIXTURE_ADDRESSES = {
+    "apps/agent/inference/ops_test.go": {"169.254.169.254"},
     "apps/agent/gateway/inference.go": {"100.64.0.0"},
     "apps/agent/cmd/inference/main_test.go": {"10.2.3.4"},
     "apps/agent/aiprovider/agent_test.go": {"10.2.3.4", "100.64.1.1", "fd42::1", "169.254.169.254"},
     "apps/agent/src/agent-config.ts": BIND_RANGES,
+    "apps/ops/src/server/pi/config.ts": BIND_RANGES,
+    "apps/ops/scripts/translation-model.mjs": BIND_RANGES,
+    "apps/ops/tests/ops-agent.test.ts": {"10.0.0.0"},
     "apps/agent/test/agent-config.test.mjs": BIND_RANGES | {
         "10.255.255.255", "172.31.255.255", "192.168.255.255", "100.127.255.255",
         "fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff", "8.8.8.8", "172.15.255.255", "172.32.0.0",

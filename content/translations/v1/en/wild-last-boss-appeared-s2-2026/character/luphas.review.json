@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "page": "character/luphas",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "en",
+  "source_hash": "3ac282c6af3c56b1bd0f4332fc4dd9fd58e7c5c647af801586a62714daeda93f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "空飛ぶイケメンが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "鍛冶王ミザール",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "狩猎祭中的自信与相遇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "十二星天サジタリウスが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "第19話「七曜のメルクリウスが現れた！」",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/7/title",
+      "source": "『魔物』が現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/8/title",
+      "source": "吸血姫ベネトナシュが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "露法斯站在要塞平台",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "露法斯得知斯科尔皮乌斯被操控",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "露法斯与锻冶王重逢",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "斯科尔皮乌斯黏着露法斯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "リーブラ迎击サジタリウス之矢",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/7/title",
+      "source": "卡斯托尔展示阿姆丽塔",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/8/title",
+      "source": "露法斯抵达常夜国",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "263a7a65c787adafa9166cefbab0fa6420f685288c5d8edf42c23bbb3ca40e56"
+}

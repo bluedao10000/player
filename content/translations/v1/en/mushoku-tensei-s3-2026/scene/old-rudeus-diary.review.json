@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/old-rudeus-diary",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "8bd4af312e04d8724022d252be1bfe0c9c04b065b0e508d13a7ad957ebebe7cc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "4438907dd07221b6b97f5e48e0ade26390e050c7a5007e8854f2200eb8197fa0"
+}

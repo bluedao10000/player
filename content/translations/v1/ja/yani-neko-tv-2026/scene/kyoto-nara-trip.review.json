@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/kyoto-nara-trip",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ja",
+  "source_hash": "e29c3910f8c5448f1f90b4571cf3974eea5acc6560b830ccd3e7757a41e0e1cc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ニャーたち in 京都にゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "京都喫煙所で罰金を詰められる尼古喵",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "73fc1ce6bf4e39b995f33b1a81bb852d19d10eab100241d0eb1e529c1aa6baf3"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/paper-village-tax-talk",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "4eb91eae5ce1c395c0159c2f02864526ecc9f4f328920551c31896b159e183b2",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "猫猫",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "9eb32835956de656a178e5229f267850a4c526ee4eb210783543bedb0d318dd9"
+}

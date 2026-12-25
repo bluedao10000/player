@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "page": "editorial/person/keeper",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "e88907c8afbe62e6b4d89a2269f61fab2887e1d9aa9fcc28636f66279674d1d5",
+  "review_status": "reviewed",
+  "extras": {
+    "/name": {
+      "source": "守塔人",
+      "target": "등대지기"
+    },
+    "/role": {
+      "source": "北岬的守塔人",
+      "target": "북쪽 곶의 등대지기"
+    }
+  },
+  "originals": [],
+  "review_digest": "473397479db20c5944585b10a835be5521b2c7b265c780a529b16e9bdc32a6a0"
+}

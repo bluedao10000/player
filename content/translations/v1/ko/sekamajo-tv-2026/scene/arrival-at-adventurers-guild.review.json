@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/arrival-at-adventurers-guild",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ko",
+  "source_hash": "c6c370f4dd68549c6d90215915b20379190165ae17a687751634b8151df0c39b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "67bb94d1503e41a1ebd3674b0c20121b4a4fb980451a7846c23761db762d7d4a"
+}

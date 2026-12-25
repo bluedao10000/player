@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "46a4fb0e42bc3159b7c28903ef160cd7d5b9c3852472993bbc8a94bb7de1f8ee",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/9/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/10/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/11/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/0/title",
+      "source": "我就是尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/2/title",
+      "source": "ニャーはボケよりツッコミ寄りにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "尼古喵身边尽是怪人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "秘境烟草村",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "尼古喵的夏天开始又结束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "ニャーも親から生まれたにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "ニャーたちも師走は走るにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "ニャーの妹ちゃんはモテモテにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/9/title",
+      "source": "ニャーもイベントを楽しむにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/10/title",
+      "source": "ニャーたち in 京都にゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/11/title",
+      "source": "ニャーは最終回でもヤニを吸うにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/0/name",
+      "source": "妹子",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/characters/1/name",
+      "source": "尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/0/name",
+      "source": "屋里该怎么拍",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/1/name",
+      "source": "公寓屋顶的闲谈",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/4/name",
+      "source": "烟草村崖边仪式",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/5/name",
+      "source": "河原帐篷与湿润的告别",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/6/name",
+      "source": "脏乱公寓中的召唤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/7/name",
+      "source": "尼古喵介绍身边人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/9/name",
+      "source": "尼古喵递出包裹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/completed_scope/picks/10/name",
+      "source": "京都喫煙所で罰金を詰められる尼古喵",
+      "lang": "ja"
+    },
+    {
+      "path": "/completed_scope/picks/11/name",
+      "source": "尼古喵抱怨穴掘りバイト",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "屋里该怎么拍",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/1/title",
+      "source": "公寓屋顶的闲谈",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/4/title",
+      "source": "烟草村崖边仪式",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/5/title",
+      "source": "河原帐篷与湿润的告别",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/6/title",
+      "source": "脏乱公寓中的召唤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/7/title",
+      "source": "尼古喵介绍身边人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/9/title",
+      "source": "尼古喵递出包裹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scenes/10/title",
+      "source": "京都喫煙所で罰金を詰められる尼古喵",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/11/title",
+      "source": "尼古喵抱怨穴掘りバイト",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/0/chapters/0/title",
+      "source": "我就是尼古喵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/0/title",
+      "source": "屋里该怎么拍",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/1/title",
+      "source": "公寓屋顶的闲谈",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/2/chapters/0/title",
+      "source": "ニャーはボケよりツッコミ寄りにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/3/chapters/0/title",
+      "source": "尼古喵身边尽是怪人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/chapters/0/title",
+      "source": "秘境烟草村",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/4/title",
+      "source": "烟草村崖边仪式",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/chapters/0/title",
+      "source": "尼古喵的夏天开始又结束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/5/title",
+      "source": "河原帐篷与湿润的告别",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/6/chapters/0/title",
+      "source": "ニャーも親から生まれたにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/6/title",
+      "source": "脏乱公寓中的召唤",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/7/chapters/0/title",
+      "source": "ニャーたちも師走は走るにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/7/title",
+      "source": "尼古喵介绍身边人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/8/chapters/0/title",
+      "source": "ニャーの妹ちゃんはモテモテにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/9/chapters/0/title",
+      "source": "ニャーもイベントを楽しむにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/9/title",
+      "source": "尼古喵递出包裹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/storylines/10/chapters/0/title",
+      "source": "ニャーたち in 京都にゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/10/title",
+      "source": "京都喫煙所で罰金を詰められる尼古喵",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/11/chapters/0/title",
+      "source": "ニャーは最終回でもヤニを吸うにゃ",
+      "lang": "ja"
+    },
+    {
+      "path": "/storylines/11/title",
+      "source": "尼古喵抱怨穴掘りバイト",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e85aee90db79100db0fbba1c56d67eac0b42be709d90e151fd1c9efde15bac5e"
+}

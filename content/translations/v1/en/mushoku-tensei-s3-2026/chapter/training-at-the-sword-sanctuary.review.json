@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "page": "chapter/training-at-the-sword-sanctuary",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "en",
+  "source_hash": "d0021eaa4538745da1d84d7ddc0d1351ff54ef2866679b6871877d23fa8db343",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "師ギレーヌと共に剣の聖地へたどり着いたエリスは、剣神ガル・ファリオンに弟子入りを志願します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "しかしガル・ファリオンはすぐには受け入れず、実力を試すためエリスに一撃を放ちます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "吹き飛ばされながらも意識を保ち続けたエリスは、その気迫を認められ「剣聖」の称号を与えられ、正式に剣の聖地での修業を許されることになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "第1話「燃えよ狂犬」あらすじ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "ギレーヌと共に剣の聖地にたどり着いたエリスは、打倒・龍神オルステッドを宣言し、剣神ガル・ファリオンのもとで修業する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "剣の聖地には、同じく剣聖として修行に励む少女・ニナの姿がありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "エリスの言動をきっかけに起きたある出来事から、ニナはエリスを疎ましく思うようになり、二人の間には遺恨が残ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "感情のぶつかり合いの詳細は視聴して確かめてほしいポイントですが、エリスはこうした周囲との摩擦にも動じることなく、ひたすら剣を振り続けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "第1話「燃えよ狂犬」あらすじ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そこには剣聖として同じく修行に励む少女・ニナの姿もあり...。(",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ニナのことも気にかけず、エリスはただひたすらに剣を振り続ける日々を送ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "その中で、かつてガル・ファリオンが自分に放った一撃を自分なりに再現しようと試み始め、剣神流の奥義とされる「光の太刀」の輪郭をつかみ始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "この修行パートは台詞よりも動きで語る演出が多く、彼女の焦燥感と成長がひしひしと伝わってくる構成になっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "終盤、ガル・ファリオンに招かれて剣の聖地を訪れたのが、北神流の使い手「北帝」ことオーベール・コルベット。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "エリスにとって初めて相対する外部の強者との実戦の中で、彼女はついに「光の太刀」を会得します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "【無職転生Ⅲ】第1話「燃えよ狂犬」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "三つ目の剣を取り出す北神流の演出も話題となったこの一戦は、続く第2話「吠えよ狂犬」へとつながる重要な山場です。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "bf62ee99de8c41aea6436e7e95ebf0c521417f728f9fef37dc49c8a6e2bb85e9"
+}

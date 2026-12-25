@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/first-sight-of-the-floating-island",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ko",
+  "source_hash": "0f3d8e8a104143c36e232b14958ea417c2408ddd32d970bb74d42c896bfaa06d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "飘在空中的是座岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "天空中的岛",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8fa33d6dc8932961b6ff25110cde1b132408e72993066a8b1e8c38e85bda7861"
+}

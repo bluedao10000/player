@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/onigiri-challenge",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "en",
+  "source_hash": "fc67c66ba9959e51a86b60ff9d9bfeb3e0e3ee238def2589e3e03f173173b86d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "こまろの挑戦",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "小麻吕提出成本价饭团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "陆奥小麻吕",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9180164a39994a5ea55e643cf596c37a98e74b8b1f58b8afa6635d7504fc3901"
+}

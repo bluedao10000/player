@@ -22,6 +22,7 @@ var published_contentQueries = resources.Statements(published_contentSource)
 
 var (
 	PublishedPage         = published_contentQueries["PublishedPage"]
+	PublishedGlobalWorld  = published_contentQueries["PublishedGlobalWorld"]
 	PublishedHome         = published_contentQueries["PublishedHome"]
 	PublishedDiscovery    = published_contentQueries["PublishedDiscovery"]
 	PublishedSitemap      = published_contentQueries["PublishedSitemap"]

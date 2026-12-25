@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "page": "chapter/to-you-in-2016",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ja",
+  "source_hash": "ec96aa771074a24f84da34784c2cbca5f011cc8d61aa247dd4bfe333a8b71339",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "In 2016, Shizuka Kuze encounters an octopus-like alien named Nueinukf, whom she nicknames Takopi.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "Expressing his mission to spread happiness, Takopi tries to befriend her but is ignored.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "After seeing Shizuka bloodied, Takopi offers a friendship ribbon despite orders not to give his gadg",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "Shizuka takes the gift and leaves, but Takopi worries when she does not return.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "2016年のきみへ · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "ハッピーを広めるため地球に降り立ったタコピーは、人間の女の子しずかと出会う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "He visits her home to find that Shizuka has hanged herself with the ribbon.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Realizing that he failed to understand her pain, Takopi uses the Happy Camera to travel back in time",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "At school, he learns that Shizuka is bullied by Marina Kirarazaka.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "Takopi disguises himself as Shizuka to make amends, only to face Marina's cruelty firsthand, leaving",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Learning the full extent of the girls' relationship, Takopi rewinds time again to stop a bullying in",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "This small intervention prompts Shizuka to thank Takopi, saying her life has slightly improved since",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "\"To You in 2016\" · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Marina grows angered at Shizuka's change in behavior and returns home, where she is forced to endure",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "b0379c834da44a5d0bfffba55acaa7745855d703fad39ba81e3bef8916e76afb"
+}

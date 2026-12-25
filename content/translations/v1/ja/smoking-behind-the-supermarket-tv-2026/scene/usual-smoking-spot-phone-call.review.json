@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/usual-smoking-spot-phone-call",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ja",
+  "source_hash": "b0987dfa80a9032731251cafba71b52643d4a91c41485d320d47ca9a4e909b49",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で迎える声",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "44388b22aff95f6a5cb471db0bc65f9febac94b4167650379f023a41b02739c8"
+}

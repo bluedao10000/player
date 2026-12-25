@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/lost-pocket-ashtray-and-rain",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ko",
+  "source_hash": "22fb8e0db39ca0d7d510322e59c15174c227c1b0de88e523baa802f989ce8a5a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏から見つけるふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "72972e16624cb21a8390e66f35d8ca86aef404725206f3de7034917731bcc33c"
+}

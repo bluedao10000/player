@@ -1,0 +1,17 @@
+-- name: CreateSchema
+CREATE SCHEMA %s
+
+-- name: DropSchema
+DROP SCHEMA %s CASCADE
+
+-- name: StoryMigrationCount
+SELECT count(*) FROM knowledge_migrations WHERE version='075.sql'
+
+-- name: ModifyStoryBlock
+UPDATE chapter_blocks SET text=text||'。' WHERE v=$1 AND chapter=$2 AND key=$3
+
+-- name: StorySnapshot
+SELECT pg_current_snapshot()::text
+
+-- name: PlaceStoryChapter
+UPDATE work_chapters SET episode=$3 WHERE v=$1 AND slug=$2

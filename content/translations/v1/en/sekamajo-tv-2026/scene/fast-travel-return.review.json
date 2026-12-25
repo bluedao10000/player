@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/fast-travel-return",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "en",
+  "source_hash": "612faeb58ae3fe4749a901e4b24f440f1e45168b0b1cfb2e022134796816ab4b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "転移してみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "罗娜用快速旅行返回伊佛内镇",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "93e42081d13e26a8bd307eb41e5b5fbff296a3e45586ad6ead55a9b34aa5b7b3"
+}

@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "page": "chapter/seitokai-ni-mo-ana-wa-aru-episode-8",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ko",
+  "source_hash": "268896d56d909c32742a08d5c9194ec3d10aea0150440a8dc59124aea64a9a5a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "たん分发手套",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "第8話「さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "平塚先生が頼まれて引き受けてきたもので、「困ってる人を助ける」のも生徒会の務めだと言い張る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "もちろん本当の目当ては、そのあとのご褒美だ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ダメな大人たちだ」とあきれる声もありつつ、ご褒美として名前が挙がったのがスイカベーだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "「いやそれで釣られる高校生が」と突っ込んだそばから、目を輝かせるこまろがいて「いたわ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "このテンポのよさがたまらない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "高校時代のジャージで張り切る平塚先生が腰を痛めて早々に退場するなど、ドタバタの掃除が始まった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "人手が減っても、残ったメンバーは黙々と落ち葉を集めていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "第8話 「さとみの世界」 「おそうじとおっぱい」 「痛いの痛いのとんでいけ!」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "弟が寝込んだ時と一緒なんだ」と言い、「よしじゃあ一緒に保健室行くぞ」と梅を連れていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "保健室では手際よくベッドを用意し、「先生には私から伝えとく仕事もいいからゆっくり寝なよ」と梅を寝かしつける会長。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "姉ちゃんみたいだ」と梅が思うのも無理はない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "弟のいる会長ならではの、圧倒的なお姉ちゃん力だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "普段の会長は、生徒会長としての威厳とむっつりな一面の間を行き来している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "けれどこの場面では、誰かの体調を気づかい、てきぱきと世話を焼く頼もしい姉の顔が前に出ていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "梅が素直に身を任せてしまうのも、その面倒見のよさを信頼しているからだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ところが、そのあと梅のスマホを取りに戻った会長は、ついいつものむっつりな一面を見せてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "買い物に出かけた先で、梅とたんが一緒にいるところに出くわす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "姉が慕っている相手が、別の女の子と手をつないで歩いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "弟の目には、それが浮気にしか見えなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "姉が大好きな弟にとって、梅はもともと面白くない存在だったのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "姉を変えてしまった相手が、目の前で別の相手と仲良くしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "怒りを爆発させる弟の姿は、姉思いの裏返しでもあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "弟は姉が最近お風呂でスマホを見る時間が長くなったことや、梅に似た眼鏡を買ってぬいぐるみにかけていたことまで、勢いのままに暴露してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "この行動に裏があると見た有栖は、梅と共にたんの尾行を開始する!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "冷え込む冬の日、たんは梅にカイロを差し出す。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "体壊されても困るからね」と優しさを見せたかと思えば、「はい100円でいいよ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "まんまとお金を巻き上げられた梅と有栖は、この行動には裏があると見て、たんの尾行を始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "たんは一般の生徒に自分のブロマイドを売りさばき、大繁盛していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "さとみの世界／おそうじとおっぱい／痛いの痛いのとんでいけ！／梅のチャラ男疑惑／たんのたくらみ／みんなで集えば · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "「梅のチャラ男疑惑」 「たんのたくらみ」 「みんなで集えば」 冷え込む冬の日、たんからカイロを口実に、まんまとお金を巻き上げられてしまった!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "けれど、集めたお金でたんが買ったのは、手袋を5つ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "プレゼント」かと聞かれて「まあね、そんな感じ」と答えるたんの姿に、梅たちはその意味に気づく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "翌日、たんはファンにもらったとごまかしながら、ぴったり人数分の手袋をみんなに配る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "素直にありがとうと言えないたんらしい照れ隠しだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "生徒会の仲間を家族のように大切に思うたんの気持ちが、手袋の温かさと一緒に伝わってきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "有栖には特に寒そうだからと特別扱いを強調し、梅には照れくさそうに手袋を渡す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "いつもはお金に目がなく、人をからかってばかりのたんが、集めたお金をすべて仲間のために使っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "素直になれないからこそ、遠回りなやり方でしか気持ちを伝えられない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "最後には会長も加わり、「あったかいな」と身を寄せ合う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "寒い冬の日に、生徒会のみんなが一つに集まる温かい締めくくりだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "手が冷たい人ほど心が温かいという話から始まった、手の温度の比べ合いもほほえましい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "運動部が雪の中を走っているのを見て笑い合い、雪玉を投げ合う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "特別な出来事は何も起きないのに、見ているだけで幸せな気持ちになれる時間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "第8話は、短いエピソードを重ねながら、生徒会という場所の温かさを描いた回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "ズボラでも生徒を見守る平塚先生、梅を看病する会長、仲間に手袋を配るたん。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『生徒会にも穴はある！』第8話 感想｜たんの手袋と6人のおしくらまんじゅう · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "それぞれがそれぞれのやり方で、誰かを大切にしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "たん分发手套",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "e039eccc39a1b57fb766624855a5bad09d26695879dfec79a44ccc9c5ac49ce8"
+}

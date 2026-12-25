@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/wedding-festival-blessing",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ko",
+  "source_hash": "e4cd92177c87b5302a7f27441cbb3976e40ef22d247de9a8b05ccc1572c3577f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "魔女と婚礼の祝祭",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "婚礼祝祭街道目送行列",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗泽",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "1887f6f8b12cdf20b43cff00d6c5fd38f0d12a47ce13681fd8eb91cfca43eb58"
+}

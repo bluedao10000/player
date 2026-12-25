@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "page": "chapter/kankai-episode-18-outline",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ko",
+  "source_hash": "034b126978593bcac51505e1adcbd9c3bd5ab3af15ade27b5ddf762addaa1ec9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "小雪回想中学时代的五十嵐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "変遷",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『氷の城壁 第2期』第18話は、湊への気持ちを打ち明けた小雪が、月子の問いをきっかけに自分の過去と向き合う回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "中学時代に付き合っていた五十嵐との記憶が、二人それぞれの視点から語られ、そして思いがけない再会が訪れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "同じ出来事がまったく違って見えていたことに気づかされる一話を、場面ごとに振り返っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "前回の夏祭りのあと、「すごく苦しい」と湊への想いを打ち明けた小雪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "緩解 · Episode 18",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "湊への気持ちを月子に打ち明けた小雪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "月子の反応は予想外のものだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "どう見ても湊は小雪のことが好きだったじゃない、と。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "友達としか思われていないと否定する小雪に、月子は、湊に片思いしていた桃香がそう思うくらいだし、私から見てもそうとしか思えなかったと返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "むしろ驚いたのは小雪の気持ちの方で、まったくそんなふうには見えなかったという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "湊の押しが強すぎて、小雪はドン引きしているようにすら見えた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "避けていたわけではなく、なるべく普通に、気持ちがばれないようにしていただけだという小雪に、月子はずばりと言う。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "バレないようにが強すぎてバレなさすぎたんだよ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "緩解 · Episode 18",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "月子は予想外のことに驚きつつ、本当に湊でなくてはいけないのかを小雪に問いかける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "どうしてもしんどくても、湊でなくてはいけないのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "言ってほしいことをはっきり言ってくれる月子の存在は、自分の気持ちを隠し続けてきた小雪にとって、何よりの救いになっているように見えた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "場面は変わって、五十嵐と友人たちのたわいない会話。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "夏祭りの話から好きなタイプの話になり、うるさい女子は無理、がさつなのも無理、自分よりでかいやつも無理と並べる五十嵐に、友人の一人が言う。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "逆に言えば小雪じゃん」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "中学のときの彼女の話になり、こいつの中のレジェンド彼女だとはやし立てられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "五十嵐にとって、小雪は今も特別な記憶として残っているらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "五十嵐の回想では、最初はなんとなくいいなぐらいの気持ちだったという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "近づきにくい雰囲気があったけれど、案外そうでもないかもと思えた瞬間があって、気を引こうと近づくうちに、周りが公認のようなノリになっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "周りが盛り上がるのと同じ速度で、自分の気持ちも盛り上がっていった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "気づけば、この世で一番かわいく見えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "付き合ってからは、ただ毎日うれしかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "なあ、俺のこと好き、と聞けば、そんなこと聞かないでと照れる小雪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "大きなけんかはしたことがなく、たまに変なところで怒り出したり、急に泣き出したりすることがあっても、「俺以上にお前のこと好きな奴なんていねえだろ」と伝えていたから問題はなかった、はずだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "緩解 · Episode 18",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "湊に対して行動を起こさなかったことを後悔する小雪は、中学時代に付き合った五十嵐とのことを思い出し__?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "五十嵐が初めて自分に罪悪感を持って謝った、その瞬間に、「突き放すなら今しかないと思った」のだと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "人を幸せにできないのに、自分の傷には敏感すぎる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "最悪じゃん、と自分を責める小雪の姿が痛々しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "暑すぎて食欲がなくなり、アイスを買いにコンビニへ向かった小雪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "そこで鉢合わせたのは、ほかでもない五十嵐だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "露骨に気まずそうな顔すんのやめろや」と言われ、何か後ろめたい気持ちでもあるのかと突っかかられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "つらを貸せとまで言われて、現実でそれ初めて言われたと返す小雪のやりとりは、気まずさよりもどこかおかしさが勝っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "部屋着でアイスを食べながら帰るつもりだったという小雪に、部屋着でアイスを食いながら歩いている女はやばすぎると言う五十嵐。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "今の自分を動かすのは、今この瞬間の自分。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "月子の問いかけと五十嵐との本音のけんかが重なって、小雪はようやく前に進むための一歩を手に入れたように見えた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "付き合いさえすればそれでいいわけではないと言い切った小雪は、湊への想いとこれからどう向き合っていくのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "呪いが解けた小雪が、自分の気持ちを言葉にできる日が来るのかどうか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『氷の城壁 第2期』第18話 感想｜月子の問いと五十嵐との過去、呪いが解ける音 · Episode 18",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "夏休みの終わりに向けて、物語がどう動いていくのかを見守りたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "小雪回想中学时代的五十嵐",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0e6a8deb8a93b39d94c3995770c73c89ef5198bb58bb1e2c26fb5630c4b2aedf"
+}

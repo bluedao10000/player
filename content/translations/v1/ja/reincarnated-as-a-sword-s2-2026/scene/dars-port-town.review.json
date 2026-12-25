@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/dars-port-town",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ja",
+  "source_hash": "aa5e65be1d2984d0afa7345b7605ee4c1cd96f9266974c0f50402509481da92a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "初めての砂浜は塩味でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "夕暮れ路地",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "f58160b4d333fe54751e839c441a604b21187819af6c7df98ff5a5d75125eaaf"
+}

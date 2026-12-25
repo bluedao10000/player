@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/lighthouse",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "en",
+  "source_hash": "6790907e315e9e84355bdb3d464721bb067f880bf187bfb9062ecd5dcc596c23",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "夜色里，岬角的灯塔向海面投下一束金光",
+      "target": "The lighthouse on the headland casts a golden beam across the dark sea"
+    },
+    "/category": {
+      "source": "剧情片段",
+      "target": "Story excerpt"
+    },
+    "/intro": {
+      "source": "灯塔暗下去的那七分钟里，整个港口都静了下来。",
+      "target": "For the seven minutes the lighthouse is dark, the whole harbor falls quiet."
+    },
+    "/location": {
+      "source": "北岬灯塔",
+      "target": "North Point Lighthouse"
+    },
+    "/options/0": {
+      "source": "向海面吹两声哨",
+      "target": "Blow the whistle twice toward the sea"
+    },
+    "/options/1": {
+      "source": "和阿澪提灯上山",
+      "target": "Carry a lantern up the hill with Mio"
+    },
+    "/replies/0": {
+      "source": "铜哨的回音越过防波堤。岬角的黑暗里亮起一个小小的光点，向你们慢慢画圆。",
+      "target": "The echo of the brass whistle carries past the breakwater. A tiny light comes on in the darkness at North Point and traces a slow circle for you."
+    },
+    "/replies/1": {
+      "source": "石阶尽头的门开着。守塔人正在换灯芯，他指着海面说，刚刚有条船迷了航。",
+      "target": "The door at the top of the stone steps is open. The Keeper is changing the wick. He points out to sea and tells you a boat just lost its way."
+    },
+    "/scene": {
+      "source": "北岬灯塔暗了下来。阿澪从抽屉取出一只铜哨，把它递给你：“有人在那边等回音。”",
+      "target": "North Point Lighthouse goes dark. Mio takes a brass whistle from her drawer and holds it out to you. “Someone out there is waiting for an answer.”"
+    },
+    "/title": {
+      "source": "灯塔熄灭的七分钟",
+      "target": "Lighthouse"
+    }
+  },
+  "originals": [],
+  "review_digest": "45fb0735526a625a201ce71ab2014ba7563ee59a019745279df6472988a7b26d"
+}

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "page": "character/rona",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "ko",
+  "source_hash": "cb4955d8abe59f4f7b3a29a2d94961d8b7b8200bc601180ab3f27853e126afd8",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/2/title",
+      "source": "掲示板を見てみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "阻止野望",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "救世主をやめてみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "罗娜在港町造防壁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "秘密兵器を作ってみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/7/title",
+      "source": "転移してみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "罗娜",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "森林里的攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "黄昏地下神殿的掲示板攻略",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "雨宿りの廃墟での遭遇",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "罗娜在港町阿库亚斯准备防卫",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/6/title",
+      "source": "罗娜准备秘密兵器",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/7/title",
+      "source": "罗娜用快速旅行返回伊佛内镇",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "125b2f29080d68f30a85ece7a9498f0971ca2ccfcda5fcccdb35cb14e0f4e14e"
+}

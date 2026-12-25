@@ -2,6 +2,9 @@
 !go.mod
 !go.sum
 !apps/agent/companion/**
+!apps/agent/compat/global/**
+!apps/api/global/**
+!db/global/migrations/**
 !apps/agent/exploration/**
 !apps/agent/gateway/**
 !apps/agent/aiprovider/**

@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "page": "chapter/behind-the-supermarket",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ja",
+  "source_hash": "3560a4a84db6cac9e9a0e356e6bcc428eeac4e396b4c6545a2b1eba353ab29cc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "下班后那盏灯",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "下班后的超市",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "仕事帰りの中年男性。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "癒しは煙草と、行きつけのスーパーで働く山田さんのにこやかな接客。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "派手な事件はありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "でもこの「今日もどうにか一日を終えた人間」の空気、妙に刺さります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "1本目「スーパーの裏でヤニ吸うふたり」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "社畜街道をひた走る中年男性・佐々木のひそやかな癒しは、愛煙する煙草と行きつけのスーパーで働く店員・山田さんの接客。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そんな佐々木が、目当ての山田さんに会えず、煙草を吸う場所にも困っているところへ現れるのが田山さんです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "山田さんの清楚でにこやかな空気とは真逆。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "奇抜な服装で、距離感もラフで、口調も少し刺さる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "でも「ここなら吸える」と声をかける優しさがある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "1本目「スーパーの裏でヤニ吸うふたり」 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "仕事に疲れたある夜、奇抜な服装の女性・田山に「ここなら吸える」と声をかけられ――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "山田さんとしての彼女は、佐々木にとって“理想の店員さん”です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "明るくて、丁寧で、仕事帰りの心をふっと軽くしてくれる存在。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "佐々木はその接客に救われています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "山田さんと田山さんは、同一人物です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "アニメ公式サイトのキャスト表でも「山田/田山 役」として星希成奏さんの名前が記載されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "つまり、公式情報上も、山田さんと田山さんは同じ人物の二つの顔として扱われています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "髪型、服装、メイク、口調、態度。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "山田さんと田山さんは、表面的な印象がかなり違います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』1話感想 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "だから目の前に田山さんがいても、山田さんと結びつかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "下班后那盏灯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "abbc7b3b4e38b61e0f6b5bc18ed2c9013ee44114b06195cc2886efbdd7995a35"
+}

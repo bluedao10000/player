@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/examining-the-unusual-sweet",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "0c2ae0eac3924e1917c3e25d84e37beb21e4f51425eedd602f1f0a82d76243b1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "猫猫",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "7eab76911231372bf888bef7006a6ffcbe2939b9243d25ae443cf6a6bbefa066"
+}

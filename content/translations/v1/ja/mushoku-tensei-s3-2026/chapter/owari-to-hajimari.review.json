@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "page": "chapter/owari-to-hajimari",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "7b86d17007014561a575df339d310400657d0692c716e97fc35c0cfead801635",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "鲁迪乌斯用老鼠验证警告",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "終わりと始まり",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "日記",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第12話の副題は「終わりと始まり」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "公式サイトのストーリーにも、この言葉がそのまま載っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "公式のあらすじは「俺は、未来から来た」という老人の一言から始まり、「その全ての元凶について語る......」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "で締められている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "原作のWeb版でも、対応する話のタイトルは同じ「終わりと始まり」だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "第8話「空中城塞」から数えると、副題が原作の話数タイトルと重なるのは五回続いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "老人は話の初めから急いでいる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "このたび、9月13日(日)から放送される第12話「終わりと始まり」のあらすじ&先行場面カットが公開されました!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "「未来の俺ってことか」と聞き返すルーデウス・グレイラットに、老人は「俺は今からだいたい50年後のお前だ」と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ルーデウスは「いきなりそんなこと言われて」「信じられるはずないだろ」と返す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "老人が「俺はお前のかつての名前を知っていた」「信じる理由はそれだけじゃ足りないか」と重ねても、ルーデウスは「この世界には魔術ってもんがある」「記憶ぐらい読めても不思議じゃない」と逃げ道を探す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そこへ「魔術で人の記憶が読めるなら」「タイムスリップがあってもおかしくはないだろ」と続く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "疑うために持ち出した理屈が、そのまま信じる理由に裏返っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "老人は「ハリウッド映画みたいな言葉で悪いが」と言い、ルーデウスは思わず「ハリウッド映画って」と拾う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "この世界の誰にも通じないはずの言葉が、説明なしで通じている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 「俺は、未来から来た」突如現れた老人はそうルーデウスに告げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "第11話でヒトガミは「今からちょっと地下室に行って異常がないか見てきてほしいんだ」と頼み、「何もなかったらなかったでそれでいいんだけどさ」と付け足していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "頼んだときの言い方と、あとで安心させる言い方が、ほとんど同じ形をしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "第11話のルーデウスは「むしろ今まで疑ってて悪かったよ」「今回は何も疑わずお前の言う通りにしてみるよ」と言い、初めてヒトガミの頼みをそのまま受けた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "老人はこう言う。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "それもこれも」「この一回のため」「疑い深いお前が」「何のためらいもなく従う」「この瞬間のためにだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "珍しく疑うのをやめた一度が、そのまま狙いどころだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "老人は、ヒトガミが「俺のためになるようなことばかりを口にしてきた」ことを否定しない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "戸惑うルーデウスに対し、老人はこれからルーデウス自身に降りかかるという残酷で悲惨な出来事、そして、その全ての元凶について語る......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "何も考えずに地下室へ行けば「数日以内にロキシーは熱を出す」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ルーデウスの「治そうとはしたんだろ」に、老人は「俺は何とか助けようと」「ミリス神聖国まで行き」「神級解毒魔術の詠唱を手に入れることに成功した」と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "それでも「だが帰ってきた時にはすでに遅かった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "治す手段は見つけたのに、時間だけが足りなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "今夜の老人が「本当に時間がない」と急ぐ姿とも、どこか重なって見える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "老人の話はロキシーで終わらない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "ロキシーの次は」「シルフィだぞ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ロキシーを失ったルーデウスは「シルフィのことがしばらく考えられなくなる」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "三つめは「ヒトガミを疑い」「でも敵対はするな」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ルーデウスが「敵対するなって」「騙してたんだろ」と食い下がると、老人は「でもヒトガミには勝てない」と返す。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "ロキシーやシルフィの仇を取ることすらできないんだ」「奴を倒すためにこんなに頑張ったのにさ」「届かないんだぜ」「俺の手の届く範囲に奴は来ないんだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "50年かけて強くなった本人が、勝てないことを先に教えに来ている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "だから「媚びへつらってでもいい」「あいつと敵対するな」とまで言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "ルーデウスは「もっと具体的なアドバイスとかないのか」と聞く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "老人の返事は「アドバイスね」「懐かしいな」だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "続けて「ていうかあんまり他人に甘えるなよ」「こっちの世界に来た頃は」「そんな誰かに頼ってばっかりじゃなかっただろう」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ルーデウスは老人の話さえ、うのみにせずネズミで確かめている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "疑い深さを取り戻したところから、この世界線は始まっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "老人の日記には、これから起きることが書かれているのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "それでもルーデウス自身が「その通りのことは起こらない可能性も高い」と考えている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "先が見えていても、同じ結果になるとは限らない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "終わりと始まり · Episode 12",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "ナナホシへの相談と、エリスへの手紙がどう動くのかを見ていきたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "鲁迪乌斯用老鼠验证警告",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c03aa634c4a8c6fcf15a593cc8726dbe5c4c1cee68ad3f080998d8d3ad20ff5b"
+}

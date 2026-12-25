@@ -1,0 +1,23 @@
+{
+  "work": "fx-fighter-kurumi-tv-2026",
+  "page": "chapter/monetary-easing-mad-party",
+  "locale": "en",
+  "revision": 1,
+  "strings": {
+    "久留美拒绝借钱并劝退FX": "Kurumi Refuses to Lend Money and Urges Her to Quit FX",
+    "日银追加金融宽松后，美元兑日元汇率急速上升，并带动日元走弱。芽吹在上一阶段已经处境艰难，这次行情变化又直接冲击了她的交易方向，使她的亏损迅速扩大，局面一下子恶化。": "After the Bank of Japan adds further monetary easing, the dollar surges against the yen, sending the yen lower. Mebuki was already struggling in the previous stage, and this market move strikes directly against her trading direction, rapidly widening her losses as the situation deteriorates all at once.",
+    "行情反向波动后，芽吹遭到强制止损，FX账户里的钱全部消失。她此前已经动用了本不该碰的钱，却仍然固执地坚持做空，没有先查清这次变动的原因，也没有从失败中调整做法。资金耗尽后，她开始走向借钱继续交易的方向。": "When the market reverses against her, Mebuki is forced to stop out, and all the money in her FX account disappears. She had already used funds she should never have touched, yet she stubbornly keeps her short position, without first investigating the cause of the move or adjusting her approach after the failure. Once her funds run out, she starts down the path of borrowing money to keep trading.",
+    "被追到没有余地的芽吹向福贺久留美请求借100万，但福贺久留美没有借钱，而是劝她停止FX。两人的错位也在这里显露出来：芽吹不知道福贺久留美曾因FX失去母亲，所以难以理解这份劝阻背后的重量；福贺久留美也不知道芽吹已经跌到谷底，只把停止交易当成仍可选择的退路。之后，芽吹又用信用卡存入30万，继续押注美元兑日元下跌。": "Driven into a corner with no way out, Mebuki asks Kurumi Fukuga to lend her one million yen, but Kurumi refuses and instead urges her to quit FX. The disconnect between them comes to light here: Mebuki does not know that Kurumi lost her mother because of FX, so she cannot grasp the weight behind that warning; Kurumi does not know Mebuki has hit rock bottom and sees quitting as a retreat that is still an option. Later, Mebuki deposits another 300,000 yen using a credit card and continues betting on the dollar falling against the yen.",
+    "失去其他求助对象后，芽吹转向萌智子。此时的芽吹已经被逼到极限，还逐渐被“只要借钱直到赢为止”的想法缠住。萌智子看着她时神情严峻，像是早已预料到她会走到这一步，但接下来会采取什么态度仍未明朗。": "After losing everyone else she could turn to, Mebuki goes to Mochiko. By this point Mebuki has been pushed to her limit and is gradually caught up in the idea of 'just borrowing until she wins.' Mochiko watches her with a stern expression, as if she had long expected Mebuki to end up this way, but it is still unclear what attitude she will take next.",
+    "另一边，安子选择了与芽吹不同的道路。她推进之前谈到的漫画计划，宣布完全离开FX，把精力放到漫画上。她的行动仍需要投入金钱，但没有走向借债，而是在自己能够承担的范围内行动；她投入的也不是一时感觉，而是已经得到周围评价的作品。芽吹在交易中越陷越深时，安子则转向自己能够把握的创作。": "Meanwhile, Yasuko chooses a different path from Mebuki. She moves forward with the manga project mentioned earlier, announces that she is leaving FX entirely, and focuses her energy on manga. Her efforts still require money, but she does not turn to debt; she acts within what she can afford. What she invests in is not a passing feeling but a work that has already earned praise from those around her. As Mebuki sinks deeper into trading, Yasuko turns to creative work she can control.",
+    "第8集围绕日银追加金融宽松引发的美元兑日元急涨展开：持有多头的くるみ继续追逐收益，固执做空的芽吹则在亏损、借钱与继续交易之间越陷越深。": "Further easing by the Bank of Japan sends the dollar soaring against the yen. Kurumi chases gains on her long position while Mebuki clings to her short, borrowing to keep trading as the loss deepens.",
+    "第 8 集": "Episode 8",
+    "芽吹が萌智子に救いを求めるところから、上限金利と仕事斡旋によってさらに追い詰められていく第9集の流れを整理する。": "Mebuki turns to Mochiko for help. A loan at the legal interest ceiling and the prospect of a job leave her with fewer ways out.",
+    "第 9 集": "Episode 9",
+    "FX交易与借钱压力交织的日常场域": "The everyday space where FX trading and the pressure of borrowing intertwine",
+    "登场人物": "Characters",
+    "2026 · TV 动画": "2026 TV anime",
+    "福贺久留美从家里一场意外的亏损认识了外汇交易。多年以后，她坐到屏幕前，才真正面对数字波动带来的压力。": "Kurumi Fukuga learns about forex from an unexpected loss at home. It’s only years later, watching the numbers move on her own screen, that she feels what it costs to have money on the line.",
+    "FX战士久留美": "FX Fighter Kurumi-chan"
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "page": "chapter/wakare-no-toki-wa-egao-deshita",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ko",
+  "source_hash": "67ee4fe3b1552ec707e919491230cc73c7f11376563b1d87b7806d8d8d95f0b4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "芙兰被怨念逼入绝境",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "別れの時は笑顔でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "初めての砂浜は塩味でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "物語の背景も示唆する事件だったか 師匠が自身を自己進化させた事で、アナウンスさんの本体が一時的に顕現する事に成功 曰く神、創造者に抹消されたもの 器としてだけ残されたもの 知恵の神の端末だった?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "それでやたら知識豊富だったんでしょうか 再顕現はほぼ不可能だとの事 どうも師匠=剣には、アナウンスさんと「第一話の意識」が宿ってたらしい アナウンスさんは剣という器?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "意識は元あった場所のフェンリル?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "器のみ存在し、空っぽだった剣に「師匠」の魂が宿ったのが現在の姿だったんでしょうか 声は剣に封じられた魔狼なのかね 実はリッチが「名無し」そのものだった!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "魂喰らいは魔力の影響で似ただけとの事 ミスリードだったんですな リッチは「名無し」と「リッチ」 二人の意識を持つ存在 師匠と剣の声と似たような関係?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "ジャンに裏はなく、ただ攻略してただけ リッチこそジャンに影響されてた様子 だいぶ憧れてた!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "リッチは徐々に意識が怪物化し、フラン達と戦った時は完全に「怪物」となっていた それでやたら邪悪だったんですな リッチ=名無しは、研究所を主催した「レイドス王国」に復讐すべく戦力を蓄えていた ですが当人",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> リッチの怨念にフランが追い詰められる中、師匠の【潜在能力解放】によってアナウンスさんが突如として能力の使用権限を求めてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "アナウンスさんは師匠の制御を代行 彼らが助かるように、彼のポイントを意味不明なスキルにどんどん費やしていきました 各スキルの取得が何に繋がるのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "彼女は全て把握 いわば攻略本を持っている 彼女ならではの芸当なんですな ポイント不足、スキル統廃合 当然ポイント不足も、今度は余剰整理を開始 また複数の下位スキルをまとめ一つに 元より魔物から膨大にス",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "師匠の新領域 SPと書いてスペリオル、超越という意味 まさにSスペリオルガンダム また師匠は、人型としての分体も作れた 発展させ「複数分体創造SP」に成功 複数体による一点同時攻撃により、ようやくリッ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "リッチにスキルテイカーSPを届かせ、封印無効を奪い時空魔術によって脱出する そこに至る道筋を逆算 アナウンスさんの演算の賜物!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "やがて、スキルの統廃合を始め......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "通常「アナウンス」は継続するものの 要は無理をし、もう存在を留める事すら厳しい ただ「主に尽くしたい」一心だった 師匠とよく似た存在だったのか アナウンスさんは神、創造者に抹消された存在 情報を断片的",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "彼女は本来、剣の意志そのものだったのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "だが抹消され、剣としてのみ存続?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "空っぽの器=剣だけが残された?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "そこに師匠が宿ったと?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "結局、明かさず黙っちまったとさ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "どこの山岡士郎なんだ?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "それは第一話で、師匠に「頑張れよ」と後を託して沈黙した謎の声 正体を示唆するも時間切れ その影は獣 おそらく剣があった魔狼の平原の主 死んだというフェンリルか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "浮遊島のあとしまつ 幸いステファン、彼が抱えたジャンと合流 墜ちる浮遊島を師匠が処理 どうすんの!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "と思ったら、魔法攻撃でバラして「次元収納」に収めることでなんとかしたらしい またこの島、破片だけでアンデッドを産む代物 トラブル必至も価値も相当か やがてステファン、リッチを失い消滅 あくまでリッチに",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ジャンの研究施設 カレーパーティー 師匠はベルナルドにカレーを伝授!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ジャンは生還し、カレーを食べられるように 作り方を伝授してしまった!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "今後各地に広めていくのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "フランも少し寂しげ 今回は儚げでしたねフラン......",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "奴隷と進化、フランに相通じる子だったのか その夜、名無しの日記を託された師匠 読み進めると視聴者も知らない真実 実は名無し=リッチだと 魂喰らいは、彼の魔力で作られた故「似てしまった」だけだったんです",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "単にスペックは名無しが上でしょうが 術者としては及ばないと自覚 なんて謙虚な不死王!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "実はいい人だからCV速水奨さんだった(迫真) 元の研究施設はレイドス王国のもの だがダンジョンが発生しリッチ誕生 名無しリッチは復讐を誓った しかしフラン達を見て、その「冒険」を見て憧れる想いの方が勝",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ジャンに託したもの やがて出発となり、公的報告はジャンに一任 ジャンはB級の上位冒険者 彼の話なら、周りも信じてくれるだろうと 王国というのが今後敵となるのか また「死霊の力を持つ岩塊」 あれは火山や",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "やはり戦争が目的か?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "アンデッドと浮遊島編、幕 彼の願いは剣か、それとも人としてか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "久々に師匠の正体に迫るエピソード 師匠が宿った「剣」の正体は?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "前回で再言及したフランの進化はお預けか そろそろ手がかりも?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "次回、第6話「初めての砂浜は塩味でした」 カレー味にするんだろ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "別れの時は笑顔でした · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "※トップに戻る 転生したら剣でした 第1話「モフ耳が出会ったのは剣でした」 転生したら剣でした 第2話「冒険者ギルドに行ったら鬼試験官でした」 転生したら剣でした 第3話「魔法鍛冶師は曲者でした」 転",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "芙兰被怨念逼入绝境",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "28aad07d3d5736959c58b8f6cf61432a32c2014e303b3579b4fbe4ed68b424af"
+}
