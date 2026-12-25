@@ -43,11 +43,13 @@ func streamError(code, message string) error {
 }
 
 type streamOptions struct {
-	protocol     string
-	effort       string
-	temperature  *float64
-	allowPrivate bool
-	gateway      bool
+	protocol       string
+	effort         string
+	temperature    *float64
+	enableThinking *bool
+	streamTimeout  time.Duration
+	allowPrivate   bool
+	gateway        bool
 }
 
 // StreamConfig opts into a dedicated direct transport and its private HTTP policy.
@@ -124,23 +126,37 @@ type streamMessage struct {
 }
 
 type streamPayload struct {
-	Model         string            `json:"model"`
-	Stream        bool              `json:"stream"`
-	Temperature   *float64          `json:"temperature,omitempty"`
-	Reasoning     map[string]string `json:"reasoning,omitempty"`
-	StreamOptions map[string]bool   `json:"stream_options,omitempty"`
-	Input         []streamMessage   `json:"input,omitempty"`
-	Messages      []streamMessage   `json:"messages,omitempty"`
+	Model          string            `json:"model"`
+	Stream         bool              `json:"stream"`
+	Temperature    *float64          `json:"temperature,omitempty"`
+	EnableThinking *bool             `json:"enable_thinking,omitempty"`
+	Reasoning      map[string]string `json:"reasoning,omitempty"`
+	StreamOptions  map[string]bool   `json:"stream_options,omitempty"`
+	Input          []streamMessage   `json:"input,omitempty"`
+	Messages       []streamMessage   `json:"messages,omitempty"`
 }
 
 // Stream sends one text request and calls delta in wire order. A callback may
 // reject output or stop the stream by returning an error.
 func (c Client) Stream(ctx context.Context, instructions, input string, delta func(string) error) error {
-	return c.streamWithClient(ctx, streamHTTP, instructions, input, delta)
+	return c.streamWithTimeout(ctx, streamHTTP, instructions, input, delta)
+}
+
+func (c Client) streamWithTimeout(ctx context.Context, base *http.Client, instructions, input string, delta func(string) error) error {
+	if c.stream.streamTimeout <= 0 {
+		return c.streamWithClient(ctx, base, instructions, input, delta)
+	}
+	client := *base
+	client.Timeout = 0
+	callCtx, cancel := context.WithTimeout(ctx, c.stream.streamTimeout)
+	defer cancel()
+	return c.streamWithClient(callCtx, &client, instructions, input, delta)
 }
 
 // StreamOffline uses a longer response budget for structured production.
 func (c Client) StreamOffline(ctx context.Context, instructions, input string, delta func(string) error) error {
+	c.stream.enableThinking = nil
+	c.stream.streamTimeout = 0
 	return c.streamWithClient(ctx, offlineStreamHTTP, instructions, input, delta)
 }
 
@@ -165,6 +181,9 @@ func (c Client) streamWithClient(ctx context.Context, client *http.Client, instr
 		path = "/chat/completions"
 		payload.Messages = messages
 		payload.StreamOptions = map[string]bool{"include_usage": true}
+		if opts.enableThinking != nil {
+			payload.EnableThinking = opts.enableThinking
+		}
 	} else {
 		payload.Input = messages
 		if opts.effort != "" {

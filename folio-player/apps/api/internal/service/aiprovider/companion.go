@@ -4,7 +4,15 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"strconv"
 	"strings"
+	"time"
+)
+
+const (
+	defaultQianwenStreamTimeout = 75 * time.Second
+	minContentAIStreamTimeout   = 5
+	maxContentAIStreamTimeout   = 120
 )
 
 func CompanionConfig() (Client, error) {
@@ -122,7 +130,62 @@ func CompanionConfig() (Client, error) {
 		}
 		return Client{}, fmt.Errorf("configure %s", keyField)
 	}
-	return Client{Base: strings.TrimRight(base, "/"), Model: model, Account: account, key: key, stream: streamOptions{protocol: strings.ReplaceAll(protocol, "-", "_")}}, nil
+	opts := streamOptions{protocol: strings.ReplaceAll(protocol, "-", "_")}
+	if isQianwenProvider(provider) && protocol == "chat-completions" {
+		enableThinking, err := qianwenEnableThinking(env("CONTENT_AI_ENABLE_THINKING"), model)
+		if err != nil {
+			return Client{}, err
+		}
+		streamTimeout, err := qianwenStreamTimeout(env("CONTENT_AI_STREAM_TIMEOUT_SECONDS"))
+		if err != nil {
+			return Client{}, err
+		}
+		opts.enableThinking = enableThinking
+		opts.streamTimeout = streamTimeout
+	}
+	return Client{Base: strings.TrimRight(base, "/"), Model: model, Account: account, key: key, stream: opts}, nil
+}
+
+func isQianwenProvider(provider string) bool {
+	switch provider {
+	case "qianwen", "qwen", "qianwen-token-plan":
+		return true
+	default:
+		return false
+	}
+}
+
+func qianwenEnableThinking(raw, model string) (*bool, error) {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "":
+		if strings.EqualFold(strings.TrimSpace(model), "qwen3.8-flash") {
+			v := false
+			return &v, nil
+		}
+		return nil, nil
+	case "false":
+		v := false
+		return &v, nil
+	case "true":
+		v := true
+		return &v, nil
+	case "auto":
+		return nil, nil
+	default:
+		return nil, fmt.Errorf("invalid CONTENT_AI_ENABLE_THINKING")
+	}
+}
+
+func qianwenStreamTimeout(raw string) (time.Duration, error) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return defaultQianwenStreamTimeout, nil
+	}
+	sec, err := strconv.Atoi(raw)
+	if err != nil || sec < minContentAIStreamTimeout || sec > maxContentAIStreamTimeout {
+		return 0, fmt.Errorf("invalid CONTENT_AI_STREAM_TIMEOUT_SECONDS")
+	}
+	return time.Duration(sec) * time.Second, nil
 }
 
 func first(values ...string) string {

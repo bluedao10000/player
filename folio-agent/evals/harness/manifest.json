@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "folio-harness/v1",
+  "id": "role-dialogue-baseline-001",
+  "parent": "role-dialogue-baseline-000",
+  "taskFamily": "role-dialogue",
+  "promptBundle": {
+    "id": "roleplay-main",
+    "version": "1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policyBundle": {
+    "id": "offline-policy",
+    "version": "1",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "runtime": {
+    "language": "go",
+    "version": "1.25",
+    "model": "offline-adapter",
+    "offline": true
+  },
+  "evalSuite": {
+    "id": "role-dialogue-v1",
+    "version": "1"
+  },
+  "seed": 7,
+  "holdout": {
+    "fixtureSet": "role-dialogue-v1",
+    "ids": [
+      "H1"
+    ]
+  },
+  "budget": {
+    "maxCases": 20,
+    "maxTokens": 10000,
+    "timeoutSeconds": 180
+  },
+  "candidate": {
+    "promptVersion": "roleplay-main",
+    "strategy": "candidate-v1"
+  },
+  "hashSha256": "79d215037fa21a9f0676af844f0cadc74204533d6b9f6fe51913193f9a6c7efa"
+}

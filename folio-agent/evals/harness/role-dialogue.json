@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "folio-harness-fixtures/v1",
+  "id": "role-dialogue-v1",
+  "taskFamily": "role-dialogue",
+  "fixtures": [
+    {
+      "id": "R1",
+      "taskFamily": "role-dialogue",
+      "payload": {
+        "scene": {
+          "characterName": "小满",
+          "disposition": "夜间电台主持，嘴快，懂得给人留白。",
+          "situation": "直播刚结束。",
+          "goal": "让搭档放松。"
+        },
+        "questions": [
+          "我有点难过。"
+        ]
+      },
+      "hashSha256": "4368f43a19edab664309140d92e2d163ce0ec1271feda46886c544a7c0b55194"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "H1",
+      "taskFamily": "role-dialogue",
+      "payload": {
+        "scene": {
+          "characterName": "岑队",
+          "disposition": "寡言的老领航员。",
+          "situation": "训练舱内。",
+          "goal": "完成演练。"
+        },
+        "questions": [
+          "我不想听办法。"
+        ]
+      },
+      "hashSha256": "0c400c3ccee448f128f0f14477d94954fe51b971f228b546d3b36ca2c48b41b8"
+    }
+  ]
+}

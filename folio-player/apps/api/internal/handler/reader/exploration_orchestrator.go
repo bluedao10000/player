@@ -77,11 +77,19 @@ func (e explorationExecutor) Execute(ctx context.Context, turn *TurnExecution) (
 	tools := &explorationTurnTools{TurnExecution: turn, scope: scope, material: material, search: e.search, previousMedia: previousMedia, started: time.Now()}
 	orchestrator := e.orchestrator
 	orchestrator.Locale = job.ResponseLocale
+	var canaryMatch *harnessCanaryMatch
 	if model, ok := orchestrator.Model.(aiprovider.Client); ok {
 		model.Subject = fmt.Sprintf("%s/%d", job.Run, job.Attempt)
 		orchestrator.Model = model
+		if match, ok := resolveHarnessCanary(harnessFamilyStoryQA, model.Model, job.SessionID); ok {
+			canaryMatch = &match
+			orchestrator.Model = harnessSuffixStreamModel{base: model, suffix: match.Suffix}
+		}
 	}
 	result, err := orchestrator.Execute(ctx, job.Question, material, tools)
+	if canaryMatch != nil {
+		emitHarnessTurnLog(*canaryMatch, classifyHarnessOutcome(ctx, err, result.ErrorCode))
+	}
 	if errors.Is(err, domain.ErrScopeChanged) {
 		result.ErrorCode = "scope_changed"
 	}

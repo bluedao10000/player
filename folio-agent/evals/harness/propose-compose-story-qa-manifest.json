@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "folio-harness/v1",
+  "id": "story-qa-propose-compose-001",
+  "parent": "story-qa-baseline-001",
+  "taskFamily": "story-qa",
+  "promptBundle": {
+    "id": "exploration-main",
+    "version": "1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policyBundle": {
+    "id": "offline-policy",
+    "version": "1",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "runtime": {
+    "language": "go",
+    "version": "1.25",
+    "model": "offline-adapter",
+    "offline": true
+  },
+  "evalSuite": {
+    "id": "story-qa-v1",
+    "version": "1"
+  },
+  "seed": 7,
+  "holdout": {
+    "fixtureSet": "story-qa-v1",
+    "ids": [
+      "SH1"
+    ]
+  },
+  "budget": {
+    "maxCases": 20,
+    "maxTokens": 1200,
+    "timeoutSeconds": 60,
+    "maxProposals": 2,
+    "maxComposes": 1
+  },
+  "candidate": {
+    "promptVersion": "exploration-main",
+    "strategy": "story-compose-v1",
+    "model": "offline-story-sim"
+  },
+  "proposeCompose": {
+    "mode": "parallel",
+    "dimensions": [
+      "invariant",
+      "domain"
+    ],
+    "metrics": [
+      "evidence",
+      "citationSafety"
+    ]
+  },
+  "hashSha256": "7dae5fb63bbab432fcddcd06b08438a0f462a5e7dca23d36dabd7d566bde5e46"
+}

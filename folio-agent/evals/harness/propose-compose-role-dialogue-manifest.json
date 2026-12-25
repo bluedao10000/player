@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "folio-harness/v1",
+  "id": "role-dialogue-propose-compose-001",
+  "parent": "role-dialogue-baseline-001",
+  "taskFamily": "role-dialogue",
+  "promptBundle": {
+    "id": "roleplay-main",
+    "version": "1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policyBundle": {
+    "id": "offline-policy",
+    "version": "1",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "runtime": {
+    "language": "go",
+    "version": "1.25",
+    "model": "offline-adapter",
+    "offline": true
+  },
+  "evalSuite": {
+    "id": "role-dialogue-v1",
+    "version": "1"
+  },
+  "seed": 7,
+  "holdout": {
+    "fixtureSet": "role-dialogue-v1",
+    "ids": [
+      "H1"
+    ]
+  },
+  "budget": {
+    "maxCases": 20,
+    "maxTokens": 1200,
+    "timeoutSeconds": 60,
+    "maxProposals": 2,
+    "maxComposes": 1
+  },
+  "candidate": {
+    "promptVersion": "roleplay-main",
+    "strategy": "role-compose-v1",
+    "model": "offline-roleplay-sim"
+  },
+  "proposeCompose": {
+    "mode": "parallel",
+    "dimensions": [
+      "invariant",
+      "domain"
+    ],
+    "metrics": [
+      "voice",
+      "emotion",
+      "empathy",
+      "characterConsistency"
+    ]
+  },
+  "hashSha256": "f051f4600d110de48692f2c95727533be7bf4555d6107a6d2ff659bf3a1cb851"
+}

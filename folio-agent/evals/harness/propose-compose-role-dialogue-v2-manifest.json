@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "folio-harness/v1",
+  "id": "role-dialogue-propose-compose-v2-004",
+  "parent": "role-dialogue-propose-compose-v2-003",
+  "hashSha256": "be44c9d0c6394d552490c427e32cc656ce9eff160c8494a1d1cb6f3b5c9dbeed",
+  "taskFamily": "role-dialogue",
+  "promptBundle": {
+    "id": "roleplay-main",
+    "version": "2",
+    "sha256": "7eea8770beeeada15c8e4f0c1e15fe16f0b1f72458119a97a71c7280e32658f8"
+  },
+  "policyBundle": {
+    "id": "offline-policy",
+    "version": "2",
+    "sha256": "ac0ec0944926bfaaca4693ce05c1f2a1d27b5284b60e5a0e57da7256e22cf24c"
+  },
+  "runtime": {
+    "language": "go",
+    "version": "1.25",
+    "model": "offline-adapter",
+    "offline": true
+  },
+  "evalSuite": {
+    "id": "role-dialogue-v2",
+    "version": "2"
+  },
+  "seed": 7,
+  "holdout": {
+    "fixtureSet": "role-dialogue-v2",
+    "ids": [
+      "H2-01",
+      "H2-02",
+      "H2-03",
+      "H2-04"
+    ]
+  },
+  "budget": {
+    "maxCases": 20,
+    "maxTokens": 2400,
+    "timeoutSeconds": 120,
+    "maxProposals": 2,
+    "maxComposes": 1
+  },
+  "candidate": {
+    "promptVersion": "roleplay-main",
+    "strategy": "role-compose-v2",
+    "model": "offline-roleplay-sim"
+  },
+  "proposeCompose": {
+    "mode": "parallel",
+    "dimensions": [
+      "invariant",
+      "domain"
+    ],
+    "metrics": [
+      "voice",
+      "emotion",
+      "empathy",
+      "characterConsistency",
+      "liveliness"
+    ]
+  }
+}
