@@ -3,28 +3,28 @@
 Resumable, spend-capped multi-provider batch sprite generator for Folio chat companions.
 
 Pipeline per character (under <workspace>/characters/<work>/<char>/):
-  1. reference.png            2.5-head Chibi standing reference anchored to source-portrait.*
-  2. raw_chroma/idle_chroma.png   2x2 (4 frames) gentle idle + blink
-  3. raw_chroma/walk_chroma.png   4x2 (8 frames) brisk side-view walk cycle facing right
-  4. raw_chroma/shy_chroma.png    2x2 (4 frames) flustered / shy reaction (full preset)
-  5. raw_chroma/roll_chroma.png   4x2 (8 frames) playful forward tumble & recovery (full preset)
+  1. reference.png                  2.5-head Chibi 3-view turnaround anchored to source-portrait.*
+  2. raw_chroma/<tag>_chroma.png    Action sprite sheets (idle 2x2, walk 4x2, shy 2x2, optional roll 4x2)
 
 Providers:
-  - prompt-pack : zero-spend deterministic prompt + reference bundle export (for Nano Banana 3 subagents / manual studio)
+  - prompt-pack : zero-spend deterministic prompt + reference bundle export
+  - openai      : Official OpenAI /v1/images/edits (MEDIA_AI_API_KEY or OPENAI_API_KEY, default gpt-image-2)
+                  Supports native RGBA transparent PNGs (--background transparent) or solid chroma!
+  - magpie      : Magpie OpenAI-compatible gateway (MAGPIE_BASE_URL + MAGPIE_API_KEY)
   - gemini      : Gemini native image generation (GEMINI_API_KEY, OPS_GEMINI_IMAGE_MODEL)
-  - openai      : OpenAI / Magpie /v1/images/edits (MAGPIE_BASE_URL + MAGPIE_API_KEY or OPENAI_API_KEY)
   - ark         : Volcengine Ark Seedream (ARK_API_KEY, ARK_IMAGE_MODEL)
 
 Safety:
   - Strict spend cap (--max-images, default 12).
   - Per-step .receipt.json idempotency so completed assets are NEVER regenerated or double-billed unless --force.
-  - Supports --dry-run to preview exact generation plan and cost before spending a cent.
+  - Supports --dry-run to preview exact generation plan before spending.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import concurrent.futures
 import json
 import os
 import sys
@@ -34,11 +34,25 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-CHROMA_HEX = "#FF00FF"
+DEFAULT_CHROMA_HEX = "#00FF00"
 
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def load_dotenv_into_env(dotenv_path: Path) -> None:
+    if not dotenv_path.exists():
+        return
+    for raw_line in dotenv_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = val
 
 
 def build_reference_prompt(spec: dict[str, Any]) -> str:
@@ -49,70 +63,90 @@ def build_reference_prompt(spec: dict[str, Any]) -> str:
     extra = f" Character personality/role: {role}." if role else ""
     extra += f" Extra visual details: {notes}." if notes else ""
     return (
-        f"Create a clean 2D anime game character reference sheet of {name} from {work} in cute 2.5-head-tall "
-        f"chibi proportions, faithfully matching the hairstyle, hair color, eye color, facial features, and "
-        f"iconic outfit from the provided character portrait.{extra} "
-        f"Show a single full-body 3/4 view facing RIGHT, standing upright with feet planted flat on an invisible "
-        f"ground line, generous margin around head and feet, crisp cel-shaded dark ink outlines, clean flat anime "
-        f"shading, NO cast shadow on ground, NO text, NO labels, NO border frame, solid flat pure magenta "
-        f"chroma-key background ({CHROMA_HEX})."
+        f"Create a clean 2D anime chibi 3-view turnaround character reference sheet of {name} from {work} in cute "
+        f"2.5-head-tall chibi proportions, faithfully matching the hairstyle, hair color, eye color, facial features, "
+        f"and iconic outfit from the provided portrait.{extra} "
+        f"Show 3 full-body views side-by-side: Front view (left), 3/4 view facing RIGHT (center), pure Side Profile "
+        f"facing RIGHT (right). Crisp dark-charcoal anime ink outlines, clean flat cel-shading, feet aligned on a "
+        f"horizontal baseline, solid flat off-white paper background (#F4F3EE), NO cast shadow, NO text, NO labels, "
+        f"NO borders."
     )
 
 
-def build_sheet_prompt(spec: dict[str, Any], action: dict[str, Any]) -> str:
+def build_sheet_prompt(spec: dict[str, Any], action: dict[str, Any], background_mode: str) -> str:
     tag = action["tag"]
     cols = int(action["cols"])
     rows = int(action["rows"])
     total = cols * rows
     name = spec.get("displayName") or spec["characterId"]
+    action_hints = spec.get("actionHints") if isinstance(spec.get("actionHints"), dict) else {}
+    custom_hint = action_hints.get(tag, "")
+    visual_notes = spec.get("visualNotes") or ""
 
-    motion_guides = {
+    default_guides = {
         "idle": (
-            f"a {cols}x{rows} ({total}-frame) subtle standing idle loop: "
-            "Frame 1 neutral calm relaxed standing pose; "
-            "Frame 2 eyes gently closed mid-blink with subtle inhale; "
-            "Frame 3 eyes open with slight gentle breath lift and soft hair/sleeve sway; "
-            "Frame 4 smooth return toward Frame 1 neutral stance."
+            f"a {cols}x{rows} ({total}-frame) subtle standing idle loop in 3/4 view facing RIGHT (matching the center view of the reference): "
+            "Frame 1 (top-left) calm relaxed standing neutral pose with eyes open; "
+            "Frame 2 (top-right) eyes gently closed mid-blink with subtle relaxed inhale; "
+            "Frame 3 (bottom-left) eyes open again with gentle breath lift and soft hair/clothing sway; "
+            "Frame 4 (bottom-right) smooth settle back toward Frame 1 neutral stance."
         ),
         "walk": (
-            f"a {cols}x{rows} ({total}-frame) seamless side-view walking cycle facing RIGHT: "
-            "Frames 1-4 right-leg contact, down/squash, passing, up/lift; "
-            "Frames 5-8 mirror left-leg contact, down/squash, passing, up/lift returning cleanly to Frame 1. "
-            "Maintain strictly consistent head size, outfit, and foot ground baseline across all 8 cells."
+            f"a {cols}x{rows} ({total}-frame) seamless side-profile walking cycle facing RIGHT (matching the rightmost side view of the reference): "
+            "Top row Frames 1-4: Frame 1 right-leg forward contact stride, Frame 2 down/cushion low point, Frame 3 passing leg mid-step, Frame 4 up/push-off high point; "
+            "Bottom row Frames 5-8: Frame 5 left-leg forward contact stride, Frame 6 down/cushion low point, Frame 7 passing leg mid-step, Frame 8 up/push-off returning cleanly to Frame 1. "
+            "Maintain strictly consistent 2.5-head chibi scale, identical head size, and a level invisible foot ground line across all 8 cells."
         ),
         "shy": (
-            f"a {cols}x{rows} ({total}-frame) bashful/flustered reaction facing RIGHT: "
-            "Frame 1 surprised slight lean back with wide eyes; "
-            "Frame 2 soft rosy blush rising on cheeks with hands lifting near chest/cheeks; "
-            "Frame 3 peak shy fidgeting glancing slightly aside with gentle blush; "
-            "Frame 4 sheepish settling pose ready to return to idle."
+            f"a {cols}x{rows} ({total}-frame) expressive bashful/flustered reaction in 3/4 view facing RIGHT (matching the center view of the reference): "
+            "Frame 1 (top-left) cute startled blink leaning back slightly; "
+            "Frame 2 (top-right) rosy blush rising on cheeks with hands lifting shyly; "
+            "Frame 3 (bottom-left) peak bashful expression glancing slightly aside with warm blush; "
+            "Frame 4 (bottom-right) settling gently with a shy smile back toward neutral stance."
         ),
         "roll": (
             f"a {cols}x{rows} ({total}-frame) playful forward somersault/tumble facing RIGHT: "
-            "Frame 1 crouch anticipation; Frame 2 hands reaching down; Frame 3 tuck into tight forward roll; "
-            "Frame 4 mid-roll inverted tuck; Frame 5 continuing forward roll; Frame 6 uncurling onto feet; "
+            "Frame 1 crouch anticipation; Frame 2 hands reaching down; Frame 3 tight forward tuck; "
+            "Frame 4 mid-roll inverted tuck; Frame 5 continuing roll; Frame 6 uncurling onto feet; "
             "Frame 7 low landing cushion; Frame 8 upright cheerful standing recovery matching idle scale."
         ),
     }
-    motion = motion_guides.get(
+    motion = custom_hint if custom_hint else default_guides.get(
         tag,
         f"a {cols}x{rows} ({total}-frame) smooth '{tag}' animation sequence facing RIGHT.",
     )
+    notes_clause = f" Preserve exact details: {visual_notes}." if visual_notes else ""
+
+    if background_mode == "transparent":
+        bg_clause = (
+            "100% pure transparent alpha background everywhere around the character — ZERO background color, "
+            "ZERO checkerboard pattern, ZERO cast shadows on the ground, ZERO grid lines, ZERO borders, ZERO numbers or text."
+        )
+    else:
+        chroma_hex = spec.get("chromaHex") or DEFAULT_CHROMA_HEX
+        bg_clause = (
+            f"Solid uniform flat pure chroma-key background ({chroma_hex}) everywhere — ZERO gradients, "
+            f"ZERO cast shadows on ground, ZERO grid lines, ZERO borders, ZERO numbers or text."
+        )
+
     return (
-        f"Generate a strictly aligned {cols} columns by {rows} rows sprite sheet grid ({total} equal rectangular cells, "
-        f"reading left-to-right, top-to-bottom) of the exact same chibi character {name} from the reference image, "
-        f"performing {motion} "
-        f"CRITICAL RULES: 100% identical character outfit, colors, proportions, and cel-shaded line weight in every cell; "
-        f"solid uniform flat pure magenta background ({CHROMA_HEX}) with ZERO gradients, ZERO shadows on ground, "
-        f"ZERO grid lines, ZERO borders, ZERO numbers or text; keep every pose fully inside its cell with generous padding."
+        f"Generate a strictly aligned {cols} columns by {rows} rows 2D anime chibi sprite sheet ({total} equal rectangular cells, "
+        f"reading left-to-right, top-to-bottom) of the EXACT SAME 2.5-head-tall chibi character {name} from the provided 3-view "
+        f"turnaround reference sheet, performing {motion}{notes_clause} "
+        f"CRITICAL TECHNICAL RULES: "
+        f"1) Match the reference sheet's EXACT 2.5-head chibi proportions, dark-charcoal anime ink outline weight, flat cel-shading, "
+        f"hairstyle, eye color, and outfit in every single cell (keep hands empty unless specified); "
+        f"2) {bg_clause} "
+        f"3) Keep each pose cleanly centered inside its own cell with generous empty margin on all 4 sides so NO hair, ears, cloak, "
+        f"or feet touch cell edges or overlap neighboring cells."
     )
 
 
-def call_gemini(prompt: str, ref_paths: list[Path], aspect: str) -> bytes:
+def call_gemini(prompt: str, ref_paths: list[Path], aspect: str, model_override: str = "") -> bytes:
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY")
-    model = os.environ.get("OPS_GEMINI_IMAGE_MODEL") or "gemini-nano-banana-3"
+    model = model_override or os.environ.get("OPS_GEMINI_IMAGE_MODEL") or "gemini-nano-banana-3"
     parts: list[dict[str, Any]] = []
     for p in ref_paths:
         mime = "image/png" if p.suffix.lower() == ".png" else ("image/webp" if p.suffix.lower() == ".webp" else "image/jpeg")
@@ -144,11 +178,11 @@ def call_gemini(prompt: str, ref_paths: list[Path], aspect: str) -> bytes:
     raise RuntimeError("Gemini did not return an image payload")
 
 
-def call_ark(prompt: str, ref_paths: list[Path], size: str) -> bytes:
+def call_ark(prompt: str, ref_paths: list[Path], size: str, model_override: str = "") -> bytes:
     api_key = os.environ.get("ARK_API_KEY") or ""
     if not api_key:
         raise RuntimeError("Missing ARK_API_KEY")
-    model = os.environ.get("ARK_IMAGE_MODEL") or "doubao-seedream-5-5-261028"
+    model = model_override or os.environ.get("ARK_IMAGE_MODEL") or "doubao-seedream-5-5-261028"
     payload: dict[str, Any] = {
         "model": model,
         "prompt": prompt,
@@ -179,55 +213,106 @@ def call_ark(prompt: str, ref_paths: list[Path], size: str) -> bytes:
     raise RuntimeError("Ark did not return image bytes")
 
 
-def call_openai_compatible(prompt: str, ref_paths: list[Path], size: str) -> bytes:
-    base = (os.environ.get("MAGPIE_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
-    api_key = os.environ.get("MAGPIE_API_KEY") or os.environ.get("OPENAI_API_KEY") or ""
-    if not api_key:
-        raise RuntimeError("Missing MAGPIE_API_KEY or OPENAI_API_KEY")
-    model = os.environ.get("MAGPIE_IMAGE_MODEL") or os.environ.get("OPS_OPENAI_IMAGE_MODEL") or "gpt-image-2"
+def call_openai_compatible(
+    prompt: str,
+    ref_paths: list[Path],
+    size: str,
+    *,
+    use_magpie: bool,
+    model_override: str = "",
+    background_mode: str = "transparent",
+    input_fidelity: str = "high",
+) -> bytes:
+    if use_magpie:
+        base = (os.environ.get("MAGPIE_BASE_URL") or "").rstrip("/")
+        api_key = os.environ.get("MAGPIE_API_KEY") or ""
+        model = model_override or os.environ.get("MAGPIE_IMAGE_MODEL") or "codex/gpt-image-2"
+        if not base or not api_key:
+            raise RuntimeError("Missing MAGPIE_BASE_URL or MAGPIE_API_KEY")
+    else:
+        base = (os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        api_key = os.environ.get("MEDIA_AI_API_KEY") or os.environ.get("OPENAI_API_KEY") or ""
+        model = model_override or os.environ.get("OPS_OPENAI_IMAGE_MODEL") or "gpt-image-2"
+        if not api_key:
+            raise RuntimeError("Missing MEDIA_AI_API_KEY or OPENAI_API_KEY")
 
     boundary = "----FolioCompanionPipelineBoundary7MA4YWxkTrZu0gW"
     chunks: list[bytes] = []
 
     def add_field(k: str, v: str) -> None:
-        chunks.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8"))
+        chunks.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
 
     add_field("model", model)
     add_field("prompt", prompt)
     add_field("size", size)
     add_field("output_format", "png")
     add_field("quality", "high")
-    add_field("response_format", "b64_json")
+    if background_mode == "transparent":
+        add_field("background", "transparent")
+    if not use_magpie and ref_paths and input_fidelity:
+        add_field("input_fidelity", input_fidelity)
+    if use_magpie:
+        add_field("response_format", "b64_json")
 
-    field_name = "image" if len(ref_paths) == 1 else "image[]"
+    field_name = "image" if (use_magpie and len(ref_paths) == 1) else "image[]"
     for p in ref_paths:
-        mime = "image/png" if p.suffix.lower() == ".png" else ("image/webp" if p.suffix.lower() == ".webp" else "image/jpeg")
+        raw_bytes = p.read_bytes()
+        # Sniff magic bytes so renamed .jpg -> reference.png sends true MIME type.
+        if raw_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+            mime, fname = "image/png", f"{p.stem}.png"
+        elif raw_bytes.startswith(b"\xff\xd8\xff"):
+            mime, fname = "image/jpeg", f"{p.stem}.jpg"
+        elif raw_bytes[:4] == b"RIFF" and raw_bytes[8:12] == b"WEBP":
+            mime, fname = "image/webp", f"{p.stem}.webp"
+        else:
+            mime, fname = "image/png", p.name
         chunks.append(
-            f"--{boundary}\r\nContent-Disposition: form-data; name=\"{field_name}\"; filename=\"{p.name}\"\r\n"
+            f'--{boundary}\r\nContent-Disposition: form-data; name="{field_name}"; filename="{fname}"\r\n'
             f"Content-Type: {mime}\r\n\r\n".encode("utf-8")
         )
-        chunks.append(p.read_bytes())
+        chunks.append(raw_bytes)
         chunks.append(b"\r\n")
     chunks.append(f"--{boundary}--\r\n".encode("utf-8"))
 
     endpoint = f"{base}/images/edits" if ref_paths else f"{base}/images/generations"
+    if ref_paths:
+        req_body = b"".join(chunks)
+        ctype = f"multipart/form-data; boundary={boundary}"
+    else:
+        json_payload: dict[str, Any] = {
+            "model": model,
+            "prompt": prompt,
+            "size": size,
+            "output_format": "png",
+            "quality": "high",
+        }
+        if background_mode == "transparent":
+            json_payload["background"] = "transparent"
+        if use_magpie:
+            json_payload["response_format"] = "b64_json"
+        req_body = json.dumps(json_payload).encode("utf-8")
+        ctype = "application/json"
+
     req = urllib.request.Request(
         endpoint,
-        data=b"".join(chunks) if ref_paths else json.dumps({
-            "model": model, "prompt": prompt, "size": size, "output_format": "png", "quality": "high", "response_format": "b64_json",
-        }).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": f"multipart/form-data; boundary={boundary}" if ref_paths else "application/json",
-        },
+        data=req_body,
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": ctype},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        body = json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=240) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        detail = err.read().decode("utf-8", errors="ignore")[:500]
+        raise RuntimeError(f"HTTP {err.code}: {detail}") from err
+
     data = (body.get("data") or [{}])[0]
     if isinstance(data.get("b64_json"), str):
         return base64.b64decode(data["b64_json"])
-    raise RuntimeError("OpenAI-compatible endpoint did not return b64_json")
+    if isinstance(data.get("url"), str):
+        with urllib.request.urlopen(data["url"], timeout=60) as img_resp:
+            return img_resp.read()
+    raise RuntimeError("OpenAI-compatible endpoint did not return image bytes")
 
 
 def aspect_and_size(cols: int, rows: int) -> tuple[str, str]:
@@ -237,13 +322,19 @@ def aspect_and_size(cols: int, rows: int) -> tuple[str, str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Batch generate chibi references and chroma sprite sheets.")
+    load_dotenv_into_env(Path(".env"))
+
+    parser = argparse.ArgumentParser(description="Batch generate chibi references and sprite sheets.")
     parser.add_argument("--workspace", default=".local/companion-batch", help="Batch workspace directory")
-    parser.add_argument("--provider", choices=["prompt-pack", "gemini", "openai", "ark"], default="prompt-pack")
+    parser.add_argument("--provider", choices=["prompt-pack", "openai", "magpie", "gemini", "ark"], default="prompt-pack")
+    parser.add_argument("--model", default="", help="Explicit image model override (e.g. gpt-image-2)")
+    parser.add_argument("--background", choices=["chroma", "transparent"], default="chroma", help="Background mode for action sheets")
+    parser.add_argument("--input-fidelity", choices=["high", "low", ""], default="", help="Optional OpenAI edits input_fidelity (gpt-image-1 only)")
     parser.add_argument("--character", action="append", default=[], help="Restrict to <work>/<char>")
     parser.add_argument("--work", action="append", default=[], help="Restrict to <work>")
     parser.add_argument("--preset", choices=["full", "lite", "idle-only"], default="", help="Override action subset")
     parser.add_argument("--max-images", type=int, default=12, help="Hard spend cap on generated images per run")
+    parser.add_argument("--workers", type=int, default=3, help="Concurrent generation workers")
     parser.add_argument("--force", action="store_true", help="Regenerate even if output file already exists")
     parser.add_argument("--dry-run", action="store_true", help="Print generation plan without calling providers")
     args = parser.parse_args()
@@ -261,6 +352,8 @@ def main() -> int:
         "lite": {"idle", "walk"},
         "full": {"idle", "walk", "shy", "roll"},
     }.get(args.preset)
+
+    bg_mode = args.background if args.provider in ("openai", "magpie") else "chroma"
 
     tasks: list[dict[str, Any]] = []
     for spec_path in sorted(chars_root.glob("*/*/spec.json")):
@@ -281,8 +374,9 @@ def main() -> int:
                 "outputPath": str(ref_path),
                 "receiptPath": str(cdir / ".reference.receipt.json"),
                 "referenceInputs": [str(portrait)] if portrait else [],
-                "aspect": "1:1",
-                "size": "1024x1024",
+                "aspect": "16:9",
+                "size": "1536x1024",
+                "background": "chroma",
                 "prompt": build_reference_prompt(spec),
             })
 
@@ -294,9 +388,8 @@ def main() -> int:
             existing = any((cdir / "raw_chroma" / f"{tag}_chroma.{ext}").exists() for ext in ("png", "jpg", "jpeg"))
             if args.force or not existing:
                 aspect, size = aspect_and_size(int(action["cols"]), int(action["rows"]))
+                # Anchor action sheets STRICTLY to the verified 3-view chibi reference.png so chibi proportions stay locked!
                 refs = [str(ref_path)]
-                if portrait:
-                    refs.append(str(portrait))
                 tasks.append({
                     "assetKey": key,
                     "step": f"sheet:{tag}",
@@ -305,15 +398,19 @@ def main() -> int:
                     "referenceInputs": refs,
                     "aspect": aspect,
                     "size": size,
-                    "prompt": build_sheet_prompt(spec, action),
+                    "background": bg_mode,
+                    "prompt": build_sheet_prompt(spec, action, bg_mode),
                 })
 
     capped = tasks[: max(0, args.max_images)] if args.provider != "prompt-pack" else tasks
-    print(f"[generate_batch] provider={args.provider}, pending={len(tasks)}, scheduled={len(capped)}, max_images={args.max_images}")
+    print(
+        f"[generate_batch] provider={args.provider}, model={args.model or 'default'}, bg={bg_mode}, "
+        f"pending={len(tasks)}, scheduled={len(capped)}, max_images={args.max_images}, workers={args.workers}"
+    )
 
     if args.dry_run:
         for t in capped:
-            print(f"  DRY-RUN {t['assetKey']} {t['step']} -> {t['outputPath']}")
+            print(f"  DRY-RUN {t['assetKey']} {t['step']} ({t['size']}, bg={t['background']}) -> {t['outputPath']}")
         return 0
 
     if args.provider == "prompt-pack":
@@ -327,32 +424,49 @@ def main() -> int:
         print(f"[generate_batch] wrote zero-spend prompt pack ({len(capped)} tasks) -> {pack_path}")
         return 0
 
-    completed = 0
-    failed = 0
-    for t in capped:
+    def execute_one(t: dict[str, Any]) -> tuple[dict[str, Any], bool, str]:
         out_path = Path(t["outputPath"])
         ref_files = [Path(p) for p in t["referenceInputs"] if Path(p).exists()]
         try:
             if args.provider == "gemini":
-                img_bytes = call_gemini(t["prompt"], ref_files, t["aspect"])
+                img_bytes = call_gemini(t["prompt"], ref_files, t["aspect"], args.model)
             elif args.provider == "ark":
-                img_bytes = call_ark(t["prompt"], ref_files, t["size"])
+                img_bytes = call_ark(t["prompt"], ref_files, t["size"], args.model)
             else:
-                img_bytes = call_openai_compatible(t["prompt"], ref_files, t["size"])
+                img_bytes = call_openai_compatible(
+                    t["prompt"],
+                    ref_files,
+                    t["size"],
+                    use_magpie=(args.provider == "magpie"),
+                    model_override=args.model,
+                    background_mode=t["background"],
+                    input_fidelity=args.input_fidelity,
+                )
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_bytes(img_bytes)
             Path(t["receiptPath"]).write_text(json.dumps({
                 "provider": args.provider,
+                "model": args.model or "default",
+                "background": t["background"],
                 "step": t["step"],
                 "assetKey": t["assetKey"],
                 "completedAt": utc_now(),
                 "bytes": len(img_bytes),
             }, indent=2) + "\n", encoding="utf-8")
-            completed += 1
-            print(f"[generate_batch] OK {t['assetKey']} {t['step']} ({len(img_bytes)//1024} KB)")
+            return t, True, f"{len(img_bytes)//1024} KB"
         except Exception as exc:
-            failed += 1
-            print(f"[generate_batch] FAIL {t['assetKey']} {t['step']}: {exc}", file=sys.stderr)
+            return t, False, str(exc)
+
+    completed = 0
+    failed = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
+        for t, ok, detail in ex.map(execute_one, capped):
+            if ok:
+                completed += 1
+                print(f"[generate_batch] OK {t['assetKey']} {t['step']} ({detail})", flush=True)
+            else:
+                failed += 1
+                print(f"[generate_batch] FAIL {t['assetKey']} {t['step']}: {detail}", file=sys.stderr, flush=True)
 
     print(f"[generate_batch] summary: completed={completed}, failed={failed}")
     return 0 if failed == 0 else 1

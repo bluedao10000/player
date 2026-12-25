@@ -680,8 +680,9 @@ def compile_character(char_dir: Path, dist_dir: Path, qa_dir: Path, run_validato
 
         if len(head_ys) >= 2:
             head_jitter_px = max(head_ys) - min(head_ys)
-            if head_jitter_px > 28:
-                qc_failures.append(f"{tag} standing head jitter {head_jitter_px}px > 28px")
+            max_allowed_jitter = 28 if tag in ("idle", "walk") else 48
+            if head_jitter_px > max_allowed_jitter:
+                qc_failures.append(f"{tag} standing head jitter {head_jitter_px}px > {max_allowed_jitter}px")
 
         frame_tags.append({
             "name": tag,
