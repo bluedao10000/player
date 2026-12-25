@@ -25,6 +25,7 @@ type handler struct {
 	auth     [32]byte
 	revision string
 	slots    chan struct{}
+	ops      *opsHandler
 }
 
 func New() (http.Handler, error) {
@@ -39,7 +40,19 @@ func New() (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	return newHandler(provider, token, revision), nil
+	h := newHandler(provider, token, revision)
+	opsToken, image, err := gateway.OpsCredentials()
+	if err != nil {
+		return nil, err
+	}
+	if opsToken != "" {
+		route, err := gateway.Magpie()
+		if err != nil {
+			return nil, err
+		}
+		h.ops = newOpsHandler(opsToken, route, image)
+	}
+	return h, nil
 }
 
 func newHandler(provider aiprovider.Client, token, revision string) *handler {
@@ -48,6 +61,10 @@ func newHandler(provider aiprovider.Client, token, revision string) *handler {
 
 func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
+	if h.ops != nil && strings.HasPrefix(r.URL.Path, opsPrefix) {
+		h.ops.ServeHTTP(w, r)
+		return
+	}
 	if r.Method == http.MethodGet && r.URL.Path == "/healthz" {
 		w.WriteHeader(http.StatusNoContent)
 		return

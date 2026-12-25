@@ -35,3 +35,12 @@ var (
 	RecordSourceSuccess = inventoryQueries["RecordSourceSuccess"]
 	UpdateSourceRecords = inventoryQueries["UpdateSourceRecords"]
 )
+
+//go:embed releases.queries
+var releasesSource string
+
+var releasesQueries = resources.Statements(releasesSource)
+
+var (
+	TodayReleases = releasesQueries["TodayReleases"]
+)

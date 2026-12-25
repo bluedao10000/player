@@ -5,6 +5,7 @@
 | 目录 | 职责 |
 | --- | --- |
 | [apps/web](docs/reader.md)、[apps/ios](apps/ios) | 站点、首屏渲染、原生客户端 |
+| [apps/ops](apps/ops/README.md) | 运营工作台、试演、发布与制图任务，见[私网部署](docs/ops-deploy.md) |
 | [apps/api](apps/api) | 账号、会话、会员、计费与读者业务 |
 | [apps/api/content](docs/content.md) | 同一业务 API 内的编目、分集、修订、发布、撤回和管理命令 |
 | [apps/agent](apps/agent/README.md) | 角色对话、问答、评测和制图工具 |
@@ -28,5 +29,8 @@ GOFLAGS=-p=1 npm run check
 npm run build:reader-api -w @anime/web
 python3 tests/episode_workflow.py --tcp --web
 python3 tests/episode_workflow.py --tcp --embedded --web
+npm run install:ops
+npm run check:ops
+npm run test:ops-handoff
 python3 tools/check_public_repository.py --index
 ```

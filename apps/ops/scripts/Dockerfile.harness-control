@@ -1,0 +1,7 @@
+# Base is the matching Ops build stage with tsx, dependencies and app sources.
+ARG OPS_BUILD
+FROM ${OPS_BUILD}
+WORKDIR /app
+COPY store.ts src/server/harness/store.ts
+COPY harness-control.ts scripts/harness-control.ts
+ENTRYPOINT ["node","--import","tsx","scripts/harness-control.ts"]

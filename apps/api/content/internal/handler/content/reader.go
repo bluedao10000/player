@@ -58,7 +58,13 @@ func (r *Reader) Roleplay(ctx context.Context, token, work, chapter string, prog
 	if !r.authorized(token) {
 		return nil, pgx.ErrNoRows
 	}
-	return database.ReadJSON(ctx, r.db, catalog.RegionalRoleplay, work, chapter, "cn", progress, heardBindings)
+	return ReleasedRoleplay(ctx, r.db, work, chapter, progress)
+}
+
+// ReleasedRoleplay returns only the current CN projection. Callers must have
+// authenticated either the reader service or the private editor before use.
+func ReleasedRoleplay(ctx context.Context, db *pgxpool.Pool, work, chapter string, progress bool) ([]byte, error) {
+	return database.ReadJSON(ctx, db, catalog.RegionalRoleplay, work, chapter, "cn", progress, heardBindings)
 }
 
 func (r *Reader) Activity(ctx context.Context, token string, keys []byte) ([]byte, error) {

@@ -1,0 +1,28 @@
+-- name: TodayReleases
+WITH day AS (
+  SELECT date_trunc('day', statement_timestamp() AT TIME ZONE 'Asia/Shanghai') AS local_start
+),
+candidate AS (
+  SELECT DISTINCT ON (r.work, r.chapter) r.work, r.chapter, r.revision, r.released_at
+  FROM knowledge_episode_revisions AS r CROSS JOIN day
+  WHERE r.publication IS NOT NULL
+    AND r.released_at >= day.local_start AT TIME ZONE 'Asia/Shanghai'
+    AND r.released_at < (day.local_start + interval '1 day') AT TIME ZONE 'Asia/Shanghai'
+    AND r.released_at <= statement_timestamp()
+  ORDER BY r.work, r.chapter, r.revision
+)
+SELECT COALESCE(jsonb_agg(jsonb_build_object('workSlug', c.work, 'chapterSlug', c.chapter)
+         ORDER BY c.released_at DESC, c.work, c.chapter), '[]'::jsonb)
+FROM candidate AS c
+WHERE NOT EXISTS (
+  SELECT 1 FROM knowledge_episode_revisions AS previous
+  WHERE previous.work = c.work AND previous.chapter = c.chapter
+    AND previous.revision < c.revision AND previous.publication IS NOT NULL
+)
+  AND (
+    SELECT latest.publication IS NOT NULL
+    FROM knowledge_episode_revisions AS latest
+    WHERE latest.work = c.work AND latest.chapter = c.chapter
+    ORDER BY latest.revision DESC
+    LIMIT 1
+  )

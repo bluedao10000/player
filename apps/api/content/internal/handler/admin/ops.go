@@ -15,9 +15,12 @@ import (
 	"unicode"
 
 	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content/internal/handler/content"
+	"folio.local/apps/api/content/internal/repository/database"
 	"folio.local/apps/api/content/internal/repository/queries/ops"
 	"folio.local/apps/api/content/internal/service/aiprovider"
 	"folio.local/apps/api/content/internal/service/knowledge"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -58,7 +61,7 @@ func (h opsHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "inventory":
 	case "ingest":
 		limit = sourceBodyLimit
-	case "state", "preview":
+	case "state", "preview", "today-releases", "released-roleplay":
 	case "bind", "save", "publish", "publish-japan", "withdraw":
 		mutation = true
 	default:
@@ -106,6 +109,25 @@ func (h opsHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "bind":
 		response, err = runOperation(r, func(input knowledge.OpsBind) (json.RawMessage, error) {
 			return knowledge.BindOpsWork(ctx, h.db, actor, input)
+		})
+	case "today-releases":
+		response, err = runOperation(r, func(_ struct{}) (json.RawMessage, error) {
+			ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+			defer cancel()
+			return database.ReadJSON(ctx, h.db, ops.TodayReleases)
+		})
+	case "released-roleplay":
+		response, err = runOperation(r, func(key knowledge.OpsEpisodeKey) (json.RawMessage, error) {
+			if !roleplay.ValidSlug(key.Work) || !roleplay.ValidSlug(key.Chapter) {
+				return nil, knowledge.ErrOpsInvalid
+			}
+			ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+			defer cancel()
+			raw, err := content.ReleasedRoleplay(ctx, h.db, key.Work, key.Chapter, false)
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil, knowledge.ErrOpsNotFound
+			}
+			return raw, err
 		})
 	case "state":
 		response, err = runOperation(r, func(input knowledge.OpsEpisodeKey) (knowledge.OpsEditorialState, error) {

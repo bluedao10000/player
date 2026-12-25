@@ -54,6 +54,10 @@ func TestOpsAuthAndProtocol(t *testing.T) {
 		{"inventory", "", "", "", "{}", 401},
 		{"inventory", editorTestToken, "", "", "{}", 401},
 		{"ingest", editorTestToken, "", "", "{}", 401},
+		{"released-roleplay", discoveryTestToken, "", "", "{}", 401},
+		{"today-releases", discoveryTestToken, "", "", "{}", 401},
+		{"today-releases", editorTestToken, "", "", `{"region":"cn"}`, 400},
+		{"released-roleplay", editorTestToken, "", "", "{}", 400},
 		{"state", discoveryTestToken, "", "", "{}", 401},
 		{"preview", discoveryTestToken, "", "", "{}", 401},
 		{"bind", discoveryTestToken, "editor@example.test", "bind-1", "{}", 401},
@@ -248,6 +252,25 @@ data: {"receipt":{"status":200,"resolved":"fixture","usage":{"total_tokens":8},"
 	if err := db.QueryRow(ctx, sqltest.CountFollowChanges).Scan(&changes); err != nil || changes != 4 {
 		t.Fatalf("source history changed on replay: %d (%v)", changes, err)
 	}
+	checkToday := func(want bool) {
+		t.Helper()
+		var rows []struct{ WorkSlug, ChapterSlug string }
+		raw := editor("today-releases", "{}", 200)
+		if json.Unmarshal(raw, &rows) != nil || rows == nil {
+			t.Fatalf("invalid release list %s", raw)
+		}
+		n := 0
+		for _, row := range rows {
+			if row.WorkSlug == "new-series" && row.ChapterSlug == "episode-2" {
+				n++
+			}
+		}
+		if (want && n != 1) || (!want && n != 0) {
+			t.Fatalf("incorrect live listing %s", raw)
+		}
+	}
+	checkToday(true)
+	editor("released-roleplay", "{"+keyJSON+"}", 200)
 	published := decodeState(editor("state", "{"+keyJSON+"}", 200))
 	if !published.Live || published.ReleaseRevision != 1 || published.ReleasedDraftRevision == nil || *published.ReleasedDraftRevision != 1 {
 		t.Fatalf("published state: %+v", published)
@@ -260,7 +283,10 @@ data: {"receipt":{"status":200,"resolved":"fixture","usage":{"total_tokens":8},"
 	correct := "{" + keyJSON + `,"draftRevision":2,"releaseRevision":1}`
 	withdraw := "{" + keyJSON + `,"releaseRevision":2}`
 	mutate("publish", "correct-1", correct, 200)
+	checkToday(true)
 	mutate("withdraw", "withdraw-1", withdraw, 200)
+	checkToday(false)
+	editor("released-roleplay", "{"+keyJSON+"}", 404)
 	if replay := decodeState(mutate("publish", "correct-1", correct, 200)); !replay.Live || replay.ReleaseRevision != 2 {
 		t.Fatalf("correction response did not replay: %+v", replay)
 	}

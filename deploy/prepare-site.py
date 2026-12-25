@@ -30,6 +30,8 @@ def prepare():
             for path in (release / folder).rglob("*"):
                 if path.is_symlink() or not path.is_file() or path == release / "deploy/prepare-site.py":
                     continue
+                if (release / "apps/ops") in path.parents:
+                    continue
                 data = path.read_bytes()
                 if b"\0" in data:
                     continue

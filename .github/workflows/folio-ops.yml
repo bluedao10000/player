@@ -1,0 +1,128 @@
+name: Folio Ops checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/folio-ops.yml
+      - apps/ops/**
+      - apps/api/**
+      - apps/agent/**
+      - apps/web/**
+      - tests/ops-harness/**
+      - packages/shared/**
+      - db/**
+      - package*.json
+      - go.mod
+      - go.sum
+      - tsconfig.base.json
+      - tools/check_public_repository.py
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/folio-ops.yml
+      - apps/ops/**
+      - apps/api/**
+      - apps/agent/**
+      - apps/web/**
+      - tests/ops-harness/**
+      - packages/shared/**
+      - db/**
+      - package*.json
+      - go.mod
+      - go.sum
+      - tsconfig.base.json
+      - tools/check_public_repository.py
+
+permissions:
+  contents: read
+
+jobs:
+  workbench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/ops/package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Install isolated Ops dependencies and reader dependencies
+        run: |
+          npm ci
+          npm run install:ops
+      - name: Ensure Chinese fonts are available to the browser
+        run: |
+          if ! fc-match 'Noto Sans CJK SC:lang=zh-cn' | grep -q 'Noto Sans CJK' ||
+             ! fc-match 'Noto Serif CJK SC:lang=zh-cn' | grep -q 'Noto Serif CJK'; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends fontconfig fonts-noto-cjk
+          fi
+      - name: Verify the workbench, worker, temporary PostgreSQL and standalone server
+        run: npm run check:ops
+      - name: Test discovery, preview, publication and withdrawal through both API modes
+        run: |
+          npm run build:reader-api --workspace @anime/web
+          npm run test:ops-handoff
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build standalone Linux image
+        run: docker build --platform linux/amd64 -t folio-ops:verify ./apps/ops
+      - name: Check the isolated Harness controller image against the same build stage
+        working-directory: apps/ops
+        run: |
+          docker build --platform linux/amd64 --target build -t folio-ops:builder .
+          context=$(mktemp -d)
+          trap 'rm -rf -- "$context"' EXIT
+          cp scripts/harness-control.ts src/server/harness/store.ts "$context/"
+          docker build --platform linux/amd64 -f scripts/Dockerfile.harness-control \
+            --build-arg OPS_BUILD=folio-ops:builder -t folio-ops:harness "$context"
+          docker run --rm --entrypoint sh folio-ops:harness -ec '
+            test -s scripts/harness-control.ts
+            test -s src/server/harness/store.ts
+            test ! -e .env.local
+            node --import tsx --input-type=module -e "import { getReleaseStatus } from \"./src/server/harness/index.ts\"; if (typeof getReleaseStatus !== \"function\") process.exit(1);"
+          '
+      - name: Check Chromium, CJK fonts and application files
+        run: |
+          docker run --rm --entrypoint sh folio-ops:verify -ec '
+            test "$(id -u)" -ne 0
+            test -s server.js
+            test -s .pi/skills/folio-campaign/SKILL.md
+            test -d .next/static
+            test ! -e .env.local
+            chromium --version
+            fc-match "Noto Sans CJK SC:lang=zh-cn" | grep "Noto Sans CJK"
+            fc-match "Noto Serif CJK SC:lang=zh-cn" | grep "Noto Serif CJK"
+            node -e "require(\"sharp\")"
+          '
+      - name: Check startup and reject unauthenticated API access
+        run: |
+          export OPS_ACCESS_TOKEN="$(openssl rand -hex 32)"
+          docker run --detach --rm --name folio-check -e OPS_ACCESS_TOKEN -p 127.0.0.1:3000:3000 folio-ops:verify
+          trap 'docker stop folio-check' EXIT
+          for attempt in {1..30}; do
+            status="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/brief || true)"
+            if [ "$status" = 401 ]; then exit 0; fi
+            sleep 1
+          done
+          docker logs folio-check
+          exit 1

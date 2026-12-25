@@ -10,6 +10,8 @@ on:
       - apps/web/src/reader-api.ts
       - packages/shared/**
       - apps/api/internal/handler/reader/**
+      - apps/api/content/**
+      - apps/ops/**
   pull_request:
     branches: [main]
     paths:
@@ -19,6 +21,8 @@ on:
       - apps/web/src/reader-api.ts
       - packages/shared/**
       - apps/api/internal/handler/reader/**
+      - apps/api/content/**
+      - apps/ops/**
   workflow_dispatch:
 
 permissions:
