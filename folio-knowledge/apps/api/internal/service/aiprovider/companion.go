@@ -5,9 +5,26 @@ import (
 	"net/url"
 	"os"
 	"strings"
+
+	"folio.local/agent/gateway"
 )
 
+func magpieClient() (Client, error) {
+	route, err := gateway.Magpie()
+	if err != nil {
+		return Client{}, err
+	}
+	if !validModelEndpoint(route.Base, false, true) {
+		return Client{}, fmt.Errorf("invalid MAGPIE_BASE_URL")
+	}
+	return Client{Base: route.Base, Model: route.Model, Account: route.Account, key: route.Key,
+		stream: streamOptions{protocol: "chat_completions", gateway: true}}, nil
+}
+
 func CompanionConfig() (Client, error) {
+	if gateway.MagpieOnly() {
+		return magpieClient()
+	}
 	env := func(name string) string { return strings.TrimSpace(os.Getenv(name)) }
 	for _, field := range []string{"BASE_URL", "MODEL", "API", "PROTOCOL", "API_KEY", "ACCOUNT", "ALLOW_PRIVATE_HTTP", "REASONING_EFFORT", "TEMPERATURE"} {
 		if v := env("EXPLORATION_MODEL_" + field); v != "" && !(field == "ALLOW_PRIVATE_HTTP" && v == "0") {
@@ -23,24 +40,7 @@ func CompanionConfig() (Client, error) {
 	}
 	mode := env("CONTENT_AI_MODE")
 	if mode == "magpie" {
-		base := first(env("MAGPIE_BASE_URL"), "http://127.0.0.1:3425/v1")
-		if !validModelEndpoint(base, false, true) {
-			return Client{}, fmt.Errorf("invalid MAGPIE_BASE_URL")
-		}
-		model := env("MAGPIE_CONTENT_MODEL")
-		route, name, ok := strings.Cut(model, "/")
-		if !ok || route == "" || name == "" || len(strings.Fields(model)) != 1 {
-			return Client{}, fmt.Errorf("configure MAGPIE_CONTENT_MODEL with a complete route")
-		}
-		key := env("MAGPIE_API_KEY")
-		u, _ := url.Parse(base)
-		if key == "" && localModelHost(u.Hostname(), true) {
-			key = "magpie"
-		}
-		if key == "" {
-			return Client{}, fmt.Errorf("configure MAGPIE_API_KEY")
-		}
-		return Client{Base: strings.TrimRight(base, "/"), Model: model, Account: first(env("MAGPIE_ACCOUNT"), "magpie"), key: key, stream: streamOptions{protocol: "chat_completions", gateway: true}}, nil
+		return magpieClient()
 	}
 	if mode != "" && mode != "direct" {
 		return Client{}, fmt.Errorf("invalid CONTENT_AI_MODE")

@@ -1,0 +1,13 @@
+# Opt in only on the Guangzhou origin. Do not mount the legacy provider file.
+services:
+  api:
+    env_file: !override
+      - ${READER_ENV_FILE:?reader credentials}
+      - ${MAGPIE_ENV_FILE:?private gateway configuration required}
+    environment:
+      CONTENT_AI_MODE: magpie-only
+      OPENAI_API_KEY: ""
+      RESEARCH_OPENAI_API_KEY: ""
+      CONTENT_AI_API_KEY: ""
+      EXPLORATION_MODEL_API_KEY: ""
+      MATCH_AI_API_KEY: ""

@@ -19,6 +19,7 @@ import (
 	"unicode/utf8"
 
 	"anime-agent/api/internal/service/modelusage"
+	"folio.local/agent/gateway"
 )
 
 const (
@@ -53,6 +54,9 @@ type streamOptions struct {
 // StreamConfig opts into a dedicated direct transport and its private HTTP policy.
 // Existing Post callers continue to use Config and their current transport.
 func StreamConfig(prefix string) (Client, error) {
+	if prefix == "EDITOR_ROLEPLAY_MODEL" && gateway.MagpieOnly() {
+		return magpieClient()
+	}
 	c := fromEnv(prefix)
 	c.Base = strings.TrimRight(strings.TrimSpace(c.Base), "/")
 	c.Model = strings.TrimSpace(c.Model)

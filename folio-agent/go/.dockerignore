@@ -5,6 +5,7 @@
 !go.sum
 !companion/**/*.go
 !exploration/**/*.go
+!gateway/**/*.go
 !harness/**/*.go
 !internal/netroute/**/*.go
 !internal/recall/**/*.go
