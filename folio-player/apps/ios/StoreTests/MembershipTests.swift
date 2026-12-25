@@ -60,13 +60,28 @@ final class MembershipTests: XCTestCase {
         let membership = StoreMembership()
         await membership.load()
         XCTAssertEqual(membership.products.map(\.id), StoreMembership.identifiers)
+        XCTAssertEqual(membership.products.count, 2)
         let owner = UUID()
         for product in membership.products {
             session.clearTransactions()
-            let purchase = try await product.purchase(options: [.appAccountToken(owner)])
-            guard case .success(.verified(let transaction)) = purchase else {
-                return XCTFail("Expected a verified local transaction for " + product.id)
+            let transaction: StoreKit.Transaction
+            if #available(iOS 18.0, *), ProcessInfo.processInfo.environment["FOLIO_STOREKIT_HEADLESS"] == "1" {
+                // Hosted simulators may have no foreground purchase window. Verify
+                // the test transaction through StoreKit, including its reader token.
+                let simulated = try await session.buyProduct(identifier: product.id, options: [.appAccountToken(owner)])
+                guard case .verified(let verified)? = await Transaction.latest(for: product.id) else {
+                    return XCTFail("Expected a verified test transaction for " + product.id)
+                }
+                XCTAssertEqual(verified.id, simulated.id)
+                transaction = verified
+            } else {
+                let purchase = try await product.purchase(options: [.appAccountToken(owner)])
+                guard case .success(.verified(let verified)) = purchase else {
+                    return XCTFail("Expected a verified local transaction for " + product.id)
+                }
+                transaction = verified
             }
+            XCTAssertEqual(transaction.productID, product.id)
             XCTAssertEqual(transaction.appAccountToken, owner)
             XCTAssertEqual(transaction.productType, .autoRenewable)
             XCTAssertNotNil(transaction.expirationDate)

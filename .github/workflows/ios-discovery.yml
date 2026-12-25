@@ -37,6 +37,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the iOS app and run all StoreTests
+        env:
+          TEST_RUNNER_FOLIO_STOREKIT_HEADLESS: "1"
         run: |
           simulator_id=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
@@ -55,6 +57,7 @@ jobs:
           xcodebuild -project AnimeApp.xcodeproj -scheme AnimeApp-Test \
             -destination "platform=iOS Simulator,id=$simulator_id" \
             -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 180 \
             -only-testing:StoreTests \
             STOREKIT_PLUS_MONTHLY_ID=anime.folio.example.plus.monthly \
             STOREKIT_PRO_MONTHLY_ID=anime.folio.example.pro.monthly \
