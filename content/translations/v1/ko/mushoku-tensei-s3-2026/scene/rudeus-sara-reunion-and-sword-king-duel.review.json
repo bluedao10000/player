@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/rudeus-sara-reunion-and-sword-king-duel",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ko",
+  "source_hash": "fccf60275a9f0a2963166969d67b085a9f9e2ec463f73fb69f96b9a540b01cc5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "b6304d09d90642b6e959347132338e81b4fc050ec88b4dab9af8223d0db568f2"
+}

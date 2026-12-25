@@ -17,3 +17,7 @@ FROM publications
 
 -- name: WithdrawEmbeddedContent
 UPDATE knowledge_content_publications SET published=false,sitemap=NULL WHERE work='sample'
+
+-- name: SetEpisodeRegions
+UPDATE knowledge_content_pages SET body=jsonb_set(body,'{regions}',$2::jsonb)
+WHERE work=$1 AND page='roleplay/episode-1'

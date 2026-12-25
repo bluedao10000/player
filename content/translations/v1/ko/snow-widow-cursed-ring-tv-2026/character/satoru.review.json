@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "page": "character/satoru",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "ko",
+  "source_hash": "a7548edead179933c5e68e60382a8ef89e639a205e031aaf1b94883ba3c3b2a4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scene_previews/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "雪女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "荷物",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/4/title",
+      "source": "呪蝕",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "巫女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/character/name",
+      "source": "高桥悟",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "父亲留下的戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "送来的房租补助申请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "误送包裹后的随口邀请",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "告白前指轮消失",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "山道上诅咒加深",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/5/title",
+      "source": "高桥悟拜访鬼龙院楓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "563be2d367d8c08e00e52bc442fc93cf55194ac8b0b96dd3b36da8729f873eab"
+}

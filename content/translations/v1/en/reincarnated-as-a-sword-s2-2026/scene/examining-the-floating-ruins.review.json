@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/examining-the-floating-ruins",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "en",
+  "source_hash": "ff74ab1313f217a01b2ad2257c49a251a50a3721baf671a87c261cb0f67b7696",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "浮岛迷宫里的遗迹",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "芙兰",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e5711b4f60ff0e1d1e48646ba0bd74673c4c84847d7b79afcac0afd69ec40d22"
+}

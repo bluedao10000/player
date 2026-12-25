@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ja",
+  "source_hash": "ad549eb7754554eef2853e493f6f93629759dd12139f11bf9d58c37cbdb51cd0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "華野超美",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "警策看取",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "潜入",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "Colosseum.",
+      "lang": "en"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "アイテムvsアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/2/name",
+      "source": "麦野沈利",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "3db97710e36fb496f20b53051f1a0a5d261f8815ead4607914959a4b93ce1fab"
+}

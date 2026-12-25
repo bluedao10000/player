@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "page": "editorial/shared/mio",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "4661b8170f6119450eff780526fba156e926f2e97effd25cd28aaa42be792dc4",
+  "review_status": "reviewed",
+  "extras": {
+    "/connections/captain": {
+      "source": "船长掌着旧渡口的末班船。只要看见阿澪还在栈桥上跑，他总愿意再等一会儿。",
+      "target": "船長は旧船着き場の最終連絡船を預かっている。桟橋を走ってくるミオの姿が見えると、いつも、もう少しだけ待ってくれる。"
+    },
+    "/connections/keeper": {
+      "source": "守塔人教过阿澪用铜哨回应灯语。即使隔着一片黑漆漆的海，两个人也能认出对方的回音。",
+      "target": "灯台守はミオに、灯の合図へ真鍮の笛で返事をする方法を教えた。真っ暗な海を隔てても、二人は互いの返事だと分かる。"
+    },
+    "/quote": {
+      "source": "“寄丢的信，\n总得有人帮它找到收信人。”",
+      "target": "「行き先をなくした手紙なら、\n誰かが届け先を見つけてあげなくちゃ」"
+    },
+    "/stops/0/detail": {
+      "source": "夜班从分拣信件开始。有些寄不出去的信，要等窗台上的花先开。",
+      "target": "夜勤は手紙の仕分けから始まる。まだ出せない手紙の中には、窓辺に花が咲くのを先に待つものもある。"
+    },
+    "/stops/1/detail": {
+      "source": "到了渡口，她会数一数船上的人，看看还有谁没赶上回家的船。",
+      "target": "船着き場に着くと、船に乗った人を数える。家へ帰る船にまだ間に合っていない人がいないか、確かめるために。"
+    },
+    "/stops/2/detail": {
+      "source": "九点的灯光扫过邮局二楼，就是北岬向阿澪报平安的时候。",
+      "target": "九時の灯が郵便局の二階をなでていく。それが北岬からミオへの、無事を知らせる合図だ。"
+    }
+  },
+  "originals": [],
+  "review_digest": "e1d7e8ce45f8a1f8dc2f83aa78089c9a5129cc69fea586b4c1ae381cddbe12b2"
+}

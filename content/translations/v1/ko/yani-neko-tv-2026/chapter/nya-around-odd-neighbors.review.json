@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "page": "chapter/nya-around-odd-neighbors",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "yani-neko-tv-2026",
+  "work_id": "9b25a5ac-20c0-41a2-bee6-48089de8f0a2",
+  "locale": "ko",
+  "source_hash": "e0b92433faa2e39920c0601ba44a84027b95bb4d7f72ca91756817cc2c87840b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "尼古喵身边尽是怪人",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "秘境烟草村",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "人助けをしても、真面目に働いても、なぜか毎回まわりに迷惑をかけてしまう——それがヤニねこだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "今回もバーガーショップに雀荘にと真っ当に働いてはいるのだが、肝心のタバコが全てを台無しにする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ハンバーガーに火のついたタバコを落とし、「もう食えんわ」と客を絶望させてしまう始末だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "「誰かあのバイトからタバコを取り上げろ」と言われるほど、行く先々でトラブルの火種になるヤニねこ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ちゃんと仕事はしているのに、という視聴者のツッコミもむなしく、とうとうアルバイトまでクビになってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "喫煙の汚さからいっさい目をそらさないところが、この作品の芯なのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "バイトをクビになり、同じアパートに住むエロ漫画家・おちんぽ達郎のアシスタントを務めることに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "職を失ったヤニねこを拾ったのは、同じアパートに暮らすエロ漫画家おちんぽ達郎だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "エロ漫画とニャンマガの締め切りがかぶって死ぬかと思った」という達郎にとって、タバコ臭を気にせずアナログ作業に長時間付き合ってくれるアシスタントは願ってもない存在。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "ヤニねこちゃん、バイトクビになってよかったわ」と、ちゃっかりバイト代を弾む。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "人見知りだという達郎いわく、話しやすいヤニねことなら長時間こもって作業できるらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ペンネームからして酷い漫画家の登場に、視聴者も苦笑い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "とはいえこの時点では、まだ穏やかな「新たな職場」に見えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "事態が転がり始めるのは、ヤニねこが達郎の大事な原稿を焦がしてしまってから。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "しかし、おちんぽ達郎の原稿を焦がしてしまいおちんぽ達郎に対して“償い”をすることになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "次のエロ漫画は青缶もの、背景素材の撮影も兼ねてる」と、達郎はヤニねこを公園へ連れ出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "お尻を突き出せ、尻尾を揺らせ、制服を引き裂け、つらそうな顔を——次から次へと際どい注文が飛ぶ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "公衆便所まで持ち出す徹底ぶりに、ヤニねこは「働いた後のヤニはうめぇニャー」と一服してやり過ごすしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "下ネタに全振りした回で、災難に遭っているはずのヤニねこ本人がいちばん平然としている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "公然の場での過激な「素材集め」は、当然のように通報を呼ぶ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "不審な住人とその飼い主を確保」——騒動の最中、達郎のもとへとうとう警察までもが姿を現す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "ヤニねこも達郎もろとも、あっさりお世話になってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "真面目に働こうとした結果がこれか、というオチの容赦なさ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "エロ漫画家の素材集めに付き合わされた挙げ句に警察沙汰、というどうしようもなさ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "働き口を失っただけの話が、なぜここまで転がるのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "そんな渦中のおちんぽ達郎のもとへ警察が現れ......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "身元引受人として現れたのは、妹の妹子(イモコ)。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "私のお姉ちゃんはハンバーガーになったわ」と毒づきつつ、ヤニねこを実家まで強制連行していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "だが達郎の暴走は止まらない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "「まだ他に欲しい資料がある」と、今度はサイズがぴったりだという関西ねこが清楚系ネタのモデルに指名されてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "妹子も関西ねこも、ヤニねこの近くにいるというだけで巻き込まれていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "被害者ばかりが増えていく回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "副筋も相変わらず飛ばしている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "ニャーのまわりは変人ばかりにゃ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "任侠さながらに漫画編集部へカチコミをかける組長たちのギャグでは、分厚い漫画雑誌が弾を弾き、撃たれた「おやどん」がヤニねこ絡みで奇跡の復活を遂げる——理屈を投げ捨てたカオスが、副筋でも平常運転で回ってい",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "尼古喵喵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0b85f3f85263a67a9c9125257ea1382a980cd8bbce70ca8b2d615df6b442a8bb"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/ganymede-alisa-bar",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "76c9a2ad39fe452dcbd0816edb703639bdd1c8e2d80fe1cdcb30d80a1bfc8ffe",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "ジェット・ブラック",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "bba206a9de6401213e19c7e3b6eea99ce145b8160189f0d787a8bb3d7f9d0872"
+}

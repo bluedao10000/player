@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/tsukuyomi-academy-life-begins",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ko",
+  "source_hash": "2ac14eb7aafceeacc064b060b30980df57b1e7be29eb7b0c059fee53eefbec26",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ごきげんよう、ツクヨミ魔法学園",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "98cc3f5ca1ec06c63d28ac043c3afe7ccbf4d8e8d525f2667b5035b0550a315d"
+}

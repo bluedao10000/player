@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/future-visitor-warning",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "cc16e079d578339270b03deda39429d1750b97cf99a0bf20139329786df5893f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "終わりと始まり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "鲁迪乌斯用老鼠验证警告",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "9b277893df2cd674088583a9019a643c9abb5e26e94d3524d7047b98ebe8c5b1"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "ad549eb7754554eef2853e493f6f93629759dd12139f11bf9d58c37cbdb51cd0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/5/title",
+      "source": "Colosseum.",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "f0095c5678e53ee310ab74ff06f2b670748f73a12475a6fc59d9739bca0463b8"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "page": "character/lily",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "70014f2db569156141e1028e9e073ce70477d594e3bb7342d2032287f7b5a8f5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "失业后的新公会",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/1/title",
+      "source": "雷恩第一次找到搭档",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "莉莉与玛格丽特的旧怨再燃",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "調理するシーンはないんだけど実は本格的な料理だって作れるんだからねとアピる女は炎を纏わせ剣を抜く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "莉莉",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "莉莉决定再赴ガドレーザ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "莉莉取回记忆拔剑",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e4fe059bd44b60df5e82ce21f1e7a571a1d14cce4db65664755cbfb1b3b74c6a"
+}

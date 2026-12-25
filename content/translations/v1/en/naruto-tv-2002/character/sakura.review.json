@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "page": "character/sakura",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "en",
+  "source_hash": "9e768809f74ed26db84f9936ae651a21bf846e4a7ec3171a1fdd5d895d3bfa88",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "2626fa8341f872ad845c05a90e4fc683f20efb12364df7c542391ab14756581f"
+}

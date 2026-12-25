@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "page": "chapter/magical-explorer-episode-7-soshite-korekara",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "9592ef8bc2da91b883a8386f76c7582daa7ff883c760438ab7b29197ab841c86",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "洞窟出发前的薪水交付",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "それはピンクの爆弾",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『マジカルエクスプローラー』第7話「そして、これから」は、ななみが主役の一話だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "新スキルを手に入れるため、幸助とななみはふたりきりで夜天光の洞窟へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "前半は作品史上でも屈指のおバカなギミックに振り回され、後半はボスの白虎との戦いをきっかけに、ななみが心の内に抱えていた思いが明かされていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "笑いと真剣さの落差がとても大きい回だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "冒頭、準備を整えた幸助は、ななみに給料を渡そうとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "ところがななみは、もらえるとは思っていなかったと驚く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "店番をしているのは合法的にご主人様のそばにいられるからで、そもそも金銭は必要ないという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "そして、これから · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "そして、これから 幸助は新スキルの獲得のため「夜天光の洞窟」をななみと挑戦することに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "遠距離攻撃を覚えたばかりのななみにはちょうどいい場所で、ボスを倒せば盗賊系のスキルが手に入る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "弓矢はもはや手足も同然とすまし顔のななみと、とんとん拍子に攻略を進めていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ところが、幸助の知るゲームにはなかったゲートが現れる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そこはエクストラフロアだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "宝箱から出てきたのは、天使のななみには似合わないなかなか刺激的な悪魔服。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "着ると見た目が堕天してしまうらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "しかも宝箱の底には男性用の衣装まで入っていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "そして、これから · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "ダンジョンを進めていくとエクストラフロアに遭遇、某音ゲーを彷彿とさせるギミックにななみと挑戦!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "前半のふざけた空気から一転、ここからは本気のダンジョン攻略が描かれ、遠距離攻撃を覚えたばかりとは思えないななみの成長ぶりを存分に見せてくれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "ところが白虎は巨大化し、戦いは一気に厳しくなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "その中で幸助は腕に傷を負ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ななみにとっては、自分のせいで主を負傷させてしまった形だ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ご主人様 腕が」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "それでも幸助は落ち着いてななみに合図を送り、ふたりの連携で白虎を倒しきった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "いやー備えあれば憂いなしだな」と笑う幸助とは対照的に、ななみの様子はどこかおかしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "そして、これから · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "そして、ボス・白虎との戦闘の最中、幸助を負傷させてしまったことでななみの様子がおかしく――?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "だから力になりたかったのに、フォローされてばかりだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "いつもふざけてばかりのななみが、こんな思いを抱えていたとは思わなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "振り返れば、ななみの冗談や自画自賛は、どこか自分の価値を確かめるためのものだったのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "給料をもらえると思っていなかったことも、休暇を必要としないことも、自分を道具のように考えていたからこそだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "前半のなんでもないやり取りが、ここで一気に別の意味を帯びてくる構成がうまい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "幸助の答えは、幻滅なんて1ミリも思っていない、だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "そして自分の過去を語り始める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ななみに出会う前、リュディが死ぬかもしれない大ピンチがあり、雪音先輩を巻き込んで無我夢中で助けに行った。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "だからもし一緒にいることが足枷になっているなら、契約を破棄して自由になれ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "ほかの誰かのところへ行ってもいい、独立するまで援助する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "そう言いながら、本当はそばにいてほしいと口ごもってしまうのが幸助らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "相手を縛りたくないという優しさと、離れてほしくない本音が、そのまま言葉に出ていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "それを聞いたななみは、「私はご主人様の大きな欠点が分かりました」と言う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "それは強さの源でもあり、ご主人様の夢を諦めざるを得ないほど大きな穴。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "でもお任せください」、「私がそれをおふさぎしましょう」、「私が支えましょう」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "契約破棄など絶対にしない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ダンジョンで働きダンジョンで死ぬだけだった少女が、自分の意思で居場所を選んだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "他人を思いすぎて自分を犠牲にしてしまう幸助を、今度はななみが支えていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "そんなふたりの関係の始まりを告げる、副題どおりの一話だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "振り返ると、前半のおバカなギミックも、後半の本音のための土台になっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "ななみをかばってローションの前に立つ幸助、苦しみを分け合おうとするななみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "笑える場面の中で、ふたりがお互いを思っていることがちゃんと積み重ねられていたからこそ、白虎戦のあとの告白がまっすぐに届いたのだと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "学園に通い始めたななみは、さっそく主のそばを片時も離れないと宣言する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所 · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "風当たりの強い幸助が誰に何を言われようと、自分は一切気にしないと言い切る頼もしさ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "洞窟出发前的薪水交付",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "1e382f94cbbda6d0078ad1d2c818b61ba9bc139909aab42f3608051a9610ab2c"
+}

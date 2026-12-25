@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-8-pink-bomb",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "ad6bd7b27d19f7bc599a5ea21c1038b5ff99f8887e6b8d146c68b528917b1130",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "それはピンクの爆弾",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "幸助逃课去迷宫被抓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "2bf29536886e5149f2773c75b72b9d615ec6dd5b8c92b2f24105f9258a3ee104"
+}

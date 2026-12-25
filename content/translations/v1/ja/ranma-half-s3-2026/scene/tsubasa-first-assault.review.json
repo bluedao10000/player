@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/tsubasa-first-assault",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "6ea7c26ee81b9732427075f1902db330e932e3631f2f27b89d33d153773c7711",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "突撃！紅つばさ",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "邮便ポスト突撃乱马",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "早乙女乱马",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7330a069af544c413e71130c7dccfc160d6c1ea4c1d3957119a8825305a7452b"
+}

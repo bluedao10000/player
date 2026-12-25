@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "page": "chapter/to-all-of-you",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "en",
+  "source_hash": "d6f95771f8b95dd28909c60eb1e9facc238a7a0d8ae348b979e11b9719bd0c24",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Takopi tells Naoki about Shizuka's suffering, but Naoki cannot help as his family is struggling afte",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "He nevertheless thanks Takopi for giving him and Shizuka moments of happiness and returns the Happy ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Several months later, Takopi finds Shizuka still searching for Chappy.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "Takopi pleads with her to stop and apologizes for not understanding her pain.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "Shizuka finally breaks down and cries.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "2016年のきみたちへ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そして、しずかと向き合うため、“おはなし”することを決意するのだが……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Comforting her, Takopi decides to use his lifeforce to power the Happy Camera and reset time, granti",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "Takopi thanks her before he dies.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "The timeline rewinds to Shizuka's first meeting with Takopi, though Takopi is no longer physically p",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Still, faint memories linger as Shizuka and Marina are able to face their trauma and reconcile tearf",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "Naoki also feels drawn towards Junya and joins his friends to play games with them.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "As he fades away, Takopi hopes the trio will grow up to be happy adults despite their difficult chil",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "Six years later, in 2022, Shizuka and Marina are best friends, teasing each other about their dysfun",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "\"To All of You in 2016\" · Episode 6",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "There, they notice a pen set resembling one of Takopi's gadgets.",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "0b7cac66e0f9fc7e6c055a10dd518e62672b502d56bbaea4aee43829487511c4"
+}

@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "page": "chapter/forced-loss-cut-no-thanks",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ko",
+  "source_hash": "4505fec4055c081e55bf1450eeb62c211df0a67ddd8960b17ff8c8c6673cb5df",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "中间报告会上久留美获利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "強制ロスカットなんてヤダもん……",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "金融緩和は狂乱パーティ♪",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "今回は前回に引き続き、芽吹の取引を中心としたお話でしたが、以前のくるみがピンチになった取引を思い返させるような内容でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "含み損を抱える芽吹は、生活費までFX口座に入金していた!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "以前はくるみを師匠と慕っていた芽吹ですが、今回くるみが自分と違う選択をとって成功したこと、そして、くるみが以前に運よく切り抜けた取引の件を知ったこともあり、妙な対抗心を抱いてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "こ自分と同じように苦労していると思っていた相手が、実は自分よりも上手くいっていたと知れば、面白くない気持ちになるのもわからなくはないのですが、八つ当たり的な側面の方が強く感じられる描写で下。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "投資バトルの中間報告会では、くるみがドル円ロングで大きく利益を伸ばしていることを知り、芽吹の焦りはますます深まっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "一方で、萌智子は芽吹に対して、自分も芽吹と同じように失敗した側であるかのように振る舞い、心に寄り添うような態度をとっているのが怖く、手の警戒心を解き、自分の話を受け入れさせるための立ち回りのように見え",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "とはいえ、周囲から成功していると思われてしまうと、今回の芽吹のように敵対心を持たれてしまうことがあるのも事実で、そういった人間の心理を理解しているが故の行動という面もあるのかもしれません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "そんな今回、芽吹はくるみを運がよかったから勝てただけと思って話を進めていますが、実際にはくるみも彼女なりに勉強を重ねたうえで、運よくピンチを逃れることができただけという面もある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "もちろん、FXというものの性質上、どれだけ勉強しても運に左右される部分はありますが、それでも何も考えずに取引していたわけではないはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "萌智子に励まされ、幸運を呼び込もうとする芽吹。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "むしろ今回の芽吹の方が、髪を切ることや身を清めることなど、神頼みに近い行動に走っており、もはや完全に運任せのギャンブルになってしまっているように見えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "自分の取引を冷静に見直すよりも、何か幸運を呼び込む行動をすれば状況が好転すると思い込んでいるあたり、かなり危うい状態。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そして、そんな彼女の背中を萌智子が押しているのが何より怖い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "以前のくるみも危うい取引をしていましたが、今回の芽吹はそれ以上に、自分の判断を疑うことができなくなっているように感じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "信じてはいけない人を信じてしまったが故に、破滅に向かって突き進んでいるようにしか見えず、心配してくれる安子の言葉も届かないというのが、なかなかつらいところ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "芽吹自身も決して周囲の忠告を聞く耳を持っていないわけではないのでしょうが、既に自分の中で成功するという期待を膨らませてしまっているだけに、今さら引き返すことも難しくなっているようです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "あれだけ柔らかな態度をとっていた芽吹の表情が、取引に余裕がなくなるにつれてどんどんこわばっていくのも印象的。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "最初は自信を持って取引をしていたはずなのに、思い通りにいかなくなることで余裕を失っていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "FXの値動きだけでなく、登場人物の精神状態まで追い詰められていく様子が描かれており、毎度のこととはいえなかなか怖いお話だったと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "今回印象に残ったのは、萌智子から芽吹に向けた感情の描写。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "どうにも母親から妙な目線を向けられていた回想が挟まり、親との関係がうまくいっていないことが示唆されていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "今回、芽吹に対して以前のくるみに仕向けたような、敢えて失敗に向かうよう誘導するかのような話ぶりが改めて見られましたが、どうにも親との関係が上手くいっている相手を許せないという気持ちもどこかにあるように",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "萌智子は相変わらず、周囲の人間に対して警戒しており、なかなか腹の底を見せない態度をとっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "強制ロスカットなんてヤダもん…… · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "そして、ドル円が110円から一気に急落して......!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "中间报告会上久留美获利",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "7f44df497080d6edefc2a2b147045cc58bb1a7afa26506c7b929a3ceecc34057"
+}

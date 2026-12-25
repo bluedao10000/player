@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/the-dungeon-door",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "ja",
+  "source_hash": "35858cae913645edcc4a437ac01346abaa64a2de5c3d9bb097f9c0b062c65369",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "走不出去的房间",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗尼",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "324fd96d3d6646ab6bbb22c2d33ae34f183edd980b768d5922264f1711b32f9e"
+}

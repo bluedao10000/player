@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!apps/web/src/components/**
+!apps/web/src/lib/document.tsx
+!apps/web/sites/global/**
+!packages/global-shared/**
+**/node_modules
+**/dist
+**/.output
+**/.tanstack
+**/.env*

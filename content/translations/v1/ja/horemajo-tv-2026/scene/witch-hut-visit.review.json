@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/witch-hut-visit",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "297d9869c7c3a3a82e73658205c47a70e07020cabe3a1ebe06b20e51c1a8391e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "第3集：紅茶の香る魔女の歌",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "哈里朱造访罗泽的小屋",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "哈里朱",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "5d5283fe0f2711bb6b74b5d3e843e49a4041af39d8d3b83566755cd5b6108c22"
+}

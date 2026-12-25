@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/kurumi-drops-cash-before-father",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "f73d8b4959fef844f652726c033a39b224377ffd96f9ee67494e549d40a5c880",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "久留美在父亲面前掉落札束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "bb84895371d111185d67a0705e465ea3f56afbfb5e3cf6fd8c26d9f83d21aae2"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/stationery-shop",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "en",
+  "source_hash": "f179654208b6261bed871afc4dc374e4545567cd90826838142c93094253640b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "743694afd21afddf01d1f15d3722e2125f5a692bc9294c74d598a56b3b09dcd9"
+}

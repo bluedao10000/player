@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-8-operation",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "en",
+  "source_hash": "c26412490f5388554f93c50e6f15a499585258aacf71183d1f0de0ba3d7b2ae6",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」は、前回の戦いで華野を奪われたアイテムの面々が、それぞれの場所でその不在と向き合う回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "女貞木小路の能力とチームの前に、麦野たちはかろうじて脱出したものの、滝壺を逃がすために華野が捕らえられてしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "派手なバトルはほとんどないのに、一人ひとりの心の動きが丁寧に積み重ねられていて、最後には全員の気持ちが一つの方向へそろっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "静かだけれど熱い、そんな一話だったと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "冒頭の舞台は、地下街をまるごと使った学園都市の巨大プール。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "といっても、正確には集中豪雨で地下街が水没したときに備えた訓練で、「結局 真面目な防災訓練ってわけよ」という説明のとおりだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "それでもみんなプール気分で遊んでいるのが、いかにも学園都市らしいおおらかさだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "作戦 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "第8話 作戦 女貞木小路の能力とチームの前に、かろうじて脱出した麦野たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "合理的に逃げるか、友達を助けに行くか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "フレンダの中で、あの新入りがいつの間にか友達になっていたことに、本人が一番驚いているようだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "一方の絹旗は、最近マンションに寄りつかず映画館にこもりがちだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "理由を聞かれると「マンションの空気が重くて」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "組織をまとめる人間が危なっかしくピリピリしてるのはちょっと」と、イライラしている麦野に距離を置いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "人の命を何とも思わない麦野が、仲間を一人失った程度でここまで荒れるはずがない、というのが絹旗の見立てだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "それに対して滝壺は、「麦野は仲間思いで優しい人だよ」と言い切る。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "作戦 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "紛い物のアイテムからはなのを助け出そう」――そんな滝壺の言葉を、静かに受け止める麦野。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "滝壺はさらに、華野はもうアイテムの仲間だと言い、華野がいなくなってイライラしている絹旗も同じだと指摘する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "当たり前の情や思いをきちんと拾えない人たちが落ちて集まるのが暗部だからこそ、「麦野や絹旗が今持ってるその気持ちは絶対に安くない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "そして「華野は私を逃がそうとして捕まった」、「だから私には華野を助ける理由がある」と、自分の思いもはっきり口にする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ふだんはぼんやりしている滝壺が、ここまで言葉を尽くすのは珍しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "それだけ華野の存在が大きかったということだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "絹旗もはっとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "あのとき天井裏に残ったのが自分で、いつも通り護衛役をしていたら、捕まっていたのは自分だったかもしれない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "作戦 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "フレンダが、絹旗が、滝壺が、そして麦野自身が、それぞれに抱えた理由を胸に、再びアジトに集まった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "この一言で、立ち止まっていたアイテムが再び動き出した。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "場面は変わって、敵対するチームのリーダー、女貞木小路楓の日常が描かれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "命を狙われている身でありながら律儀に学校へ通う楓は、「ここはあらゆる意味で安全地帯だもん」と言いつつ、「安全以外の全てが奪われているのだけど」とつぶやく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "名門のお嬢様学校という檻の中で、楓が何に息苦しさを感じているのかが少しだけ見えた気がした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "廊下では御坂と言葉を交わす場面もある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "次の授業は水泳なのに大丈夫かと心配され、「早着替えには自信があるもん」と返す楓。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "学園都市のレベル5について尋ねると、御坂は「学園都市に7人しかいないって言ってもそんなもんですよ」と特別なつながりはないと答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "作戦 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "タイムリミットまでに華野超美を助けだすというひとつの目標のため、立ち止まっていたアイテムは再始動する――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ブリーフィングで麦野は、華野は高い確率でまだ生きていると断言する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "楽観は目を曇らせると絹旗に釘を刺されると、麦野は言い直す。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "殺したくても殺せない」、「って状況の方が正しい」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "きっかけは、フレンダが爆弾を自分で運んできたことだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "いつもなら下部組織に任せるはずの運搬を、なぜ自分でやったのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "麦野は、下部組織と連絡が取れなくなっているのではないかと見抜く。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "窓のないビルを襲うとか言ってたやつ」、「どうやらハッタリじゃなかったよね」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "作戦 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "タイムリミットまでに華野超美を助けだすというひとつの目標のため、立ち止まっていたアイテムは再始動する――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "そこへ「そして結局華野も助け出す」と続き、「目に物見せてやる」と締めくくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "冒頭で滝壺が言った「華野をみんなで助け出そう」という言葉が、四人それぞれの理由を経て、チーム全体の意思になった瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "この回で描かれたのは、暗部という場所に落ちてきた少女たちが、それでも誰かを大切に思う気持ちを手放していないということだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "フレンダは妹との会話で、絹旗は滝壺の言葉で、それぞれが華野を友達や仲間だと認めた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "そして、合理性だけで動いているように見える麦野こそが、誰よりも早く準備を始めていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "一方の楓も、豪華な水槽の中で息苦しさを抱えている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『とある暗部の少女共棲(アイテム)』第8話「作戦」感想｜華野救出へ動き出すアイテム · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "本物のアイテムと紛い物のアイテム、どちらが本物なのかを決めるのは、名前ではなく仲間への思いなのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "作戦 · Episode 8",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "タイムリミットまでに華野超美を助けだすというひとつの目標のため、立ち止まっていたアイテムは再始動する――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "63ff1e006a7cc7b99d229d2ab091c7dc03c7c6d9ee23393f05d70e20c1076e26"
+}

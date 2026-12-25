@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/chaos-breaker-audience",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "8800000a366e1cd9233b7e3d476423a29eeec07dcdf69626d8f97eec48333358",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "空中城塞",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "艾莉丝",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "525afc118b2ad43faf70c384dd68596f523ae995b64f9f5fb1a89e66dd51ba58"
+}

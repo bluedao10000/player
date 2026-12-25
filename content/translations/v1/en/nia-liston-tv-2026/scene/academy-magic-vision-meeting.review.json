@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/academy-magic-vision-meeting",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "en",
+  "source_hash": "1f692723dea69763620d115e95b7135bfeff87bee800487221045d6f1f09a93a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "魔法映像普及活動会議",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d69b731ed64e3608a27837ba841d47eacb13634bbf71ff538d22253f1009bc6e"
+}

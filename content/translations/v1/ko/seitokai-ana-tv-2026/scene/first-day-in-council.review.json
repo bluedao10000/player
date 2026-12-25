@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/first-day-in-council",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ko",
+  "source_hash": "06dc08e50fa315b809f0ad16fa8223af00179eeb16fd2430cffab5293521c47e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "水之江梅",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b5435673d630321459a2e66fec5e25b32ad794e7f56186249c1a1d265eb319f0"
+}

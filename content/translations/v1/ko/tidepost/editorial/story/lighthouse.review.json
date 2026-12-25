@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/lighthouse",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "6790907e315e9e84355bdb3d464721bb067f880bf187bfb9062ecd5dcc596c23",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "夜色里，岬角的灯塔向海面投下一束金光",
+      "target": "어둑한 밤, 곶의 등대가 바다 위로 금빛 줄기를 드리운다"
+    },
+    "/category": {
+      "source": "剧情片段",
+      "target": "이야기 한 장면"
+    },
+    "/intro": {
+      "source": "灯塔暗下去的那七分钟里，整个港口都静了下来。",
+      "target": "등대 불이 꺼진 칠 분 동안 항구 전체가 고요해진다."
+    },
+    "/location": {
+      "source": "北岬灯塔",
+      "target": "북쪽 곶 등대"
+    },
+    "/options/0": {
+      "source": "向海面吹两声哨",
+      "target": "바다를 향해 호루라기를 두 번 분다"
+    },
+    "/options/1": {
+      "source": "和阿澪提灯上山",
+      "target": "미오와 함께 등불을 들고 언덕을 오른다"
+    },
+    "/replies/0": {
+      "source": "铜哨的回音越过防波堤。岬角的黑暗里亮起一个小小的光点，向你们慢慢画圆。",
+      "target": "황동 호루라기의 메아리가 방파제를 넘어간다. 곶을 덮은 어둠 속에서 작은 불빛 하나가 살아나 두 사람을 향해 느릿하게 원을 그린다."
+    },
+    "/replies/1": {
+      "source": "石阶尽头的门开着。守塔人正在换灯芯，他指着海面说，刚刚有条船迷了航。",
+      "target": "돌계단 끝의 문이 열려 있다. 등대지기는 등잔 심지를 갈다 말고 바다를 가리킨다. 조금 전 길을 잃은 배가 한 척 있었다고 한다."
+    },
+    "/scene": {
+      "source": "北岬灯塔暗了下来。阿澪从抽屉取出一只铜哨，把它递给你：“有人在那边等回音。”",
+      "target": "북쪽 곶 등대의 불이 꺼진다. 미오가 서랍에서 황동 호루라기를 꺼내 당신에게 건넨다. “저쪽에서 누가 답을 기다리고 있어.”"
+    },
+    "/title": {
+      "source": "灯塔熄灭的七分钟",
+      "target": "등대"
+    }
+  },
+  "originals": [],
+  "review_digest": "a6a3ab878d2ee34b707407dd6eab2e3f8adad8db655179b79d7034eb9fb6837d"
+}

@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "page": "chapter/sea-monster-too-huge",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ja",
+  "source_hash": "d795c6aa7823d0d40129e5a3d8d5a868f222fb99c0e4b8f6d5481be3563949eb",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "芙兰迎击海贼船团",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "海の魔獣はデカすぎでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "海洋国家はフクザツでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "もっとも公式発表上、その道中であるシードラン海国で今期は終わりそうな感じ フランは王子たちの護衛として商都へ その海路で海の魔獣と連戦 切り抜けるも進路を逸れ海賊と交戦に 海賊はどこかユーモラスも キ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "人の良さそうな闇騎士サルート、実は悪辣王国レイドスの出身と判明 彼に侍従セリドが濡れ衣を?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "或いは本当に裏切り者?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "フィリアースは神剣を奉じ、セリドはサルートが狙ってると怪しんでいる サルートへの疑心は濡れ衣?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "それともOP演出的にガチなのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "※トップに戻る 暗殺者、まさかの秒で師匠に捕縛 あの終わり方からこれ!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "てっきり相当な凄腕かと いや実際、凄腕なのは確かなんでしょうね 多分レイドス王国の刺客か?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 賊を捕らえた師匠とフランは、フルトから大商都バルボラへの護衛を依頼される。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "奴隷は帰れる子は帰した 前回曰く、身寄りのない子は王子たちが面倒を見る事に 王子直属になっていくのでしょうか 商都バルボラまでフルト王子らを護衛へ そうですねお父さん!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "すっかりフランを気に入った王子と王女は、バルボラまで護衛して欲しいと依頼 もちろん従者セリドは反対 とはいえうさんくさいから仕方ない 問題は信用か フラン側の利点は船 宿同様、客船も既に埋まっているん",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "船員たちもやんやの喝采 早くもアイドル!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "やったぜフラン!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "目的地が重なるフランたちは依頼を承諾し、船旅を満喫。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "やっぱり可愛いは大正義 やがて暇した子供達、王子と釣りへ しかしフランだけ釣れない 当初自信満々だっただけにわびしいぜ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "つらいぜフラン!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "道具のせい!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "道具のせい!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "フラン、師匠を釣り竿にして再挑戦 好き放題か!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "形態変化は使い勝手抜群ですね シリアスからギャグまで自由自在 いきなり!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "黄金伝説だぞフラン!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "かかったのは当然、魔獣の巨大魚 フランは魔法を駆使し撃退 今度こそ魚にありつくことに やっぱり魚好き?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "してしまったのか その夜、定番のクラーケンが!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "と思いきやまさかの世界蛇出現 確かに海絡みだけど!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "本作のビジュはほぼ大砂蟲か 北欧神話で、小さい頃に海に投げ捨てられた蛇 しかし果てなく成長を遂げ、遂には人間世界を取り巻くほどに成長したという果てなき蛇 本作は「成長」を鍵にしたモチーフ 果てなく成長",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "やはり人はドリルに行き着くものなのか イメージはライフル弾らしい 対大型へ、二人が放てる最大の技 しかし殺しきれなかった とかく削り切れないのが今回の問題 たっぷり準備時間、魔力をつぎ込んだ大技でも1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "魔剣デスゲイズ 剣が剣に頼るとは業腹!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "吸収したりは出来ないんでしょうか 魔剣使いフラン、3%即死剣!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "なんと即死しても死なないのである!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "だが、巨大な影が忍び寄っていた!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "手数が多いから、3%でも十なのか しかし殺しきれない 殺しきれない内に、殺した心臓も再生してしまいイタチごっこになった やはり戦いは数と質量だよ兄貴!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "魔剣・師匠 師匠、自身に宿る魔狼のオーラを発動 彼が刺さってた平原の元主 師匠が魔剣として覚醒しつつある証?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "巨体を大きく削ぐ出力を発揮 今後、神剣騒動への伏線なのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "覚悟した師匠、敵内部に突入 しかし内側からどうやって?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "心臓を潰しても無駄 心臓以外で、一撃必殺の臓器......?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "という訳ではなかったか 倒せない魔獣なら なんと師匠、次元収納から「浮遊島の残骸」を全て放出してしまった 敵体内を岩で埋めて行動不能に 無論いずれ溶けるにしても これなら再生力とは関係ない!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "この蛇の解説にあった、島を飲み込むという一文が前振りだったんですね 島を飲ませてやったのさ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "今回、剣を念動操作していたと偽装 いつもの決め台詞で決着へ にしても倒せないとは......",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "一行はシードラン海国方面に 海賊船団に囲まれ幕 囲まれると大型船でも絶望的 印象よりかなり小さく、機動力と火力を活かして大型船を仕留める手合らしい ガレー船団のようなものか 我が国の親権を......",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "闇騎士サルートを疑う老従者セリド 何故ならレイドス王国出身だからだと なるほどの怪しさ 前章名無したちを苦しめた王国の手先だと?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "OPや今回、暗殺者との演出 前回でのポジション サルートがスパイだという推測は正しいのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "それともミスリードなのか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "フラン、飛ぶ 三杯酢で食べると美味しいですよね ともあれ目の前の脅威に対抗するフラン 無双の始まり?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "正直敵船長はコミカルな声 これは和解かと思ったも、キャスト欄がモブっぽいのでアウトでしょうか?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "次回またもフランが血祭りに......?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "海の魔獣はデカすぎでした · Episode 7",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "また惨劇なの......?",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "芙兰迎击海贼船团",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "973366e418e159466062fef1217dc172edef64cd6d172562f570ce7c09b931d0"
+}

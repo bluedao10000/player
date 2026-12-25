@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "page": "chapter/voice-behind-the-supermarket",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "9d6d2ac4f942668b43554fd307fc55e76c19c8a667d9260f349be9aceea45177",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で迎える声",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "スーパーの裏で続くふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "年末まで頑張った人が、風邪をひいても「仕事に出る」と言い張る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ちょっと待て、そこで根性を見せなくていい!(",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 仕事納めの解放感に浸る佐々木。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "笑) 第11話「スーパーの裏で迎える声」は、体調を崩した田山を佐々木が電話で支え、いつもの喫煙所の時間が二人にとって何なのかを浮かび上がらせる回です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "仕事納めの佐々木がスーパーの裏へ行くと、後藤店長が田山と電話で押し問答中。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "年末の挨拶をするどころか、まず病人を休ませる一大任務が発生しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "正体をめぐる駆け引きより、人を心配する声が前に出るのがいいんです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "※この記事は2026年9月18日に更新されました 第11話で刺さったのは、佐々木が田山の体調を心配して、仕事をほかの人に任せてよいと伝える場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "いつもは田山にからかわれるおじさんが、弱っている相手には迷わず優しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "こういう大人の男性キャラに弱いんですよ、私は。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "体調を崩しても仕事に出たいと意思を曲げない田山に手を焼いている様子で、佐々木はとあるお願いをされ...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "田山が仕事を休もうとしなかったのは、忙しい店で人手を補ってきたのに、今度は自分が穴を空けてしまうことを情けなく感じていたためです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "アニメ第11話の公式あらすじは出勤への固執を明示し、原作漫画第3巻の27本目では、職場のトラブルを補おうとして体調を悪化させた経緯が描かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "その背景には後藤店長への気遣いもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "店長自身が店のトラブル対応で走り回って体調を崩していたため、田山はこれ以上迷惑を増やしたくなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "つまり、休みたくないというより、自分が休むことで誰かに負担を押しつけるのがつらかったのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "ただ、そこで無理に出勤すれば、今度は倒れてしまう危険がある。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "佐々木は「全部自分で何とかしなければ」という考えに対し、周りを頼って休めばいいと伝えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "原作27本目でも、彼女が説得を受け入れる転機は、誰かに支えてもらうことを肯定される会話でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "だから、説教でへし折るよりも、安心して頼れる場所を示す佐々木の言い方が合っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "人を甘やかすのではなく、自分だけを追い込まなくていいと教える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "年の瀬に沁みます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "後藤店長が佐々木に電話を代わってもらったのは、体調不良でも出勤すると主張する田山を、自分だけでは休ませられなかったためです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "第11話の公式あらすじでも、喫煙所でスマホに向かって怒る後藤と、佐々木への頼み事が示されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "原作第3巻27本目では、その頼み事が田山の説得だと分かります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "佐々木は仕事の心配を受け止めたうえで、店はみんなに任せて大丈夫だと話す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "後藤が上司として休ませようとしても押し問答になったところへ、いつも一緒に煙草を吸う人の声が届くわけです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "年越しに欲しいものが豪華な贈り物ではなく、いつもの場所にまた会いに来てくれること。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "地味なのに破壊力が高い(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "第11話の年末の電話は、佐々木が山田と田山の正体を見抜く場面ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "山田と田山は同一人物ですが、佐々木はこの段階でも二人を別の相手として扱っています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "アニメの公式キャスト表にも、両方を星希成奏さんが演じると記載されています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "原作第3巻の27本目と年始の幕間でも、焦点は体調不良の田山への気遣いと、新しい年の喫煙所での再会です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "正体が明かされないままでも、佐々木の言葉にうそはない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "スーパーの裏で迎える声 · Episode 11",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "むしろ「山田さんだから優しくする」のではなく、田山さんの具合が悪いから心配する。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "12cedc135226596adf00fb3305bdddfb4b5a8f3bc09de8fdc1a258b9809f89b0"
+}

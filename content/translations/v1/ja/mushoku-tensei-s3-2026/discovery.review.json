@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "38129ebe0aea91b37bd094993bdcc007e7920bf5411b235a705dfb90d653c4bd",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapters/2/title",
+      "source": "帰ってきた日常",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/3/title",
+      "source": "水王級魔術師",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/4/title",
+      "source": "お祝い",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/5/title",
+      "source": "修羅場、再び?",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/6/title",
+      "source": "第四段階",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/7/title",
+      "source": "空中城塞",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/8/title",
+      "source": "慟哭",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/9/title",
+      "source": "不死魔王との謁見",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/10/title",
+      "source": "ターニングポイント4",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/11/title",
+      "source": "終わりと始まり",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/12/title",
+      "source": "日記",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapters/13/title",
+      "source": "覚悟",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "7f24d26662a561103ee5e9bf42f6a647383920f831c5f5b8c70879a94246ca76",
+  "title_attribution": "邦題はアニメ公式サイトの表記に準拠。 https://mushokutensei.jp/2026/"
+}

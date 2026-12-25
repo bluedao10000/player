@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/last-ferry",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "5f49df1578bb39bec76fc04b868143b8caaf83394df55874c24a02999b236258",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "夕阳下，一艘渡船停靠在白帆港码头",
+      "target": "夕暮れの白帆港。桟橋に一隻の連絡船が停まっている。"
+    },
+    "/category": {
+      "source": "短篇故事",
+      "target": "短い物語"
+    },
+    "/intro": {
+      "source": "潮水退去之前，码头上还有最后一位乘客。",
+      "target": "潮が引く前に、桟橋にはまだ最後の乗客がひとり。"
+    },
+    "/location": {
+      "source": "旧渡口",
+      "target": "旧船着き場"
+    },
+    "/options/0": {
+      "source": "沿着水迹寻找",
+      "target": "濡れた跡をたどる"
+    },
+    "/options/1": {
+      "source": "去船上核对名册",
+      "target": "船に乗って名簿を確かめる"
+    },
+    "/replies/0": {
+      "source": "水迹一直延伸到售票亭。你们在窗台发现半张褪色的儿童船票，背后写着一个夏天的日期。",
+      "target": "水の跡は切符売り場まで続いている。二人が窓台で見つけたのは、色あせた子ども用の乗船券の半券だった。裏には、ある夏の日の日付が書いてある。"
+    },
+    "/replies/1": {
+      "source": "旧名册里夹着一张儿童票存根。阿澪把日期对上潮汐表，发现今晚恰好是同一次大潮。",
+      "target": "古い名簿に子ども用乗船券の控えが一枚挟まっていた。ミオが日付を潮汐表と照らし合わせると、今夜がちょうど同じ大潮にあたると分かった。"
+    },
+    "/scene": {
+      "source": "末班船将要解缆。阿澪指着长椅下的水迹问：“刚才那双鞋，是谁放在这里的？”",
+      "target": "最終連絡船がもやいを解こうとしている。ミオはベンチの下の水の跡を指した。「さっきの靴、ここに置いたのは誰だろう？」"
+    },
+    "/title": {
+      "source": "末班渡船",
+      "target": "最終連絡船（さいしゅうれんらくせん）"
+    }
+  },
+  "originals": [],
+  "review_digest": "dcbea0cad15f9f5aa9f151867247fb82f07b094b086def007d9a32c8465f23c1"
+}

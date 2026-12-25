@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "en",
+  "source_hash": "7eb08cbcee26a3e4e7be625734cbd8a52d94bb01d7259406d471def0923ed525",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/5/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/6/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/7/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scenes/8/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "3ad4a5836a29367074ec7f2b444695686e6a0c4eee75caa80782cb62106fea56"
+}

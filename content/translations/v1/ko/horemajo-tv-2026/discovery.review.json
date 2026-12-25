@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ko",
+  "source_hash": "dcac222af0d2e532dcab01b09303b594b3a698e5509923326af8fd44180c7aa0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [],
+  "review_digest": "dd74354c07306e4c0fbcf9c7f4bd83db358f25dafe8bc472d03ed260fe54d2e7"
+}

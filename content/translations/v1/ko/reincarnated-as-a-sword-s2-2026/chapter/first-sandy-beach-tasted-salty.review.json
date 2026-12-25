@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "page": "chapter/first-sandy-beach-tasted-salty",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reincarnated-as-a-sword-s2-2026",
+  "work_id": "222ad2f4-a314-4c8f-a7d2-e3150365d49d",
+  "locale": "ko",
+  "source_hash": "7b45509a5d99da5f3013464878eada8b2f9ea32fa1867c59db2599fef12adaaa",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "夕暮れ路地",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "初めての砂浜は塩味でした",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "海の魔獣はデカすぎでした",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "久々のフランの可愛さ大爆発回ですな 流通拠点の港町は奴隷商にも格好 黒猫族を種族ぐるみで虐げる青猫族と再遭遇 その奴隷商一味を殲滅へ 文字通り鏖殺 撫で斬りぞ!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "根斬りぞ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "結果、奴らが偶然?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "捕えていた近隣国王子・王女を保護する事に成功 話を聞く限りは偶然 しかし仕込みは幾らでも出来ますし......?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "宿の誰かを狙う仮面の男が襲来 おそらくは王子、王女か 継承権は低いはずなのに何故?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "また奴隷商はレイドス王国と繋がっていた あの名無したちを苦しめた王国 ノストラダムス並みに立ちはだかる怨敵 つくづく当面の敵なんですな ※トップに戻る 後のハマの大魔神である 前回までの荒野一転、南国",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "港町ダーズに到着した師匠とフランは、釣りに、グルメにと、海を満喫。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "道中改めて、奴隷として苦労してきた事を強調 海の思い出も奴隷絡み 記憶の上書きが必要!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "これは師匠も燃えるってものよね!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "到着、港町ダーズ 師匠、急な心のクソデカ決意!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "カルデラを思わせる巨大な湾で、外海の荒波から守られた港湾都市へ 街南部は港と倉庫 北部に白い石造りの街並み てっきり城かと思ったら、大きな建物は宿屋だったことが後に判明へ どことなくRPG感がある街並",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "モチのロンとか今日び聞かねえなぁ!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "港をすっとばし街に入った一行 早く海に行こうというフラン達 先に宿だという師匠 相変わらず師匠は堅けん実 この街、宿が十軒以上はありそうな規模らしい さすが交通の要衝ですな されど見つからず 宿が埋ま",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "たぶんオークか豚獣人か ついドナドロンドを連想するコワモテ 元気でしょうかドナドロンド 豚おじさんはモッジとの事 D級冒険者・フラン フランのランクを疑われるも、証明書と魔獣残骸であっという間に証明 ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "楽しくないというか辛かっただけらしい 実際、他に海遊びしてる人がいないのをみるとお察しなんでしょうか フラン達の水着は師匠の特製?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "夜なべして編んでそう 海を楽しい思い出に!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "幸い師匠がカレーを出した事で空気一変 その後も釣り、砂の城作り 砂風呂と フラン、海に入らず楽しい遊び方を模索していったらしい 楽しさを見つけられるのは強いぞフラン!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "やったぜフラン!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "師匠の魔法シャワーできれいさっぱり!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "作画も煌めく可愛さだった!!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "港町ダーズに到着した師匠とフランは、釣りに、グルメにと、海を満喫。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "フランにとって、海とは奴隷輸送時に船から見ただけの光景でした しかし楽しい思い出で上書きへ フランは海を渡った事がある ということは彼女の両親、海を渡った先で死亡してしまったという事か?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "両親の死地に近づいているんですね ふと意図的に路地に入ったフラン",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "初めての砂浜は塩味でした · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "夕暮れどき、宿屋を探すフランたちは、闇奴隷商人の一味と思われる青猫族の存在に気づき......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "夕暮れ路地",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "975feada35fe35b6f1568af948a03aa17aeaffe979a8c48afae6429519732571"
+}

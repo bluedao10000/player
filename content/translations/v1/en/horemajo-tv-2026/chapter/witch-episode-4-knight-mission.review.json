@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "page": "chapter/witch-episode-4-knight-mission",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "en",
+  "source_hash": "69ffabdd04142605584ffd939f60d05e1d631e1413ff32411144ca6c8444fd06",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "哈里朱来到湖边庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "魔女も知らない騎士の任",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "結論から言えば、二月後に他国の王へ嫁ぐビッラウラ王女が、夫を愛せるようになるための薬と読むのが自然です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "揺れていたのは王女ではなく、その薬を運ぶハリージュの心のほう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "庵の先客ティエンが、ロゼのフードをそっと外す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "自分だけが知っていたはずの素顔、まだ呼べない名前、いつもの席に置かれた他人のカップ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "理屈で恋を裁いてきた騎士の盲点を、ロゼだけが知らない任務の行方とあわせて、4話の感想と考察としてたどります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "惚れ薬は、ハリージュを振り向かせるための薬ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 他国の国王との婚姻を控えたビッラウラ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "二月後に嫁ぐ相手を、自分の意思で愛するための薬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "第4話の王宮場面は、そう読むための材料がそろった回でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "「本当は、ハリージュに振り向いてほしかったんじゃないの?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "――依頼主が王女だと明かされてから、そんな声が聞こえてきそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "依頼したのは王女で、薬を運ぶのは幼い頃からそばにいる騎士。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "疑いたくなる配置ではあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "けれど、王女がハリージュに向けているのは「兄」への信頼です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "彼女を幼い頃から知るハリージュは、歳が離れた相手との外交のための婚姻に複雑な気持ちを抱いていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ここで注目してほしいのは、食べた量そのものが、言葉にしない意思表示になっている点です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "考察でさらに深掘りします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "好きになる努力は、恋の代わりになるのでしょうか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "相手は60歳近い国王で、王女より年上の孫がいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "16歳の彼女が相手を知る手がかりは、届いた菓子の味くらいしかありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "――2切れ目に手を伸ばす理由は、食欲だけではないように見えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "知らない国を、ひとつずつ好きになる練習。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "惚れ薬はその延長線上にあり、努力だけでは届かない最後の一歩を埋めるもの。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "惚れ薬に反対しながら材料を運び続けるのは、彼がこの二つの読み方のあいだで揺れているからだとも言えそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "王女が選んだのは「幸せの薬」のほう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "その覚悟を「諦めの薬」に変えないために、彼はこの任務を引き受けたのでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "では、なぜその役目がハリージュだったのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "王女のひと声があれば、騎士は動きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "それでもビッラウラは、惚れ薬を「命令」ではなく「わがまま」として差し出しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "その言葉選びに、この依頼がハリージュでなければならなかった理由が詰まっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "ある日、ハリージュが湖を訪れると、ロゼの庵には先客のティエンがいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "幼い頃から兄のように慕ってきた相手だからこそ、王女は身分の衣を脱いで頼むことができました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "裏を返せば、断られても責めないという線引きでもあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "薬そのものには首を縦に振らない騎士が、それでも湖へ通う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "命令に従っているのではなく、自分で引き受けた任務だと読むこともできそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "断れる頼みを断らなかった時点で、この役目は彼自身の選択になりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "――それにしても、王女の「わがまま」が惚れ薬なのに対して、私のわがままはコンビニでチュッパチャップスを2本買うくらい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "魔女も知らない騎士の任 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "スケールの差で目まいがしそうです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "哈里朱来到湖边庵",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0826626620dfd8745745ea6f7fe2eeb07a715f54447c9694e1270299c96592a6"
+}

@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "page": "chapter/academy-martial-arts-tournament-broadcast",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "en",
+  "source_hash": "b3c4e9a1d024424b9b22f45f7b3982f9f3f7cb4d7ec890254e35e2d78e24dda4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "学院武斗大会开播",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ヒルデが持ち込んだのは、視聴者参加型の武闘大会の企画でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "国中の強者が集う大会を思い描いて目を輝かせるニアでしたが、参加者を募るのは学院の生徒たち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "血しぶきの飛ぶ戦いにはならないと知って、肩を落とします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "それでも狙いは明確でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ヒルデの提案で、生徒から参加を募る視聴者参加型の学院武闘大会の開催が決まった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "子供の活躍を見たい親心に訴えれば、マジックビジョンの認知度は上がり、魔晶板も売れるはず。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "放送局からも「腹黒い」と評される計算高さは、さすが王女といったところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "大会は2週間後。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "参加は小学部と中学部の生徒から募り、撮影班も学内で集めて自分たちで番組を作ることになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "機材の扱いもおぼつかない生徒たちに、ニアは失敗してもいいからゆるくいこう、と声をかけて場をほぐすのでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そんな折、ニアは第3話で拳を交えた元用心棒アンゼルが切り盛りする酒場を訪ねます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "すっかり戦う気をなくした彼から聞かされたのは、非合法の地下闘技場、通称「闇闘技場」の存在でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "金を持て余した者たちの前で本気の戦いを見せる場だと聞いて、ニアの目はらんと輝きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "もっとも、アンゼルがこの話をしたのは釘を刺すためです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "戦いを求め、ニアの目は裏社会の闇闘技場へと向く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "リストン家のお嬢様がそんな場所で騒ぎを起こせば、家そのものが終わりかねません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "屋敷に戻って打ち明けたニアに、侍女リノキスは猛反対します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "チャンネルの人気は「純粋無垢な子供」というニアの看板に支えられているからです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "見に行くだけ、と譲歩してみせるニアですが、リノキスは一歩も引かず、最後は「行く」「ダメ」の言い合いにまで発展してしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "準備の過程では、出場選手として兄ニールへのインタビューも撮影されました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "妹を守れるようになりたいと剣を鍛えてきたニールの姿に、ニアも成長を認めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "また撮影の合間には、剣術道場の生徒との小競り合いでニアが相手の武器を破壊し、それを見た上級生サノウィルが勝負を求めてくる場面もありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "そして大会当日。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ニアはラウンドの番号札を掲げる役目を務め、会場は大盛り上がりです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "武器ありの部ではニールが勝ち進み、準々決勝では昨年のクラブ大会優勝者サノウィルと対戦します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "妹の教えである「叩きつけるのではなく、刃で切る」を思い出した渾身の一振りは相手にも認められましたが、結果は惜しくも敗北。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "それでも兄の奮闘は、大会いちばんの見どころとなりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "大会を終え、ニアは「思ったより楽しめた」と口にします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "ニアの兄ニールへのインタビュー映像や、本番で繰り広げられる熱戦に学院中が大盛り上がりを見せる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "しかし、その心にはやはり「足りない」という思いが残っていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "そこでニアが向かったのは、天破流の師範代代理ガンドルフのもとでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "闇闘技場への同行を断る彼に、ニアは取引を持ちかけます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "連れて行ってくれるなら、今より一つ上の強さを手に入れる方法を教える、と。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "強さを求める武人の心を突いたこの誘いに、ガンドルフはついに折れるのでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "一方その頃、リノキスは酒場のカウンターでアンゼルと話し込み、「最終手段」の用意を口にしていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "お嬢様の暴走を止めるため、侍女も静かに動き始めています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "学院武闘大会、開催！ · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "次に、凶乱令嬢ニア・リストン6話を実際に見た感想を述べます。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "eb8eb3c611194c1f082a272bb8ec898c4b196e81ff950ec2b8751e1d3010b833"
+}

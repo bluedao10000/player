@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/checking-on-practice",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "6a02f1a429b371a7746f75098f92ba60a152bc1c46a58d65569a89210a00cf34",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene/title",
+      "source": "修行地的碰面",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "早乙女乱马",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a131d43a83b89c209d7e62492531b96b07e96cb58044a4b6bb6cb13aee65e4e1"
+}

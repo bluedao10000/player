@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/mabuki-mochiko-loan-conditions",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "15301587b76abcc2de4ff90731f4a0fdbab8cafe41e6d3cbae0148618cea3daa",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "上限金利でお願いね♡",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "81f7eb0d572920a701e38c30f4203b4aec8de9b19cc4d3d353730fd0e253f319"
+}

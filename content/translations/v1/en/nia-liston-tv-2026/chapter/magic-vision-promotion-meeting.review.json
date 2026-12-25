@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "page": "chapter/magic-vision-promotion-meeting",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "nia-liston-tv-2026",
+  "work_id": "36311e5f-586f-4e59-891c-c88859b86827",
+  "locale": "en",
+  "source_hash": "8ba893e06992a445c2b5472495d019b60dfad429265a529b4fd2a41bef397cef",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "魔法映像普及活動会議",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "学院武斗大会开播",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "身体測定では何かと張り合ってくるレリアの記録を、手加減しながらも全て上回ってしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "そして待望のクラブ見学では、師範をも上回るという天破流の師範代代理ガンドルフと対面しますが、その実力は......?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "一方、ヒルデの呼びかけで開かれた第1回マジックビジョン普及活動会議では、3人の番組作りが動き出します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "この記事では、第5話のあらすじと感想、そして見逃し配信で見る方法までまとめて紹介します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "第5話までの内容でまとめているので、6話以降の展開が気になる方も安心してお読みください。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "なお、本記事は第5話までの内容をもとに作成しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "この記事でわかること – 凶乱令嬢ニア・リストン 5話のあらすじ(ネタバレあり) – 天破流の師範代代理とリノキスの他流試合の結果 – 5話を見逃したときの配信での見方 まずは、凶乱令嬢ニア・リストン",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "新入生の身体測定が行われるが、体力測定では何かと対抗してくるレリアの記録をニアが全て上回ってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ニアより強くなりたい、全てにおいて負けたくない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "レリアの真っ直ぐな対抗心に、ニアは思わず笑みをこぼすのでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "いよいよクラブ見学です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ニアはレリアの姉に案内され、天破流の師範代代理ガンドルフと対面します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "しかし、その実像は技の練度よりも筋肉が主体の、ただの力任せの荒くれでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "期待していただけに、ニアの落胆は大きなものでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "用は済んだと立ち去ろうとするニアを、ガンドルフはクラブへの勧誘で引き止めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "そこで前に出たのはリノキスでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "その後、待望のクラブ見学で天破流の師範代代理ガンドルフと対面するが、その筋肉任せの実力にがっかり。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "お嬢様の露払いは弟子の仕事。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "ニアの命を受け、1年間の稽古で磨いた武を見せることになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "集まった見物衆の前で始まった他流試合は、リノキスの放った一瞬の蹴りで、あっけなく決着がついてしまいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "勝ったご褒美にリノキスが望んだのはニアの手料理でしたが、返ってきた答えは「レストランね」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "主従の掛け合いは相変わらずです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "ニアは侍女リノキスと他流試合をさせ、リノキスが彼を一蹴してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "一方、ヒルデの呼びかけで、記念すべき第1回マジックビジョン普及活動会議が開かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "会議でまず話題になったのは、魔晶板の高さです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "製造方法は国の最高機密で、王女であるヒルデですら知らされていないのだとか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "普及への壁は、思った以上に高いものでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "番組の案出しでは、魔獣狩りや血しぶきの飛ぶ試合を持ち出すニアの物騒な案が次々と却下され、恋愛を推すヒルデとの議論も平行線をたどります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "行き詰まった空気を変えたのは、「視聴者はどんな番組に出てみたいか」という逆転の発想でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "見るだけではない、参加できる番組。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "一方、ヒルデの呼びかけで第一回「マジックビジョン普及活動会議」が開かれ、視聴者参加型の新たな番組企画が立ち上がる!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "その方向性に手応えをつかんだヒルデは、妙案が浮かんだと二人のもとへ戻ってきます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "その案こそ、視聴者参加型の「ぶとう大会」でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "戦いの響きに、ニアの目がらんと輝いたのは言うまでもありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "次に、凶乱令嬢ニア・リストン5話を実際に見た感想を述べます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "天破流の師範代代理がまるで期待外れだったのは笑ってしまいましたが、それ以上に印象的だったのはリノキスの成長です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "1年前は普通の侍女だった彼女が、師範代代理を一蹴できるまでになったのですから。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "しかもニア自身が戦えば、相手はもっと大きな恥をかいていたはずです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "魔法映像普及活動会議 · Episode 5",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "弟子に任せたことは、結果として師匠の面目をある程度守る形にもなっており、ニアなりの配慮だったのかもしれないと思いました。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "ceea410151df586486696ccd226c89b282f7934eb0d3cd9ee8ab40e111125830"
+}

@@ -6,6 +6,8 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
 import { imageBuildConfig, verifySite } from './vite.images.ts'
 
+import { analyticsDomain } from './sites/cn/config.ts'
+
 const origins = imageBuildConfig(process.env)
 
 export default defineConfig({
@@ -32,7 +34,7 @@ export default defineConfig({
         // Enable cross-document navigation before external stylesheets arrive on SSI pages.
         const transition = html.match(/<style>[^<]*@view-transition[^<]*<\/style>/)?.[0]
         if (!transition) throw new Error('Missing reader transition styles')
-        if (process.env.FOLIO_SITE_DOMAIN === 'codeiy.com') {
+        if (process.env.FOLIO_SITE_DOMAIN === analyticsDomain) {
           // Both the static shell and server-rendered documents need the same inline tag.
           const source = await readFile(new URL('./src/features/analytics/baidu-head.js', import.meta.url), 'utf8')
           const tag = '<script>' + source + '</script>'

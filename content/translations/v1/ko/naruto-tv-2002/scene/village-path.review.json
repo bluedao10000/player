@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/village-path",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ko",
+  "source_hash": "aa98ed314edadbc52f4126d48cdcbfc9094c817b883ecfc6d33a12ec2b3ca98b",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "a31cafb323a7542f7f0174f3efa76b90088378e928ec1ed74ea7f0e2b751857e"
+}

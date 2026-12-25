@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-10",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "ko",
+  "source_hash": "3b50d24f473a10bd54184bb68f79c7da02ca263b146351ece7263743c057326c",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 10",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "fbf4a0be4f7ebd8e0126d07704e6d6d9f73253f735dbb637f574a36ff4a8e4ad"
+}

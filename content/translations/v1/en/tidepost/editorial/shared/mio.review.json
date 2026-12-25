@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "page": "editorial/shared/mio",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "en",
+  "source_hash": "4661b8170f6119450eff780526fba156e926f2e97effd25cd28aaa42be792dc4",
+  "review_status": "reviewed",
+  "extras": {
+    "/connections/captain": {
+      "source": "船长掌着旧渡口的末班船。只要看见阿澪还在栈桥上跑，他总愿意再等一会儿。",
+      "target": "The Captain runs the last ferry from the old landing. Whenever he sees Mio still running down the pier, he’ll wait a little longer."
+    },
+    "/connections/keeper": {
+      "source": "守塔人教过阿澪用铜哨回应灯语。即使隔着一片黑漆漆的海，两个人也能认出对方的回音。",
+      "target": "The Keeper taught Mio to answer his lamp signals with her brass whistle. Even across a sea gone black, they can recognize each other’s reply."
+    },
+    "/quote": {
+      "source": "“寄丢的信，\n总得有人帮它找到收信人。”",
+      "target": "“When a letter loses its way,\nsomeone has to help it find the person it was meant for.”"
+    },
+    "/stops/0/detail": {
+      "source": "夜班从分拣信件开始。有些寄不出去的信，要等窗台上的花先开。",
+      "target": "The night shift begins at the sorting table. Some letters can’t go out until the flowers on the windowsill open."
+    },
+    "/stops/1/detail": {
+      "source": "到了渡口，她会数一数船上的人，看看还有谁没赶上回家的船。",
+      "target": "At the landing, Mio counts the people aboard to see who’s still missing from the last boat home."
+    },
+    "/stops/2/detail": {
+      "source": "九点的灯光扫过邮局二楼，就是北岬向阿澪报平安的时候。",
+      "target": "At nine, the beam sweeps over the post office’s upstairs windows. That’s how North Point tells Mio all is well."
+    }
+  },
+  "originals": [],
+  "review_digest": "d0efb5fb70e7a5344faee1cbac7abf95ca76162b7f56cb5f95b3baafd8afa75a"
+}

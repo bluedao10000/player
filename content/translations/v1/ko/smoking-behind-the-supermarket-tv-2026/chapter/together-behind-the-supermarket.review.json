@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "page": "chapter/together-behind-the-supermarket",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "ko",
+  "source_hash": "8824ba283ac7a60e0117637e21f92f76372c069eda71a897c4a16f1988ebb704",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/next_chapter/title",
+      "source": "スーパーの裏で贈るふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "新卒社員を泣かせてしまい、自分は怖がられているのではないかと落ち込む佐々木。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "相手を叱り飛ばしたわけではなく、励ますつもりで掛けた言葉が裏目に出たため、余計に引きずっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "2本目「スーパーの裏で添えるふたり」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "新卒の社員を泣かせてしまったと、自身の振る舞いを反省する佐々木は今夜もスーパーの裏の喫煙所で田山と出会う。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "そんな佐々木へ、田山は「そのうち佐々木の良さに気づく」と伝えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "本人よりも田山の方が、佐々木の優しさをよく知っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "この時点で田山さん、もう結構深いところまで持っていかれています(笑)。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "ところが佐々木には、自分の良さがまるで分からない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "そこで田山が伝授したのが笑顔です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "2本目「スーパーの裏で添えるふたり」 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "佐々木の良さに気付くはず」と励まされるが、どこかピンときていない様子に田山から「あること」を伝授され...。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "田山は顔を近づけ、スーパーで接客する山田と同じような笑顔を見せます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "佐々木の脳裏にも一瞬だけ山田が浮かぶのですが、そこから「同一人物だ」という答えには進みません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "後半では、仕事中のクレームで苛立つ田山に対し、今度は佐々木が言葉を添えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "相手の問題を解決したわけではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ただ、感情を否定せず、田山が落ち着ける場所を残しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そして田山は、眠ってしまった佐々木へ自分の上着を掛け、その袖口をきゅっと握ります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "顔を近づける場面より、この指先の方がよほど恋を語っていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『スーパーの裏でヤニ吸うふたり』2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "いや、尊い。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "cf2cc7953824d78225bfa52e1cdd960b0481946815fc116ec2288c7663833c1b"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "character/gordon",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "fd2bd6f49fad0250b6ffde8fc896e58c6c55d2ced1afa7f5d562afb0429ab5bb",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/appearances/0/title",
+      "source": "Honky Tonk Women",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "4a84b6a5fafec22f2b25d77bf0206009d3eae93bfedb1c1dacee1569849fb54c"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-18-elixir-mercurius-sagittarius",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "ja",
+  "source_hash": "295684dd9a8ef6381a06a5014f4e23b5b3d92239acdfdbced43cc5d72cc8309e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "十二星天サジタリウスが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "リーブラ迎击サジタリウス之矢",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d37419c0d9fbc0d5498c50c2ae4b55777e6f21610cb04593438653f2a5288b86"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/shared-lunch",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ja",
+  "source_hash": "885a5d318b12c6ca6215de5e52cd8ca3465dbe4159ef5797ab68988ce82811aa",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "review_digest": "1e652e280381b4cf160b161231aea0dff5c925a1114dcf8b8ea0b9cf53705a01"
+}

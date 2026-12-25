@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "page": "chapter/yacchatta-ume-to-sensei-komaro-no-sekai",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "locale": "ja",
+  "source_hash": "49f5f95a2c93b8ccaad62b3740c2b8fe1a90f8b9b4598c4ef83e0fafd1bde0fc",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "小麻吕清晨独自上学",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "やっちゃった／梅と先生／こまろの世界",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "こまろの挑戦",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "お手伝いのお礼として、茶道部(英国式)の野点に招かれた生徒会。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "お手洗いをすませて席にもどろうとした会長の寿子でしたが、トイレの扉が開かなくなってしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ここから始まる騒動に、ハチの巣をめぐるさわぎ、平塚先生の家での夜、そして最後の短い場面が続きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "紅茶をいただいたあと、会長がトイレに入ると、扉が開きません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "となりにいた照井先輩とこまろも、それぞれ別の理由で出られなくなり、女子3人がそろってトイレに閉じこめられます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "第6話 「やっちゃった」 「梅と先生」 「こまろの世界」 お手伝いのお礼にと、茶道部(英国式)の野点に参加することになった生徒会。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "外に助けを呼ぶ手もなく、会長は窓から抜け出そうとしますが、途中で体がつかえて動けなくなってしまいました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そこを外から見つけたのが、梅とたんです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "最後はみんなで引っぱって、なんとか脱出します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "この話の本番は、そのあとです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "家に帰っても、あのとき梅に見られてしまったのではと気になって、会長は勉強が手につきません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "とうとう、同じ服を着て本当に見えていたのかを“検証”しはじめ、気づけば自分でもまずい方向に進んでいた......",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "と頭をかかえます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "お手洗いを済ませ、席に戻ろうとする寿子だったが、トイレの扉が開かない――!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "巣を自然に返せばいいと言われても、相手は刺して飛ぶハチ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "こまろは早々に刺されてしまい、たんはごみ袋をかぶって巣の捕獲に向かいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "みごと巣を捕まえたたんは、生物部にスカウトされるほどの活躍を見せますが、そのぶん何か所も刺されて、痛い痛いと泣き出してしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "そして結局、巣は次の日に駆除されてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "がんばったのに報われない、この作品らしいオチでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "3本目は「梅と先生」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "今晩あいているかと平塚先生に声をかけられた梅は、保護者からもらった野菜や魚を先生の家まで運ぶことになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "散らかった部屋で料理までさせられ、先生はお酒を飲みはじめる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "いつものだらしない先生かと思いきや、急にまじめな顔で、生徒会はどうだ、みんなのことが好きか、とたずねます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "梅は、みんなのことも先生のことも好きだと答えました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "そこで先生が思い出したのが、教室のすみでひとり、長い小説の『百年の孤独』を読んでいた梅の姿です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "2人が前からの知り合いだったことが、ここで明かされます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "そして部屋に現れたのはこまろでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "先生は、こまろの食事やお風呂の世話をする、保護者のような役目をしていたのです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "こまろの両親はもう亡くなっていて、生徒会になじむまでにも時間がかかったことが語られます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "お酒のまわった先生はそのまま眠ってしまい、こまろがなぜ梅になついたのかは「ひみつ」のまま。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "帰りぎわには会長がさんまを届けにやって来て、最後は寝起きの先生の大失態で、別の意味でさわがしい夜になりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "エンディングのあと、2分ほどの短い場面が流れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "朝起きて、ひとりでごはんを食べ、バスに乗って学校へ向かうこまろ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "期末テストで100点をとっても、花まるをつけてほめてくれる人はいません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "亡くなった両親を思い出しながら、ついうとうとしていたこまろに声をかけたのが梅でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "100点だと聞いた梅は、自分にもあやかりたいと言って、こまろと並んで歩き出します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "それまで色の薄かったこまろの世界が、その瞬間に色づく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "下ネタとドタバタで笑いつづけた20分のあとに、この2分を置く作りに、笑いのあとで涙が来たという声がとても多く集まりました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ここからは、作中の場面をもとにした2次元オタク編集部の考察です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "公式の情報ではありません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "6話には、「ひとり」の場面が2つあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "平塚先生が思い出した、教室のすみでひとり『百年の孤独』を読んでいた梅。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "そして最後の場面の、100点をとってもほめてくれる人のいないこまろです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "やっちゃった／梅と先生／こまろの世界 · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "2次元オタク編集部は、この2つが、わざと並べて置かれていると読みます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "小麻吕清晨独自上学",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "a3804813a227e0ac3d1c4dbac3904db578076666e074c5ed99c7f10d0fb66efe"
+}

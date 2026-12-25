@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/roccos-parcel",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ja",
+  "source_hash": "01179935a4c7ca7302f43274dca1ad2e6d36d830d4f48bdcec0fa0bce22a1c77",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/original_name",
+      "source": "スパイク・スピーゲル",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "c9c0435b84c57f7174a7753e6233bbc2bc21efab30d6b186c0e12fb1ea2467e3"
+}

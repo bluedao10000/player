@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"folio.local/apps/agent/roleplay"
 )
@@ -147,6 +148,26 @@ func TestBebopPilotKeepsAuditedAnchorsAndOmitsUnverifiedSamples(t *testing.T) {
 	for _, scene := range p.Scenes {
 		if scene.Voice != nil || scene.Interaction != roleplay.Intrigue {
 			t.Fatalf("unexpected scene configuration: %+v", scene)
+		}
+	}
+}
+
+func TestGlobalEpisodeSchedule(t *testing.T) {
+	draft := loadPilotDraft(t, filepath.Join(fixtureRoot, "weekly", "harbor-frequency", "episode-1.json"))
+	p := roleplay.Publication{Work: "harbor-frequency", Chapter: "episode-1", Episode: draft.Episode, Scenes: draft.Scenes, Editorial: draft.Editorial}
+	for _, tc := range []struct {
+		regions []string
+		ok      bool
+	}{
+		{[]string{"global"}, true}, {[]string{"cn", "global"}, true}, {[]string{"jp"}, true},
+		{[]string{"global", "jp"}, false}, {[]string{"cn", "unknown"}, false},
+	} {
+		p.Regions = map[string]time.Time{}
+		for _, region := range tc.regions {
+			p.Regions[region] = time.Now()
+		}
+		if err := validateEpisode(p); (err == nil) != tc.ok {
+			t.Fatalf("regions %v: %v", tc.regions, err)
 		}
 	}
 }

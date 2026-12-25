@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "ja",
+  "source_hash": "e5737ad7a45bb378fa1b737f475ba8ff2ef16856e6715a12d815569b19e85469",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [],
+  "review_digest": "5b9926fb9a04f2c7738dea66b56faac4bd3e92482360e60f24010d5ef865e37e"
+}

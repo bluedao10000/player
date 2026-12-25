@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "page": "chapter/greetings-from-the-elf-kingdom",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "en",
+  "source_hash": "292fe91ef06f9bb78b9f2f5e29ce21e64b0b619f587a62715c37bc6e095b0685",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "花邑毬乃招呼来客",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "来自精灵之国的问候",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "第3集：エロゲには必ずあるもの",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "戦いが終わり、助けてくれてありがとう、と礼を言うリュディ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "前回から続く緊張がようやくほどけた瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "エルフの国からごきげんよう · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "邪神教によるリュディ襲撃に巻き込まれてしまった幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "落ち着いたところで、話題は今後のことへ移る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "今回リュディを狙ったのは、トレーフルの一部と邪神教が関係しているらしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "学園に入学してしまえば攻撃はなりを潜めると思われるが、完全にとは言えない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "一人は逃がしてしまっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そして、リュディだけでなく幸助もそばで守りたいという提案に、毬乃はあっさり答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "リュディちゃんとクラリスちゃんも、うちに住めばいいわ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "さすが毬乃様、話が早くて助かります、と即決していく流れに、幸助だけが置いていかれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "うっそー、という叫びが、新しい日常の始まりを告げていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "エルフの国からごきげんよう · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "力を合わせ何とか攻撃を切り抜けたが、引き続き命を狙われているリュディたちとは花邑家で共同生活をすることに!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "生きるって何かしら、幸せって何かしら、とすっかり参ってしまったリュディに、幸助が差し出したのはカップラーメンだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "食べな、元気出るぞ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "おいしい、と顔をほころばせ、涙まで浮かべるリュディ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ゲームでは最終決戦でしか見せなかった泣き顔を、まさかカップラーメンで見ることになるとは、という幸助のモノローグがいい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "一方で、物語の土台は確実に変わり始めている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "シナリオはどれだけ変わるだろうか、できるだけ準備を進めないと。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "持久力と魔力を上げ、スキルも身につけなければならない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ゲームの知識があるからこそ、知らない展開への不安も大きいのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第2話 · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "ラストでは、逃げた敵を追う者たちの、まだ近くにいるはずだ、という声が響く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "エルフの国からごきげんよう · Episode 2",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "予期せぬフラグ立ての一方、幸助は「守るために強くなる」覚悟を新たにする――",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "花邑毬乃招呼来客",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "edf5528bfdbbd396005cfb024ad5663e0ca214705cf09fdb810598f6adbbe095"
+}

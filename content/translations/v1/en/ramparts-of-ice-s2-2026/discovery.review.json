@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "56ebfa8af3aa15099eccd3f934f88ca7c5f0682bd18d5e9518e9a319b120f346",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "a8212de1a823ca2b452a441c3f17ae422da4432332f0401c83edeec9bc6261f2"
+}

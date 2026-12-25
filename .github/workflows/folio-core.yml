@@ -6,6 +6,8 @@ on:
       - .github/workflows/folio-core.yml
       - apps/agent/**
       - apps/api/content/**
+      - apps/api/global/**
+      - db/global/**
       - apps/api/internal/servers/**
       - apps/api/third_party/**
       - db/content/**
@@ -23,6 +25,8 @@ on:
       - .github/workflows/folio-core.yml
       - apps/agent/**
       - apps/api/content/**
+      - apps/api/global/**
+      - db/global/**
       - apps/api/internal/servers/**
       - apps/api/third_party/**
       - db/content/**

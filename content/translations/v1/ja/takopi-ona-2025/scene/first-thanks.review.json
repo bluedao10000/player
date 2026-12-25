@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/first-thanks",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ja",
+  "source_hash": "ae42d5a2cc898189e25f0f9259c6713c2d4fb6a9f38911f388c48b78499c6184",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "review_digest": "686c4869e1ee54228467e2599d7cd7c7e8333a5a4c1a2163d26e10d7efdc0470"
+}

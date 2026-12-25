@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/amusement-facility-and-way-home",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ja",
+  "source_hash": "c4e62ffaf373043e04e14c6c69fa9396e15e106bf2dc193736260558777e0e6f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "変遷",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雨宫湊",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "bb0d695e030e980190d8e0641cb45473895b6268b62619e4d2ee95ad3296769e"
+}

@@ -46,6 +46,10 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 			}
 			ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 			defer cancel()
+			if kind == "world" && r.URL.Query().Get("region") == "global" {
+				writeContentJSON(ctx, w, r, db, "no-cache", catalog.PublishedGlobalWorld, r.PathValue("work"))
+				return
+			}
 			writeContentJSON(ctx, w, r, db, "no-cache", query, args...)
 		})
 	}
@@ -66,11 +70,11 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 			work, chapter := r.PathValue("work"), r.PathValue("slug")
 			query := r.URL.Query()
 			region, progress := query.Get("region"), query.Get("readerProgress") == "1"
-			if region == "cn" {
+			if (region == "cn" || region == "global") && len(query["region"]) == 1 {
 				writeContentJSON(ctx, w, r, db, "no-store", catalog.RegionalRoleplay, work, chapter, region, progress, heardBindings)
 				return
 			}
-			if region != "" || progress {
+			if query.Has("region") || progress {
 				http.NotFound(w, r)
 				return
 			}

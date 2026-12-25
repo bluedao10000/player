@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/village-rescue-battle",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "ja",
+  "source_hash": "5a351c7ee8b23262bdee9fa6172ba4dbf2d0c43e95d4f9a829e3f61f3b81ced0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "第3集《その奇跡の名は》",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "村庄救援指挥",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "5badda16b2819cd3b1bf0fbfb41789891ac55d2119ea36081cff093e06807adb"
+}

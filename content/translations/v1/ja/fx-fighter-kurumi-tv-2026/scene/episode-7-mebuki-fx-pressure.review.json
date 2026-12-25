@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-7-mebuki-fx-pressure",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "ja",
+  "source_hash": "e1755cd4616beb37330f117e97350590de8008a83ceffd64ec890fb012e4a7d4",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "強制ロスカットなんてヤダもん……",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "中间报告会上久留美获利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "福贺久留美",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "f178baefc59e02cfcab43321bd4c020fed504e86f137b02be645a14f8a165ca0"
+}

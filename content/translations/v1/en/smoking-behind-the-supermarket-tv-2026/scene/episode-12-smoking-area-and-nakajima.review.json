@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/episode-12-smoking-area-and-nakajima",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "39f81e7bba925ec0131c3156c306da9a66f12b35a69ab37c72caa2e311b6ad69",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で続くふたり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "佐佐木收到中岛退职联络",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "佐佐木",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0d42e0d7cfd74d8e9d5eb8fc5c447e9703afbe516b85ea1cac504ef8b85b24b3"
+}

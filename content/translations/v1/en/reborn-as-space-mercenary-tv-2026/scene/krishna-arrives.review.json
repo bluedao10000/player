@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/krishna-arrives",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "en",
+  "source_hash": "8a8a4f141310e82fd0c107f8a227387d1d780c44bef1c1062aa35cc1f7e257a1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "初访太空殖民地",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "克里希纳号靠港",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "5f6a77b4ff0e011a84c8c0d1816e719c4a3e9fcd7d7f935692a750945f9d09a2"
+}

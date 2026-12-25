@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "page": "world",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "9a25a9e9e40e221fc9c391f162800c8a08b8e97b80d3e301a9bcee579cd6d254",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [],
+  "review_digest": "88b2f260c30b5065bd66e5aceeaf97ae4aec639d46935ac29b56f735cc6de3ff",
+  "title_attribution": "작품명과 장 제목은 Folio 한국어 편집 용어집을 따릅니다."
+}

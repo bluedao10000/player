@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "page": "chapter/the-paper-village",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "05c0913811ce1c69455b31130bd857f93517950b36b33839faa6b7b15f58b09c",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "The Paper Village · Episode 54",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "While preparing to accompany Jinshi on a trip, Maomao discovers Sazen's knowledge of herbal medicine",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "紙の村 · Episode 54",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "そこには、壬⽒から持ち込まれた“⾯倒事”が書かれており、猫猫は頭を抱えていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "The Paper Village · Episode 54",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Guen, who has been granted a vacation on the condition that he brings someone of high rank along, me",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "紙の村 · Episode 54",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "急ぎ準備に取り掛かろうとしたとき、趙迂と梓琳、そしてお⽬付けとして⼀緒に出掛けた左膳が籠いっぱいの若草を摘んで帰ってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "The Paper Village · Episode 54",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "The group travels to Guen's hometown, where his family seeks their help in resolving a land dispute ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "The Paper Village · Episode 54",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "Unable to do so because of increased grain taxes caused by the locust crisis, they hope to secure a ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "The Paper Village · Episode 54",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "As Maomao suspects their reduced paper tax is intended to encourage literacy, Basen agrees to observ",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "ef5ce8a6dd612a0b1a5181390519a878b18d3f17a1b1feaad87d5a45507b8fc4"
+}

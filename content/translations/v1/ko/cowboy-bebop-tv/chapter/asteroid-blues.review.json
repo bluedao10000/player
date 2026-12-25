@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "page": "chapter/asteroid-blues",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "5530645ac9111079cf7136a6cb92692dcaafa86222e0a46d0dc3a2a2fb1d3efe",
+  "review_status": "reviewed",
+  "extras": {
+    "/chapter/image_caption": {
+      "source": "斯派克带着药瓶赴约",
+      "target": "약병을 들고 약속 장소로 향하는 스파이크"
+    },
+    "/chapter/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/next_chapter/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "반려동물 가게에서 가방 밖으로 고개를 내민 코기"
+    },
+    "/next_chapter/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    },
+    "/scenes/0/image_caption": {
+      "source": "酒吧所在的小镇，提华纳",
+      "target": "바가 있는 마을 티후아나"
+    },
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "episode id=519",
+      "lang": "en"
+    },
+    {
+      "path": "/attribution/1/locator",
+      "source": "storybox #1 .storytxt",
+      "lang": "en"
+    },
+    {
+      "path": "/chapter/original_name",
+      "source": "アステロイド・ブルース Asteroid Blues",
+      "lang": "ja"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "Asteroid Blues",
+      "lang": "en"
+    },
+    {
+      "path": "/next_chapter/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "Spike Spiegel, a bounty hunter, and his partner Jet Black head to the Tijuana asteroid colony on the",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "官方分集简介 #1",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "アシモフは敵対する組織から非合法の目薬ドラッグ“ブラッディアイ”を盗み出していた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "官方分集简介 #1",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "アシモフは恋人のカテリーナと共に、ブラッディアイを売り捌こうと売人のバーテンの店を訪れるが……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "On the colony, Asimov and his girlfriend, Katerina, are ambushed at a bar by his former syndicate wh",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Spike later encounters Katerina and reveals to her that he is a bounty hunter searching for Asimov; ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "In the confusion, Spike steals Asimov's Bloody-Eye vial before the two leave.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "Spike later confronts Asimov at a staged drug deal with the stolen vial.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Asimov escapes with Katerina in a ship when the two are interrupted by an attack from the syndicate.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "With Spike giving chase in his own ship, Asimov takes another dose of Bloody-Eye as they rush toward",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "Katerina, realizing they will never escape, shoots Asimov as Spike nears their ship.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "Asteroid Blues · Episode 1",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "As Spike approaches Asimov's ship, it is destroyed by attacking police cruisers, forcing Spike to pu",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "7b82130b58d85baf7aed4644317fb1f0a7e5ece9272e02523a5ecbe5012bc60d",
+  "title_attribution": "이 페이지에 쓰인 영문 원제에 대응하는 한국어 제목은 ‘아스테로이드 블루스’, ‘떠돌이 개의 스트럿’입니다."
+}

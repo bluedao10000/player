@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "scene/white-ladys-performance",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "b10cf0f4d1484f10216e9547e10719603570e4176e058cfaaf19a311bec75308",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "猫猫",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "1fe3701c19d4285cc38031bd4283370ef55fe1524e5ed09349f0af18ec195076"
+}

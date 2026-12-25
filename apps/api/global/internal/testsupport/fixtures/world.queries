@@ -1,0 +1,68 @@
+-- name: WorldRevision
+SELECT version_id,revision FROM work_worlds WHERE slug='tidepost'
+
+-- name: InsertPreface
+INSERT INTO chapter_blocks VALUES($1,'last-ferry','preface','序言',-1)
+
+-- name: InsertSecondScene
+INSERT INTO work_scenes SELECT v,'second-view',chapter,name,place,text,block,9,evidence FROM work_scenes WHERE v=$1 AND slug='ferry-register'
+
+-- name: InsertUnsupportedAppearance
+INSERT INTO scene_appearances VALUES($1,'last-ferry','ferry-register','keeper','editorial')
+
+-- name: CreateBebopWork
+INSERT INTO works(canonical_title,type,season_year) VALUES('Cowboy Bebop','TV',1998) RETURNING id::text
+
+-- name: AttachBebopSource
+INSERT INTO work_sources VALUES($1,'bangumi','253','https://bgm.tv/subject/253')
+
+-- name: SetBebopURLs
+UPDATE knowledge_sources SET check_url=$1||'/official',data_url=$1 WHERE name='bebop-tv-guide'
+
+-- name: SetSupplementURL
+UPDATE world_source_policy SET supplement_url=$1||'/chase'
+
+-- name: PublishedCast
+SELECT w.revision,array_agg(a.person ORDER BY a.person) FROM published_worlds w JOIN scene_appearances a ON a.v=w.version_id WHERE a.scene='bar-visit' GROUP BY w.revision
+
+-- name: ArtCompleteness
+SELECT has_hero,portraits,chapter_images FROM work_knowledge_status WHERE work_id=$1
+
+-- name: OpsWorldMappingCount
+SELECT count(*)::int FROM ops_media_batch_worlds
+
+-- name: TidepostOpsMappingCount
+SELECT count(*)::int FROM ops_media_batch_worlds WHERE batch='mio' AND world_slug='tidepost'
+
+-- name: ForceWorldReimport
+UPDATE knowledge_sources SET current_version='ops-forced-reimport' WHERE name='tidepost-original'
+
+-- name: CreateExploreIsolationWorld
+WITH w AS (INSERT INTO works(canonical_title) VALUES ('Isolation fixture') RETURNING id),
+v AS (
+	INSERT INTO knowledge_source_versions(source_id,version,checksum,metadata,run_id)
+	SELECT source_id,'fixture-isolation','fixture-isolation','{}',run_id
+	FROM knowledge_source_versions ORDER BY id LIMIT 1 RETURNING id
+),
+r AS (INSERT INTO world_releases SELECT v.id,w.id FROM v,w RETURNING version_id,work_id),
+e AS (INSERT INTO world_evidence SELECT version_id,'editorial','local:fixture','manifest','fixture' FROM r RETURNING v),
+c AS (
+	INSERT INTO work_chapters(v,slug,name,label,intro,position,evidence)
+	SELECT v,'night-courier','Isolation chapter','Fixture','Fixture',0,'editorial' FROM e RETURNING v
+)
+INSERT INTO work_worlds(work_id,slug,version_id,name,edition,intro,cast_title,origin)
+SELECT r.work_id,$1,r.version_id,'Fixture','Fixture','Fixture','Fixture','original' FROM r JOIN c ON c.v=r.version_id
+
+-- name: WithdrawExploreWorld
+UPDATE works SET active=false WHERE id=(SELECT work_id FROM work_worlds WHERE slug='tidepost')
+
+-- name: ExploreTurnReadAnchor
+SELECT reading_anchor FROM exploration_turns WHERE run_id=$1
+
+-- name: RemoveIsolationChapter
+DELETE FROM work_chapters WHERE v=(SELECT version_id FROM work_worlds WHERE slug=$1)
+
+-- name: RegisterTestOpening
+INSERT INTO edition_opening_scenes(version_id,scene_slug,evidence_locator)
+VALUES($1,$2,'tidepost-original/night-courier/mailbox')
+ON CONFLICT(version_id) DO UPDATE SET scene_slug=excluded.scene_slug

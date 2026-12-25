@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/first-armour-test",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ko",
+  "source_hash": "283daeebb8e02068acdc30d0368d7048b26fc4b67eeb8b4b079c95e68eefb268",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "失业后的新公会",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "街上试验防具",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雷恩",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "37b0282496b92555bbbc1f964d23e463a3393adfa7c8593ed0f07a6e62035540"
+}

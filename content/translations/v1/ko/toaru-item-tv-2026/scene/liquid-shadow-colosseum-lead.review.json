@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/liquid-shadow-colosseum-lead",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "toaru-item-tv-2026",
+  "work_id": "2b857c27-514e-4f9e-9569-9640e4e871ce",
+  "locale": "ko",
+  "source_hash": "ed60dc450ddbd44a57468bb7548f34ae78b03264d4f070860ca2524be94240e9",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "警策看取",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "追查保险公司常务",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "麦野沈利",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "某暗部的少女共栖",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "52f6ab77612f898117fa5f83cf1df807fa917b2b08f447f87432d0fd69c42c07"
+}

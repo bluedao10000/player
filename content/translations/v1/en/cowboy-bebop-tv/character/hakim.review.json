@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "page": "character/hakim",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "en",
+  "source_hash": "d182b6eda2368c7be358e1599ce5406f8f2f20b005d0103a4b01927c78ef8d82",
+  "review_status": "reviewed",
+  "extras": {
+    "/appearances/0/image_caption": {
+      "source": "宠物店里，手提箱中探出一只柯基",
+      "target": "A corgi peeks out of a briefcase in a pet shop."
+    },
+    "/appearances/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/0/image_caption": {
+      "source": "追逐开始前，斯派克牵着爱因穿过唐人街",
+      "target": "Spike walks Ein through Chinatown before the chase begins."
+    },
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/0/original_name",
+      "source": "野良犬のストラット Stray Dog Strut",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/0/title",
+      "source": "Stray Dog Strut",
+      "lang": "en"
+    },
+    {
+      "path": "/character/original_name",
+      "source": "アブドゥル・ハキム",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "24a38bf629a1db50e452a250a91a714c4fa002c9588f502e944484854f93be6e"
+}

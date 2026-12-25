@@ -1,0 +1,35 @@
+-- name: TryRewritePayPalSnapshot
+UPDATE paypal_payment_orders SET %s=%s WHERE paypal_order_id=$1
+
+-- name: PayPalWebhookExists
+SELECT EXISTS(SELECT FROM paypal_webhook_events WHERE event_id=$1)
+
+-- name: PayPalServerVersion
+SELECT current_setting('server_version_num')::integer
+
+-- name: PayPalCurrentRole
+SELECT current_user
+
+-- name: PayPalHasCapture
+SELECT captured_at IS NOT NULL FROM paypal_payment_orders WHERE paypal_order_id=$1
+
+-- name: PayPalApprovalEventCount
+SELECT count(*) FROM paypal_webhook_events WHERE event_id='approval1'
+
+-- name: PayPalOrderStatus
+SELECT status FROM paypal_payment_orders WHERE paypal_order_id=$1
+
+-- name: PayPalLimitFreeShelf
+UPDATE reader_plans SET shelf_limit=1 WHERE id='free'
+
+-- name: PayPalConnectionPID
+SELECT pg_backend_pid()
+
+-- name: PayPalConnectionSandbox
+SELECT pg_backend_pid(), coalesce(current_setting('folio.paypal_sandbox',true)='on',false)
+
+-- name: PayPalReaderShelfAndPeriods
+SELECT (SELECT count(*) FROM reader_bookmarks WHERE reader_id=$1),(SELECT count(*) FROM reader_paid_periods WHERE reader_id=$1)
+
+-- name: PayPalPaidPeriodCount
+SELECT count(*) FROM reader_paid_periods WHERE reader_id=$1

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "character/chappy",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ko",
+  "source_hash": "a1d8229f2ff70c72470fb4de5cab6d7a0534fa20c89dd40b7da1494a8bf6cd5f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "39deeb195bce6b641a6adbffcef77805a90f88451a652030bd6d97a22725403a"
+}

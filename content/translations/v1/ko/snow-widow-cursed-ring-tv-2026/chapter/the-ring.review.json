@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "page": "chapter/the-ring",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "ko",
+  "source_hash": "0bb67fc530662ea4f2e131a1eed6ecdb3407a0cb2f852c52d4142705d13ecf51",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "父亲留下的戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "雪女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "物語の語り手は、高橋さとる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "様々な種族が共存している現代」で、亡くなった父の後を継ぎ、妖怪専用マンション、夜々木ハイツの「オーナー兼住み込みの管理人」をしている青年だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "冒頭のモノローグだけで、この世界では妖怪が隣人として暮らしていることが自然に伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "指輪 · Episode 1",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "亡き父の後を継ぎ妖怪専用マンション『夜々木ハイツ』の管理人をしている高橋さとるは、入居者の一人、未亡人で雪女の雪乃深冬に心惹かれる毎日を送っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "痛がるさとるを、深冬がそっと手当てする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "すると、さっきまでの痛みがすっと引いていく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "応急処置」として患部を冷やしたのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "驚くさとるに、深冬はためらいがちに、自分は「雪女なんです」と打ち明けた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "深冬が口にしたのは、ここには「主人との思い出が詰まっている」という言葉だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "亡き夫と過ごした部屋を離れたくない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "その気持ちを受けたさとるは、深冬は「まだ若くて美人なんですから」、「思い出を振り返るより前を向きましょう」と励ます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "本人としては、精一杯の気づかいのつもりだったのだろう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "指輪 · Episode 1",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ある日、不用意な言葉で彼女を怒らせてしまったさとるは、父の遺品とおぼしき謎の指輪を発見。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "落ち込むさとるの目に留まったのは、いかにも曰くありげな箱だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "中から出てきたのは、一つの指輪。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "どうやら父の遺品らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "添えられた説明によれば、妖怪を指輪の視界に入れて念じれば、指輪の力によって「意志疎通を容易に」してくれるのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "すると、深冬の態度が一変する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "さっきまで扉を閉めようとしていた彼女が、さとるに「上がってください」と声をかけたのだ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "まさか本当に効くなんて」と、使った本人がいちばん驚いている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第1話 · Episode 1",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "拒絶から歓迎への急な転換に、指輪の力の強さがはっきりと示された。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "父亲留下的戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "87e8d5a88b516747f1cf6d6951e5405b2ce1ca14b792827148d53b9c3be636f9"
+}

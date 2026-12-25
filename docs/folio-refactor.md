@@ -29,6 +29,16 @@
 
 部署前阅读[工作台接入](ops-deploy.md)和[推理网关限制](../apps/ops/docs/AGENT_GATEWAY.md)。文字和制图共用私网 Agent，运营调用使用独立鉴权与并发限制。旧版 newsroom 依赖 R2 签名直传，继续由原环境单独调度。新部署默认关闭定时任务、自动发布和发信。切换前确认唯一的写入来源，原仓库保留用于回退。
 
+## P3 国际站
+
+源版本为[删除前最后一版](https://github.com/bluedao10000/player/tree/8be51742c6df22fb80bfa04320caa5a881152156/folio-global-reader)。恢复四语 Web、Google、PayPal、Base USDC、剧情问答与角色会话。只迁入兼容源码和测试，不带回旧仓库层级、独立 Go 模块或旧 Agent 压缩包。
+
+- 国内站保留现有路由与首屏，使用 `apps/web/sites/cn` 的域名配置。国际站在 `apps/web/sites/global` 构建静态资源、Worker 和 Node 中继。复用同一套基础组件。路由、登录、订单、支付回调、翻译与旧版会话类型仍分开实现。
+- 同一个 `apps/api/cmd/api` 二进制按环境启动，默认国内。国际实例要求 `FOLIO_MARKET=global` 和独立读者库。两边均校验迁移历史。禁用从客户端参数、语言或请求头切换市场。角色试聊的配额预留、私有推理和发布内容读取复用现有模块，旧角色和探索协议保留在 `apps/agent/compat/global`。
+- 国际读者库只导入国际版作品与发布快照。选择内嵌内容读取时，周更和角色开聊依据国际发布时间及撤回记录。国际站快照、翻译 KV 和支付账本单独备份。读者接口和语言资产的部署见[国际站部署与回退](global-deploy.md)。
+- 旧版英日韩译文和审校记录保留在 [content/translations](../content/translations)。源文本或修订变化时按原规则回退原文。运行 `npm run check:global` 检查翻译、站点、Worker 和中继。只有配置并验证独立 KV 后才启用覆盖。旧版逐页英文写入工具位于 [publish-translation](../apps/api/global/cmd/publish-translation)，仅接收国际写入账号。批量译文任务沿用受控的 Ops 翻译入口，禁止新旧任务同时发布。
+- 用 [tests/global-reader.mjs](../tests/global-reader.mjs) 在本地独立库执行迁移和只校验启动，随后用打包的 Worker、中继和 Go API 验证四种语言的 OAuth 发起、取消和重复回调失效。第三方身份交换和支付成功、退款、重复请求用本地模拟测试。启用生产前另验真实回调域名、供应商沙盒、账本和跨区延迟。
+
 ## 目标目录
 
 - `apps/web` 共用组件、SSR 和页面，`sites/cn` 与 `sites/global` 分别构建和发布。按可信站点配置确定市场，缓存键包含市场、语言和修订。

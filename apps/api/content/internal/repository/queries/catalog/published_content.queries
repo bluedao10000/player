@@ -3,6 +3,17 @@ SELECT p.body FROM knowledge_content_pages p
 JOIN knowledge_content_publications publication ON publication.work=p.work AND publication.published
 WHERE p.work=$1 AND p.page=$2
 
+-- name: PublishedGlobalWorld
+SELECT w.body FROM knowledge_content_pages w
+JOIN knowledge_content_publications pub ON pub.work=w.work AND pub.published
+WHERE w.work=$1 AND w.page='world' AND EXISTS (
+ SELECT FROM knowledge_content_pages p
+ WHERE p.work=w.work AND p.page='roleplay/'||(p.body->>'chapter') AND p.work=p.body->>'work'
+   AND (p.body#>>'{regions,global}' IS NOT NULL OR (
+      NOT (p.body->'regions' ? 'global') AND p.body#>>'{regions,jp}' IS NOT NULL
+      AND p.body->>'jpPublishedAt' IS NOT NULL AND p.body->'scenes' @> '[{}]'::jsonb))
+)
+
 -- name: PublishedHome
 SELECT jsonb_build_object('items',coalesce(jsonb_agg(home ORDER BY home_position,work),'[]'))
 FROM knowledge_content_publications WHERE home IS NOT NULL
@@ -59,6 +70,14 @@ SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_bui
 WITH available AS (
     SELECT p.work,p.page, CASE WHEN $3='cn' AND p.body->'regions' ? 'jp' AND p.body ? 'jpPublishedAt'
       THEN jsonb_set(p.body,'{regions,cn}',p.body->'jpPublishedAt')
+      -- An explicit global date takes precedence. JP schedules cannot
+      -- authorize a scene before both its broadcast and its publication.
+      WHEN $3='global' AND NOT (p.body->'regions' ? 'global')
+        AND p.body#>>'{regions,jp}' IS NOT NULL AND p.body->>'jpPublishedAt' IS NOT NULL
+        AND p.page='roleplay/'||(p.body->>'chapter') AND p.work=p.body->>'work'
+        AND p.body->'scenes' @> '[{}]'::jsonb
+      THEN jsonb_set(p.body,'{regions,global}',to_jsonb(greatest(
+        (p.body#>>'{regions,jp}')::timestamptz,(p.body->>'jpPublishedAt')::timestamptz)))
       ELSE p.body END AS body
     FROM knowledge_content_pages p WHERE p.work=$1 AND p.page LIKE 'roleplay/%'
 ),

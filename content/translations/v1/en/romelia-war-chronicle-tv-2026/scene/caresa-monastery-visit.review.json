@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/caresa-monastery-visit",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "romelia-war-chronicle-tv-2026",
+  "work_id": "caf8aa1a-c90f-4716-897e-d019a308c344",
+  "locale": "en",
+  "source_hash": "f44be7bac8e7d10e9d7976d59e0d4364566a264604cba57cfa71116ad5e7cede",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "未来の話",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "罗梅莉亚前往卡莱萨修道院",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗梅莉亚",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "罗梅莉亚战记",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "ea8b16460611f233111b7cc1412363c8fbff4402b1f1fe270d2c24a714a84d0f"
+}

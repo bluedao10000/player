@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "page": "character/sasuke",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "en",
+  "source_hash": "666bb66a149996068839c7868864b8aeb03602d90c836a88e0973868fbad62c0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "204420d0f6137d723eafc467077dc9ada318bf429055de7246c8c7449776ba83"
+}

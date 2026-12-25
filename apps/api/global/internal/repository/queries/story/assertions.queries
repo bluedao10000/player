@@ -1,0 +1,67 @@
+-- name: Lock
+SELECT pg_advisory_xact_lock(hashtextextended('story-assertion/'||$1::bigint::text||'/'||$2,0))
+
+-- name: Active
+SELECT version_id FROM published_worlds WHERE (slug,version_id)=($1,$2)
+
+-- name: HasCharacter
+SELECT EXISTS(SELECT FROM published_characters WHERE v=$1 AND slug=$2
+ UNION ALL SELECT FROM extension_people WHERE v=$1 AND slug=$2)
+
+-- name: HasStyleScene
+SELECT EXISTS(SELECT FROM published_scenes WHERE v=$1 AND slug=$2 AND chapter=ANY($3)
+ UNION ALL SELECT FROM published_extensions WHERE v=$1 AND scene_slug=$2 AND slug=ANY($3))
+
+-- name: Existing
+SELECT id,rejected_at IS NOT NULL FROM story_assertions WHERE (version_id,stable_key,fingerprint)=($1,$2,$3)
+
+-- name: HasProposed
+SELECT EXISTS(SELECT FROM story_assertions WHERE version_id=$1 AND stable_key=$2 AND published_xid IS NULL AND rejected_at IS NULL)
+
+-- name: Head
+SELECT id,domain,subject,predicate,object_key FROM story_assertions
+WHERE version_id=$1 AND stable_key=$2 AND published_xid IS NOT NULL ORDER BY id DESC LIMIT 1
+
+-- name: Propose
+INSERT INTO story_assertions(version_id,stable_key,domain,subject,predicate,object_key,body,
+ assertion_type,confidence,story_from,story_to,narrative_order,release_order,provenance,
+ fingerprint,supersedes,proposed_by)
+VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,nullif($16,0),$17) RETURNING id
+
+-- name: Cite
+INSERT INTO story_citations(assertion_id,role,person,ordinal,chapter,passage_key,digest,known_story_from) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+
+-- name: AddLink
+INSERT INTO story_assertion_links(version_id,source_key,assertion_id,target_key,target_id,kind,ordinal,evidence_ordinal)
+VALUES($1,$2,$3,$4,$5,$6,$7,$8)
+
+-- name: PublishedByID
+SELECT d.payload FROM story_revision_details d WHERE d.version_id=$1 AND d.id=$2 AND d.published_xid IS NOT NULL
+ AND (nullif($3,'')::pg_snapshot IS NULL OR pg_visible_in_snapshot(d.published_xid,nullif($3,'')::pg_snapshot))
+ AND NOT EXISTS (SELECT FROM story_assertions n WHERE n.version_id=d.version_id AND n.stable_key=d.stable_key
+ AND n.published_xid IS NOT NULL AND n.id>d.id
+ AND (nullif($3,'')::pg_snapshot IS NULL OR pg_visible_in_snapshot(n.published_xid,nullif($3,'')::pg_snapshot)))
+
+-- name: Revision
+SELECT payload,proposed_by,coalesce(verified_by,''),coalesce(review_reason,''),published_xid IS NOT NULL,rejected_at IS NOT NULL
+FROM story_revision_details WHERE id=$1
+
+-- name: Verify
+UPDATE story_assertions SET verified_by=$2,review_reason=$3,verified_at=clock_timestamp() WHERE id=$1
+
+-- name: Publish
+UPDATE story_assertions SET published_by=$2,published_at=clock_timestamp(),published_xid=pg_current_xact_id() WHERE id=$1
+
+-- name: Reject
+UPDATE story_assertions SET rejected_by=$2,rejection_reason=$3,rejected_at=clock_timestamp() WHERE id=$1
+
+-- name: Published
+WITH heads AS (
+ SELECT DISTINCT ON(stable_key) id FROM story_assertions
+ WHERE version_id=$1 AND domain=ANY($2) AND published_xid IS NOT NULL
+  AND (nullif($3,'')::pg_snapshot IS NULL OR pg_visible_in_snapshot(published_xid,nullif($3,'')::pg_snapshot))
+ ORDER BY stable_key,id DESC
+)
+SELECT d.payload FROM heads h JOIN story_revision_details d USING(id)
+WHERE NOT $4::boolean OR EXISTS (SELECT FROM story_assertion_links l WHERE l.assertion_id=h.id)
+ORDER BY d.stable_key

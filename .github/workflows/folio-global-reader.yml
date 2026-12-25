@@ -1,0 +1,92 @@
+name: International site checks
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/folio-global-reader.yml
+      - apps/web/**
+      - apps/api/**
+      - apps/agent/**
+      - db/**
+      - packages/global-shared/**
+      - content/translations/**
+      - deploy/global/**
+      - tools/global/**
+      - tools/check-global-compose.py
+      - tests/global-reader.mjs
+      - go.mod
+      - go.sum
+      - package*.json
+      - tsconfig.base.json
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/folio-global-reader.yml
+      - apps/web/**
+      - apps/api/**
+      - apps/agent/**
+      - db/**
+      - packages/global-shared/**
+      - content/translations/**
+      - deploy/global/**
+      - tools/global/**
+      - tools/check-global-compose.py
+      - tests/global-reader.mjs
+      - go.mod
+      - go.sum
+      - package*.json
+      - tsconfig.base.json
+
+permissions:
+  contents: read
+
+jobs:
+  international:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: local-test-only
+        ports:
+          - 5432/tcp
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - run: npm ci
+      - run: python3 tools/check-global-compose.py
+      - name: Build static site, Worker and Node relay, then verify all four languages
+        run: npm run check:global
+        env:
+          WALLET_CHAIN_ID: '84532'
+      - name: Verify the browser and the international API with isolated fixtures
+        env:
+          KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
+          FOLIO_RUN_BROWSER_TESTS: '1'
+          GIN_MODE: release
+        run: |
+          FOLIO_BROWSER_CHROME=$(command -v google-chrome)
+          export FOLIO_BROWSER_CHROME CHROMIUM_EXECUTABLE="$FOLIO_BROWSER_CHROME"
+          for suite in global-payment locale locale-start scene-stage weekly; do
+            node "apps/web/sites/global/test/$suite-browser.mjs"
+          done
+          node apps/web/sites/global/test/work-opening-fixture.mjs
+          node tests/global-reader.mjs
+          go test -count=1 -p=1 ./apps/api/global/internal/handler/reader -run 'Browser'
+      - name: Test the independent Docker build contexts
+        run: |
+          docker build --target reader-api -f apps/web/sites/global/Dockerfile .
+          docker build --target site -f apps/web/sites/global/Dockerfile .

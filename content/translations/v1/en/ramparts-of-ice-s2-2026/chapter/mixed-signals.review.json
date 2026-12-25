@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "page": "chapter/mixed-signals",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "en",
+  "source_hash": "e6c8e3dbea0338dec4db2088c677b8b1caf16301ae697c2671d8f6a078f9070d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "独自回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "混線",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『氷の城壁 第2期』第23話「混線」は、美姫が自分の気持ちに気づいてしまったところから始まる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "自分の気持ちに気づいてしまった」、「けど今さらどの面下げて」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "相談してみようか、でも勘違いだったら笑えない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 美姫は陽太への気持ちの変化に気づき、小雪は湊と桃香の別れを知る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "もう少し様子を見ようと決めた矢先、陽太のいいところばかりが目に入ってくる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "いいところしか見えない」、「なんで」、「今さら」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "もう忘れられる、友達でいられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "そう思っていたのに、やっと普通に話せるようになった今になって気持ちが確定してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "かつて陽太の告白に応えられなかった美姫にとって、これほど身動きの取れない状況もないだろう。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "気になって」、「気になって」、「仕方がない」という繰り返しに、自分でもどうにもできない恋の始まりが詰まっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "恋を自覚した瞬間に、その相手が一番遠い場所にいる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "美姫が抱えた苦しさは、誰かに打ち明けることさえためらわれる種類のものだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "一方の湊は、友達の誘いも断り、一人で帰っていく。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "人といる時間が好きだったはずなのに」、「今は誰とも一緒にいたくない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "場の空気を読むことも、相手の言葉に何を返すか考えることも、すべてが面倒に思えてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "人の目をうかがううちに自分の考えがなくなり、だから自分に自信がない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "湊はようやく、そのことに気づいてしまったのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "これまでの湊は、誰にでも気さくに話しかけ、人の輪の中心にいる人物として描かれてきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "その明るさの裏側に、一人になることへの怯えがあったという告白は、彼の過去の行動すべてに別の光を当てる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "秋の到来と共に小雪と美姫の気持ちは自然と高まっていくが、そんな2人とは対照的に、湊の心はどんどんと沈んでいき――。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "図書室に残っていたらこの時間になったと言いながら、本当は帰る時間が重なればいいと思っていたと打ち明ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "湊の心の中は「多分今人と喋るとやばい」、「切り替えられない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "いつもどんな顔をしていたかさえ思い出せない湊に、小雪は「誕生日」、「おめでとう」と告げた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "一日早いのは、明日が土曜日だから。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "もらったもののお返しがしたかったのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "とっさに「うわ、ちょっと待って、なんで、最悪」と口走ってしまい、「最悪ってのは違う、自分に対してで」と慌てて言い直す湊。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "ごめん、ありがとう」という言葉には、取り繕う余裕さえなくした湊の素顔がにじんでいた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "小雪が用意したのは、クレーンゲームで取ったでっかいお菓子だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "湊は「ちゃんと伝わってる」、「こゆんちゃんが言いたいことも」、「気遣いも」、「今向けられてる優しさも」と答え、こらえきれずに涙をこぼす。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "あれなんかまた泣きそう」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "人の心を開くことで自分を肯定してきた湊が、初めて誰かに心を開いてもらう側になった瞬間だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "小雪は、高校で友達を作るつもりはなかったと振り返る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "中学で嫌な思いをしたこと、自分が人にしたひどいことを繰り返さないように、内側に制限をかけていた方が楽だったこと。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "ただ自分を責め続けて殻にこもってたら」、「きっと今も息苦しいままだったから」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "そして「私は雨宮君の味方なので換気を手伝います」と言い切る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "かつて湊が小雪の城壁に手を伸ばしたように、今度は小雪が湊に手を差し出す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "人の目ばかり気にしていた湊が、自分の気持ちを見つめ始めた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "その一歩がうれしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "じっと湊を見ていた小雪は、見とがめられて「見てただけ」と答える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "そして陽太には「今ね」、「ちょっと」、「グイグイ頑張ってるとこです」と打ち明けた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "湊に彼女ができたとき何もしなかったことを後悔した小雪は、「何もしなかった後悔はもうしたから、次はアクションして後悔しようかなと」と語る。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "「後悔する前提なの」と笑う陽太は、「俺も自分の気持ち伝えられてよかったって思ってるし」、「ちゃんと終われてよかった」と自分の経験を重ね、「こゆんも頑張れ」と背中を押す。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "すかさず「それ終わる前提のアドバイスじゃん」と返されるやり取りが楽しい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "混線 · Episode 23",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "失恋を乗り越えた者同士の、気負いのない友情がそこにあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "独自回家",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "2bbb06570c8490f1fc4d9a462d638526d34936c8d6bd1687cdbe9902980a91a3"
+}

@@ -1,0 +1,163 @@
+# Standalone origin behind the international full-site Worker. See docs/global-deploy.md.
+# Do not extend the CN stack, share its project/network, or load a container env_file.
+name: folio-global-origin
+
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+x-service: &service
+  <<: *hardened
+  profiles: [global]
+  restart: unless-stopped
+x-api-build: &api-build
+  context: ../..
+  dockerfile: apps/api/Dockerfile
+x-agent-auth: &agent-auth
+  FOLIO_AGENT_TOKEN: ${GLOBAL_AGENT_TOKEN:?Global inference token required}
+  FOLIO_AGENT_REVISION: ${GLOBAL_AGENT_REVISION:?Global route revision required}
+x-identity: &identity
+  SITE_URL: ${GLOBAL_SITE_URL:?Global HTTPS site origin required}
+  GLOBAL_SITE_URL: ${GLOBAL_SITE_URL:?Global HTTPS site origin required}
+  GOOGLE_CLIENT_ID: ${GLOBAL_GOOGLE_CLIENT_ID:-}
+  GOOGLE_REDIRECT_URI: ${GLOBAL_GOOGLE_REDIRECT_URI:-}
+
+services:
+  api:
+    <<: *service
+    build: *api-build
+    ports: ["127.0.0.1:${GLOBAL_API_PORT:-4322}:4311"]
+    environment:
+      <<: [*identity, *agent-auth]
+      FOLIO_MARKET: global
+      API_HOST: 0.0.0.0
+      API_PORT: "4311"
+      GLOBAL_DATABASE_URL: ${GLOBAL_DATABASE_URL:?Dedicated Global reader database required}
+      KNOWLEDGE_VERIFY_SCHEMA_ONLY: "true"
+      KNOWLEDGE_ARCHIVE_DIR: /var/lib/knowledge/archive
+      # Optional read-only projection of published episodes. Never a content writer.
+      FOLIO_CONTENT_READ_MODE: ${GLOBAL_CONTENT_DATABASE_URL:+embedded}
+      GLOBAL_CONTENT_DATABASE_URL: ${GLOBAL_CONTENT_DATABASE_URL:-}
+      WEEKLY_CONTENT_API_URL: ${GLOBAL_WEEKLY_CONTENT_API_URL:-}
+      ROLEPLAY_CONTENT_API_URL: ${GLOBAL_ROLEPLAY_CONTENT_API_URL:-}
+      CONTENT_ROLEPLAY_TOKEN: ${GLOBAL_CONTENT_ROLEPLAY_TOKEN:-}
+      WEEKLY_ENABLED: ${GLOBAL_WEEKLY_ENABLED:-true}
+      ROLEPLAY_ENABLED: ${GLOBAL_ROLEPLAY_ENABLED:-true}
+      WEEKLY_PILOT_WORKS: ${GLOBAL_WEEKLY_PILOT_WORKS:-}
+      ROLEPLAY_PILOT_EPISODES: ${GLOBAL_ROLEPLAY_PILOT_EPISODES:-}
+      CONTENT_AI_MODE: agent
+      FOLIO_AGENT_URL: http://127.0.0.1:4326
+      FOLIO_AGENT_READER_LANE: reader-global
+      # Optional legacy story-scene lane, separate from the inference protocol.
+      FOLIO_AGENT_READER_GLOBAL_URL: ${GLOBAL_SCENE_AGENT_HOST:+https://${GLOBAL_SCENE_AGENT_HOST:-}}
+      FOLIO_AGENT_READER_GLOBAL_TOKEN_READER_SCENE: ${GLOBAL_SCENE_AGENT_HOST:+${GLOBAL_SCENE_AGENT_TOKEN:-}}
+      FOLIO_EXPLORATION_TOKEN: ${GLOBAL_SCENE_AGENT_HOST:+${GLOBAL_EXPLORATION_TOKEN:-}}
+      FOLIO_GLOBAL_EXPLORATION: ${GLOBAL_EXPLORATION_ENABLED:-false}
+      FOLIO_EXPLORATION_STREAM_ENABLED: ${GLOBAL_EXPLORATION_STREAM_ENABLED:-1}
+      FOLIO_EXPLORATION_SLOTS: ${GLOBAL_EXPLORATION_SLOTS:-4}
+      FOLIO_READER_AI_QUOTA: ${GLOBAL_READER_AI_QUOTA:-disabled}
+      FOLIO_ANALYTICS_ENV: ${GLOBAL_ANALYTICS_ENV:-}
+      OVERSEAS_PROXY_URL: ${GLOBAL_OVERSEAS_PROXY_URL:-}
+      AUTH_RESEND_API_KEY: ${GLOBAL_AUTH_RESEND_API_KEY:-}
+      AUTH_EMAIL_FROM: ${GLOBAL_AUTH_EMAIL_FROM:-}
+      GOOGLE_CLIENT_SECRET: ${GLOBAL_GOOGLE_CLIENT_SECRET:-}
+      PAYPAL_ENABLED: ${GLOBAL_PAYPAL_ENABLED:-false}
+      PAYPAL_ENV: ${GLOBAL_PAYPAL_ENV:-}
+      PAYPAL_API_ORIGIN: ${GLOBAL_PAYPAL_API_ORIGIN:-}
+      PAYPAL_CLIENT_ID: ${GLOBAL_PAYPAL_CLIENT_ID:-}
+      PAYPAL_CLIENT_SECRET: ${GLOBAL_PAYPAL_CLIENT_SECRET:-}
+      PAYPAL_WEBHOOK_ID: ${GLOBAL_PAYPAL_WEBHOOK_ID:-}
+      PAYPAL_PLUS_USD_MINOR: ${GLOBAL_PAYPAL_PLUS_USD_MINOR:-}
+      PAYPAL_PRO_USD_MINOR: ${GLOBAL_PAYPAL_PRO_USD_MINOR:-}
+      WEB3_PAYMENT_ENABLED: ${GLOBAL_WEB3_PAYMENT_ENABLED:-false}
+      WALLET_CHAIN_ID: ${GLOBAL_WALLET_CHAIN_ID:-}
+      WALLET_RPC_URL: ${GLOBAL_WALLET_RPC_URL:-}
+      WALLET_RPC_FALLBACK_URL: ${GLOBAL_WALLET_RPC_FALLBACK_URL:-}
+      TREASURY_ADDRESS: ${GLOBAL_TREASURY_ADDRESS:-}
+      PAYMENT_CONFIRMATIONS: ${GLOBAL_PAYMENT_CONFIRMATIONS:-}
+      PAYMENT_ORDER_TTL: ${GLOBAL_PAYMENT_ORDER_TTL:-}
+      WEB3_PLUS_USD_MINOR: ${GLOBAL_WEB3_PLUS_USD_MINOR:-}
+      WEB3_PRO_USD_MINOR: ${GLOBAL_WEB3_PRO_USD_MINOR:-}
+      WEB3_MEMBERSHIP_MODE: ${GLOBAL_WEB3_MEMBERSHIP_MODE:-}
+      WEB3_BASE_MAINNET_RPC_URL: ${GLOBAL_WEB3_BASE_MAINNET_RPC_URL:-}
+      WEB3_BASE_MAINNET_RPC_URL_FALLBACK: ${GLOBAL_WEB3_BASE_MAINNET_RPC_URL_FALLBACK:-}
+      WEB3_BASE_SEPOLIA_RPC_URL: ${GLOBAL_WEB3_BASE_SEPOLIA_RPC_URL:-}
+      WEB3_BASE_SEPOLIA_RPC_URL_FALLBACK: ${GLOBAL_WEB3_BASE_SEPOLIA_RPC_URL_FALLBACK:-}
+      GLOBAL_TEST_PAYMENT_ENABLED: "false"
+    volumes:
+      - archive:/var/lib/knowledge/archive
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4311/healthz"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  inference:
+    <<: *service
+    build:
+      context: ../..
+      dockerfile: apps/agent/Inference.Dockerfile
+    network_mode: service:api
+    depends_on:
+      api: {condition: service_started, restart: true}
+    environment:
+      <<: *agent-auth
+      CONTENT_AI_MODE: magpie-only
+      FOLIO_AGENT_LISTEN: 127.0.0.1:4326
+      MAGPIE_BASE_URL: ${GLOBAL_MAGPIE_BASE_URL:?Silicon Valley HTTPS Magpie gateway required}
+      MAGPIE_API_KEY: ${GLOBAL_MAGPIE_API_KEY:?Global Magpie key required}
+      MAGPIE_CONTENT_MODEL: ${GLOBAL_MAGPIE_CONTENT_MODEL:?Global Magpie route/model required}
+      MAGPIE_ACCOUNT: ${GLOBAL_MAGPIE_ACCOUNT:-magpie}
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4326/healthz"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  reader-api:
+    <<: *service
+    build:
+      context: ../..
+      dockerfile: apps/web/sites/global/Dockerfile
+      target: reader-api
+    ports: ["127.0.0.1:${GLOBAL_RELAY_PORT:-4330}:4310"]
+    environment:
+      <<: *identity
+      # Worker serves the site. This origin handles only authenticated relay requests.
+      FOLIO_GLOBAL_PUBLIC_ONLY: "false"
+      FOLIO_GLOBAL_READER: "false"
+      FOLIO_READER_API_UPSTREAM_GLOBAL: "true"
+      KNOWLEDGE_API_URL: http://api:4311
+      GLOBAL_CONTENT_API_URL: http://api:4311
+      GLOBAL_IMAGE_ORIGIN: ${GLOBAL_IMAGE_ORIGIN:?Global HTTPS image origin required}
+      GLOBAL_RELAY_SECRET: ${GLOBAL_RELAY_SECRET:?Global Worker relay secret required}
+      GLOBAL_RELAY_PREVIOUS_SECRET: ${GLOBAL_RELAY_PREVIOUS_SECRET:-}
+      READER_API_TRUSTED_PROXY_IP: ${GLOBAL_BRIDGE_GATEWAY:?Host proxy bridge address required}
+    depends_on:
+      api: {condition: service_healthy}
+      inference: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4310/healthz').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  migrate:
+    <<: *hardened
+    profiles: [migrate]
+    build: *api-build
+    command: ["api", "-migrate-only"]
+    environment:
+      FOLIO_MARKET: global
+      # Missing writer credentials fail closed in api -migrate-only.
+      GLOBAL_DATABASE_URL: ${GLOBAL_MIGRATION_DATABASE_URL:-}
+      KNOWLEDGE_VERIFY_SCHEMA_ONLY: "false"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${GLOBAL_BRIDGE_SUBNET:?Dedicated Global bridge CIDR required}
+          gateway: ${GLOBAL_BRIDGE_GATEWAY:?Host proxy bridge address required}
+volumes:
+  archive:

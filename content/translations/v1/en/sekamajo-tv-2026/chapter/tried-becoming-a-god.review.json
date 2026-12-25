@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "page": "chapter/tried-becoming-a-god",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "sekamajo-tv-2026",
+  "work_id": "25cffac9-c3f9-4ce4-bcb9-a94f0046746e",
+  "locale": "en",
+  "source_hash": "6d94f3765a76fefcd9e2858e0f758f3a35490a5003d5e86557d8f06b9652b4b0",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "罗娜在港町阿库亚斯准备防卫",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "罗娜在港町造防壁",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "秘密兵器を作ってみた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "※この記事は2026年11月12日に更新されました 今回のポイント ローナは王都行きの船に乗るため、憧れの港町アクアスにやって来ます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "第6話でローナが訪れるのは、王都行きの船が発着する「港町アクアス」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ところが市場は閉まり、住民はモンスターの群れにおびえている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "しかし憧れの港町は、毎週定期的に押し寄せる「水曜日クエスト」の恐怖により滅亡寸前となっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "しかも襲撃は週に一度。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "海岸で一度大勝ちしても、次の水曜日が来ればまた店を閉めることになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "毎週水曜日が近づくたびに店を閉める準備をする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ゲームなら毎週遊べるイベントはむしろありがたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "でも、商売をする人や買い出しに来る人にとっては、毎週同じ曜日に暮らしを止められる災害です。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "クエスト」という楽しげな言葉が、遊ぶ側と巻き込まれる側とでまるで違って聞こえます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "そこでローナがアリエスや街の人たちの力になろうとするのが好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "憧れの港町に心を躍らせるローナでしたが、そこは毎週定期的に押し寄せる「水曜日クエスト」の恐怖により、滅亡の危機に瀕していました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "海岸での防衛でいちばん好きなのは、ローナが工事に取りかかるための備えまで大がかりなところです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "普通は敵を食い止める間に、少しずつ防備を整える場面でしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ローナは、その「少しずつ」を見込んでいる側が驚くようなものを準備で出してしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "そこで本番のつもりで身構えていたこちらが置いていかれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "実況を掲載した「ああ言えばForYou」では、すでに出来ているものを防壁と見なしてツッコむ書き込みや、魔法に付く「プチ」という呼び方と規模の落差を面白がる反応がありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "どちらも、ローナと周りで大きさの基準が違うことへの笑いです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "巨大な魔法を見せるだけなら一発で終わるところを、本人の言葉で毎回もう一度笑わせるのがうまい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "一方、ローナ一人で間に合うのでは、という書き込みもありました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "この回で街の人たちと一緒に立ち向かう面白さをもう少し味わいたかった私には、そこは分かります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "せっかくアクアスを守る人たちが出てきたので、一つくらい彼らの土地勘や経験がローナを助ける場面があると、港町に寄った甲斐がもっと出たと思います。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "黒ローブの六魔司教とローナが、一緒にガッツポーズを決めるカットも好きです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "世界滅亡を企てる集団の物騒な見た目はそのまま。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "そこにそろって拳を握る親しげな身ぶりが加わるだけで、いかにも敵役という第一印象が崩れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "港町を襲う危機は深刻なのに、ローナの周りにいる人たちの顔はどんどん愉快になっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "その振れ幅が第6話の持ち味でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "防衛戦が終わった先で見たいのは、ローナが楽しみにしていた港町の普段の顔です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "市場が開いたら何から見に行くのか、案内役にアリエスがついたらどんな寄り道が待っているのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "神になってみた！ · Episode 6",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "今回公開された第6話の先行カットでは、主人公ローナと、世界滅亡を目論む不気味な黒ローブ集団「六魔司教」が仲良くガッツポーズを決める衝撃的なシーンを収録。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "罗娜在港町阿库亚斯准备防卫",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6a838e6a3a523d2d4e3ee53d84da9cda518bb5348f977a2e9214e249241473a2"
+}

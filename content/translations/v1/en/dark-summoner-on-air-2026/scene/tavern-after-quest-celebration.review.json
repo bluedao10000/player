@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/tavern-after-quest-celebration",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "dark-summoner-on-air-2026",
+  "work_id": "b3e9c487-cf2d-46a8-8707-d14bfc6a6bac",
+  "locale": "en",
+  "source_hash": "1050a66b767d3eff60536cc7a6234d6fa7a630bcc14708af580a5f38735bb496",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ダークサモナーとエルフの過去",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "罗尼逐渐敞开心扉",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗尼",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "d53ed69657dcfa85f3dabbae99491f82473a937d06f7428699000ab8c22dd6e3"
+}

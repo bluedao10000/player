@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "work": "seitokai-ana-tv-2026",
+  "work_id": "354043ef-13a9-4b8a-ae4c-4d7e9d95a56a",
+  "page": "chapter/episode-9",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "locale": "ja",
+  "source_hash": "1b798d106683a8979d6c122845f82367a41806675a5df25949f1d7c031a4d623",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 9",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "8eaed6203ff77ca10347054ca51f8ce5abc4d56fd4f61cb99ff26cbf78430ae0"
+}

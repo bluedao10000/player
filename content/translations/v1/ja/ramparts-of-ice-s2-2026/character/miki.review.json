@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "page": "character/miki",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ja",
+  "source_hash": "c25e44e63f686e7019bad8c2dfe99afc4bda1385ef389ee0e1c5233837ceb2b3",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/character/name",
+      "source": "安昙美姬",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e3da0e14e423bb2dd96db27c9502dd22b30a5ec01a6eabc94ce8d24aaa801544"
+}

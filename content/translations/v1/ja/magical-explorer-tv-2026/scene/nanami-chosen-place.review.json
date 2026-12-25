@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/nanami-chosen-place",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "d73d7ac2d3b20208d21aca20fb03066118b10e086c2b6a661fd1fd79a90db9bf",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "『マジカル★エクスプローラー』第7話「そして、これから」感想｜ななみが選んだ居場所",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "洞窟出发前的薪水交付",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "泷音幸助",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "53f0192018992cf9864e1164da1b78be4e024412757a5bb40a57abdfd0ba1c64"
+}

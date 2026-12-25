@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/two-on-the-way-home",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ramparts-of-ice-s2-2026",
+  "work_id": "1c839db9-ac25-41f6-94da-ab209612cedd",
+  "locale": "ko",
+  "source_hash": "4d35ee07f48289f4a20cc6c986ad8042225225ac4854ab081b144145619d12ed",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/scene_cast/0/name",
+      "source": "冰川小雪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "冰之城墙",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0cd0dbf1ffe24aa42e78d31fe12db6e3bc65a77cc031a0c2717b9da3014aaca1"
+}

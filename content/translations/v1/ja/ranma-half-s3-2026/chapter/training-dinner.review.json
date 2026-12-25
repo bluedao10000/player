@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "page": "chapter/training-dinner",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ja",
+  "source_hash": "9a666017880a1750c57294d615aeebbe3c8791da5b04fc142d5621987f6bced3",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "茜准备咖喱",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "天道家に届いた良牙の果たし状を受け取った乱馬は、良牙が到着したとき、東風から預かったウナギを届ける途中でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "乱馬は配達を済ませてから戦おうとしますが、良牙は勝負を続けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ところが良牙の動きは鈍く、乱馬に負けてしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "あかねは、コロンに鍛えられた乱馬が強くなったのだと良牙に伝えます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "あかねの前で敗北したことに悔しがる良牙は、再びコロンのもとへ向かい、彼女の申し出を受け入れます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "第25話「修行DEディナー」 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "夏休みを目前に控えたある日、乱馬のもとに良牙からの果たし状が届く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "その後、あかねと乱馬は玄馬とともに山へ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "早雲は乱馬にあかねを頼み、なびきは乱馬の女姿を撮影するためのカメラを渡します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "かすみは、あかねが皆の食事を作るつもりだと聞き、胃薬を持たせます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "山ではコロンが良牙に特訓を始めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "コロンはまず良牙に大岩を砕くよう命じます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "良牙が力を込めて挑むなか、コロンは狙った一点から岩を砕く秘拳「爆砕点穴」を披露し、覚えてみるかと勧めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "良牙は技の威力に驚き、習得を望むようになります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "一方、あかねは修行後に食べたいものを乱馬に聞き、カレーライスを作ることにします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "乱馬から、インスタント麺やくさや、ふなずし、ドリアン、具だくさんのカレーの思い出を聞いたあかねは、料理は初めてながら準備を開始。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "リンゴやカレー粉に加え、くさやの干物や白ワインなども鍋に入れ、後にはドリアンとふなずしも加えたと明かします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "味見はせず、帰ってくる乱馬を待ちます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "修行を終えた乱馬たちが戻ると、食卓にはあかねのカレーが。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "玄馬と乱馬は口にしたものの、修行に戻ってしまい、あかねは自分の料理を拒まれたと思って泣きます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "玄馬は山を下りて弁当を買いに行き、乱馬は残されたカレーを食べるしかないと腹をくくります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "そこへ良牙が現れ、あかねは彼にもカレーを勧めます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "良牙は絶賛しますが、乱馬に味見を促されて料理の味を確かめると、あかねは怒り出します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "良牙は乱馬を止め、あかねは良牙が食べてくれたから傷ついていないと返します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "良牙を弱い者扱いした乱馬に、良牙は反発。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "コロンは良牙の強い思いに心を動かされ、一週間後の対戦を提案し、乱馬も受けます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "コロンの秘拳で良牙が猛特訓 · Episode 25",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "あかねが良牙の様子を見に行った後、乱馬は玄馬が食料を持ち帰っても、あかねのカレーを食べようとします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "茜准备咖喱",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "bf0f21f439ea280f2a352ee6d3ccd08780582b2998f391f85346fb4a65e36559"
+}

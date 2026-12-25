@@ -1,0 +1,12 @@
+-- name: CreateQuotaReader
+INSERT INTO reader_identities(email,plan,plan_until)
+VALUES(gen_random_uuid() || '@example.invalid',$1,CASE WHEN $2 THEN now()-interval '1 day' END)
+RETURNING id
+
+-- name: SeedQuotaDays
+INSERT INTO reader_ai_daily_turns VALUES
+ ($1, (now() AT TIME ZONE 'Asia/Shanghai')::date, $2),
+ ($1, (now() AT TIME ZONE 'Asia/Shanghai')::date-1, 800)
+
+-- name: ExhaustFreeQuota
+UPDATE reader_ai_daily_turns SET used=20 WHERE reader_id=$1

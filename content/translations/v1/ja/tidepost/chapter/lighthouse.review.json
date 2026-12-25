@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/lighthouse",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "efe653722dcd24c682f74ab24a31b25fb59e59e20809714c2e422eb46a527098",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "manifest",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "99e99a5aeaf88f4d680f6ec7524baa011295599660b07a016c81f958586c6c68"
+}

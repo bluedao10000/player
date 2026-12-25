@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/finding-fathers-ring",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "en",
+  "source_hash": "e1032221cea6cca81413daa5a354d7dbaf9c2ccf3235cfa93424cbe100ff96ba",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "父亲留下的戒指",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "高桥悟",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "34978dfc5ffd4ca5dac0b4a85e909f8a2e54f99239f3d11df36a44ab2578e302"
+}

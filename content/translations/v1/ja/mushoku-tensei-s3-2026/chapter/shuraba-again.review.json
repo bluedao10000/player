@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "page": "chapter/shuraba-again",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "mushoku-tensei-s3-2026",
+  "work_id": "dc081a78-06ef-4b10-a71a-3ec46b5cfd8c",
+  "locale": "ja",
+  "source_hash": "5ee380ac08922a817fac5f815df16dae727a2e95dcc2ea76ba9fc223184b2237",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "艾莉丝夺得剑王称号",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "修羅場、再び?",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "第四段階",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "ラノア王女の護衛を依頼されたロキシーに、ルーデウスも同行することに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "そして共に護衛を担当することになった冒険者パーティ「アマゾネスエース」に意外な人物の姿が。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> ラノア王女の護衛を依頼されたロキシーに、ルーデウスも同行することに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "それは、かつてルーデウスが行動をともにしていた冒険者パーティー・カウンターアローのサラだった......!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "ルーデウスは彼女と言葉を交わすが......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "※公式サイト発表のあらすじを要約して掲載しています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "冒険者パーティ「アマゾネスエース」の一員として登場するサラは、2期でルーデウスと苦い別れ方をした人物。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "無職転生III第6話では、彼女に話しかけられそうになると露骨に無視してしまうルーデウスの気まずい態度が、周囲のキャラクターたちの視点も交えて丁寧に描かれます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "それは、かつてルーデウスが行動をともにしていた冒険者パーティー・カウンターアローのサラだった......!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "木の実採りの依頼を口実に、サラと二人きりの時間を作ってくれるアリエル、そして「ルーデウスは逃げることはない」と信頼を寄せるシルフィ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "周囲の気遣いによってルーデウスがようやくサラと向き合う流れは、無職転生III第6話の構成の巧みさが光る部分です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "互いに謝罪し合い、当時ルーデウスがエリスに捨てられたと思い込み自信を失っていたこと、その弱さゆえにサラを傷つけてしまったことを明かすシーンは、無職転生III第6話屈指の名場面です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "サラの「私の恋はあの日に終わったの」という言葉で、清々しく過去を清算します。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "第1・2話以来となる剣の聖地パートでは、ガル・ファリオンがギレーヌ以来の「剣王」を決めると宣言。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ニナに先手を仕掛けられながらもカウンターで一撃を決めたエリスが、みごと剣王の称号を手にします。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "ルーデウス側の物語と並行して時間が流れていることを実感させる構成です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "無職転生III第6話で焦点となる「剣王」は、剣聖の上に位置する称号です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "ガル・ファリオンはジノ・ニナ・エリスの3人に、剣聖・剣王・剣帝・剣神の違いは何かと問いかけ、それぞれ「技以外の巧みさ」「欲望」「覚悟」という異なる答えを返しました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "この問答自体が、剣神流というシステムの奥深さを端的に示す名シーンになっています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "エリスの答えである「覚悟」は、彼女がここまでの修行で得てきたものの集大成とも言え、剣王決定戦での勝利にもそのまま結びついています。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "📢 PR 📦 Amazon Prime Videoでも視聴できます 最速配信対応のAmazon Prime Videoなら、1期・2期もまとめて見放題。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "サラとの馴れ初めを描いた2期を予習してから見るのもおすすめです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "▶ Amazon Prime Videoで見る 無職転生III第6話は「修羅場、再び?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "というタイトルながら、実際に描かれるのはサラとの丁寧な和解であり、むしろ関係の修復回といえる内容です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "この構成の妙は、シルフィの「二人とか三人いても良いと思うんだ」という発言に象徴されるように、ルーデウスがエリスとの関係を見つめ直すきっかけを自然に作り出している点にあります。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "サラとのわだかまりを解消したことで、ルーデウスの中で「エリスに捨てられた」というトラウマが克服に向かい始めたことも大きな伏線です。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "シリーズ全体の展開が気になる方はアニメ公式サイトもあわせてご覧ください。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "🔍 主要キャスト ルーデウス・グレイラット:内山夕実 シルフィエット・グレイラット:茅野愛衣 ロキシー・ミグルディア・グレイラット:小原好美 アリエル・アネモイ・アスラ:上田麗奈 エリス・ボレアス・グ",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "監督は渋谷亮介さん、アニメーション制作はスタジオバインドです。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "サラの初登場は2期第2話「失意の魔術師」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "あわせて視聴すると、無職転生III第6話のわだかまりの深さがより理解できます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "✏️ ruru的コメント 無職転生III第6話は、タイトルから修羅場を予想していたら、実際はしっとりとした和解回で良い意味で裏切られました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "修羅場 · Episode 6",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "サラの「私の恋はあの日に終わったの」の一言に、彼女なりの覚悟と優しさが詰まっていて印象的でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "艾莉丝夺得剑王称号",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "54366b57aabd431038f1138eff36258df25e248acf4dc3c77571c6c92e6102a2"
+}

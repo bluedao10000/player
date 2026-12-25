@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/rose-cottage-princess-visit",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "54085982e97f9d57836f120f0bea18a4da1b89530aabe6f5268944bb32b4ef71",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "王女到访魔女庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "比拉乌拉来到罗泽庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗泽",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "e2be484054ac551f4d6bf8aeebdeb1a2ac962db6e97f29f55cd11d975300d63a"
+}

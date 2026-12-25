@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "page": "character/ranma",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "en",
+  "source_hash": "cec783de66a56ed7ee63c4e45f25eff9addbcdd78eb7dc58f3474b6e6dc6b5db",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "ddde85cc93c7379d41d3e19120ba335fd936a79ce6e745a30971c3f7dd83ed0f"
+}

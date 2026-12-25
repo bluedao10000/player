@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "page": "scene/remembering-the-volume",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "en",
+  "source_hash": "f6e8257bd80bec8159928ac7fef730b2f5bb301929c1385d8e36dc8df73615fb",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [],
+  "review_digest": "042f4ec217728075dbb0101e29e2c52cbe9e06d47809ca354a7e5e81b99314e9"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "scene/smoking-area-misunderstanding-ring",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "smoking-behind-the-supermarket-tv-2026",
+  "work_id": "47889178-5dfa-46f6-8e38-efdc3c0e7e97",
+  "locale": "en",
+  "source_hash": "99ee392fcb13d56d1fa50dc0f5dd57217572887e94de307c9ae5c708058323e5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "スーパーの裏で触れるひとり",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "喫煙所での冷たい再会",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "590d61f0d5e237e5eedddc3a1e83432990bc851c5cb9a4394fcd9b4ca6c9768f"
+}

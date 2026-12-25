@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "page": "character/harij",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "614c802ca928e0271da1a68cfed2ac41c0a0cecdc13a6ed9b6b6814a4be85d98",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/1/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/2/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/3/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    },
+    "/scene_previews/4/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/appearances/1/title",
+      "source": "湖畔的善良魔女",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/2/title",
+      "source": "第3集：紅茶の香る魔女の歌",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/3/title",
+      "source": "魔女も知らない騎士の任",
+      "lang": "ja"
+    },
+    {
+      "path": "/appearances/5/title",
+      "source": "王女到访魔女庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/appearances/6/title",
+      "source": "眠れる森の魔女",
+      "lang": "ja"
+    },
+    {
+      "path": "/character/name",
+      "source": "哈里朱",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/0/title",
+      "source": "送到湖边的面包",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/1/title",
+      "source": "哈里朱造访罗泽的小屋",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/2/title",
+      "source": "哈里朱来到湖边庵",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/3/title",
+      "source": "罗泽拒绝哈里朱更多帮助",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_previews/4/title",
+      "source": "翌晨准备早餐",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "cd0a6781cdd90d62aefbf5ab4c3f35a42c4f2482c7c2b1e528f29d4c1eb16a04"
+}

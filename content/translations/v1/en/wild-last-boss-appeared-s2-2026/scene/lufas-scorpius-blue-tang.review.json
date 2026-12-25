@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/lufas-scorpius-blue-tang",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "wild-last-boss-appeared-s2-2026",
+  "work_id": "71de12d9-c9e8-4a77-8d48-468563abaccb",
+  "locale": "en",
+  "source_hash": "3c8d085ee6bfeca244e3f92a83886e1950b699d4cf59779592bae2fe02f2b64d",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "空飛ぶイケメンが現れた！",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "露法斯得知斯科尔皮乌斯被操控",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "露法斯",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "094fe16b40abcdc9b7b01a865fa1e798049044ec2f154a2c5d51ce36b3a15382"
+}

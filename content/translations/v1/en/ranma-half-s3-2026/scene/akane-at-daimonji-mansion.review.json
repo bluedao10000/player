@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "scene/akane-at-daimonji-mansion",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "en",
+  "source_hash": "8ce2175d31d5f4621d9b47b61d6dd47d58db03046972beb8bb8bb36341190634",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "review_digest": "235142f75ecb33ce09b323fbbcc7425f8b3db0a1c94c234ef6d00973d3e9a475"
+}

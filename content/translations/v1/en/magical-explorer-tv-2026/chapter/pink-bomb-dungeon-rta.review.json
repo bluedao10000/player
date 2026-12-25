@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "page": "chapter/pink-bomb-dungeon-rta",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "en",
+  "source_hash": "fd31af28a5e78f69d1b51e0d09713e3b1f28314a4c2955e96dc79ad6e16efeb5",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "幸助逃课去迷宫被抓",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/chapter/title",
+      "source": "それはピンクの爆弾",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『マジカルエクスプローラー』第8話「それはピンクの爆弾」は、幸助の朝から始まる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "エロゲの主人公は輝く私生活を送れるものだが、友人キャラは必ずしも幸せとは言い難い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "それでも幸助の毎日は「とても充実している」、「世の中のエロゲ主人公に負けていない」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "そう言い切ったあとに、自信なさげな一言を小さく付け足してしまうところが、いかにも幸助らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "完璧に見えて、どこか抜けているのが幸助の愛すべきところだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "はつみを起こしに行けば、寝ぼけたまま抱きつかれる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "にぎやかな家族に囲まれた朝の風景は、友人キャラとは思えないほど恵まれて見えた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "それはピンクの爆弾 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "それはピンクの爆弾 ダンジョン攻略のため授業をさぼろうとする幸助はルイージャ先生に捕まり、新型計測器の魔力実験に協力することに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "幸助の目的は、欲しいスキルを手に入れるためのダンジョン通い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "出席日数は足りていると平然としているあたり、効率重視の幸助らしさが全開だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ところが、そこに現れたのがルイージャ先生だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "やっぱり授業サボってる」、「今から先生のとこに来てください」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "それはピンクの爆弾 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "それはピンクの爆弾 ダンジョン攻略のため授業をさぼろうとする幸助はルイージャ先生に捕まり、新型計測器の魔力実験に協力することに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "逃げ道をふさがれた幸助は、先生の用事に付き合わされることになる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "先生によると、はつみから幸助の体質について相談を受けたのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "はつみはかつて先生の後輩で、一緒にダンジョンに潜った仲だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "家ではあまり話さないはつみが、先生には幸助のことを饒舌に話していたと聞かされ、幸助は少し照れくさそうだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "先生が取り出したのは、「じゃじゃーん魔力計測器です」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "ところが、角がついている理由も、ドクロのようなマークが大量についている理由も、スイッチがいくつか入っている理由も、返ってくる答えはすべて「わかりません」。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "急用を思い出しました」と逃げ出そうとする幸助の気持ちがよく分かる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "それはピンクの爆弾 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "それはピンクの爆弾 ダンジョン攻略のため授業をさぼろうとする幸助はルイージャ先生に捕まり、新型計測器の魔力実験に協力することに。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "幸助は、隠していることを洗いざらい話すことを条件に、実験に協力することにした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "全身に吸盤をつけられ、スイッチが入った瞬間、幸助は精神的に大きなダメージを負う。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "体は大丈夫ですが」、「精神的には風前の灯火ですね」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "発明者の作品はやはりろくなものではなかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "ただ、データはしっかり取れていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "ななみは、魔法として形になる前に何かに邪魔されているようだと分析し、幸助の潜在魔力の多さに驚く。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "魔力が一般とは根本的に違う場所に保持されているのではないか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "それはピンクの爆弾 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "しかし、ルイージャ先生の教育者らしからぬ秘密が発覚し事態は一変!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "結局、幸助は学園長に相談し、花邑家お抱えの弁護士や税理士の力を借りて、先生の借金をかなり減らすことに成功する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "残った借金は、花邑家が全額引き取ることになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "これ以上ないほど安心できる借金先だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ただし、条件があった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "家賃と借金は給料から引かれ、返済には10年かかる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "さらに「彼女の管理者が必要だと私は判断しました」と、その管理を任されたのが幸助だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "しかもマンションの名義は、ななみの手ですでに幸助に変更済み。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "もちろん建物全体です」という一言に、幸助が思わず突っ込むのも無理はない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "幸助は「それに もし最強になるなら 今しっかりしないとダメなんですよ」と答えるが、本当の理由は「ヒロイン全員をハッピーエンドに導きたいからなんて 話すつもりはないが」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "そして「では一緒に強くなりましょう」と先輩を誘い、今度一緒にダンジョンへ行く約束を交わす。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ふざけた騒動の最後に、幸助の本気の思いがのぞく締めくくりだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "第8話は、ルイージャ先生の借金とダンジョンRTAという、まったく違う二つの出来事が描かれた回だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "けれど、その根っこにあるのは同じ幸助の思いだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "ゲームでは救われないかもしれなかった先生を助け、最強になるためにスキルを集める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第8話「それはピンクの爆弾」感想｜借金先生とダンジョンRTA · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "すべては、ヒロイン全員をハッピーエンドに導くためだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "それはピンクの爆弾 · Episode 8",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "さらには、幸助はダンジョンRTAという規格外の挑戦を始めて――",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "幸助逃课去迷宫被抓",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "fea910a2d6e84bd5348ad0b1459f6b78dee66bb5a04d45c53b39182dc1c55533"
+}

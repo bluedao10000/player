@@ -11,6 +11,8 @@ on:
       - packages/shared/**
       - apps/api/internal/handler/reader/**
       - apps/api/content/**
+      - apps/api/global/**
+      - apps/web/sites/global/**
       - apps/ops/**
   pull_request:
     branches: [main]
@@ -22,6 +24,8 @@ on:
       - packages/shared/**
       - apps/api/internal/handler/reader/**
       - apps/api/content/**
+      - apps/api/global/**
+      - apps/web/sites/global/**
       - apps/ops/**
   workflow_dispatch:
 

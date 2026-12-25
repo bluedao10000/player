@@ -16,6 +16,7 @@ import (
 	"folio.local/apps/api/internal/service/companion"
 	domain "folio.local/apps/api/internal/service/exploration"
 	"folio.local/apps/api/internal/service/readerquota"
+	"folio.local/apps/api/internal/service/roleplayrun"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 )
@@ -143,7 +144,7 @@ func scopeError(c *gin.Context, err error) {
 	unavailable(c)
 }
 
-var errTurnConflict = errors.New("turn conflict")
+var errTurnConflict = roleplayrun.ErrConflict
 
 func validExploreLocation(work string, in exploreInput) bool {
 	if len(work) > 160 || len(in.Chapter) > 160 || len(in.Scene) > 160 {

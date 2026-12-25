@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "page": "chapter/kaiju",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "snow-widow-cursed-ring-tv-2026",
+  "work_id": "7a5d26e6-e072-4542-87a8-26c62d14aceb",
+  "locale": "ja",
+  "source_hash": "f5d83c4f2d3a3dd5f8e7d5d7e7958b8e14c2cc3d8ffc9f51d46ab051dbe43b69",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "解呪",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『人付き合いが苦手な未亡人の雪女さんと呪いの指輪』第7話は、さとるの指からついに指輪が外れた場面から始まる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "取れた」、「嘘本当に取れちゃった」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "第1話からずっとさとるを縛ってきた呪いの指輪が、あっけないほど唐突に外れてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "楓にとっては想定外の事態になったものの、結果的に指輪はさとるから取り除かれた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "前回、楓が家宝の金槌まで持ち出して挑んだお祓いは、どうやら楓本人にとっても想定外の展開になったようだが、結果だけを見れば解呪は成功。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "副題の「解呪」どおり、物語の大きな区切りとなる一話だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "指輪を割ったとき、さとるはそこから立ちのぼった禍々しい気配に、どこかで見覚えがあるような感覚を抱く。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "前にどこかで」という小さな引っかかりは、この指輪がただの曰くつきの品ではないことを感じさせる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "札だらけの曰くありげな箱に収められていた指輪には、まだ明かされていない来歴があるのではないか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "呪いは解けても、指輪をめぐる謎はまだ終わっていないのかもしれない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "さとるは「ありがとう楓姉さん」、「最初は疑ってたけどやっぱすごいよ」と、素直に楓に頭を下げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "儀式の行方を案じていた深冬は結果に安堵する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そして、そのやり取りの中で念を押されるのが「あと儀式の内容は絶対言っちゃダメだからね」という一言だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "儀式で実際に何が起きたのかは、本編では語られない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "語られないからこそ、さとると楓の間に、二人だけの秘密がひとつ増えたことが伝わってくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "幼なじみのお姉さんとして見守ってきた楓にとって、この秘密がどんな意味を持つのかも気になるところだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "泣き虫だった頃のさとるを知る楓が、どんな思いで儀式に臨んだのか。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "前回、ずっと待っていると冗談めかして語っていた楓の言葉が、少しだけ違って聞こえてくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "儀式の行方を案じていた雪乃さんは、さとるが戻ってくると真っ先に「どうでしたその指輪は」と尋ねる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "昼間、楓から投げかけられた「もう大事なものは作らないおつもりなんでしょうか?」",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "さとるは、指輪の力で雪乃さんの心に触れてきたことを、まだ打ち明けていない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "雪乃さんがさとるに心を開いたきっかけの中には、指輪の力によるものも含まれている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "その事実を隠したまま感謝されることが、さとるには心苦しくてたまらないのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "この場面は、本作の中でもとりわけ大事な転換点だと思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "これまでのさとるは、指輪の力に振り回されながらも、どこかでその力に頼っていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "けれど指輪が外れた今、さとるは初めて、指輪なしで雪乃さんと向き合わなければならない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "感謝の言葉をまっすぐ受け取れないのは、さとるが誠実な人間だからこそだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "という言葉がずっと響いていた深冬は、さとるに対して素直に、いろいろ気にかけてくれてうれしかったことを伝える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "けれど、雪乃さんが今日口にした感謝は、指輪がなくても届いた言葉だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "その事実が、いつかさとるの背中を押してくれることを願いたい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "一方の雪乃さんも、「私、迷惑かけてばっかりで」、「なのに優しくしてくれた管理人さんに」、「どうしても言わなくちゃいけないことがあって」と、何かを伝えようとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "けれど、その言葉はタイミング悪く遮られてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "互いに相手へ伝えたいことを抱えながら、どちらもまだ口にできない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "このもどかしさこそが、二人の関係の今を表しているように感じた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "言えないことがあるのは、相手を大切に思っているからこそ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "解呪 · Episode 7",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "それは指輪の力のことを黙っているさとるには心苦しいことで......",
+      "lang": "ja"
+    },
+    {
+      "path": "/work/title",
+      "source": "不擅交际的未亡人雪女与诅咒戒指",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "c7463b890e12ef62cff536c39b6a3a6cba6e42925aa40d60f216514d6b90d317"
+}

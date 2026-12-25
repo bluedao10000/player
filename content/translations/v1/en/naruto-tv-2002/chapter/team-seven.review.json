@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "page": "chapter/team-seven",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "naruto-tv-2002",
+  "work_id": "50b18142-62a8-48e9-a12e-c1ce5dc492d7",
+  "locale": "en",
+  "source_hash": "1ff9d499cb34c8c7c87b4244e220f2e3c822b1aafd3d1b0094e230831afe7009",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "At classroom, all the girls were fighting over Sasuke.",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "Upset over the attention Sasuke is getting from the girls, Naruto gets on top of the desk and fierce",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "Later, Naruto is assigned to be a member of a three-person squad before undergoing a test to obtain ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "He is put into Team 7, along with Sasuke Uchiha, his long-time rival, and Sakura Haruno, whom he has",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "On the way to becoming a ninja, Naruto must team up with his classmates, the pretty Sakura and the p",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Knowing of Sakura's romantic feelings for Sasuke, Naruto formulated a scheme to dispose of his rival",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "But at the last second, Naruto forcefully goes to the bathroom, while the real Sasuke somehow escape",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "So Naruto tries to win Sakura over by pretending to be her life-long crush …Sasuke!",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "After expressing disgust toward Sakura when she blames Naruto's stupidity on not having parents, Sas",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "Sasuke and Sakura: Friends or Foes? · Episode 3",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Meanwhile, Naruto's stomach pains are revealed to be the result of drinking long-expired milk earlie",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "c8c1f48ef04e3192a4fdd8e2c054eb8a726e27c78162f041639956aa70aa2db0"
+}

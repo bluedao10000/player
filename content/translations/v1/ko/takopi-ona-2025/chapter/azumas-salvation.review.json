@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "page": "chapter/azumas-salvation",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ko",
+  "source_hash": "75a71472d07547aadda1be7f095ff4d2c1a489d93a3054bb7218fa5afca1c603",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "\"Azuma-kun's Salvation\" · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "With Marina's murder being made public, Naoki panics that he, Takopi, and Shizuka will be discovered",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "\"Azuma-kun's Salvation\" · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "He fast-tracks their trip to Tokyo and gradually breaks down from the stress and hides it from Junya",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "東くんの救済 · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "森に埋めた思い出ボックスが見つかり、事件が明るみに出てしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "\"Azuma-kun's Salvation\" · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "Naoki recounts how he felt unloved by his family growing up, which is exacerbated by his failed atte",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "\"Azuma-kun's Salvation\" · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "After Shizuka starts giving him attention following their cover-up of Marina's murder, Naoki does ev",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "\"Azuma-kun's Salvation\" · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Shizuka later tells him to turn himself in to the police, absolving herself from blame and promising",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "\"Azuma-kun's Salvation\" · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "Junya notices Naoki's stress and assures him he will listen to his concerns; Naoki, feeling affectio",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "\"Azuma-kun's Salvation\" · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "The police assume Naoki was coerced, and they connect his involvement with testimonies of Marina's o",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "\"Azuma-kun's Salvation\" · Episode 4",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "As Takopi suggests they also come clean, Shizuka instead tells Takopi they will be traveling to Toky",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "e47e1475a56ee4bc345d3d92cd46804bee6846201ee927b609b97865916e44a8"
+}

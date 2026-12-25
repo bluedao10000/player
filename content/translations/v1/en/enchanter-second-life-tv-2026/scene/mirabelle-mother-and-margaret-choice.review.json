@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/mirabelle-mother-and-margaret-choice",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "en",
+  "source_hash": "d57b601d754fe7678ae299ed4271915f17f4cf945a9df060ea577146c8fdec14",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "寻找新冒险成员",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雷恩",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "85e1002e95ba1ce9706f34f704ae2ee7e01dc6deabcd1a57a3a72794d637b276"
+}

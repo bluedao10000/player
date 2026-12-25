@@ -1,0 +1,20 @@
+{
+  "work": "tidepost",
+  "page": "scene/unstamped-letter",
+  "locale": "en",
+  "revision": 1,
+  "strings": {
+    "在白帆港，每一封迷路的信，都有一位等它靠岸的邮差。": "In White Sail Harbor, every letter that loses its way has a courier waiting for it to come ashore.",
+    "角色手记": "Character journal",
+    "海风里的夜班邮差": "Night Courier",
+    "白帆港 · 红邮筒": "White Sail Harbor · Red Postbox",
+    "阿澪上夜班的第一件事，是去拧一拧门口那只红邮筒的耳朵。盐分让合页发涩，打开时像有只鸟在里面叫。今天那只鸟叫了两声。邮筒底下躺着一封没有贴邮票的信。": "The first thing Mio did on the night shift was give the red postbox outside a tug by its little ear. Salt had crusted the hinge, and when the door opened it sounded like a bird was trapped inside. Tonight the bird called twice. At the bottom of the box lay a letter without a stamp.",
+    "红邮筒里的来信": "The Letter in the Red Postbox",
+    "阿澪": "Mio",
+    "白帆港的夜班邮差": "White Sail Harbor’s night courier",
+    "港口人物": "People of the Harbor",
+    "原创短篇集 · 白帆港": "Original short fiction · White Sail Harbor",
+    "跟着夜班邮差阿澪，从街角的红邮筒走到最后一班渡船。": "Follow Mio, the night courier, from the red postbox on the corner to the last ferry out.",
+    "潮汐邮局": "Tidepost"
+  }
+}

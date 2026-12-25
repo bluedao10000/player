@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "page": "scene/krishna-three-person-crew",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "reborn-as-space-mercenary-tv-2026",
+  "work_id": "8c2eee55-743d-4d26-b95d-e27b7ef4853b",
+  "locale": "en",
+  "source_hash": "b5825d827515e4426778aa34efdc77a8c88348cd14d0b9957c09339d94dfe37e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "新的日常",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene/title",
+      "source": "克里希纳号三人体制",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "希罗",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/1/name",
+      "source": "艾尔玛",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "8c492e29302848ac8279f5496ae577a6833a710306854b80d5889f3b20ba8bb6"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/love-potion-proof",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "horemajo-tv-2026",
+  "work_id": "2e8668fd-b530-4adf-9d1b-eca46fec771b",
+  "locale": "ja",
+  "source_hash": "c89d8a02f7ab6d9d139f7e4499e279e550980a343a118ed60de702bdc9b7569e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "魔女と約束の惚れ薬",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "庵中试饮惚れ药",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "罗泽",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "6e1c07764146a452185bcbe9e99632bdd159699058ce11fb364981b951b6a676"
+}

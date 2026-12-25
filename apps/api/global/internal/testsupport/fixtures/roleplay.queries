@@ -1,0 +1,6 @@
+-- name: CountRoleplayUsage
+SELECT count(*) FROM reader_credit_usage WHERE reader_id=$1
+
+-- name: ExpireRoleplayDispatch
+UPDATE reader_roleplay_runs SET expires_at=clock_timestamp()-interval '1 second'
+WHERE reader_id=$1 AND status='running'

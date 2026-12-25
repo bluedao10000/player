@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/episode-11",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ja",
+  "source_hash": "312d282322db72ef8763d3f3f5d197b88e0d3f5f85a2a1c813282412ec00c443",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "source": "episode 11",
+      "path": "/attribution/0/locator",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "7245c89598a69ed60aa818152836e2792ca380135c0b8627407a6f265b9b2999"
+}

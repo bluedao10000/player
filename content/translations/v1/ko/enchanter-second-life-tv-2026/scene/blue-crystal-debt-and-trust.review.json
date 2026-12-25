@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "page": "scene/blue-crystal-debt-and-trust",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "enchanter-second-life-tv-2026",
+  "work_id": "22ad5d4d-5de8-4485-9417-e47a923b08df",
+  "locale": "ko",
+  "source_hash": "e48c238896e222fd90de592b1ec981de054e30da4ba3d7015292cc00b51a999e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "あのパン屋には一度も行ったことが無かったのでこれを機にメロンパンでも頬張って犬の散歩にでも行くかワフッ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/scene/title",
+      "source": "雷恩留在青之水晶",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/scene_cast/0/name",
+      "source": "雷恩",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "0002af2228f826c27848067d37706ff293f2252d0723038528fb42dc64826207"
+}

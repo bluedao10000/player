@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "page": "chapter/jamming-with-edward",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "cowboy-bebop-tv",
+  "work_id": "31bc5bf8-4691-493e-8b11-6524a7ef0fa9",
+  "locale": "ko",
+  "source_hash": "206e3e58a06a9a0e0e3667b8ead8bbc10160114e268e88e8c340c65500abc037",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "Jamming with Edward · Episode 9",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "A ravaged South America has been getting animals lasered onto its surface but no one seems to know w",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "ジャミング・ウィズ・エドワード · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "地表に人工衛星を使って落書きをしたハッカーを追って地球に来たスパイクたち。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "Jamming with Edward · Episode 9",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "The Bebop crew only get interested when they hear there's a bounty on the supposed hacker that must ",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "Jamming with Edward · Episode 9",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "Interviews of the Earth citizens keep bringing up an elite computer hacker nicknamed \"Radical Edward",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "Jamming with Edward · Episode 9",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "What no one knows is that the satellite \"grafitti\" was being caused by a lonely A.I. and the hacker,",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "ジャミング・ウィズ・エドワード · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "それを知ったエドは、兼ねてから興味を持っていたスパイクたちの手助けをしようと犯人を追うが……。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "Jamming with Edward · Episode 9",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "Radical Ed hacks into the Bebop systems and makes a deal with Faye; she'll help them collect the bou",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "Jamming with Edward · Episode 9",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "In the end, the bounty is rescinded because there was no hacker that caused the A.I. to activate its",
+      "lang": "en"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "ジャミング・ウィズ・エドワード · Episode 9",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "天才ハッカー、エドの初登場話。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "b8b1973eb0f9ad6785be2d115faddd7d769a6e732ab65e180e4b8bab0e6ee5f8"
+}

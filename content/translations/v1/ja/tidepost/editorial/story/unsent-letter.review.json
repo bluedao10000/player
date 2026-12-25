@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/unsent-letter",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "8bb0d23e0c02327334213536813749967c949cf3c349dd9382045eb020d3a306",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "阳光下的木桌上放着一封火漆封口的旧信",
+      "target": "日差しの中、木の机に封蝋で閉じた古い手紙が置いてある。"
+    },
+    "/category": {
+      "source": "角色手记",
+      "target": "人物の手記"
+    },
+    "/intro": {
+      "source": "一封搁了三年的旧信，在午后的分拣台上露出线索。",
+      "target": "三年置き去りにされた手紙が、午後の仕分け台で手がかりをのぞかせる。"
+    },
+    "/location": {
+      "source": "邮局分拣室",
+      "target": "郵便局の仕分け室"
+    },
+    "/options/0": {
+      "source": "把纸袋对着光",
+      "target": "封筒を光に透かす"
+    },
+    "/options/1": {
+      "source": "去看看窗台的花盆",
+      "target": "窓辺の鉢を見に行く"
+    },
+    "/replies/0": {
+      "source": "光穿过牛皮纸，照出一粒种子的影子。阿澪找来放大镜，纸袋内侧竟印着花店旧址。",
+      "target": "クラフト紙を透かした光に、種一粒の影が浮かんだ。ミオが虫眼鏡を持ってくると、封筒の内側に、昔の花屋の住所が印刷されていた。"
+    },
+    "/replies/1": {
+      "source": "空花盆的底座压着一枚铜钥匙。你把它递给阿澪，她认出了旧花店卷门锁的形状。",
+      "target": "空の鉢の底に、真鍮の鍵がひとつ敷かれていた。ミオに渡すと、彼女は昔の花屋のシャッター錠に合う形だと気づいた。"
+    },
+    "/scene": {
+      "source": "午后的分拣台铺满阳光。阿澪将纸袋轻轻递过来：“你听，里面好像有什么在动。”",
+      "target": "午後の光が仕分け台いっぱいに広がっている。ミオはそっと封筒を差し出した。「ほら、聞いて。中で何か動いてるみたい」"
+    },
+    "/title": {
+      "source": "没有地址的春天",
+      "target": "届かなかった手紙"
+    }
+  },
+  "originals": [],
+  "review_digest": "57aca51fb4d64220e32621aff1a47563c3f53627452abb957fb8af042044ddb1"
+}

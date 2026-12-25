@@ -3,6 +3,7 @@
 !package-lock.json
 !tsconfig.base.json
 !apps/web/**
+apps/web/sites/global/**
 !packages/shared/**
 **/node_modules
 **/dist

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "page": "discovery",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "apothecary-diaries-s3-2026",
+  "work_id": "288f4919-938b-4cee-8603-fcbf81f46dd1",
+  "locale": "ja",
+  "source_hash": "9a15ed24c3f82da8a7392d68f79b7302ac2a4c227a060c110c0b17724e8e100e",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/characters/1/name",
+      "source": "壬氏",
+      "lang": "ja"
+    },
+    {
+      "path": "/characters/2/name",
+      "source": "猫猫",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "099d2c624d9b9a760b3b8724e51166b98068553dbd23c1f81a733695aade4e7f"
+}

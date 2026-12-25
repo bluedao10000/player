@@ -26,11 +26,15 @@ def prepare():
             archive.seek(0)
             subprocess.run(["tar", "-xf", "-", "-C", str(release)], stdin=archive, check=True)
 
+        isolated = tuple(release / p for p in (
+            "apps/ops", "apps/web/sites/global", "apps/api/global", "apps/agent/compat/global",
+            "packages/global-shared", "deploy/global",
+        ))
         for folder in ("apps", "deploy", "packages"):
             for path in (release / folder).rglob("*"):
                 if path.is_symlink() or not path.is_file() or path == release / "deploy/prepare-site.py":
                     continue
-                if (release / "apps/ops") in path.parents:
+                if any(parent in path.parents for parent in isolated):
                     continue
                 data = path.read_bytes()
                 if b"\0" in data:

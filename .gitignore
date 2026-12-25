@@ -93,3 +93,6 @@ __pycache__/
 !/deploy/pg-reader-backup/
 .agent.env
 *.tsbuildinfo
+
+!/deploy/global/
+/apps/web/sites/global/src/routeTree.public.gen.js

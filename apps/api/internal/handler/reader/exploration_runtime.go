@@ -20,6 +20,7 @@ import (
 
 	q "folio.local/apps/api/internal/repository/queries/reader"
 	domain "folio.local/apps/api/internal/service/exploration"
+	"folio.local/apps/api/internal/service/roleplayrun"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -147,7 +148,7 @@ func (r *ExplorationRuntime) Run(ctx context.Context) {
 				_, err = r.db.Exec(scan, q.Exploration["RetireLegacy"])
 			}
 			if err == nil {
-				_, err = r.db.Exec(scan, q.RecoverRoleplayRuns)
+				err = roleplayrun.Recover(scan, r.db)
 			}
 			cancel()
 			if err != nil && ctx.Err() == nil {

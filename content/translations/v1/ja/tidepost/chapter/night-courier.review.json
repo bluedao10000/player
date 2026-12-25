@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "page": "chapter/night-courier",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ja",
+  "source_hash": "363e116c8d6602c7eaf59dff8e4eb2fb108fc2e6f34eda8d97e9370d29b50013",
+  "review_status": "reviewed",
+  "extras": {},
+  "originals": [
+    {
+      "path": "/attribution/0/locator",
+      "source": "manifest",
+      "lang": "en"
+    }
+  ],
+  "review_digest": "a8ab26cfe14fbde783f6df74cb84b57ce5ebe1d70ed0cbd1c352ef52f2076fa6"
+}

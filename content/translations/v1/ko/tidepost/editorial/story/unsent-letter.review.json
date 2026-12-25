@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "page": "editorial/story/unsent-letter",
+  "public_revision": 1,
+  "revision_domain": "bundled-editorial",
+  "work": "tidepost",
+  "work_id": "c4b36f4a-b66d-4e7a-8b0c-6691f203c72f",
+  "locale": "ko",
+  "source_hash": "8bb0d23e0c02327334213536813749967c949cf3c349dd9382045eb020d3a306",
+  "review_status": "reviewed",
+  "extras": {
+    "/alt": {
+      "source": "阳光下的木桌上放着一封火漆封口的旧信",
+      "target": "햇살이 비치는 나무 탁자 위에 봉랍으로 봉한 오래된 편지가 놓여 있다"
+    },
+    "/category": {
+      "source": "角色手记",
+      "target": "인물 수기"
+    },
+    "/intro": {
+      "source": "一封搁了三年的旧信，在午后的分拣台上露出线索。",
+      "target": "오후의 분류대 위에서 삼 년 묵은 편지가 실마리를 드러낸다."
+    },
+    "/location": {
+      "source": "邮局分拣室",
+      "target": "우체국 분류실"
+    },
+    "/options/0": {
+      "source": "把纸袋对着光",
+      "target": "종이봉투를 빛에 비춰 본다"
+    },
+    "/options/1": {
+      "source": "去看看窗台的花盆",
+      "target": "창턱의 화분을 살펴본다"
+    },
+    "/replies/0": {
+      "source": "光穿过牛皮纸，照出一粒种子的影子。阿澪找来放大镜，纸袋内侧竟印着花店旧址。",
+      "target": "갈색 종이를 투과한 빛에 씨앗 한 알의 그림자가 드러난다. 미오가 돋보기를 가져와 보니, 봉투 안쪽에 옛 꽃집 주소가 찍혀 있다."
+    },
+    "/replies/1": {
+      "source": "空花盆的底座压着一枚铜钥匙。你把它递给阿澪，她认出了旧花店卷门锁的形状。",
+      "target": "빈 화분 받침 밑에 황동 열쇠가 눌려 있다. 당신이 열쇠를 건네자 미오는 옛 꽃집 셔터 자물쇠에 맞는 열쇠임을 알아본다."
+    },
+    "/scene": {
+      "source": "午后的分拣台铺满阳光。阿澪将纸袋轻轻递过来：“你听，里面好像有什么在动。”",
+      "target": "오후 햇살이 분류대 위에 너른 자락을 펼친다. 미오가 종이봉투를 살며시 건넨다. “들어 봐. 안에서 뭔가 움직이는 것 같아.”"
+    },
+    "/title": {
+      "source": "没有地址的春天",
+      "target": "부치지 못한 편지"
+    }
+  },
+  "originals": [],
+  "review_digest": "4dbe0213ffbf76752581894ac213cf3955b96966c3bbee8ae010a27ad9e84db1"
+}

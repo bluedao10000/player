@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "page": "chapter/gokigenyou-tsukuyomi-mahou-gakuen",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "en",
+  "source_hash": "60928176ef681e570a83f892774573300060115443cc51f7174efa9a1e819bb1",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/chapter/title",
+      "source": "ごきげんよう、ツクヨミ魔法学園",
+      "lang": "ja"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "風雲！ギョブリン城",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "『マジカルエクスプローラー』第5話は、入学式の最中に、幸助と本来の主人公である伊織が言葉を交わす場面から始まる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "俺はとてつもなく楽しみなんだ」と語る幸助は、普通の奴らからしたら叶うはずがないと言われるような大きな目標、「最強になるって言う」夢を胸にここへ来たのだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "伊織に運命を感じていると話し、「よし どうせなら」、「一緒に一歩踏み出そうぜ」と声をかける幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "いつか自分の前に立ちはだかるかもしれない主人公を、ライバルとして、そして友人として迎え入れる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/4/quote",
+      "source": "マジカルエクスプローラーの舞台」に立った幸助の高揚感が伝わってくる、気持ちのいい導入だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/5/quote",
+      "source": "本来なら主人公の友人として脇を固めるはずの幸助が、主人公と肩を並べて最強を目指すと宣言する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/6/quote",
+      "source": "この構図そのものが、ゲームのシナリオを知り尽くした転生者という立場の面白さを物語っている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/locator",
+      "source": "ごきげんよう、ツクヨミ魔法学園 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/7/quote",
+      "source": "ごきげんよう、ツクヨミ魔法学園 ツクヨミ魔法学園の入学式を迎えた幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "ところが二人は、入学初日から遅刻。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "なんで初日から遅刻するんですか」と叱るのは、担任のルイージャ先生だ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "ルイージャ先生は何かと助けてくれるサブヒロインである」と、幸助のゲーム知識による解説が熱く語られるのも、この作品らしいお約束だ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "くじ引きで決まる席順で、伊織の隣になったのはカトリナだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "朝、伊織とぶつかったのが彼女で、伊織を見るなり「ああ あの時の変態」と声を上げる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "誤解だと弁明する伊織に、つい余計な一言を添えてしまう幸助。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "さらに幸助の前の席には、なんとリュディが座ることになった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "ごきげんよう、ツクヨミ魔法学園 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "初日から遅刻した幸助と伊織は教師のルイージャに怒られてしまったが、ゲーム内ヒロインのカトリナやクラスメイトたちと出会い遂に憧れの学園生活が開始!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ゲームと同じ席順になる強制力が働くわけではないと分かったことは、幸助にとって、シナリオが少しずつ変わり始めている証拠でもある。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "お美しいリュディ殿下をいつまでも眺めていられるし」と軽口をたたく幸助に、照れくさそうに返すリュディのやり取りも微笑ましかった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "学園では猫をかぶると言っていたリュディが、幸助の前ではつい素顔をのぞかせてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "二人の気安い関係が、周りのクラスメイトとの距離感と対照的に描かれていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "ルイージャ先生が説明したのは、この学園の要となる学園ダンジョンだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "各階層のボスを倒すには最低でも5人は必要で、「卒業目標の60層を攻略できる生徒は半分もいません」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "必須科目の単位とダンジョン攻略、その両方を達成しなければ魔法騎士団には入れないという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "幸助の目標は、主人公を超えることだけではない。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "ヒロイン全員にハッピーエンドを迎えてもらうことだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "そのためにも、1年のうちにできるだけ攻略を進めなければならない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "伊織が魔法騎士団に憧れる理由を思い返しながら、もしも伊織が道を外れるなら全力で止めると心に決める幸助の真剣さが、軽妙なやり取りの裏でしっかり描かれていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "ゲームでは、学園ダンジョンの攻略がバッドエンドを避けるために欠かせないものだという。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "単なる授業の説明に見えて、実はこの先の物語の行方を左右する重要な情報が詰め込まれていたのが分かる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "学園案内の途中、幸助は友人キャラとして立ち回り、伊織にクラスメイトの情報を教えていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "そんな流れで、幸助の余計な一言がカトリナの逆鱗に触れ、模擬戦をすることになってしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "本来なら、この模擬戦イベントは主人公と戦うはずのもの。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "カトリナはイオリに負けてライバルとなり、切磋琢磨しながら強くなっていくのだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "ゲームのシナリオを知る幸助は、ここで自分が勝っていいのかと迷う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "それでも幸助が選んだのは、圧倒的な勝利だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "カトリナの魅力は、マジエクで一二を争う負けず嫌いなところだ」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "負ければ悔しがり、努力して成長する彼女だからこそ、ここで大きな糧を与えようという考え方が、ヒロイン全員の幸せを願う幸助らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "ごきげんよう、ツクヨミ魔法学園 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "幸助の余計な一言が原因でカトリナとの模擬戦が始まってしまい!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "ラストでは、幸助とリュディの戦力が過剰だという理由で、特別ダンジョンへの挑戦が告げられる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "上級生を含む5人以上のパーティーで挑むはずの講習が、二人だけ別の内容に変えられたのだ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "幸助の強さが周囲に認められている証拠でもあり、同時にゲームの筋書きから外れていくきっかけにもなる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "ゲーム通りに主人公と行動するはずだった予定が、早くも崩れ始めた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "シナリオを知っているからこその強みと、知っているからこその不安。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "その両方を抱えた幸助の学園生活がどう転がっていくのか、目が離せない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "今回はとにかく新キャラクターが次々と登場し、学園という舞台の広がりを一気に感じさせる回でもあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "『マジカル★エクスプローラー』第5話「ごきげんよう、ツクヨミ魔法学園」感想｜カトリナ登場 · Episode 5",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "担任のルイージャ先生、委員長の日暮楓、ライバルとなるカトリナ、そして三会の先輩たち。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "b91e8ebb2404bccb94c077d1e535661e04843e71efea95c7e053aeb1585842fd"
+}

@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "page": "chapter/black-rose-cookie",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "ranma-half-s3-2026",
+  "work_id": "701f95a2-90ab-40e1-8871-5eb7c220350a",
+  "locale": "ko",
+  "source_hash": "dc79b4ffdb5873a392dd68cc21a9a814b66e53b8098550022d55cdc9ee31f4ec",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "第3期第5話(第29話)「黒バラクッキー」は、暗い部屋でフィルムを現像する五寸釘の姿から始まる。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "これは僕が撮影したあかねさんのネガフィルム」。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "ネガさえあれば「いつでもいくらでも写真を焼き増しできるんだ」と悦に入る五寸釘のこだわりぶりは、相変わらず執念深くて少し怖い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/3/quote",
+      "source": "けれど、このネガこそが今回の騒動の火種になっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "学校では家庭科の授業でクッキー作りの真っ最中。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "お菓子を作るあかねの姿を、五寸釘は物陰からこっそり撮り続けている。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/2/quote",
+      "source": "お菓子を作ってる姿も素敵だ」とうっとりする五寸釘を見つけたのは乱馬だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/3/quote",
+      "source": "あかねばっか撮ってて飽きねえのか」とフィルムを台無しにされても、「フィルムの予備ならいくらでもあるんだからな」と一歩も引かないあたりが五寸釘らしい。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/4/quote",
+      "source": "一方、別の学校でも同じようにクッキー作りが行われていた。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/5/quote",
+      "source": "急用を思い立ちましたので」と授業を抜け出していく人物の言葉づかいと、黒バラの気配。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/6/quote",
+      "source": "乱馬を思う小太刀の再登場を予感させる、わくわくする導入だった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/7/quote",
+      "source": "<以下、公式発表の内容を引用して掲載しています> 手作りクッキーをめぐってあかねと小太刀の戦いが勃発!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "そこへ現れたのが、黒バラの小太刀だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "お久しぶりです乱馬様」と優雅にあいさつする妹を、九能先輩は「我が変態妹ではないか」と迎える。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "兄妹そろって濃すぎるやり取りに、思わず吹き出してしまった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "小太刀はあかねのクッキーを奪い去り、「このようなもの、乱馬様のお口に合いませんわ」と言い放つ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "残されたあかねの怒りの矛先は、なぜか乱馬へ。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/5/quote",
+      "source": "乱馬が悪いんだ」、「一生懸命作ったのに」と涙ながらに叫ぶあかねの姿が胸に刺さる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/6/quote",
+      "source": "乱馬からすれば完全なとばっちりだが、あかねの叫びには、乱馬に食べてほしかったという本音がそのまま出ている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/7/quote",
+      "source": "小太刀に奪われたあかねのクッキーを追ってきた乱馬だったが、小太刀との決定的瞬間を五寸釘に写真に撮られてしまった...!",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "ところが、満を持して差し出したクッキーを食べてもらう前に、小太刀から手紙が届く。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "手料理を作ってお待ちしています」という誘いに添えられていたのは、あの時の二人の記念写真。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "嬉しくて街中にばらまきたい気分ですわ」という脅しに、乱馬は顔色を変えて飛び出していく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "あかねの「食べないで逃げる気」という声にも、「それどころじゃねえ」と振り返らない乱馬。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/4/quote",
+      "source": "あかねからすれば、せっかくのクッキーを放り出して小太刀のもとへ向かったように見えてしまうのが切ない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/5/quote",
+      "source": "九能家で待っていたのは、例の写真を焼き付けた料理の数々だった。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/6/quote",
+      "source": "写真お好きなんですね」と次々に写真を差し出す小太刀に、証拠を消すため食べ続ける乱馬。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/7/quote",
+      "source": "隠し撮りされたフィルムをめぐる戦いの行方は果たして...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "九能家には、やがてあかねも乗り込んでくる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "九能先輩の「誰が横恋慕しとるか」というずれた返しや、交際を申し込みに来たと決めつけられたあかねの「誰が交際を申し込んどりますか」という即答など、九能兄妹のペースに巻き込まれていく流れが楽しい。「",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "今頃ノコノコ現れても手遅れです」と勝ち誇る小太刀に対し、あかねは「乱馬のやつ絶対ゆすられてるんだ」と見抜き、「このまま帰るもんですか」と居座りを決める。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/3/quote",
+      "source": "肝心のネガは、「池で飼っているミドリガメくんの首輪の中にしまってあります」というとんでもない場所にあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/4/quote",
+      "source": "しかも、そのミドリガメくんの正体は大きなワニ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/5/quote",
+      "source": "首輪を無理に外すと「高圧電流が流れる仕組みでした」という念の入れようで、九能家の常識外れぶりに笑うしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/6/quote",
+      "source": "ペットのワニにかわいらしい名前をつけ、その首輪に大事なネガを隠してしまう発想は、まさに九能家ならでは。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/7/quote",
+      "source": "隠し撮りされたフィルムをめぐる戦いの行方は果たして...!?",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "池に落ちて女の姿になったらんまの前に、九能先輩が「おさげの女」と目を輝かせて現れたところで、物語は大騒ぎのまま幕を閉じる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "ネガは取り戻せるのか、あかねは真相にたどり着けるのか、気になるところで終わる構成が憎い。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "第5話を振り返ると、物語の中心にあったのはあかねの手作りクッキーだった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "小太刀の強引な奪取、五寸釘の隠し撮り、九能家での写真料理と、騒動はどんどん大きくなっていく。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "それでも、その出発点はあかねが乱馬に食べてもらいたかった一枚のクッキーにあった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "乱馬もまた、あかねにあの写真を見られたくない一心で必死になっている。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "お互いを意識しているからこそ空回りしてしまう二人の関係が、今回も騒動の原動力になっていた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "黒バラクッキー · Episode 29",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "小太刀の暴走と五寸釘の執念という強烈なキャラクターたちに囲まれながらも、最後に心に残るのは、乱馬においしいと言わせたいと願うあかねのまっすぐな気持ちだった。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "51f0ca776099a849480acaaf8fcaa51003b5c8f7ab930f9d31f59fbd02da4bca"
+}

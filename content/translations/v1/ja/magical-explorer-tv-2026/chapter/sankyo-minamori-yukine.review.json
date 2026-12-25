@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "page": "chapter/sankyo-minamori-yukine",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "magical-explorer-tv-2026",
+  "work_id": "4ee4df9e-543e-4951-babb-c32667708fdc",
+  "locale": "ja",
+  "source_hash": "9473f2ad7ce3d64bdc5e56b87e1cee625964d0d62dc5dab95aeb96ca02912324",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AIによるシーンイラスト"
+    }
+  },
+  "originals": [
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "2人の絆が深まっていく展開が本当に美しくて、神回って言いたくなる回だったなぁ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "映像がすごく綺麗で、見入っちゃった。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "『三強』水守雪音 水守雪音は天才的な姉・涼音への劣等感と向き合い続けてきた。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "幸助の凄さを先輩の視点から聞けるっていうのが説得力あって、「あー確かに」って納得しちゃう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/1/quote",
+      "source": "そんな事情を知っている幸助は、彼女を「暁の迷宮」に誘う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "先輩も十分強キャラだと思ってたのに、お姉ちゃんまで天才だと出てくると、上には上がいるんだなって思う。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "エロ要素を抜いたら普通に面白い異世界冒険アニメになるってコメント、刺さりすぎてる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "自らの迷宮を攻略しなくてはいけないここで姉の影と対峙、苦戦する雪音だったが幸助の言葉に背中を押され――",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "大食い対決までしてるから、本当にいろんな要素が詰まってるよね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "Blu-ray第2巻の雪音添い寝スペシャルBOX、かわいいイラストが目印で嬉しいなぁ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "添い寝抱き枕カバーまで同梱って、冬にちょうどいいよね。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/3/quote",
+      "source": "11月最後の地上波放送が終わっちゃうけど、12月もマジエクがあるって聞くと安心する。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "三強 水守雪音 · Episode 9",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "次も2人がもっと強くなっていくところが見たいなぁ。",
+      "lang": "ja"
+    }
+  ],
+  "review_digest": "697d377558d50d4230a5fb1abf2a79a286116470eec4e41d99f504e6eea2bb79"
+}

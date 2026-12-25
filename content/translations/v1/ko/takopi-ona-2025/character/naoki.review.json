@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "page": "character/naoki",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "takopi-ona-2025",
+  "work_id": "f29cc938-1afd-4a49-861e-a37d72885280",
+  "locale": "ko",
+  "source_hash": "798241188e3498fb9c7e20296e728f83f451b61d0fc35a39e656444aeb635e0a",
+  "review_status": "reviewed",
+  "extras": {
+    "/scene_previews/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI로 생성한 장면 삽화"
+    }
+  },
+  "review_digest": "2ddb24952c59d8c740cf3013695a2dadd2114e7c29f11bfce5f64f9d15c4e566"
+}

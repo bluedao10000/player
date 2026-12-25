@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "page": "chapter/unrealized-loss-free-is-psycho",
+  "public_revision": 1,
+  "revision_domain": "public",
+  "work": "fx-fighter-kurumi-tv-2026",
+  "work_id": "5db4ba5b-8c42-4c77-8a60-6ad4e83d2d95",
+  "locale": "en",
+  "source_hash": "9867fb6dab0e9a4e03e369a760182511afc1d07d930e45bdb8b0e718f7349a5f",
+  "review_status": "reviewed",
+  "extras": {
+    "/scenes/0/image_credit": {
+      "source": "AI 场景插画",
+      "target": "AI-generated scene illustration"
+    }
+  },
+  "originals": [
+    {
+      "path": "/accepted_art/0/name",
+      "source": "久留美在父亲面前掉落札束",
+      "lang": "zh-CN"
+    },
+    {
+      "path": "/next_chapter/title",
+      "source": "ロング？ショート？どっちにする？",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/0/quote",
+      "source": "強制ロスカットから目を背けた事で運よく前回の難事を乗り切ったくるみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/1/quote",
+      "source": "ひとまず利益を出すことができ、一安心と放ったものの、やはりその歪んだ成功が彼女のFXを続けるという気持ちに火をつけてしまったようでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/0/cites/2/quote",
+      "source": "含み損ゼロの平和な生活を謳歌するくるみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/1/cites/0/quote",
+      "source": "あれだけ危ない目にあっても、喉元を過ぎてしまえば熱さを忘れてしまうのと同じように、次の取引に向けて気持ちを向けるくるみ。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/0/quote",
+      "source": "ただ、今回は前回父から借りていた300万円の件がばれてしまったことで、その考えを改めるに至りました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/1/quote",
+      "source": "しかし、本作を見ていると、どうしても父親側の気持ちに寄ってしまいます。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/2/quote",
+      "source": "今回のお父さんはくるみの頬を叩いてしかりつけていましたが、300万を無断で借りたことよりも、自分を頼ってくれと言う言葉を向ける。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/3/quote",
+      "source": "ここで彼女に怒りを向けたとしてもおかしくはない中で、本当にくるみの事を心配しているが故にでた叱る言葉。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/2/cites/4/quote",
+      "source": "しかし、郁夫から300万円が盗まれたと告げられ、慌てたことで彼の目の前で札束を落としてしまう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/0/quote",
+      "source": "くるみに語りかけた内容も、母親の仇を撃つという話自体がおかしい、さらに300万円借りて勝てたなんていうのは、勝てたわけではないじゃないか、という正論で本当に娘の事を心配しているが故のものなのがよくわか",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/1/quote",
+      "source": "くるみの母親も、FXで消してしまったお金を一人でどうにかしようして自殺してしまったわけで、父のどうして自分を頼ってくれないという言葉は、その時の母親をくるみ自身に重ねているようでした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/3/cites/2/quote",
+      "source": "きっとこの人なら、もっと早く打ち明けていれば、お母さんを見捨てるなんてことはしなかったのではないかと思うと、やはり信じれる相手に素直に打ち明けることの大切さを感じるお話でした。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/0/quote",
+      "source": "さすがのくるみも、この父親が涙を流して伝えた言葉には反省の色を見せたようで、ようやくFXを諦めようとする。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/1/quote",
+      "source": "今回の勝ちはただ運がよかっただけという自覚はちゃんと持っており、そうやって考えることができたのは、FXを勉強していた成果だったと言えるのかもしれません。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/4/cites/2/quote",
+      "source": "涙ながらにFXをやめろと懇願され、自分の狂気に気づいた彼女は、FX引退を決意するのだが......。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/0/quote",
+      "source": "しかし、それでも一度簡単に大金を手に入れることができたという成功体験は、忘れることができないものだったようで、FXを全て捨て去る、ということはできていないのも事実。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/1/quote",
+      "source": "今回、芽子が語った本当に辞めるつもりなら口座を解約している、という話はまさに真実で彼女の中でまだFXの成功体験はそう簡単に忘れられないものであることもわかる。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/2/quote",
+      "source": "ただ、今回のくるみはFXはギャンブルでしかないとまで言って、FXを辞めようと頑張ろうとする姿勢を見せていました。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/3/quote",
+      "source": "運が悪かったのは、側にいる友人が萌智子だったという事。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/4/quote",
+      "source": "萌智子は、自らの成功のために、失敗していく周囲の人たちを観察している。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/5/quote",
+      "source": "そんな彼女からすれば、今回運よく勝ちを拾っただけのくるみがこのまま勝ち逃げするのは面白くないのでしょう。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/6/quote",
+      "source": "くるみに対する言葉は、FXの才能をほめ続け、再び取引を行うようへと誘導するものでしたが、決してそれは本心ではなく、単にFXから逃がさないように誘導するものでしかない。",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/locator",
+      "source": "含み損がないってサイコ〜♡ · Episode 4",
+      "lang": "ja"
+    },
+    {
+      "path": "/research/paragraphs/5/cites/7/quote",
+      "source": "今回、芽子の手伝いを押し付けたのも、芽子に教えるのが面倒だったというのもあるのでしょうが、くるみに芽子が取引させる場面を見せることで、FXとの接点を断たないようにするという目的もあったのではないかと思",
+      "lang": "ja"
+    },
+    {
+      "path": "/scenes/0/title",
+      "source": "久留美在父亲面前掉落札束",
+      "lang": "zh-CN"
+    }
+  ],
+  "review_digest": "b7191ec9d58b69ab5c7b2aedae9535eadec7cdbd3eeebafcccfea3ada8f4217f"
+}
