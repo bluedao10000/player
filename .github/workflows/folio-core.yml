@@ -1,11 +1,18 @@
 name: Folio core checks
 on:
   push:
-    branches: [feat/ops-discovery]
+    branches: [main]
     paths:
       - .github/workflows/folio-core.yml
       - folio-agent/**
       - folio-knowledge/**
+      - folio-player/apps/api/third_party/folio-agent/**
+  pull_request:
+    paths:
+      - .github/workflows/folio-core.yml
+      - folio-agent/**
+      - folio-knowledge/**
+      - folio-player/apps/api/third_party/folio-agent/**
   workflow_dispatch:
     inputs:
       scope:
@@ -20,7 +27,7 @@ permissions:
 
 jobs:
   agent:
-    if: github.event_name == 'push' || inputs.scope == 'agent' || inputs.scope == 'all'
+    if: github.event_name != 'workflow_dispatch' || inputs.scope == 'agent' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -42,7 +49,7 @@ jobs:
       - run: diff -r --exclude="*_test.go" go ../folio-player/apps/api/third_party/folio-agent
 
   knowledge:
-    if: github.event_name == 'push' || inputs.scope == 'knowledge' || inputs.scope == 'all'
+    if: github.event_name != 'workflow_dispatch' || inputs.scope == 'knowledge' || inputs.scope == 'all'
     runs-on: ubuntu-latest
     defaults:
       run:

@@ -137,6 +137,8 @@ func (s Scene) Entry() Entry {
 type Knowledge struct {
 	Kind string `json:"kind"`
 	Text string `json:"text"`
+	// Source names who told the character a heard item.
+	Source string `json:"source,omitempty"`
 }
 
 type Evidence struct {
