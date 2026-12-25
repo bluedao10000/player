@@ -37,6 +37,16 @@ def check(directory, service, env):
     print(f"{service} gateway configuration passed")
 
 
+def check_legacy_settings(services):
+    for name, service in services.items():
+        values = service.get("environment", {})
+        if "stale-provider" in values.values():
+            raise RuntimeError(f"{name} inherited a stale model credential or adapter")
+    image = services["image"]["environment"]
+    if image.get("IMAGE_API_TOKEN") != "image-only" or image.get("IMAGE_AI_WORKERS") != "0":
+        raise RuntimeError("The image service must retain asset access without inference workers")
+
+
 def check_private_agent(env):
     command = [*COMPOSE, "-f", "compose.yaml", "-f", "compose.agent.yaml", "config", "--format", "json"]
     directory = ROOT / "deploy/origin"
@@ -46,6 +56,7 @@ def check_private_agent(env):
         if not failure.returncode or key.encode() not in failure.stderr:
             raise RuntimeError(f"agent should require {key}")
     services = json.loads(subprocess.check_output(command, cwd=directory, env=env))["services"]
+    check_legacy_settings(services)
     api, agent = services["api"], services["inference"]
     client = api["environment"]
     if (client.get("CONTENT_AI_MODE") != "agent" or client.get("FOLIO_AGENT_URL") != "http://127.0.0.1:4326"
@@ -79,6 +90,7 @@ def check_ops(env):
         if not failure.returncode or key.encode() not in failure.stderr:
             raise RuntimeError(f"Ops overlay should require {key}")
     services = json.loads(subprocess.check_output(command, cwd=directory, env=env))["services"]
+    check_legacy_settings(services)
     api, ops = services["api"], services["ops"]
     ports = api.get("ports", [])
     if (len(ports) != 1 or ports[0].get("host_ip") != "127.0.0.1"
@@ -120,6 +132,8 @@ def check_ops(env):
         "DATABASE_URL": "postgresql://ops-only", "OPS_DEMO": "0", "OPS_DISCOVERY_MODE": "off",
         "OPS_JAPAN_AUTO": "0", "OPS_DISCOVERY_MAIL_ENABLED": "0", "CRON_SECRET": "",
     }
+    if workbench.get("FOLIO_AGENT_OPS_TOKEN") != "ops-configuration-fixture-1234567890":
+        raise RuntimeError("Ops must use its dedicated RPC credential")
     if any(workbench.get(key) != value for key, value in required.items()):
         raise RuntimeError("Ops must use the private API with scheduling disabled")
     print("Private Ops, local reverse proxy and credential isolation passed")
@@ -142,6 +156,25 @@ with tempfile.TemporaryDirectory() as temp:
                IMAGE_VOLUME="img", ORIGIN_EDGE_NETWORK="edge", ORIGIN_EDGE_BRIDGE_IP="192.0.2.1")
     check(ROOT / "deploy/origin", "api", env)
     check(ROOT / "deploy/content", "ops", env)
+    # Simulate upgrading reused service files. The older standalone overlays
+    # above keep their own configuration and are never given the new defaults.
+    provider_keys = (
+        "OPENAI_API_KEY", "RESEARCH_OPENAI_API_KEY", "CONTENT_AI_API_KEY", "EXPLORATION_MODEL_API_KEY",
+        "MATCH_AI_API_KEY", "EDITOR_ROLEPLAY_MODEL_API_KEY", "TYPESAFE_API_KEY", "DEEPSEEK_API_KEY",
+        "QIANWEN_API_KEY", "QIANWEN_TOKEN_PLAN_API_KEY", "ARK_API_KEY", "VISION_AI_API_KEY", "MEDIA_AI_API_KEY",
+        "GEMINI_API_KEY", "GOOGLE_API_KEY", "MAGPIE_STAGING_API_KEY", "FOLIO_HARNESS_STAGING_API_KEY",
+        "MAGPIE_R2_IMAGE_BASE_URL", "MAGPIE_R2_TASK_DIR",
+    )
+    stale = "".join(f"{key}=stale-provider\n" for key in provider_keys)
+    gateway.write_text(gateway.read_text() + stale + "FOLIO_AGENT_OPS_TOKEN=stale-provider\nMAGPIE_IMAGE_MODEL=stale-provider\n")
+    stale += "".join(f"{key}=stale-provider\n" for key in (
+        "MAGPIE_API_KEY", "MAGPIE_BASE_URL", "MAGPIE_CONTENT_MODEL", "MAGPIE_IMAGE_MODEL",
+        "FOLIO_AGENT_TOKEN", "FOLIO_AGENT_OPS_TOKEN",
+    ))
+    business.write_text("CONTENT_AI_MODE=direct\nBUSINESS_SETTING=preserved\n" + stale)
+    image = root / "image"
+    image.write_text("IMAGE_API_TOKEN=image-only\n" + stale)
+    env.update(IMAGE_ENV_FILE=str(image), SENDER_ENV_FILE=str(image), R2_IMAGE_ENV_FILE=str(image))
     auth = root / "auth"
     auth.write_text("FOLIO_AGENT_TOKEN=reader-configuration-fixture-12345678\nFOLIO_AGENT_REVISION=test\n")
     env["FOLIO_AGENT_AUTH_FILE"] = str(auth)
@@ -150,7 +183,7 @@ with tempfile.TemporaryDirectory() as temp:
     ops_auth.write_text("FOLIO_AGENT_OPS_TOKEN=ops-configuration-fixture-1234567890\n")
     content.write_text("CONTENT_DATABASE_URL=postgresql://read-only\nCONTENT_PUBLISH_DATABASE_URL=postgresql://publisher\n")
     ops.write_text("DATABASE_URL=postgresql://ops-only\nOPS_ACCESS_TOKEN=fixture-ops\nR2_SECRET_ACCESS_KEY=fixture-r2\n"
-                   "CRON_SECRET=old-scheduler\nOPS_DISCOVERY_MODE=active\nOPS_JAPAN_AUTO=1\nOPS_DISCOVERY_MAIL_ENABLED=1\n")
+                   "CRON_SECRET=old-scheduler\nOPS_DISCOVERY_MODE=active\nOPS_JAPAN_AUTO=1\nOPS_DISCOVERY_MAIL_ENABLED=1\n" + stale)
     check_ops(dict(env, FOLIO_AGENT_OPS_AUTH_FILE=str(ops_auth), FOLIO_CONTENT_DB_FILE=str(content),
                    FOLIO_OPS_ENV_FILE=str(ops), OPS_ORIGIN="https://ops.example.org", MAGPIE_IMAGE_MODEL="codex/fixture-image",
                    KNOWLEDGE_EDITOR_TOKEN="editor", KNOWLEDGE_DISCOVERY_TOKEN="discovery",

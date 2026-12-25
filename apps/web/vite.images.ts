@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-export { imageBuildConfig } from './sites/cn/config.ts'
+import { imageBuildConfig } from './sites/cn/config.ts'
+export { imageBuildConfig }
 
 export function verifySite(dir: string, { img, media }: ReturnType<typeof imageBuildConfig>) {
   const seen = new Set<string>()

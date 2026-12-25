@@ -76,6 +76,8 @@ jobs:
         env:
           KNOWLEDGE_TEST_DATABASE_URL: postgres://postgres:local-test-only@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres?sslmode=disable
           FOLIO_RUN_BROWSER_TESTS: '1'
+          VITE_FOLIO_SITE_ORIGIN: https://www.folio.example
+          VITE_FOLIO_IMAGE_ORIGIN: https://img.folio.example
           GIN_MODE: release
         run: |
           FOLIO_BROWSER_CHROME=$(command -v google-chrome)

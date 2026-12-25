@@ -34,7 +34,8 @@ permissions:
 
 jobs:
   discovery:
-    runs-on: macos-15
+    # Keep the same simulator and StoreTests on the Intel runner pool.
+    runs-on: macos-15-intel
     timeout-minutes: 25
     defaults:
       run:

@@ -11,3 +11,13 @@
 **/.output
 **/.tanstack
 **/.env*
+**/.dev.vars*
+**/.wrangler
+**/wrangler.local.jsonc
+**/.local
+**/.npmrc
+**/*.env
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx

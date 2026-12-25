@@ -96,3 +96,7 @@ __pycache__/
 
 !/deploy/global/
 /apps/web/sites/global/src/routeTree.public.gen.js
+.dev.vars*
+.wrangler/
+wrangler.local.jsonc
+.npmrc

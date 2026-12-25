@@ -28,6 +28,8 @@ services:
     env_file:
       - ${FOLIO_AGENT_OPS_AUTH_FILE:?independent Ops inference token required}
     environment:
+      # Only the Ops overlay permits the Agent to load the separate RPC token.
+      FOLIO_AGENT_OPS_TOKEN: !reset null
       MAGPIE_IMAGE_MODEL: ${MAGPIE_IMAGE_MODEL:?approved Magpie image route required}
   ops:
     build:
@@ -53,6 +55,32 @@ services:
       FOLIO_PREVIEW_URL: http://127.0.0.1:4311/api/internal/ops/roleplay-preview
       PLAYER_METRICS_URL: http://127.0.0.1:4311/api/internal/ops/pack-metrics
       FOLIO_AGENT_OPS_URL: http://127.0.0.1:4326
+      # Keep the Pi template and application credentials, never provider keys
+      # or the old signed-upload adapter. This overlay only uses private RPC.
+      FOLIO_AGENT_TOKEN: ""
+      OPENAI_API_KEY: ""
+      RESEARCH_OPENAI_API_KEY: ""
+      CONTENT_AI_API_KEY: ""
+      EXPLORATION_MODEL_API_KEY: ""
+      MATCH_AI_API_KEY: ""
+      EDITOR_ROLEPLAY_MODEL_API_KEY: ""
+      TYPESAFE_API_KEY: ""
+      DEEPSEEK_API_KEY: ""
+      QIANWEN_API_KEY: ""
+      QIANWEN_TOKEN_PLAN_API_KEY: ""
+      ARK_API_KEY: ""
+      VISION_AI_API_KEY: ""
+      MEDIA_AI_API_KEY: ""
+      GEMINI_API_KEY: ""
+      GOOGLE_API_KEY: ""
+      MAGPIE_R2_IMAGE_BASE_URL: ""
+      MAGPIE_R2_TASK_DIR: ""
+      MAGPIE_STAGING_API_KEY: ""
+      FOLIO_HARNESS_STAGING_API_KEY: ""
+      MAGPIE_API_KEY: ""
+      MAGPIE_BASE_URL: ""
+      MAGPIE_CONTENT_MODEL: ""
+      MAGPIE_IMAGE_MODEL: ""
       # Keep the existing scheduler as the only writer during cutover.
       CRON_SECRET: ""
       OPS_DISCOVERY_MODE: "off"
