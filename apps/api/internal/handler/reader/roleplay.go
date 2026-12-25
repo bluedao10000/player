@@ -17,7 +17,6 @@ import (
 	"folio.local/apps/api/internal/config"
 	q "folio.local/apps/api/internal/repository/queries/reader"
 	"folio.local/apps/api/internal/service/aiprovider"
-	"folio.local/apps/api/internal/service/modelusage"
 	"folio.local/apps/api/internal/service/readerquota"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
@@ -198,6 +197,8 @@ func roleplayFailure(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "reroll_unavailable", "这条回复已无法重刷。"
 	case errors.Is(err, roleplay.ErrRerollSameReply):
 		status, code, message = http.StatusServiceUnavailable, "reroll_same_reply", "这次生成了同样的回复，可以再试一次。"
+	case errors.Is(err, errRoleplayInterrupted):
+		status, code, message = http.StatusConflict, "turn_interrupted", "上次对话已中断，未扣除额度。请重新发送。"
 	case errors.Is(err, errTurnConflict), errors.Is(err, errRoleplayBusy):
 		status, code, message = http.StatusConflict, "turn_in_progress", "正在处理这段对话，请稍后再试。"
 	case errors.Is(err, readerquota.ErrCreditsExhausted):
@@ -530,129 +531,11 @@ func (s service) writeRoleplayTurn(c *gin.Context) {
 	}
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 35*time.Second)
 	defer cancel()
-	scope := characterScope(c)
-	intent := input.Intent()
-	if intent == roleplay.Speak {
-		select {
-		case roleplaySlots <- struct{}{}:
-			defer func() { <-roleplaySlots }()
-		default:
-			roleplayFailure(c, errRoleplayBusy)
-			return
-		}
-	}
-	var publication roleplay.Publication
-	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		if _, err := tx.Exec(ctx, q.LockReader, scope.reader); err != nil {
-			return err
-		}
-		if reroll {
-			var watched bool
-			if err := tx.QueryRow(ctx, q.CheckEpisodeWatched, scope.args()...).Scan(&watched); err != nil {
-				return err
-			}
-			if !watched {
-				return errRoleplayUnwatched
-			}
-		}
-		args := append(scope.args(), session.ID)
-		if err := tx.QueryRow(ctx, q.LockRoleplaySession, args...).Scan(&session.Scene, &session.Revision, &session.State); err != nil {
-			return err
-		}
-		var err error
-		publication, err = scope.readerPublication(ctx, tx)
-		if err != nil {
-			return err
-		}
-		scene, found := publication.Scene(session.Scene)
-		if session.Revision != publication.Revision || !found || !publication.Aired("cn", time.Now()) {
-			return errRoleplayRevision
-		}
-		if replayed, err := input.replay(session.State, locale); replayed || err != nil {
-			return err
-		}
-		if reroll {
-			if session.State.RerollTarget() != input.TargetID {
-				return roleplay.ErrRerollUnavailable
-			}
-			select {
-			case roleplaySlots <- struct{}{}:
-				defer func() { <-roleplaySlots }()
-			default:
-				return errRoleplayBusy
-			}
-		}
-		if input.Recommended && scene.Prompt != input.Text {
-			return roleplay.ErrInvalidTurn
-		}
-		var model roleplay.Model
-		var canaryMatch *harnessCanaryMatch
-		var period time.Time
-		if reroll || (intent == roleplay.Speak && session.State.Mode != roleplay.Ended) {
-			if c.GetBool("guest") {
-				if err := readerquota.CheckGuestTurn(ctx, tx, scope.reader); err != nil {
-					return err
-				}
-				if err := reserveGuestTurn(ctx, tx, c, nil); err != nil {
-					return err
-				}
-			} else {
-				if err := readerquota.Reserve(ctx, tx, scope.reader); err != nil {
-					return err
-				}
-				var err error
-				period, err = readerquota.CreditPeriod(ctx, tx, scope.reader)
-				if err != nil {
-					return err
-				}
-			}
-			provider, err := aiprovider.CompanionConfig()
-			if err != nil {
-				return err
-			}
-			provider.Purpose, provider.Subject = "content", "roleplay/"+input.ID
-			provider.Record = func(ctx context.Context, event modelusage.Event) error {
-				return modelusage.Save(ctx, s.db, event)
-			}
-			model = streamRoleplay(provider)
-			if match, ok := resolveHarnessCanary(harnessFamilyRoleplay, provider.Model, session.ID); ok {
-				canaryMatch = &match
-				model = wrapRoleplayCanaryModel(model, match.Suffix)
-			}
-		}
-		var next roleplay.State
-		if reroll {
-			next, err = roleplay.RerollReply(ctx, model, scene, session.State, input.TargetID, input.ID)
-		} else {
-			next, err = roleplay.Turn(ctx, model, scene, session.State, input.Input, locale)
-		}
-		if canaryMatch != nil {
-			emitHarnessTurnLog(*canaryMatch, classifyHarnessOutcome(ctx, err, ""))
-		}
-		if err != nil {
-			return err
-		}
-		latest, err := scope.readerPublication(ctx, tx)
-		if err != nil {
-			return err
-		}
-		if _, found := latest.Scene(session.Scene); latest.Revision != session.Revision || !found || !latest.Aired("cn", time.Now()) {
-			return errRoleplayRevision
-		}
-		session.State = next
-		if _, err := tx.Exec(ctx, q.SaveRoleplayTurn, append(args, next)...); err != nil {
-			return err
-		}
-		if !period.IsZero() {
-			_, err = tx.Exec(ctx, q.ChargeRoleplayTurn, scope.reader, period)
-		}
-		return err
-	})
-	if err != nil {
+	run := roleplayRun{scope: characterScope(c), session: &session, input: input, locale: locale}
+	if err := s.runRoleplay(ctx, c, &run); err != nil {
 		roleplayFailure(c, err)
 		return
 	}
-	session.present(publication)
 	c.JSON(http.StatusOK, session)
 }
 

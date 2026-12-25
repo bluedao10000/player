@@ -1,0 +1,15 @@
+**
+!go.mod
+!go.sum
+!apps/agent/aiprovider/**
+!apps/agent/gateway/**
+!apps/agent/internal/**
+!apps/agent/modelusage/**
+!apps/agent/inference/**
+!apps/agent/cmd/inference/**
+**/*_test.go
+**/.env*
+**/*.env
+**/*.key
+**/*.pem
+**/node_modules

@@ -146,6 +146,9 @@ func (r *ExplorationRuntime) Run(ctx context.Context) {
 			if err == nil {
 				_, err = r.db.Exec(scan, q.Exploration["RetireLegacy"])
 			}
+			if err == nil {
+				_, err = r.db.Exec(scan, q.RecoverRoleplayRuns)
+			}
 			cancel()
 			if err != nil && ctx.Err() == nil {
 				log.Printf("exploration Go recovery: %v", err)

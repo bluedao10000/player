@@ -46,3 +46,23 @@ docker compose --env-file /etc/folio-knowledge/settings -f deploy/content/compos
 两份覆盖配置只给目标进程设置 `CONTENT_AI_MODE=magpie-only`。读者节点不再加载旧模型文件，请勿在业务配置中存放供应商凭据。命令行试演需单独注入同样的模式和网关变量。保留原有 `magpie` 模式供本地开发使用。
 
 配置检查仅验证 Compose 解析，Go 在创建客户端时验证地址、模型和令牌。严格模式优先于任务级地址，不追随重定向，网关失败返回错误。上线前对实际出口做域名与来源限制，验证 TLS、SSE 首段、取消和失败时没有直连或重复扣费。恢复时使用上一版通过验证的网关配置及匹配镜像，禁止广州临时直连 ChatGPT。
+
+## 广州独立推理进程
+
+同机部署使用 `compose.agent.yaml` 覆盖 `compose.yaml`，不要叠加 `compose.magpie.yaml`。业务进程与推理进程各用一个镜像，共享回环端口，不发布推理端口。跨主机时改用受信任的私网 HTTPS，在服务端指定 FOLIO_AGENT_LISTEN、FOLIO_AGENT_TLS_CERT、FOLIO_AGENT_TLS_KEY，客户端使用 FOLIO_AGENT_URL 指向私网根地址。跨主机时另建覆盖文件，替换单机模板写死的监听地址、客户端 URL 和健康检查，并挂载信任链与证书。仅修改 env_file 不会覆盖 Compose 的 environment。
+
+| 私有配置 | 仅放入以下信息 | 挂载位置 |
+| --- | --- | --- |
+| READER_ENV_FILE | 读者数据库和业务设置，不放模型凭据 | API |
+| FOLIO_AGENT_AUTH_FILE | FOLIO_AGENT_TOKEN（独立随机令牌，32 至 128 位字母数字、下划线或连字符）、FOLIO_AGENT_REVISION（缓存标识，模型或路由变更时更新） | API 与 Agent |
+| MAGPIE_ENV_FILE | 硅谷 MAGPIE_BASE_URL、MAGPIE_API_KEY、MAGPIE_CONTENT_MODEL | 仅 Agent |
+
+```sh
+docker compose --env-file /etc/player-origin/settings -f deploy/origin/compose.yaml -f deploy/origin/compose.agent.yaml config --quiet
+docker compose --env-file /etc/player-origin/settings -f deploy/origin/compose.yaml -f deploy/origin/compose.agent.yaml build api inference
+```
+
+1. 备份读者库，以迁移账号运行新版 API 的 `-migrate-only`，确认 103 已应用。保留原迁移历史。发布时先暂停接收新对话，排空旧实例，再共同启动两个服务。升级和回退均不得并行运行两套额度准入逻辑。
+2. 在私网核对两个健康端点和授权令牌，再放行新流量。API 使用 `CONTENT_AI_MODE=agent`，Agent 使用 `CONTENT_AI_MODE=magpie-only`。分离部署的旧运营服务也可以独立设置 agent 模式、私网 URL、令牌及版本。试演所用发布账号需有 model_calls 回执写入权限。真实跨区首字时间、网络断开和接收回执须在切流前另行核验。
+3. 同一会话只允许一个执行中的请求。相同请求等待原结果，状态更新和扣费使用同一个服务端运行号。请求超过 35 秒取消，进程崩溃后由 45 秒租期与恢复任务释放预留。若收到 409 turn_interrupted，刷新会话后由读者决定是否重新发起。网关不会自动重试、改用直接访问或转发凭据到其他地址。上游已接收的请求可能已经计费。
+4. 回退时暂停新流量并确认无在途预留。先用原有两份单机清单执行 `stop inference` 和 `rm -f inference`，清除共享网络命名空间的旧进程，不删除数据卷。再切回原有 `compose.magpie.yaml` 配置继续通过硅谷访问模型。保留 103 数据；如需退回旧 API 镜像，须离线恢复配套的数据库备份并核对备份后新增的交易，不能直接删除迁移记录。

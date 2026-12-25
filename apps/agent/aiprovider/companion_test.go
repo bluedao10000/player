@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"folio.local/apps/api/internal/service/modelusage"
+	"folio.local/apps/agent/modelusage"
 )
 
 func TestCompanionConfigInheritance(t *testing.T) {

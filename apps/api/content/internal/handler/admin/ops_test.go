@@ -194,6 +194,31 @@ func TestOpsEpisodeWorkflow(t *testing.T) {
 		t.Fatalf("configured provider answer missing: %s", got)
 	}
 
+	t.Run("private draft preview receipt", func(t *testing.T) {
+		agent := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path != "/internal/inference/v1/stream" || r.Header.Get("Authorization") != "Bearer "+strings.Repeat("x", 32) {
+				t.Error("wrong private route")
+				w.WriteHeader(401)
+				return
+			}
+			w.Header().Set("Content-Type", "text/event-stream")
+			fmt.Fprint(w, `data: {"delta":"先去码头。"}
+
+data: {"receipt":{"status":200,"resolved":"fixture","usage":{"total_tokens":8},"outcome":"ok"}}
+
+`)
+		}))
+		defer agent.Close()
+		t.Setenv("CONTENT_AI_MODE", "agent")
+		t.Setenv("FOLIO_AGENT_TOKEN", strings.Repeat("x", 32))
+		t.Setenv("FOLIO_AGENT_REVISION", "test-v1")
+		t.Setenv("FOLIO_AGENT_URL", agent.URL)
+		editor("preview", question, 200)
+		var count int
+		if err := db.QueryRow(ctx, sqltest.CountAgentPreviews).Scan(&count); err != nil || count != 1 {
+			t.Fatalf("missing preview receipt: %d %v", count, err)
+		}
+	})
 	publish := "{" + keyJSON + `,"draftRevision":1,"releaseRevision":0}`
 	mutate("publish", "publish-1", publish, 422)
 	discover("ingest", strings.Replace(domestic, "2026-01-01", "2026-01-02", 1), 200)

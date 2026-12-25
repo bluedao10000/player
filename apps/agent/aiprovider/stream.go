@@ -19,7 +19,7 @@ import (
 	"unicode/utf8"
 
 	"folio.local/apps/agent/gateway"
-	"folio.local/apps/api/content/internal/service/modelusage"
+	"folio.local/apps/agent/modelusage"
 )
 
 const (
@@ -44,16 +44,26 @@ func streamError(code, message string) error {
 }
 
 type streamOptions struct {
-	protocol     string
-	effort       string
-	temperature  *float64
-	allowPrivate bool
-	gateway      bool
+	protocol       string
+	effort         string
+	temperature    *float64
+	enableThinking *bool
+	streamTimeout  time.Duration
+	allowPrivate   bool
+	gateway        bool
 }
 
 // StreamConfig opts into a dedicated direct transport and its private HTTP policy.
 // Existing Post callers continue to use Config and their current transport.
 func StreamConfig(prefix string) (Client, error) {
+	if agentMode() {
+		switch prefix {
+		case "EDITOR_ROLEPLAY_MODEL", "EXPLORATION_MODEL":
+			return agentClient(gateway.StreamPath)
+		default:
+			return Client{}, ErrStreamNotConfigured
+		}
+	}
 	if prefix == "EDITOR_ROLEPLAY_MODEL" && gateway.MagpieOnly() {
 		return magpieClient()
 	}
@@ -128,23 +138,37 @@ type streamMessage struct {
 }
 
 type streamPayload struct {
-	Model         string            `json:"model"`
-	Stream        bool              `json:"stream"`
-	Temperature   *float64          `json:"temperature,omitempty"`
-	Reasoning     map[string]string `json:"reasoning,omitempty"`
-	StreamOptions map[string]bool   `json:"stream_options,omitempty"`
-	Input         []streamMessage   `json:"input,omitempty"`
-	Messages      []streamMessage   `json:"messages,omitempty"`
+	Model          string            `json:"model"`
+	Stream         bool              `json:"stream"`
+	Temperature    *float64          `json:"temperature,omitempty"`
+	EnableThinking *bool             `json:"enable_thinking,omitempty"`
+	Reasoning      map[string]string `json:"reasoning,omitempty"`
+	StreamOptions  map[string]bool   `json:"stream_options,omitempty"`
+	Input          []streamMessage   `json:"input,omitempty"`
+	Messages       []streamMessage   `json:"messages,omitempty"`
 }
 
 // Stream sends one text request and calls delta in wire order. A callback may
 // reject output or stop the stream by returning an error.
 func (c Client) Stream(ctx context.Context, instructions, input string, delta func(string) error) error {
-	return c.streamWithClient(ctx, streamHTTP, instructions, input, delta)
+	return c.streamWithTimeout(ctx, streamHTTP, instructions, input, delta)
+}
+
+func (c Client) streamWithTimeout(ctx context.Context, base *http.Client, instructions, input string, delta func(string) error) error {
+	if c.stream.streamTimeout <= 0 {
+		return c.streamWithClient(ctx, base, instructions, input, delta)
+	}
+	client := *base
+	client.Timeout = 0
+	callCtx, cancel := context.WithTimeout(ctx, c.stream.streamTimeout)
+	defer cancel()
+	return c.streamWithClient(callCtx, &client, instructions, input, delta)
 }
 
 // StreamOffline uses a longer response budget for structured production.
 func (c Client) StreamOffline(ctx context.Context, instructions, input string, delta func(string) error) error {
+	c.stream.enableThinking = nil
+	c.stream.streamTimeout = 0
 	return c.streamWithClient(ctx, offlineStreamHTTP, instructions, input, delta)
 }
 
@@ -158,6 +182,12 @@ var offlineStreamHTTP = func() *http.Client {
 }()
 
 func (c Client) streamWithClient(ctx context.Context, client *http.Client, instructions, input string, delta func(string) error) (resultErr error) {
+	if c.agent != nil {
+		if c.agent.path != gateway.StreamPath || delta == nil {
+			return streamError("executor_unavailable", "invalid inference operation")
+		}
+		return c.callAgent(ctx, client.Timeout, instructions, input, delta, nil)
+	}
 	opts := c.stream
 	if opts.protocol == "" || !validModelEndpoint(c.Base, opts.allowPrivate, opts.gateway) || strings.TrimSpace(c.Model) == "" || delta == nil {
 		return streamError("executor_unavailable", "invalid streaming client")
@@ -169,6 +199,9 @@ func (c Client) streamWithClient(ctx context.Context, client *http.Client, instr
 		path = "/chat/completions"
 		payload.Messages = messages
 		payload.StreamOptions = map[string]bool{"include_usage": true}
+		if opts.enableThinking != nil {
+			payload.EnableThinking = opts.enableThinking
+		}
 	} else {
 		payload.Input = messages
 		if opts.effort != "" {
@@ -183,6 +216,8 @@ func (c Client) streamWithClient(ctx context.Context, client *http.Client, instr
 	if err != nil {
 		return streamError("executor_unavailable", "invalid streaming request")
 	}
+	// A paid POST is never replayable, including across redirects and HTTP/2 reconnects.
+	req.GetBody = nil
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "text/event-stream")
 	if c.key != "" {
@@ -198,21 +233,10 @@ func (c Client) streamWithClient(ctx context.Context, client *http.Client, instr
 	if ctx.Err() != nil {
 		return streamContextError(ctx, ctx.Err())
 	}
-	if c.Record != nil {
-		if err := c.Record(ctx, event); err != nil {
-			return fmt.Errorf("record model dispatch: %w", err)
-		}
-		defer func() {
-			now := time.Now().UTC()
-			event.Finished = &now
-			finish, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-			defer cancel()
-			if err := c.Record(finish, event); err != nil {
-				resultErr = errors.Join(resultErr, fmt.Errorf("record model receipt: %w", err))
-			}
-		}()
+	if err := c.dispatch(ctx, &event); err != nil {
+		return err
 	}
-	event.Outcome = "unknown"
+	defer c.finish(&event, &resultErr)
 	resp, err := client.Do(req)
 	if err != nil {
 		return streamContextError(ctx, err)
@@ -287,6 +311,10 @@ type streamFrame struct {
 		streamReceipt
 		Status string
 		Error  *struct{ Code string }
+		Output []struct {
+			Type, Role, Status string
+			Content            []struct{ Type, Text string }
+		}
 	}
 	Error   *struct{ Code string }
 	Choices []struct {
@@ -301,6 +329,7 @@ func readModelStream(ctx context.Context, body io.Reader, responses bool, receip
 	scanner := bufio.NewScanner(reader)
 	scanner.Buffer(make([]byte, 4096), maxEventBytes)
 	var data bytes.Buffer
+	var streamed strings.Builder
 	var eventName string
 	written := 0
 	firstLine, nonempty, finished := true, false, false
@@ -395,8 +424,37 @@ func readModelStream(ctx context.Context, body io.Reader, responses bool, receip
 				if err := emit(f.Delta); err != nil {
 					return err
 				}
+				streamed.WriteString(f.Delta)
 			case "response.completed":
-				if nonempty && f.Response != nil && (f.Response.Status == "" || f.Response.Status == "completed") {
+				if f.Response == nil || f.Response.Status != "" && f.Response.Status != "completed" {
+					return streamError("invalid_model_stream", "model did not complete a text response")
+				}
+				if f.Response.Output != nil {
+					// The terminal snapshot can carry text omitted by a compatible
+					// gateway's delta stream. Never replace an already published prefix.
+					var final strings.Builder
+					for _, item := range f.Response.Output {
+						if item.Type != "message" || item.Role != "assistant" {
+							continue
+						}
+						if item.Status != "" && item.Status != "completed" {
+							return streamError("invalid_model_stream", "assistant message was incomplete")
+						}
+						for _, part := range item.Content {
+							if part.Type == "output_text" {
+								final.WriteString(part.Text)
+							}
+						}
+					}
+					suffix, ok := strings.CutPrefix(final.String(), streamed.String())
+					if !ok {
+						return streamError("invalid_model_stream", "completed text differs from delivered text")
+					}
+					if err := emit(suffix); err != nil {
+						return err
+					}
+				}
+				if nonempty {
 					return nil
 				}
 				return streamError("invalid_model_stream", "model did not complete a text response")
@@ -430,3 +488,5 @@ func readModelStream(ctx context.Context, body io.Reader, responses bool, receip
 	}
 	return streamError("invalid_model_stream", "model stream ended without a complete text response")
 }
+
+func (e *StreamError) ModelErrorCode() string { return e.Code }

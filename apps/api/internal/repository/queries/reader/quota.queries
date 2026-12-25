@@ -1,5 +1,11 @@
 -- name: ReaderAIQuota
-SELECT credits FROM reader_memberships WHERE reader_id=$1
+SELECT credits - (SELECT count(*) FROM reader_roleplay_runs r
+    WHERE r.reader_id=$1 AND r.status='running' AND r.quota_day=(now() AT TIME ZONE 'Asia/Shanghai')::date)
+FROM reader_memberships WHERE reader_id=$1
+
+-- name: RoleplayDayAvailable
+SELECT coalesce((SELECT used FROM reader_ai_daily_turns
+    WHERE reader_id=$1 AND quota_day=(now() AT TIME ZONE 'Asia/Shanghai')::date),0) < $2
 
 -- name: UseReaderAITurn
 INSERT INTO reader_ai_daily_turns(reader_id, quota_day, used)
@@ -13,4 +19,6 @@ AND m.credits::bigint*1000000 >= 1000000
     + coalesce((SELECT sum(microcredits) FROM reader_credit_usage
         WHERE reader_id=m.reader_id AND period_start=m.period_start), 0)
     + 1000000*(SELECT count(*) FROM exploration_turns
+        WHERE reader_id=m.reader_id AND credit_period_start=m.period_start AND status='running')
+    + 1000000*(SELECT count(*) FROM reader_roleplay_runs
         WHERE reader_id=m.reader_id AND credit_period_start=m.period_start AND status='running')

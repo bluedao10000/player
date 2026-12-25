@@ -38,9 +38,32 @@ func Reserve(ctx context.Context, tx pgx.Tx, reader string) error {
 	if err != nil {
 		return err
 	}
+	if limit <= 0 {
+		return ErrExhausted
+	}
 	result, err := tx.Exec(ctx, q.UseReaderAITurn, reader, limit)
 	if err == nil && result.RowsAffected() == 0 {
 		return ErrExhausted
 	}
 	return err
+}
+
+// CheckRoleplayDay runs under LockReader. An enabled reservation contributes to
+// ReaderAIQuota until completion atomically converts it into one used turn.
+func CheckRoleplayDay(ctx context.Context, tx pgx.Tx, reader string) (bool, error) {
+	if os.Getenv("FOLIO_READER_AI_QUOTA") != "enabled" {
+		return false, nil
+	}
+	var limit int
+	if err := tx.QueryRow(ctx, q.ReaderAIQuota, reader).Scan(&limit); err != nil {
+		return false, err
+	}
+	var available bool
+	if err := tx.QueryRow(ctx, q.RoleplayDayAvailable, reader, limit).Scan(&available); err != nil {
+		return false, err
+	}
+	if !available {
+		return false, ErrExhausted
+	}
+	return true, nil
 }
