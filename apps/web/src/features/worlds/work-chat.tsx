@@ -416,7 +416,7 @@ export function WorkChat({
 
       {openingChapter && <div className="wc-fan-thread" hidden={!fan}>
         <EpisodeRoleplay work={work.slug} chapter={openingChapter.slug} placement={{
-          world, chapter: openingChapter.slug, switcher, dock: fan ? fanDock : null, character: fanChoice?.character, onCatalog: setCatalog,
+          world, chapter: openingChapter.slug, switcher, dock: fan ? fanDock : null, active: fan, character: fanChoice?.character, onCatalog: setCatalog,
         }}/>
       </div>}
       <div className="wc-entry">

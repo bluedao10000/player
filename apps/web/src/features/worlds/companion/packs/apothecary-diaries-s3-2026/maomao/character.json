@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "workId": "apothecary-diaries-s3-2026",
+  "workTitle": "药屋少女的呢喃",
+  "characterId": "maomao",
+  "displayName": "猫猫",
+  "subtitle": "药师 · 绿衣常服",
+  "assetVersion": "2026.12.25-v1",
+  "baseFacing": "right",
+  "defaultAction": "idle",
+  "display": {
+    "targetHeightPx": 84,
+    "minHeightPx": 72,
+    "maxHeightPx": 96,
+    "narrowCompactAvatarPx": 38,
+    "footPadPx": 8,
+    "frameHeightPx": 256,
+    "frameWidthPx": 256,
+    "standingHeightPx": 224
+  },
+  "actions": {
+    "idle": {
+      "tag": "idle",
+      "loop": true,
+      "frameDurationsMs": [1050, 720, 90, 860],
+      "blinkFrameIndex": 2,
+      "organicBlinkMinMs": 2600,
+      "organicBlinkMaxMs": 4800,
+      "travelBodyWidths": 0,
+      "anchorOffsets": [[0, 0], [0, 0], [0, 0], [0, 0]]
+    },
+    "walk": {
+      "tag": "walk",
+      "loop": true,
+      "frameDurationsMs": [100, 100, 100, 100, 100, 100, 100, 100],
+      "travelBodyWidths": 0.96,
+      "stridePhaseWeights": [0.14, 0.11, 0.12, 0.13, 0.14, 0.11, 0.12, 0.13],
+      "anchorOffsets": [[0, 0], [0, 1], [0, 0], [0, -1], [0, 0], [0, 1], [0, 0], [0, -1]]
+    },
+    "shy": {
+      "tag": "shy",
+      "loop": false,
+      "then": "idle",
+      "holdLastMs": 220,
+      "frameDurationsMs": [220, 260, 440, 260],
+      "travelBodyWidths": 0,
+      "anchorOffsets": [[0, 0], [0, 0], [0, 0], [0, 0]]
+    },
+    "roll": {
+      "tag": "roll",
+      "loop": false,
+      "then": "idle",
+      "frameDurationsMs": [110, 110, 115, 120, 120, 125, 130, 130],
+      "travelBodyWidths": 1.25,
+      "travelPhaseWeights": [0.02, 0.08, 0.18, 0.24, 0.24, 0.16, 0.06, 0.02],
+      "anchorOffsets": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+    }
+  },
+  "intentMap": {
+    "enter_stage": {
+      "action": "walk",
+      "fallbackAction": "idle",
+      "description": "从输入框一侧步入停稳"
+    },
+    "idle_rest": {
+      "action": "idle",
+      "fallbackAction": "idle",
+      "description": "自然轻呼吸待机"
+    },
+    "quiet_companion": {
+      "action": "idle",
+      "fallbackAction": "idle",
+      "suppressRandomIdle": true,
+      "description": "收住玩闹，安静陪伴"
+    },
+    "curious_step": {
+      "action": "walk",
+      "fallbackAction": "idle",
+      "stepDistanceBodyWidths": 0.72,
+      "description": "好奇凑近一小步再回待机"
+    },
+    "bashful_react": {
+      "action": "shy",
+      "fallbackAction": "idle",
+      "description": "眼神躲开、脸颊微红并低头理衣袖"
+    },
+    "playful_tumble": {
+      "action": "roll",
+      "fallbackAction": "idle",
+      "description": "收身向前稳稳翻滚一圈落地"
+    },
+    "tap_react": {
+      "action": "shy",
+      "fallbackAction": "idle",
+      "description": "轻点小人时克制回应"
+    }
+  },
+  "moodMap": {
+    "calm": {
+      "label": "",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": true
+    },
+    "warm": {
+      "label": "柔和",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": false,
+      "note": "正式逻辑仅在角色明确表现出好奇和靠近时触发 curious_step，单纯温柔或安慰留在原位"
+    },
+    "flustered": {
+      "label": "微慌",
+      "defaultIntent": "bashful_react",
+      "hasDedicatedFrames": true
+    },
+    "sharp": {
+      "label": "锋利",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": false,
+      "note": "无独立锋利帧，保持默认待机"
+    },
+    "guarded": {
+      "label": "戒备",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": false,
+      "note": "无独立戒备帧，保持默认待机"
+    },
+    "wavering": {
+      "label": "动摇",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": false,
+      "note": "无独立动摇帧，保持默认待机"
+    }
+  },
+  "fallback": {
+    "unknownAction": "idle",
+    "missingAssetMode": "static_or_hide"
+  }
+}
