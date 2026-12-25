@@ -52,6 +52,7 @@ final class MembershipTests: XCTestCase {
     func testBothProductsCarryReaderIdentityThroughPurchase() async throws {
         let bundle = Bundle(for: Self.self)
         let file = try XCTUnwrap(bundle.url(forResource: "Folio", withExtension: "storekit"))
+        print("StoreKitTest: starting local session")
         let session = try SKTestSession(contentsOf: file)
         session.disableDialogs = true
         session.clearTransactions()
@@ -59,6 +60,7 @@ final class MembershipTests: XCTestCase {
 
         let membership = StoreMembership()
         await membership.load()
+        print("StoreKitTest: loaded \(membership.products.count) subscription products")
         XCTAssertEqual(membership.products.map(\.id), StoreMembership.identifiers)
         XCTAssertEqual(membership.products.count, 2)
         let owner = UUID()
@@ -68,6 +70,7 @@ final class MembershipTests: XCTestCase {
             if #available(iOS 18.0, *), ProcessInfo.processInfo.environment["FOLIO_STOREKIT_HEADLESS"] == "1" {
                 // Hosted simulators may have no foreground purchase window. Verify
                 // the test transaction through StoreKit, including its reader token.
+                print("StoreKitTest: simulating \(product.id)")
                 let simulated = try await session.buyProduct(identifier: product.id, options: [.appAccountToken(owner)])
                 guard case .verified(let verified)? = await Transaction.latest(for: product.id) else {
                     return XCTFail("Expected a verified test transaction for " + product.id)
@@ -81,6 +84,7 @@ final class MembershipTests: XCTestCase {
                 }
                 transaction = verified
             }
+            print("StoreKitTest: verified \(product.id)")
             XCTAssertEqual(transaction.productID, product.id)
             XCTAssertEqual(transaction.appAccountToken, owner)
             XCTAssertEqual(transaction.productType, .autoRenewable)
