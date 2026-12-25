@@ -98,7 +98,7 @@ function documentPage(
     `<h1>${escape(title)}</h1><p>${escape(description)}</p>${body}`
   const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0e1a">
+<meta name="theme-color" content="${home ? '#f4f6fa' : '#0b0e1a'}">
 <title data-landing>${escape(head?.meta.find((m) => m.title)?.title || (path === '/' ? title : siteTitle(title)))}</title>
 <meta data-landing name="description" content="${escape(description || title)}">
 <link data-landing rel="canonical" href="${siteOrigin + path}">
@@ -112,7 +112,7 @@ ${home ? '<script data-landing id="folio-home-data" type="application/json">' + 
 ${showLoading && !home ? skeleton() : ''}${homeMast}
 <main class="wrap folio-landing-content${home ? ' folio-landing-home' : ''}">
 ${content}
-${links.length ? `<nav>${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
+${links.length ? `<nav class="folio-landing-links">${links.map(c => `<p><a href="${escape(c.href)}">${escape(c.title)}</a></p>`).join('')}</nav>` : ''}
 </main>
 <footer class="wrap foot"><div class="foot-links">${renderToStaticMarkup(createElement(IcpLink))}</div></footer>
 </div>
@@ -192,7 +192,7 @@ export async function landing(url: URL): Promise<Response> {
         }[kind],
         groups.flatMap<Card>((g) =>
           kind === 'works'
-            ? [g.work]
+            ? [...g.portraits, g.work]
             : g.portraits,
         ),
       )

@@ -191,6 +191,9 @@ func TestVoiceStylesAndInteractionStayWithinTheScene(t *testing.T) {
 			}
 			return "我说过，那道门、今晚给你留着。", nil
 		case 2:
+			if !strings.Contains(instructions, "照搬了 Voice.Samples") {
+				t.Fatalf("rewrite did not explain the violation: %s", instructions)
+			}
 			return "嗯，我把门掩好。", nil
 		default:
 			if !strings.Contains(instructions, "in English") || strings.Contains(instructions, "那道门今晚给你留着") ||
@@ -200,11 +203,9 @@ func TestVoiceStylesAndInteractionStayWithinTheScene(t *testing.T) {
 			return "I'll put it here beside us.", nil
 		}
 	})
-	if next, err := Turn(ctx, model, scene, state, input, "zh-CN"); err == nil || len(next.Turns) != 0 {
-		t.Fatalf("copied private sample accepted: %+v %v", next, err)
-	}
-	if _, err := Turn(ctx, model, scene, state, input, "zh-CN"); err != nil {
-		t.Fatalf("reply with a commonplace syllable was blocked: %v", err)
+	if next, err := Turn(ctx, model, scene, state, input, "zh-CN"); err != nil || calls != 2 ||
+		len(next.Turns) != 1 || next.Turns[0].Answer != "嗯，我把门掩好。" {
+		t.Fatalf("copied private sample was not rewritten: %+v %v (calls %d)", next, err, calls)
 	}
 	if _, err := Turn(ctx, model, scene, state, input, "en"); err != nil || calls != 3 {
 		t.Fatalf("different-locale reply failed: %v (calls %d)", err, calls)
@@ -213,7 +214,7 @@ func TestVoiceStylesAndInteractionStayWithinTheScene(t *testing.T) {
 
 func TestStagedDisclosureUsesOnlyEffectiveSpeech(t *testing.T) {
 	scene := Scene{Interaction: Intrigue, Hesitation: "我怕药里有人动了手脚", Situation: "药碾搁在桌边",
-		Knowledge: []Knowledge{{"witnessed", "药渣发黑"}, {"heard", "有人说药苦"}, {"inferred", "也许被调包"}, {"unknown", "幕后主使"}}}
+		Knowledge: []Knowledge{{Kind: "witnessed", Text: "药渣发黑"}, {Kind: "heard", Text: "有人说药苦"}, {Kind: "inferred", Text: "也许被调包"}, {Kind: "unknown", Text: "幕后主使"}}}
 	cases := []struct {
 		text  string
 		stage TrustStage
@@ -254,7 +255,7 @@ func TestStagedDisclosureUsesOnlyEffectiveSpeech(t *testing.T) {
 }
 
 func TestStageRebuildAndOrdinaryScenes(t *testing.T) {
-	scene := Scene{UnlockTurns: 5, Hesitation: "  ", Knowledge: []Knowledge{{"inferred", "也许下过雨"}}}
+	scene := Scene{UnlockTurns: 5, Hesitation: "  ", Knowledge: []Knowledge{{Kind: "inferred", Text: "也许下过雨"}}}
 	legacy := spokenTurn("路面还有水。", "嗯。")
 	turns := []Exchange{legacy, legacy, legacy, spokenTurn("桥上也有水。", ""), {Input: Input{Action: Speak, Text: "路面积水"}, Mode: "checking", Answer: "场外核实"}}
 	if trustStage(scene, turns, "地上有水吗？") != StageWavering || trustStage(scene, append(turns, legacy), "路滑慢走。") != StageOpen {
@@ -278,7 +279,7 @@ func TestStageRebuildAndOrdinaryScenes(t *testing.T) {
 }
 
 func TestStructuredReplyAndFallback(t *testing.T) {
-	scene := Scene{Voice: &Voice{Locale: "zh-CN", Samples: []VoiceSample{{Text: "门外的雨还没停。"}}}}
+	scene := Scene{Voice: &Voice{Locale: "zh-CN", Samples: []VoiceSample{{Text: "门外的雨到现在还没停。"}}}}
 	for _, tc := range []struct {
 		raw         string
 		mood        Mood
@@ -292,13 +293,13 @@ func TestStructuredReplyAndFallback(t *testing.T) {
 		{`{"cue":"点头\n摇头","line":"嗯。"}`, MoodCalm, "", "嗯。"},
 		{`{"cue":"` + strings.Repeat("笑", 40) + `","line":"嗯。"}`, MoodCalm, strings.Repeat("笑", 40), "嗯。"},
 		{`{"mood":1,"cue":false,"line":"嗯。"}`, MoodCalm, "", "嗯。"},
-		{`{"cue":"门外的雨，还没停！","line":"听见了。"}`, "", "", ""},
-		{`{"line":"我说，门外的雨还没停。"}`, "", "", ""},
+		{`{"cue":"门外的雨，到现在还没停！","line":"听见了。"}`, MoodCalm, "", "听见了。"},
+		{`{"line":"我说，门外的雨到现在还没停。"}`, "", "", ""},
 	} {
 		model := ModelFunc(func(context.Context, string, string) (string, error) { return tc.raw, nil })
 		s, err := Turn(context.Background(), model, scene, State{}, Input{Action: Speak, Text: "刚才怎么了？"}, "zh-CN")
 		if tc.answer == "" {
-			if err == nil || !strings.Contains(err.Error(), "private voice") || len(s.Turns) != 0 {
+			if !errors.Is(err, ErrReplyCopiesSample) || len(s.Turns) != 0 {
 				t.Fatalf("private material accepted: %s", tc.raw)
 			}
 			continue

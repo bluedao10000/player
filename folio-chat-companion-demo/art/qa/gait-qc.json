@@ -1,0 +1,822 @@
+{
+  "idle": {
+    "count": 4,
+    "scale": 0.4978,
+    "heightRange": [
+      224.0,
+      224.0
+    ],
+    "headWidthRange": [
+      103.0,
+      103.0
+    ],
+    "torsoCxJitterPx": 0.12,
+    "bottomYRange": [
+      248.0,
+      248.0
+    ],
+    "frames": [
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 103.0,
+        "headWidth": 103.0,
+        "torsoCx": 127.99,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          145,
+          39,
+          351,
+          489
+        ],
+        "pastePos": [
+          74,
+          24
+        ],
+        "scaledSize": [
+          103,
+          224
+        ],
+        "scale": 0.4978
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 103.0,
+        "headWidth": 103.0,
+        "torsoCx": 127.94,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          145,
+          39,
+          351,
+          489
+        ],
+        "pastePos": [
+          74,
+          24
+        ],
+        "scaledSize": [
+          103,
+          224
+        ],
+        "scale": 0.4978
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 103.0,
+        "headWidth": 103.0,
+        "torsoCx": 128.03,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          145,
+          39,
+          351,
+          489
+        ],
+        "pastePos": [
+          74,
+          24
+        ],
+        "scaledSize": [
+          103,
+          224
+        ],
+        "scale": 0.4978
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 103.0,
+        "headWidth": 103.0,
+        "torsoCx": 127.91,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          145,
+          39,
+          351,
+          489
+        ],
+        "pastePos": [
+          74,
+          24
+        ],
+        "scaledSize": [
+          103,
+          224
+        ],
+        "scale": 0.4978
+      }
+    ]
+  },
+  "walk": {
+    "count": 8,
+    "scale": 0.6667,
+    "heightRange": [
+      223.0,
+      224.0
+    ],
+    "headWidthRange": [
+      105.0,
+      107.0
+    ],
+    "torsoCxJitterPx": 0.89,
+    "bottomYRange": [
+      248.0,
+      248.0
+    ],
+    "frames": [
+      {
+        "topY": 25.0,
+        "bottomY": 248.0,
+        "height": 223.0,
+        "width": 114.0,
+        "headWidth": 106.0,
+        "torsoCx": 128.37,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          85,
+          23,
+          256,
+          358
+        ],
+        "pastePos": [
+          71,
+          25
+        ],
+        "scaledSize": [
+          114,
+          223
+        ],
+        "scale": 0.6667
+      },
+      {
+        "topY": 25.0,
+        "bottomY": 248.0,
+        "height": 223.0,
+        "width": 107.0,
+        "headWidth": 105.0,
+        "torsoCx": 127.62,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          85,
+          23,
+          245,
+          358
+        ],
+        "pastePos": [
+          70,
+          25
+        ],
+        "scaledSize": [
+          107,
+          223
+        ],
+        "scale": 0.6667
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 105.0,
+        "headWidth": 105.0,
+        "torsoCx": 128.28,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          81,
+          23,
+          239,
+          359
+        ],
+        "pastePos": [
+          69,
+          24
+        ],
+        "scaledSize": [
+          105,
+          224
+        ],
+        "scale": 0.6667
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 109.0,
+        "headWidth": 105.0,
+        "torsoCx": 127.59,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          80,
+          22,
+          244,
+          358
+        ],
+        "pastePos": [
+          72,
+          24
+        ],
+        "scaledSize": [
+          109,
+          224
+        ],
+        "scale": 0.6667
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 109.0,
+        "headWidth": 105.0,
+        "torsoCx": 127.64,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          85,
+          23,
+          249,
+          359
+        ],
+        "pastePos": [
+          71,
+          24
+        ],
+        "scaledSize": [
+          109,
+          224
+        ],
+        "scale": 0.6667
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 105.0,
+        "headWidth": 105.0,
+        "torsoCx": 127.83,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          84,
+          23,
+          242,
+          359
+        ],
+        "pastePos": [
+          70,
+          24
+        ],
+        "scaledSize": [
+          105,
+          224
+        ],
+        "scale": 0.6667
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 105.0,
+        "headWidth": 105.0,
+        "torsoCx": 128.36,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          81,
+          23,
+          239,
+          359
+        ],
+        "pastePos": [
+          69,
+          24
+        ],
+        "scaledSize": [
+          105,
+          224
+        ],
+        "scale": 0.6667
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 115.0,
+        "headWidth": 107.0,
+        "torsoCx": 128.48,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          82,
+          20,
+          254,
+          356
+        ],
+        "pastePos": [
+          71,
+          24
+        ],
+        "scaledSize": [
+          115,
+          224
+        ],
+        "scale": 0.6667
+      }
+    ]
+  },
+  "shy": {
+    "count": 4,
+    "scale": 0.4907,
+    "heightRange": [
+      224.0,
+      224.0
+    ],
+    "headWidthRange": [
+      103.0,
+      103.0
+    ],
+    "torsoCxJitterPx": 0.51,
+    "bottomYRange": [
+      248.0,
+      248.0
+    ],
+    "frames": [
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 103.0,
+        "headWidth": 103.0,
+        "torsoCx": 128.09,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          147,
+          32,
+          356,
+          489
+        ],
+        "pastePos": [
+          74,
+          24
+        ],
+        "scaledSize": [
+          103,
+          224
+        ],
+        "scale": 0.4907
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 103.0,
+        "headWidth": 103.0,
+        "torsoCx": 128.45,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          147,
+          32,
+          356,
+          489
+        ],
+        "pastePos": [
+          73,
+          24
+        ],
+        "scaledSize": [
+          103,
+          224
+        ],
+        "scale": 0.4907
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 103.0,
+        "headWidth": 103.0,
+        "torsoCx": 127.94,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          147,
+          33,
+          356,
+          489
+        ],
+        "pastePos": [
+          71,
+          24
+        ],
+        "scaledSize": [
+          103,
+          224
+        ],
+        "scale": 0.4907
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 103.0,
+        "headWidth": 103.0,
+        "torsoCx": 128.0,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          147,
+          33,
+          356,
+          489
+        ],
+        "pastePos": [
+          74,
+          24
+        ],
+        "scaledSize": [
+          103,
+          224
+        ],
+        "scale": 0.4907
+      }
+    ]
+  },
+  "roll": {
+    "count": 8,
+    "scale": 0.6588,
+    "heightRange": [
+      136.0,
+      224.0
+    ],
+    "headWidthRange": [
+      101.0,
+      182.0
+    ],
+    "torsoCxJitterPx": 12.09,
+    "bottomYRange": [
+      248.0,
+      248.0
+    ],
+    "frames": [
+      {
+        "topY": 35.0,
+        "bottomY": 248.0,
+        "height": 213.0,
+        "width": 131.0,
+        "headWidth": 103.0,
+        "torsoCx": 127.65,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          71,
+          34,
+          270,
+          357
+        ],
+        "pastePos": [
+          66,
+          35
+        ],
+        "scaledSize": [
+          131,
+          213
+        ],
+        "scale": 0.6588
+      },
+      {
+        "topY": 50.0,
+        "bottomY": 248.0,
+        "height": 198.0,
+        "width": 157.0,
+        "headWidth": 113.0,
+        "torsoCx": 127.72,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          59,
+          56,
+          298,
+          357
+        ],
+        "pastePos": [
+          47,
+          50
+        ],
+        "scaledSize": [
+          157,
+          198
+        ],
+        "scale": 0.6588
+      },
+      {
+        "topY": 112.0,
+        "bottomY": 248.0,
+        "height": 136.0,
+        "width": 191.0,
+        "headWidth": 171.0,
+        "torsoCx": 127.64,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          28,
+          150,
+          318,
+          356
+        ],
+        "pastePos": [
+          26,
+          112
+        ],
+        "scaledSize": [
+          191,
+          136
+        ],
+        "scale": 0.6588
+      },
+      {
+        "topY": 89.0,
+        "bottomY": 248.0,
+        "height": 159.0,
+        "width": 196.0,
+        "headWidth": 163.0,
+        "torsoCx": 132.47,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          19,
+          115,
+          317,
+          356
+        ],
+        "pastePos": [
+          23,
+          89
+        ],
+        "scaledSize": [
+          196,
+          159
+        ],
+        "scale": 0.6588
+      },
+      {
+        "topY": 73.0,
+        "bottomY": 248.0,
+        "height": 175.0,
+        "width": 209.0,
+        "headWidth": 182.0,
+        "torsoCx": 139.69,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          9,
+          91,
+          326,
+          356
+        ],
+        "pastePos": [
+          28,
+          73
+        ],
+        "scaledSize": [
+          209,
+          175
+        ],
+        "scale": 0.6588
+      },
+      {
+        "topY": 29.0,
+        "bottomY": 248.0,
+        "height": 219.0,
+        "width": 117.0,
+        "headWidth": 101.0,
+        "torsoCx": 128.43,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          87,
+          22,
+          264,
+          355
+        ],
+        "pastePos": [
+          75,
+          29
+        ],
+        "scaledSize": [
+          117,
+          219
+        ],
+        "scale": 0.6588
+      },
+      {
+        "topY": 35.0,
+        "bottomY": 248.0,
+        "height": 213.0,
+        "width": 116.0,
+        "headWidth": 103.0,
+        "torsoCx": 127.6,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          72,
+          32,
+          248,
+          356
+        ],
+        "pastePos": [
+          70,
+          35
+        ],
+        "scaledSize": [
+          116,
+          213
+        ],
+        "scale": 0.6588
+      },
+      {
+        "topY": 24.0,
+        "bottomY": 248.0,
+        "height": 224.0,
+        "width": 104.0,
+        "headWidth": 104.0,
+        "torsoCx": 128.44,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "sourceEdgeTouch": {
+          "top": false,
+          "bottom": false,
+          "left": false,
+          "right": false
+        },
+        "sourceBBox": [
+          76,
+          16,
+          234,
+          356
+        ],
+        "pastePos": [
+          68,
+          24
+        ],
+        "scaledSize": [
+          104,
+          224
+        ],
+        "scale": 0.6588
+      }
+    ]
+  }
+}

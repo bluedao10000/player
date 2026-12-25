@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-25",
+  "model": "gemini-nano-banana-3 (via built-in generate_image tool)",
+  "environmentNotes": {
+    "gameStudioMcpInstalled": false,
+    "nativeTransparentBackgroundParamExposed": false,
+    "maxInputImagesPerCall": 3,
+    "alphaPipeline": "Generated on flat #FF00FF magenta chroma-key background following danicat/game-studio sprite-animation conventions, then extracted to true 8-bit RGBA PNG (alpha min=0, max=255) with border flood-fill, enclosed magenta-hole cleanup, and 3px boundary despill in scripts/normalize_sprites.py."
+  },
+  "referenceAudit": {
+    "directModelInputsForReferenceSheet": [
+      "01-Core/01-full-body.png",
+      "01-Core/03-profile.jpg",
+      "04-Chibi/11-chibi-full.jpg"
+    ],
+    "visualVerificationAndPromptEncoded": [
+      "01-Core/02-front.jpg",
+      "01-Core/04-color-views.jpg",
+      "02-Expressions/05-delighted.jpg",
+      "02-Expressions/06-blush.jpg",
+      "02-Expressions/07-unimpressed.jpg",
+      "02-Expressions/08-surprised.jpg",
+      "03-Design/09-turnaround.jpg",
+      "03-Design/10-faces.jpg",
+      "04-Chibi/12-chibi-surprise.jpg"
+    ],
+    "unusedAsModelInputReason": "generate_image enforces maxItems=3 on ImagePaths; 02-front.jpg features were encoded verbatim and verified side-by-side against the frozen art/reference.png and 80px scale check. 05/07/08/12 served strictly as expression contrast & chibi simplification visual checks."
+  },
+  "assets": [
+    {
+      "id": "reference",
+      "outputPath": "art/reference.png",
+      "aspectRatio": "16:9",
+      "actualSize": "1344x756",
+      "inputImages": [
+        "01-Core/01-full-body.png",
+        "01-Core/03-profile.jpg",
+        "04-Chibi/11-chibi-full.jpg"
+      ],
+      "attempts": 1,
+      "postProcess": "Removed faint horizontal floor guide line near y=717..720 and verified 80px readability on light and Folio dark (#0b0e1a) backgrounds.",
+      "promptSummary": "Three-view full-body chibi Maomao turnaround (front, 3/4 right, strict right profile), 2-head proportions from 11, outfit/colors from 01, face/bangs/freckles/neutral expression from 02, right-facing profile/bun/periwinkle ribbon from 03."
+    },
+    {
+      "id": "idle",
+      "outputPath": "art/raw/idle.png",
+      "grid": "2x2",
+      "frames": 4,
+      "aspectRatio": "1:1",
+      "inputImages": ["art/reference.png"],
+      "attempts": 1,
+      "status": "passed",
+      "promptSummary": "4-frame 3/4-right idle cycle on flat #FF00FF: (1) calm open eyes, (2) subtle inhale shoulder rise, (3) gentle closed-eye blink with hem lag, (4) calm exhale open eyes."
+    },
+    {
+      "id": "walk",
+      "outputPath": "art/raw/walk.png",
+      "grid": "4x2",
+      "frames": 8,
+      "aspectRatio": "16:9",
+      "inputImages": ["art/reference.png"],
+      "attempts": 2,
+      "repairs": [
+        {
+          "frame": "walk[7] (index 11)",
+          "reason": "Frame 8 in initial 4x2 sheet kept near arm forward (similar to Frame 4) instead of swinging back into Frame 1 contact; also hit one transient HTTP 503 capacity error on full-sheet retry.",
+          "fix": "Surgically generated single high-res replacement frame art/source/walk_frame8_chroma.jpg (near arm back, far arm forward, rear toe push-off) and composited at exact standing scale."
+        }
+      ],
+      "status": "passed",
+      "promptSummary": "8-frame strict right-profile walk cycle on flat #FF00FF: Contact, Down, Passing, Push-off for alternating left/right legs and opposing arms."
+    },
+    {
+      "id": "shy",
+      "outputPath": "art/raw/shy.png",
+      "grid": "2x2",
+      "frames": 4,
+      "aspectRatio": "1:1",
+      "inputImages": ["art/reference.png"],
+      "attempts": 1,
+      "status": "passed",
+      "promptSummary": "4-frame 3/4-right bashful reaction on flat #FF00FF: (1) gaze averts sideways, (2) warm cheek blush and tucked shoulders, (3) head lowered while right hand tidies left green cuff, (4) shy upward peek relaxing toward idle."
+    },
+    {
+      "id": "roll",
+      "outputPath": "art/raw/roll.png",
+      "grid": "4x2",
+      "frames": 8,
+      "aspectRatio": "16:9",
+      "inputImages": ["art/reference.png"],
+      "attempts": 3,
+      "repairs": [
+        {
+          "frame": "roll[3] (index 19) & roll[4] (index 20)",
+          "reason": "In initial 4x2 sheet, frames 4 and 5 duplicated a backward-oriented pose (head right, feet left); full-sheet v2 hit transient HTTP 503 capacity error.",
+          "fix": "Surgically generated roll[3] (art/source/roll_frame4_chroma.jpg: shoulder-grounded inverted tucked ball, head bottom-left, shoes arcing overhead) and roll[4] (art/source/roll_frame5_chroma.jpg: curved lower-back roll-over, head left curling upright facing right, knees/shoes swinging down-right), calibrated to 0.71x and 0.78x standing height so head scale stays locked without inflating the tucked pose."
+        }
+      ],
+      "status": "passed",
+      "promptSummary": "8-frame strict right-profile clockwise forward somersault on flat #FF00FF: crouch, tuck/reach, hands plant & toe push-off, shoulder-grounded inverted tuck, back roll-over, feet touchdown, half-squat stabilize, upright balance."
+    }
+  ]
+}

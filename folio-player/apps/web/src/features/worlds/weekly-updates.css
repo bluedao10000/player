@@ -1,14 +1,17 @@
 .folio-weekly-updates {
-  margin-block: 1.75rem;
+  margin-block: 32px 8px;
 }
 .folio-weekly-updates h2 {
-  font-size: 1.22rem;
-  margin: 0 0 .7rem;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  color: var(--text, #141923);
 }
 .folio-weekly-updates .folio-weekly-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: .65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -16,38 +19,72 @@
 .folio-weekly-updates .folio-weekly-row {
   display: flex;
   flex-direction: column;
-  gap: .22rem;
+  gap: 4px;
   flex: 1;
-  border: 1px solid var(--line, #3b365b);
-  border-radius: .65rem;
-  background: var(--surface, #1b1a31);
-  padding: .75rem 1rem;
+  border: 1px solid var(--line, rgba(20, 25, 35, 0.09));
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  padding: 13px 15px;
   box-sizing: border-box;
   color: inherit;
   text-decoration: none;
+  box-shadow: 0 2px 6px rgba(20, 35, 70, 0.03);
+  transition: border-color 160ms ease;
+}
+.folio-weekly-updates .folio-weekly-row:hover {
+  border-color: var(--sky-line, rgba(38, 99, 235, 0.28));
+}
+.folio-weekly-updates .folio-weekly-row strong {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.38;
+  color: var(--text, #141923);
 }
 .folio-weekly-updates .folio-weekly-row:hover strong {
-  text-decoration: underline;
-  text-underline-offset: .2em;
+  color: var(--sky, #2663eb);
 }
 .folio-weekly-updates .folio-weekly-row :is(span, time) {
-  color: var(--muted, #bcb8d5);
-  font-size: .85rem;
+  color: var(--muted, #58647a);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 .folio-weekly-list > li {
   display: flex;
   flex-direction: column;
-  gap: .35rem;
+  gap: 6px;
 }
 .folio-weekly-actions:not(:empty) {
   display: flex;
   justify-content: flex-end;
-  gap: .35rem;
+  gap: 8px;
 }
-.folio-weekly-actions a.ui-btn { text-decoration: none; }
+.folio-weekly-actions .ui-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line, rgba(20, 25, 35, 0.12));
+  background: var(--surface, #ffffff);
+  color: var(--muted, #58647a);
+  font-size: 13px;
+  font-weight: 600;
+}
+.folio-weekly-actions a.ui-btn {
+  text-decoration: none;
+  color: var(--accent, #df4574);
+  border-color: var(--accent-line, rgba(223, 69, 116, 0.28));
+  background: var(--accent-tint, rgba(223, 69, 116, 0.09));
+}
+.folio-weekly-actions .folio-weekly-follow[aria-pressed='true'] {
+  color: var(--sky, #2663eb);
+  border-color: var(--sky-line, rgba(38, 99, 235, 0.28));
+  background: var(--sky-tint, rgba(38, 99, 235, 0.08));
+}
 
 .folio-weekly-more > summary {
   cursor: pointer;
-  padding-block: .9rem;
+  padding-block: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sky, #2663eb);
 }

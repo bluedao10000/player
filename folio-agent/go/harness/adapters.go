@@ -75,7 +75,7 @@ func (a RoleplayAdapter) Run(ctx context.Context, c RoleplayCase) (RoleplayResul
 		}
 		state = next
 		tr.AddEvent(TraceEvent{Kind: "parser", Parser: &ParserEvent{Status: "accepted"}})
-		tr.AddEvent(TraceEvent{Kind: "verifier", Verifier: &VerifierEvent{Status: "pass"}})
+		tr.AddEvent(TraceEvent{Kind: "verifier", Verifier: &VerifierEvent{Status: "pass", Reason: "roleplay hard guards only"}})
 	}
 	result := RoleplayResult{CaseID: c.ID, Turns: state.Turns, Trace: tr}
 	if a.MetricsHook != nil {

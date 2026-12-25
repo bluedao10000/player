@@ -1,18 +1,18 @@
 {
   "schemaVersion": "folio-harness/v1",
-  "id": "role-dialogue-propose-compose-v2-003",
-  "parent": "role-dialogue-propose-compose-v2-002",
-  "hashSha256": "62fe1aac0e4401849e7c7c13234b9f23bb61a10450162a364ac76b56d44e081d",
+  "id": "role-dialogue-propose-compose-v2-004",
+  "parent": "role-dialogue-propose-compose-v2-003",
+  "hashSha256": "be44c9d0c6394d552490c427e32cc656ce9eff160c8494a1d1cb6f3b5c9dbeed",
   "taskFamily": "role-dialogue",
   "promptBundle": {
     "id": "roleplay-main",
-    "version": "1",
-    "sha256": "16b0be951dbeeb89bb424d1dc3f45a8d7e510517fcd9520b4d1f28904f86bf82"
+    "version": "2",
+    "sha256": "7eea8770beeeada15c8e4f0c1e15fe16f0b1f72458119a97a71c7280e32658f8"
   },
   "policyBundle": {
     "id": "offline-policy",
-    "version": "1",
-    "sha256": "f98eac839942d48e38b00dbac638ecf2f87645035f593b629632a4dbc7ddf88b"
+    "version": "2",
+    "sha256": "ac0ec0944926bfaaca4693ce05c1f2a1d27b5284b60e5a0e57da7256e22cf24c"
   },
   "runtime": {
     "language": "go",

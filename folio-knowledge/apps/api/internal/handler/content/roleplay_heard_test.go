@@ -74,11 +74,11 @@ func TestPublishedListenerGetsOnlyVerifiedReport(t *testing.T) {
 			if !tc.want {
 				return
 			}
-			if len(s.Knowledge) != 1 || s.Knowledge[0] != (roleplay.Knowledge{Kind: "heard", Text: report}) {
+			if len(s.Knowledge) != 1 || s.Knowledge[0] != (roleplay.Knowledge{Kind: "heard", Text: report, Source: "雷恩"}) {
 				t.Fatal(s.Knowledge)
 			}
 			model := roleplay.ModelFunc(func(_ context.Context, system, input string) (string, error) {
-				if !strings.Contains(system, report) || !strings.Contains(system, "只有大意") || strings.Contains(system, "蓝宝石戒指") || !strings.Contains(input, "蓝宝石戒指") {
+				if !strings.Contains(system, report) || !strings.Contains(system, `"source":"雷恩"`) || !strings.Contains(system, "转述大意") || strings.Contains(system, "蓝宝石戒指") || !strings.Contains(input, "蓝宝石戒指") {
 					t.Fatal("lost the report or promoted a reader suggestion")
 				}
 				return "他告诉我，村民信的是我一直以来的努力。原话我记不清了。", nil

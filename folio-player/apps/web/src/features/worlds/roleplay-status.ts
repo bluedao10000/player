@@ -54,7 +54,7 @@ type CharacterLinks = Map<string, { href: string; episode: number }>
 
 // Published Ops scenes use cast- plus the first six SHA-256 bytes of the name.
 // Only match names already visible and unambiguous in the work's public cast.
-async function castIds(people: CharacterCard[]) {
+async function castIds(people: Pick<CharacterCard, 'slug' | 'name'>[]) {
   const ids = new Map<string, string>()
   for (const { slug } of people) if (roleplaySlug(slug)) ids.set(slug, slug)
   if (!globalThis.crypto?.subtle) return ids
@@ -70,12 +70,19 @@ async function castIds(people: CharacterCard[]) {
 
 // Focus on recent releases. Show each batch of matches as it arrives,
 // without scanning hundreds of episodes on a long-running series.
-export async function workRoleplayLinks(work: string, chapters: ChapterCard[], characters: CharacterCard[],
-  signal: AbortSignal, onMatch?: (links: CharacterLinks) => void) {
+export async function workRoleplayLinks(
+  work: string,
+  chapters: Pick<ChapterCard, 'slug' | 'episode'>[],
+  characters: Pick<CharacterCard, 'slug' | 'name'>[],
+  signal: AbortSignal,
+  onMatch?: (links: CharacterLinks) => void,
+  targetSlugs?: Iterable<string>,
+) {
   const links: CharacterLinks = new Map()
   if (!roleplaySlug(work)) return links
   const ids = await castIds(characters)
-  const remaining = new Set(ids.values())
+  const scoped = targetSlugs ? new Set(targetSlugs) : undefined
+  const remaining = new Set([...ids.values()].filter(slug => !scoped || scoped.has(slug)))
   const newest = chapters.filter(chapter => roleplaySlug(chapter.slug)).slice(-12).reverse()
   for (let i = 0; i < newest.length && remaining.size && !signal.aborted; i += 4) {
     const batch = newest.slice(i, i + 4)

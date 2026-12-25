@@ -2,7 +2,6 @@ package roleplay
 
 import (
 	"encoding/json"
-	"errors"
 	"strings"
 	"unicode/utf8"
 )
@@ -52,25 +51,16 @@ func parseReply(raw string, samples, recentCues []string) (reply, error) {
 		r.Line = raw
 	}
 	r.Line, r.Cue = strings.TrimSpace(r.Line), strings.TrimSpace(r.Cue)
-	if r.Line == "" || utf8.RuneCountInString(r.Line) > 2400 {
-		return reply{}, errors.New("invalid roleplay reply")
+	if err := checkLine(r.Line, samples); err != nil {
+		return reply{}, err
 	}
 	if !r.Mood.Valid() {
 		r.Mood = MoodCalm
 	}
-	line, cue := normalizeSample(r.Line), normalizeSample(r.Cue)
-	for _, sample := range samples {
-		text := normalizeSample(sample)
-		size := utf8.RuneCountInString(text)
-		if (size >= 3 && (line == text || cue == text)) ||
-			(size >= 6 && (strings.Contains(line, text) || strings.Contains(cue, text))) {
-			return reply{}, errors.New("roleplay reply repeated private voice material")
-		}
-	}
 	if utf8.RuneCountInString(r.Cue) > 40 || strings.ContainsAny(r.Cue, "\r\n") {
 		r.Cue = ""
 	}
-	if repeatedCue(r.Cue, recentCues) {
+	if repeatedCue(r.Cue, recentCues) || copiesVoiceSample(r.Cue, samples) {
 		r.Cue = ""
 	}
 	return r, nil

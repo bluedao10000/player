@@ -41,7 +41,7 @@ target AS (
         SELECT jsonb_agg(CASE WHEN scene @> (link->'scene')
           AND coalesce(scene->>'knowledge','[]')='[]'
           THEN scene || jsonb_build_object('knowledge',jsonb_build_array(
-            jsonb_build_object('kind','heard','text',link->>'report')))
+            jsonb_strip_nulls(jsonb_build_object('kind','heard','text',link->>'report','source',link->>'source'))))
           ELSE scene END ORDER BY n)
         FROM jsonb_array_elements(p.body->'scenes') WITH ORDINALITY AS scenes(scene,n)
       ))

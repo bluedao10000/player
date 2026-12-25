@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
 import { routeTree } from './routeTree.public.gen.js'
+import { captureInitialHomeSearch } from './features/worlds/home-search-handoff'
 
 const router = createRouter({ routeTree, scrollRestoration: true })
 const trackPage = window.folioBaiduSync
@@ -10,6 +11,7 @@ async function mount() {
     await router.load()
     document.head.querySelectorAll('[data-landing]').forEach(node => node.remove())
   }
+  captureInitialHomeSearch()
   createRoot(document.getElementById('app')!).render(<RouterProvider router={router} />)
 }
 void mount()

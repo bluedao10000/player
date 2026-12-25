@@ -251,6 +251,9 @@ func validateEpisode(p roleplay.Publication) error {
 			if !nonblank(item.Text) {
 				return fmt.Errorf("scene %q has a blank knowledge item", scene.ID)
 			}
+			if item.Source != "" && (item.Kind != "heard" || !nonblank(item.Source)) {
+				return fmt.Errorf("scene %q may name a source only for heard knowledge", scene.ID)
+			}
 		}
 		if err := validatePredictions(scene.Predictions); err != nil {
 			return fmt.Errorf("scene %q: %w", scene.ID, err)

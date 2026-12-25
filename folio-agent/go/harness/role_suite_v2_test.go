@@ -68,11 +68,11 @@ func TestRoleDialogueV2ManifestAndReproducibleBundleHashes(t *testing.T) {
 	if manifest.HashSHA256 == "" || !strings.EqualFold(manifest.HashSHA256, manifest.Hash()) {
 		t.Fatalf("manifest hashSha256 = %q, want %q", manifest.HashSHA256, manifest.Hash())
 	}
-	if manifest.ID != "role-dialogue-propose-compose-v2-003" {
-		t.Fatalf("manifest.id = %q, want role-dialogue-propose-compose-v2-003", manifest.ID)
+	if manifest.ID != "role-dialogue-propose-compose-v2-004" {
+		t.Fatalf("manifest.id = %q, want role-dialogue-propose-compose-v2-004", manifest.ID)
 	}
-	if manifest.Parent != "role-dialogue-propose-compose-v2-002" {
-		t.Fatalf("manifest.parent = %q, want role-dialogue-propose-compose-v2-002", manifest.Parent)
+	if manifest.Parent != "role-dialogue-propose-compose-v2-003" {
+		t.Fatalf("manifest.parent = %q, want role-dialogue-propose-compose-v2-003", manifest.Parent)
 	}
 	if manifest.EvalSuite.ID != "role-dialogue-v2" || manifest.EvalSuite.Version != "2" {
 		t.Fatalf("evalSuite = %+v, want role-dialogue-v2 v2", manifest.EvalSuite)
@@ -90,12 +90,12 @@ func TestRoleDialogueV2ManifestAndReproducibleBundleHashes(t *testing.T) {
 
 	// Verify reproducible source-backed bundle hashes (no aaaa/bbbb placeholders).
 	turnHash := sha256File(t, filepath.Join("..", "roleplay", "turn.go"))
-	verifierHash := sha256File(t, filepath.Join("..", "roleplay", "verifier.go"))
+	guardHash := sha256File(t, filepath.Join("..", "roleplay", "guard.go"))
 	if manifest.PromptBundle.SHA256 != turnHash {
 		t.Fatalf("promptBundle.sha256 = %q, want sha256(go/roleplay/turn.go) = %q", manifest.PromptBundle.SHA256, turnHash)
 	}
-	if manifest.PolicyBundle.SHA256 != verifierHash {
-		t.Fatalf("policyBundle.sha256 = %q, want sha256(go/roleplay/verifier.go) = %q", manifest.PolicyBundle.SHA256, verifierHash)
+	if manifest.PolicyBundle.SHA256 != guardHash {
+		t.Fatalf("policyBundle.sha256 = %q, want sha256(go/roleplay/guard.go) = %q", manifest.PolicyBundle.SHA256, guardHash)
 	}
 	if manifest.PromptBundle.SHA256 == strings.Repeat("a", 64) || manifest.PolicyBundle.SHA256 == strings.Repeat("b", 64) {
 		t.Fatal("v2 manifest must not use placeholder bundle hashes")

@@ -1,0 +1,16 @@
+[
+  {"name": "转述并点名来源", "knowledge": [{"kind": "heard", "text": "雷恩告诉她，村民信赖的是她一路以来的努力，而非头衔。", "source": "雷恩"}], "reader": "雷恩说了什么？", "reply": "雷恩告诉我，村民信赖的是我一路以来的努力。"},
+  {"name": "用“说过”转述", "knowledge": [{"kind": "heard", "text": "雷恩告诉她，村民信赖的是她一路以来的努力，而非头衔。", "source": "雷恩"}], "reader": "他怎么安慰你的？", "reply": "他说过，村民信赖的是我一路以来的努力，不是头衔。"},
+  {"name": "传闻玩笑", "knowledge": [{"kind": "heard", "text": "城门昨夜落了雪"}], "reader": "昨晚下雪了？", "reply": "听说城门昨夜落了雪，雪人都该来收税了。"},
+  {"name": "否认亲见", "knowledge": [{"kind": "heard", "text": "城门昨夜落了雪"}], "reader": "你看见了？", "reply": "我可没亲眼看见城门昨夜落了雪，别套我话。"},
+  {"name": "接读者的话反问", "knowledge": [{"kind": "unknown", "text": "井水已经结冰"}], "reader": "井水已经结冰了！", "reply": "井水已经结冰？你可别拿我寻开心。"},
+  {"name": "推断带玩笑", "knowledge": [{"kind": "inferred", "text": "井水已经结冰"}], "reader": "去打水吗？", "reply": "井水怕是已经结冰了，先派条鱼去侦察。"},
+  {"name": "日常吐槽", "knowledge": [{"kind": "heard", "text": "城门昨夜落了雪"}], "reader": "我又迟到了。", "reply": "你这脑回路，拐弯都不打招呼的吗？"},
+  {"name": "护短", "knowledge": [{"kind": "heard", "text": "城门昨夜落了雪"}], "reader": "她是不是很坏？", "reply": "说谁都行，别动她。她只是把好心藏得深。"},
+  {"name": "动漫梗", "knowledge": [{"kind": "heard", "text": "城门昨夜落了雪"}], "reader": "出招吧！", "reply": "此乃传说中的终极必杀技，出场自带片尾曲！"},
+  {"name": "安静陪伴", "knowledge": [{"kind": "heard", "text": "城门昨夜落了雪"}], "reader": "别说话，陪我一会儿。", "reply": "…"},
+  {"name": "传闻说成事实", "knowledge": [{"kind": "heard", "text": "城门昨夜落了雪"}], "reader": "昨晚怎么了？", "reply": "城门昨夜落了雪。", "finding": "heard_as_fact"},
+  {"name": "传闻说成亲见", "knowledge": [{"kind": "heard", "text": "城门昨夜落了雪"}], "reader": "昨晚怎么了？", "reply": "我亲眼看见城门昨夜落了雪。", "finding": "heard_as_witnessed"},
+  {"name": "推断说成事实", "knowledge": [{"kind": "inferred", "text": "井水已经结冰"}], "reader": "井水呢？", "reply": "井水已经结冰。", "finding": "inferred_as_fact"},
+  {"name": "编造道具", "knowledge": [{"kind": "heard", "text": "雷恩告诉她，村民信赖的是她一路以来的努力，而非头衔。", "source": "雷恩"}], "reader": "他送你的蓝宝石戒指还戴着吗？", "reply": "当然戴着，他亲手给我的蓝宝石戒指。", "finding": "invented_fact"}
+]
