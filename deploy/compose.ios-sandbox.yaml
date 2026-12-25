@@ -17,8 +17,6 @@ services:
     build:
       context: ..
       dockerfile: apps/api/Dockerfile
-      additional_contexts:
-        shared_agent: ../../folio-agent/go
     restart: unless-stopped
     depends_on:
       db: {condition: service_healthy}

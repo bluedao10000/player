@@ -15,7 +15,7 @@ if [ "${EDGE_SMOKE_SKIP_BUILD:-0}" != 1 ]; then
         --build-arg VITE_IMAGE_PUBLIC_ORIGIN=https://img.example.org \
         --build-arg VITE_MEDIA_PUBLIC_ORIGIN=https://media.example.org -t folio-edge-cutover-test -f apps/web/Dockerfile .
     docker build --target reader-api -t folio-reader-api-cutover-test -f apps/web/Dockerfile .
-    docker build -t folio-image-cutover-test apps/image
+    docker build -t folio-image-cutover-test -f apps/image/Dockerfile .
 fi
 openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 1 -subj /CN=www.folio.example \
     -addext 'subjectAltName=DNS:www.folio.example,DNS:img.example.org,DNS:folio-origin.test' \

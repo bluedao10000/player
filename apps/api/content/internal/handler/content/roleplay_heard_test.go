@@ -9,6 +9,7 @@ import (
 
 	"folio.local/apps/agent/roleplay"
 	"folio.local/apps/api/content/internal/testsupport"
+	sqltest "folio.local/apps/api/content/internal/testsupport/fixtures"
 )
 
 func TestPublishedListenerGetsOnlyVerifiedReport(t *testing.T) {
@@ -24,7 +25,7 @@ func TestPublishedListenerGetsOnlyVerifiedReport(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	exec("INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap) VALUES ($1,1,'fixture',true,'{}')", work)
+	exec(sqltest.SeedHeardPublication, work)
 	handler := Handler(db, "fixture")
 	for _, tc := range []struct {
 		name, character, body, state string
@@ -43,16 +44,7 @@ func TestPublishedListenerGetsOnlyVerifiedReport(t *testing.T) {
 			if tc.name == "already authored" {
 				knowledge = `[{"kind":"witnessed","text":"原有场景知识"}]`
 			}
-			exec(`INSERT INTO knowledge_content_pages(work,page,body) VALUES
- ($1,'roleplay/episode-11',jsonb_build_object('work',$1::text,'chapter','episode-11','episode',11,'revision',$2::int,
- 'regions',jsonb_build_object('cn','2026-01-01T00:00:00Z'),'scenes',jsonb_build_array(
- jsonb_build_object('id','episode-conversation','character',$3::text,'characterName','玛蒂娜','knowledge',$6::jsonb),
- jsonb_build_object('id','other','character','lily','characterName','莉莉')))),
- ($1,'chapter/episode-11',jsonb_build_object('content_kind','editorial_guide','chapter',
- jsonb_build_object('slug','episode-11','episode',11,'read_state',$4::text),
- 'blocks',jsonb_build_array(jsonb_build_object('key','paragraph-1','text',$5::text),
- jsonb_build_object('key','paragraph-2','text','莉莉的计划'))))
- ON CONFLICT (work,page) DO UPDATE SET body=excluded.body`, work, tc.revision, tc.character, tc.state, tc.body, knowledge)
+			exec(sqltest.SeedHeardPages, work, tc.revision, tc.character, tc.state, tc.body, knowledge)
 			req := httptest.NewRequest("GET", prefix+"worlds/"+work+"/episodes/"+chapter+"/roleplay?region=cn", nil)
 			req.Header.Set("Authorization", "Bearer fixture")
 			res := httptest.NewRecorder()

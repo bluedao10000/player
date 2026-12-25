@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content/internal/repository/queries/ops"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -80,26 +81,7 @@ func ReadOpsEditorialState(ctx context.Context, db *pgxpool.Pool, key OpsEpisode
 
 func readOpsEditorialState(ctx context.Context, db rowQuerier, key OpsEpisodeKey) (OpsEditorialState, error) {
 	var state OpsEditorialState
-	err := db.QueryRow(ctx, `
-WITH latest AS (
-    SELECT r.revision,r.draft_revision,r.publication IS NOT NULL AS published
-    FROM knowledge_episode_revisions r WHERE (r.work,r.chapter)=($1,$2) ORDER BY r.revision DESC LIMIT 1
-), known AS (
-    SELECT slug AS work FROM published_worlds WHERE slug=$1
-    UNION
-    SELECT e.work FROM knowledge_editorial_works e LEFT JOIN works w ON w.id=e.legacy_work_id
-    WHERE e.work=$1 AND (e.legacy_work_id IS NULL OR w.active)
-)
-SELECT coalesce(d.revision,0),coalesce(r.revision,0),r.draft_revision,
-       coalesce(r.published,false) AND coalesce(p.published,false)
-       AND EXISTS(SELECT FROM knowledge_content_pages WHERE work=$1 AND page='roleplay/'||$2)
-       AND EXISTS(SELECT FROM knowledge_content_pages WHERE work=$1 AND page='chapter/'||$2),
-       NOT EXISTS(SELECT FROM published_worlds w JOIN companion_published_members m ON m.v=w.version_id
-           WHERE w.slug=$1 AND m.slug=$2 AND m.episode > 0),d.body
-FROM known
-LEFT JOIN knowledge_episode_drafts d ON (d.work,d.chapter)=(known.work,$2)
-LEFT JOIN latest r ON true
-LEFT JOIN knowledge_content_publications p ON p.work=known.work`, key.Work, key.Chapter).
+	err := db.QueryRow(ctx, ops.ReadEditorialState, key.Work, key.Chapter).
 		Scan(&state.DraftRevision, &state.ReleaseRevision, &state.ReleasedDraftRevision, &state.Live, &state.NeedsReading, &state.Body)
 	if errors.Is(err, pgx.ErrNoRows) {
 		err = ErrOpsNotFound
@@ -217,9 +199,7 @@ func PrepareOpsEpisode(ctx context.Context, db *pgxpool.Pool, key OpsEpisodeKey,
 			intro = reading.Introduction
 			return nil
 		}
-		return tx.QueryRow(ctx, `SELECT coalesce(m.card->>'intro','')
-FROM published_worlds w JOIN companion_published_members m ON m.v=w.version_id
-WHERE (w.slug,m.slug)=($1,$2)`, key.Work, key.Chapter).Scan(&intro)
+		return tx.QueryRow(ctx, ops.ReadEpisodeIntro, key.Work, key.Chapter).Scan(&intro)
 	})
 	return publication, intro, err
 }
@@ -229,7 +209,7 @@ func requireOpsDraftRevision(ctx context.Context, tx pgx.Tx, key OpsEpisodeKey, 
 		return err
 	}
 	var revision int64
-	err := tx.QueryRow(ctx, `SELECT revision FROM knowledge_episode_drafts WHERE (work,chapter)=($1,$2) FOR UPDATE`,
+	err := tx.QueryRow(ctx, ops.LockDraftRevision,
 		key.Work, key.Chapter).Scan(&revision)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return err
@@ -245,24 +225,7 @@ func verifiedOpsAirTime(ctx context.Context, tx pgx.Tx, key OpsEpisodeKey, state
 	if at.IsZero() || at.After(time.Now()) {
 		return nil, ErrOpsDomesticAired
 	}
-	rows, err := tx.Query(ctx, `
-WITH bound AS (
-    SELECT external_work_id AS id FROM knowledge_editorial_works WHERE work=$1
-), canonical AS (
-    SELECT DISTINCT s.external_id AS id
-    FROM work_worlds w JOIN work_sources s USING(work_id)
-    WHERE w.slug=$1 AND s.provider='bangumi'
-      AND NOT EXISTS(SELECT FROM work_sources other JOIN works k ON k.id=other.work_id AND k.active
-                     WHERE other.provider='bangumi' AND other.external_id=s.external_id AND other.work_id<>s.work_id)
-)
-SELECT r.source_url,r.fetched_at,r.payload->>'aired_at'
-FROM anime_follow_records r
-WHERE r.external_work_id IN (
-    SELECT id FROM bound
-    UNION ALL SELECT min(id) FROM canonical WHERE NOT EXISTS(SELECT FROM bound) HAVING count(*)=1
-) AND r.source IN ('bangumi','bangumi-data') AND r.episode=$2 AND lower(r.region)='cn' AND r.kind='schedule'
-  AND r.payload->>'status'='aired' AND jsonb_typeof(r.payload->'aired_at')='string'
-ORDER BY r.fetched_at DESC,r.source,r.scope,r.record_key`, key.Work, state.Body.Episode)
+	rows, err := tx.Query(ctx, ops.ReadScheduleEvidence, key.Work, state.Body.Episode)
 	if err != nil {
 		return nil, err
 	}
@@ -283,10 +246,7 @@ ORDER BY r.fetched_at DESC,r.source,r.scope,r.record_key`, key.Work, state.Body.
 	}
 	// Preserve the verified regional date when correcting established editorial content.
 	var earlier string
-	err = tx.QueryRow(ctx, `
-SELECT publication#>>'{regions,cn}' FROM knowledge_episode_revisions
-WHERE (work,chapter)=($1,$2) AND (publication->>'episode')::integer=$3 AND publication#>>'{regions,cn}' IS NOT NULL
-ORDER BY revision DESC LIMIT 1`, key.Work, key.Chapter, state.Body.Episode).Scan(&earlier)
+	err = tx.QueryRow(ctx, ops.ReadPreviousAirTime, key.Work, key.Chapter, state.Body.Episode).Scan(&earlier)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return nil, err
 	}
@@ -313,17 +273,14 @@ func opsMutation(ctx context.Context, db *pgxpool.Pool, actor OpsActor, operatio
 	digest := sha256.Sum256(payload)
 	var result json.RawMessage
 	err = repeatableTransaction(ctx, db, func(tx pgx.Tx) error {
-		tag, err := tx.Exec(ctx, `
-INSERT INTO knowledge_ops_receipts(actor,request_key,operation,request_digest) VALUES ($1,$2,$3,$4)
-ON CONFLICT(actor,request_key) DO NOTHING`, actor.Email, actor.Key, operation, digest[:])
+		tag, err := tx.Exec(ctx, ops.InsertReceipt, actor.Email, actor.Key, operation, digest[:])
 		if err != nil {
 			return err
 		}
 		if tag.RowsAffected() == 0 {
 			var savedOperation string
 			var savedDigest []byte
-			err := tx.QueryRow(ctx, `
-SELECT operation,request_digest,response FROM knowledge_ops_receipts WHERE (actor,request_key)=($1,$2)`,
+			err := tx.QueryRow(ctx, ops.ReadReceipt,
 				actor.Email, actor.Key).Scan(&savedOperation, &savedDigest, &result)
 			if err != nil {
 				return err
@@ -343,8 +300,7 @@ SELECT operation,request_digest,response FROM knowledge_ops_receipts WHERE (acto
 		if err != nil {
 			return err
 		}
-		return tx.QueryRow(ctx, `
-UPDATE knowledge_ops_receipts SET response=$3 WHERE (actor,request_key)=($1,$2) RETURNING response`,
+		return tx.QueryRow(ctx, ops.WriteReceiptResponse,
 			actor.Email, actor.Key, value).Scan(&result)
 	})
 	if err != nil {

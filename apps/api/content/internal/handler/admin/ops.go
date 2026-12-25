@@ -15,6 +15,7 @@ import (
 	"unicode"
 
 	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content/internal/repository/queries/ops"
 	"folio.local/apps/api/content/internal/service/aiprovider"
 	"folio.local/apps/api/content/internal/service/knowledge"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -183,7 +184,7 @@ func (h opsHandler) health(w http.ResponseWriter, r *http.Request) {
 	// Check the private migration alongside the connection so an unupgraded DB
 	// cannot pass readiness.
 	var ready bool
-	err := h.db.QueryRow(ctx, `SELECT to_regclass('knowledge_ops_receipts') IS NOT NULL`).Scan(&ready)
+	err := h.db.QueryRow(ctx, ops.HasReceipts).Scan(&ready)
 	if err != nil || !ready {
 		writeError(w, http.StatusServiceUnavailable, "运营数据库尚未就绪。")
 		return

@@ -5,24 +5,28 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"maps"
 	"net/http"
 	"net/http/httputil"
+	"slices"
 	"strconv"
 
+	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/config"
 	"github.com/gin-gonic/gin"
 )
 
 func weeklyUpdatesRelay() gin.HandlerFunc {
 	target := config.WeeklyContentOrigin()
-	if !config.WeeklyEnabled() || target == nil {
-		return func(c *gin.Context) {
-			c.Header("Cache-Control", "no-store")
-			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "weekly updates unavailable"})
-		}
+	unavailable := func(c *gin.Context) {
+		c.Header("Cache-Control", "no-store")
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "weekly updates unavailable"})
 	}
-
+	if !config.WeeklyEnabled() {
+		return unavailable
+	}
 	pilot := config.WeeklyPilotWorks()
+	works := slices.Sorted(maps.Keys(pilot))
 	relay := &httputil.ReverseProxy{
 		Rewrite: func(request *httputil.ProxyRequest) {
 			request.SetURL(target)
@@ -50,6 +54,14 @@ func weeklyUpdatesRelay() gin.HandlerFunc {
 		},
 	}
 	return func(c *gin.Context) {
+		if reader := content.ForRoute(c.Request.Context(), content.Weekly); reader != nil {
+			reader.Weekly(c.Writer, c.Request, works)
+			return
+		}
+		if target == nil {
+			unavailable(c)
+			return
+		}
 		ctx, cancel := readContext(c)
 		defer cancel()
 		relay.ServeHTTP(c.Writer, c.Request.WithContext(ctx))

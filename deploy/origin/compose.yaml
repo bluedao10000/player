@@ -22,8 +22,6 @@ services:
     build:
       context: ../..
       dockerfile: apps/api/Dockerfile
-      additional_contexts:
-        shared_agent: ../../../folio-agent/go
     restart: unless-stopped
     env_file:
       - path: ${CONTENT_MODEL_ENV_FILE:-/etc/player-origin/content-model.env}

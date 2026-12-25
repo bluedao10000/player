@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/config"
 	"folio.local/apps/api/internal/repository/queries/catalog"
 	"github.com/jackc/pgx/v5"
@@ -23,7 +24,7 @@ type sceneQuerier interface {
 // Only explicitly released domestic scenes can use the local catalog. A remote
 // withdrawal, timeout or invalid remote configuration must never fall back.
 func (p roleplayScope) readerPublication(ctx context.Context, db sceneQuerier) (roleplay.Publication, error) {
-	if p.usesRemotePublication() {
+	if p.usesPublishedContent(ctx) {
 		return p.publication(ctx)
 	}
 	if !config.RoleplayEpisodeEnabled(p.work, p.chapter) || !roleplay.ValidSlug(p.work) || !roleplay.ValidSlug(p.chapter) {
@@ -52,8 +53,8 @@ func (p roleplayScope) readerPublication(ctx context.Context, db sceneQuerier) (
 	return roleplay.Publication{}, roleplay.ErrPublicationUnavailable
 }
 
-func (p roleplayScope) usesRemotePublication() bool {
-	return os.Getenv("ROLEPLAY_CONTENT_API_URL") != "" || os.Getenv("CONTENT_API_URL") != "" ||
+func (p roleplayScope) usesPublishedContent(ctx context.Context) bool {
+	return content.ForRoute(ctx, content.Roleplay) != nil || os.Getenv("ROLEPLAY_CONTENT_API_URL") != "" || os.Getenv("CONTENT_API_URL") != "" ||
 		(config.OpsChapterOrigin() != nil && strings.HasPrefix(p.chapter, "episode-"))
 }
 

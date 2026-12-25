@@ -1,6 +1,7 @@
 **
-!package*.json
-!apps
-!apps/agent
-!apps/agent/src
+!package.json
+!package-lock.json
+!apps/agent/package.json
 !apps/agent/src/**
+**/.env*
+**/node_modules

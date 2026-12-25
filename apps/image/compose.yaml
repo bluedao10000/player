@@ -1,7 +1,9 @@
 name: folio-image
 services:
   image:
-    build: .
+    build:
+      context: ../..
+      dockerfile: apps/image/Dockerfile
     restart: unless-stopped
     env_file: .env
     environment:

@@ -11,6 +11,7 @@ import (
 	"folio.local/apps/api/content/internal/handler/content"
 	"folio.local/apps/api/content/internal/service/knowledge"
 	"folio.local/apps/api/content/internal/testsupport"
+	sqltest "folio.local/apps/api/content/internal/testsupport/fixtures"
 )
 
 func TestSharedPublishedContent(t *testing.T) {
@@ -82,16 +83,14 @@ func TestSharedPublishedContent(t *testing.T) {
 	sitemap := "/api/v1/knowledge/sitemap-entries"
 	original := read(chapter, 200)
 	const updated = "船票少了一张。隔离快照标记。"
-	result, err := db.Exec(ctx, `UPDATE chapter_blocks SET text=$1
-WHERE chapter='last-ferry' AND text LIKE '%船票少了一张%'`, updated)
+	result, err := db.Exec(ctx, sqltest.ReplaceChapterText, updated)
 	if err != nil || result.RowsAffected() == 0 {
 		t.Fatalf("edit chapter source: %v (%v)", result, err)
 	}
 	if read(chapter, 200) != original {
 		t.Fatal("unreleased edit changed the active snapshot")
 	}
-	if _, err := db.Exec(ctx, `ALTER TABLE knowledge_content_pages ADD CONSTRAINT fixture_reject_update
-CHECK (body::text NOT LIKE '%隔离快照标记%')`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.RejectContentUpdate); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := knowledge.ReleaseContent(ctx, db, "tidepost", false); err == nil {
@@ -100,7 +99,7 @@ CHECK (body::text NOT LIKE '%隔离快照标记%')`); err != nil {
 	if read(chapter, 200) != original {
 		t.Fatal("failed publication changed the active snapshot")
 	}
-	if _, err := db.Exec(ctx, `ALTER TABLE knowledge_content_pages DROP CONSTRAINT fixture_reject_update`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.AllowContentUpdate); err != nil {
 		t.Fatal(err)
 	}
 	release(false, 2)
@@ -111,7 +110,7 @@ CHECK (body::text NOT LIKE '%隔离快照标记%')`); err != nil {
 		t.Fatal("scene lost its legacy chapter link")
 	}
 	// Load the bundled graph without running the fixture's optional upstream enrichment.
-	if _, err := db.Exec(ctx, `UPDATE knowledge_sources SET type='world-original' WHERE name='bebop-tv-guide'`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.UseOriginalBebopSource); err != nil {
 		t.Fatal(err)
 	}
 	if err := knowledge.Sweep(ctx, db, "bebop-tv-guide", true, false); err != nil {

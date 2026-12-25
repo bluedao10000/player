@@ -7,9 +7,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	q "folio.local/apps/api/internal/repository/queries/catalog"
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 	"io"
 	"maps"
 	"net/http"
@@ -20,8 +17,12 @@ import (
 	"strings"
 	"time"
 
+	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/config"
+	q "folio.local/apps/api/internal/repository/queries/catalog"
 	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 const latestLimit = 12
@@ -52,20 +53,13 @@ type latestFeed struct {
 type CatalogVerifier func(work, chapter, id string, raw []byte, at time.Time) (int, int64, error)
 
 func latestUpdatesRelay(db *pgxpool.Pool, verify CatalogVerifier) gin.HandlerFunc {
-	// A configured remote origin is authoritative, including withdrawals and failures.
+	// An explicit published source is authoritative, including withdrawals and failures.
 	local := verify != nil && os.Getenv("ROLEPLAY_CONTENT_API_URL") == "" && os.Getenv("CONTENT_API_URL") == "" && strings.TrimSpace(os.Getenv("ROLEPLAY_CATALOG_RELEASES")) != "" && config.WeeklyEnabled() && config.RoleplayEnabled()
 	origin := config.WeeklyContentOrigin()
-	enabled := config.WeeklyEnabled() && config.RoleplayEnabled() && origin != nil &&
-		config.RoleplayContentOrigin() != nil && strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN")) != ""
+	playable := config.WeeklyEnabled() && config.RoleplayEnabled() && strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN")) != ""
+	remoteRoleplay := config.RoleplayContentOrigin() != nil
 	works, episodes := config.WeeklyPilotWorks(), config.RoleplayPilotEpisodes()
-	var upstream string
-	if enabled {
-		target := origin.JoinPath("api", "v1", "knowledge", "latest-updates")
-		target.RawQuery = url.Values{
-			"region": {"cn"}, "pilotWork": slices.Sorted(maps.Keys(works)), "pilotEpisode": slices.Sorted(maps.Keys(episodes)),
-		}.Encode()
-		upstream = target.String()
-	}
+	workKeys, episodeKeys := slices.Sorted(maps.Keys(works)), slices.Sorted(maps.Keys(episodes))
 	return func(c *gin.Context) {
 		if c.Query("region") != "cn" {
 			c.Header("Cache-Control", "no-store")
@@ -76,9 +70,11 @@ func latestUpdatesRelay(db *pgxpool.Pool, verify CatalogVerifier) gin.HandlerFun
 			c.Header("Cache-Control", "no-store")
 			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "最新可聊暂时无法加载。"})
 		}
-		if local {
-			ctx, cancel := readContext(c)
-			defer cancel()
+		ctx, cancel := readContext(c)
+		defer cancel()
+		reader := content.ForRoute(ctx, content.Latest)
+		embeddedRoleplay := content.ForRoute(ctx, content.Roleplay) != nil
+		if reader == nil && !embeddedRoleplay && local {
 			feed, err := catalogUpdates(ctx, time.Now(), works, episodes, verify, func(ctx context.Context, w, id string) ([]byte, error) {
 				var raw []byte
 				err := db.QueryRow(ctx, q.Scene, w, id).Scan(&raw)
@@ -105,23 +101,31 @@ func latestUpdatesRelay(db *pgxpool.Pool, verify CatalogVerifier) gin.HandlerFun
 			}), works, episodes)
 			return
 		}
-		if !enabled {
+		if !playable || (reader == nil && (origin == nil || (!remoteRoleplay && !embeddedRoleplay))) {
 			unavailable()
 			return
 		}
-		ctx, cancel := readContext(c)
-		defer cancel()
-		feed, ok := fetchLatest(ctx, upstream)
+		load := func(keys []string) (latestFeed, bool) {
+			if reader != nil {
+				body, err := reader.Latest(ctx, keys, episodeKeys)
+				if err != nil {
+					return latestFeed{}, false
+				}
+				return decodeLatest(body)
+			}
+			target := origin.JoinPath("api", "v1", "knowledge", "latest-updates")
+			target.RawQuery = url.Values{
+				"region": {"cn"}, "pilotWork": keys, "pilotEpisode": episodeKeys,
+			}.Encode()
+			return fetchLatest(ctx, target.String())
+		}
+		feed, ok := load(workKeys)
 		if !ok {
 			unavailable()
 			return
 		}
 		serveLatest(c, homeFeed(c, feed, works, episodes, func(pins []string) latestFeed {
-			u, _ := url.Parse(upstream)
-			q := u.Query()
-			q["pilotWork"] = pins
-			u.RawQuery = q.Encode()
-			extra, _ := fetchLatest(ctx, u.String())
+			extra, _ := load(pins)
 			return extra
 		}), works, episodes)
 	}
@@ -179,11 +183,18 @@ func fetchLatest(ctx context.Context, upstream string) (latestFeed, bool) {
 		return latestFeed{}, false
 	}
 	defer response.Body.Close()
-	const maxBody = 64 << 10
+	body, err := io.ReadAll(io.LimitReader(response.Body, maxLatestBody+1))
+	if response.StatusCode != http.StatusOK || err != nil {
+		return latestFeed{}, false
+	}
+	return decodeLatest(body)
+}
+
+const maxLatestBody = 64 << 10
+
+func decodeLatest(body []byte) (latestFeed, bool) {
 	var feed latestFeed
-	body, err := io.ReadAll(io.LimitReader(response.Body, maxBody+1))
-	if response.StatusCode != http.StatusOK || err != nil || len(body) > maxBody ||
-		json.Unmarshal(body, &feed) != nil || feed.Items == nil {
+	if len(body) > maxLatestBody || json.Unmarshal(body, &feed) != nil || feed.Items == nil {
 		return latestFeed{}, false
 	}
 	return feed, true

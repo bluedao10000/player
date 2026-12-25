@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"folio.local/apps/api/content/internal/testsupport"
+	sqltest "folio.local/apps/api/content/internal/testsupport/fixtures"
 )
 
 func TestPublicLatestUpdates(t *testing.T) {
@@ -24,26 +25,18 @@ func TestPublicLatestUpdates(t *testing.T) {
 		}
 	}
 	work := func(slug, cover string, published bool) {
-		exec(`INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap)
-VALUES ($1,99,'fixture',$2,CASE WHEN $2 THEN '{"items":[]}'::jsonb END)`, slug, published)
-		exec(`INSERT INTO knowledge_content_pages(work,page,body) VALUES ($1,'world',
-jsonb_build_object('work',jsonb_build_object('title',$1::text,'hero_asset_key',$2::text)))`, slug, cover)
+		exec(sqltest.SeedLatestPublication, slug, published)
+		exec(sqltest.SeedLatestWorld, slug, cover)
 	}
 	episode := func(work string, number, revision int, region string, aired, released time.Time, chapter, scenes bool) {
 		id := fmt.Sprintf("episode-%d", number)
 		href := "/work/" + work + "/chapter/" + id
-		exec(`INSERT INTO knowledge_episode_revisions(work,chapter,revision,draft_revision,href,publication,released_at)
-VALUES ($1,$2,$3,$3,$4,jsonb_build_object('work',$1::text,'chapter',$2::text,'revision',$3::bigint,'episode',$5::integer,
-  'regions',jsonb_build_object($6::text,$7::timestamptz),'source','private evidence','scenes',
-  CASE WHEN $9 THEN '[{"id":"scene","opening":"private draft"}]'::jsonb ELSE '[]'::jsonb END),$8)`,
+		exec(sqltest.SeedLatestRevision,
 			work, id, revision, href, number, region, aired, released, scenes)
 		if chapter {
-			exec(`INSERT INTO knowledge_content_pages(work,page,body)
-VALUES ($1,'chapter/'||$2,jsonb_build_object('chapter',jsonb_build_object('href',$3::text))) ON CONFLICT DO NOTHING`, work, id, href)
+			exec(sqltest.SeedLatestChapter, work, id, href)
 		}
-		exec(`INSERT INTO knowledge_content_pages(work,page,body)
-SELECT work,'roleplay/'||chapter,publication FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 AND revision=$3
-ON CONFLICT (work,page) DO UPDATE SET body=excluded.body`, work, id, revision)
+		exec(sqltest.PublishLatestRoleplay, work, id, revision)
 	}
 	old := now.AddDate(0, 0, -10)
 	work("tide", "/art/tide.webp", true)
@@ -123,7 +116,7 @@ ON CONFLICT (work,page) DO UPDATE SET body=excluded.body`, work, id, revision)
 
 	const tide = cn + "&pilotWork=tide"
 	before := read(http.MethodGet, tide, "", http.StatusOK).Header().Get("ETag")
-	exec(`DELETE FROM knowledge_content_pages WHERE work='tide' AND page='roleplay/episode-12'`)
+	exec(sqltest.DeleteTideRoleplay)
 	after := read(http.MethodGet, tide, before, http.StatusOK)
 	if fallback := items(after); len(fallback) != 1 || fallback[0].Episode != 11 || after.Header().Get("ETag") == before {
 		t.Fatalf("withdrawal left the old list visible: %+v", fallback)

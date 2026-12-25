@@ -1,0 +1,46 @@
+-- name: ReadEditorialWork
+SELECT work,coalesce(legacy_work_id,id)::text,legacy_work_id::text,external_work_id,source,title,source_url,source_fetched_at FROM knowledge_editorial_works WHERE work=$1
+
+-- name: FindEditorialSource
+WITH candidates AS (
+ SELECT r.*, CASE WHEN kind='work' THEN coalesce(nullif(btrim(payload->>'title_zh'),''),nullif(btrim(payload->>'title'),'')) END AS observed_title
+ FROM anime_follow_records r WHERE external_work_id=$1 AND source IN ('bangumi','bangumi-data')
+ AND EXISTS (SELECT FROM anime_follow_records WHERE external_work_id=$1 AND (source=$2 OR $2=''))
+)
+SELECT coalesce(observed_title,$3),source,source_url,fetched_at,observed_title IS NOT NULL FROM candidates
+WHERE observed_title IS NOT NULL OR ($3<>'' AND (source=$2 OR $2=''))
+ORDER BY (observed_title IS NOT NULL) DESC,(source=coalesce(nullif($2,''),'bangumi')) DESC,fetched_at DESC,scope,record_key LIMIT 1
+
+-- name: FindCanonicalSlugs
+SELECT ARRAY(
+ SELECT DISTINCT w.slug FROM work_worlds w JOIN work_sources s ON s.work_id=w.work_id
+ WHERE s.provider='bangumi' AND s.external_id=$1
+ UNION SELECT DISTINCT w.slug FROM work_worlds w JOIN anime_follow_records r ON r.work_id=w.work_id
+ WHERE r.source IN ('bangumi','bangumi-data') AND r.external_work_id=$1
+)
+
+-- name: WorldIDBySlug
+SELECT work_id::text FROM work_worlds WHERE slug=$1
+
+-- name: CheckLegacyBinding
+SELECT w.active, EXISTS (
+ SELECT FROM work_sources s WHERE (s.work_id=w.id AND s.provider='bangumi' AND s.external_id<>$2)
+ OR (s.work_id<>w.id AND s.provider='bangumi' AND s.external_id=$2)
+ ) FROM works w WHERE w.id=$1
+
+-- name: HasContentPublication
+SELECT EXISTS(SELECT FROM knowledge_content_publications WHERE work=$1)
+
+-- name: InsertEditorialWork
+INSERT INTO knowledge_editorial_works
+(work,legacy_work_id,external_work_id,source,title,source_url,source_fetched_at)
+VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (external_work_id) DO NOTHING RETURNING work,coalesce(legacy_work_id,id)::text,legacy_work_id::text,external_work_id,source,title,source_url,source_fetched_at
+
+-- name: HasCatalogueEpisode
+SELECT EXISTS(SELECT FROM published_worlds w JOIN companion_published_members m ON m.v=w.version_id
+WHERE w.slug=$1 AND (m.episode=$2 OR m.slug=$3))
+
+-- name: FindEpisodeEvidence
+SELECT source_url,fetched_at FROM anime_follow_records
+WHERE source IN ('bangumi','bangumi-data') AND external_work_id=$1 AND episode=$2 AND kind IN ('episode','schedule')
+ORDER BY (kind='episode') DESC,fetched_at DESC,source,scope,record_key LIMIT 1

@@ -13,6 +13,7 @@ import (
 
 	"folio.local/apps/api/content/internal/service/knowledge"
 	"folio.local/apps/api/content/internal/testsupport"
+	sqltest "folio.local/apps/api/content/internal/testsupport/fixtures"
 )
 
 const (
@@ -136,7 +137,7 @@ func TestOpsEpisodeWorkflow(t *testing.T) {
 	discover("ingest", calendar, 200)
 	discover("ingest", episode, 200)
 	var changes int
-	if err := db.QueryRow(ctx, `SELECT count(*) FROM anime_follow_changes`).Scan(&changes); err != nil || changes != 2 {
+	if err := db.QueryRow(ctx, sqltest.CountFollowChanges).Scan(&changes); err != nil || changes != 2 {
 		t.Fatalf("source idempotency: got %d changes (%v)", changes, err)
 	}
 	bind := `{"work":"new-series","externalWorkId":"567","title":"来源有中文标题"}`
@@ -212,14 +213,14 @@ func TestOpsEpisodeWorkflow(t *testing.T) {
 		t.Fatalf("competing publications: %d %d", first, second)
 	}
 	var sources int
-	if err := db.QueryRow(ctx, `SELECT count(*) FROM anime_follow_records WHERE external_work_id='567'`).Scan(&sources); err != nil || sources != 3 {
+	if err := db.QueryRow(ctx, sqltest.CountNewSeriesSources).Scan(&sources); err != nil || sources != 3 {
 		t.Fatalf("partial source ingest deleted records: %d (%v)", sources, err)
 	}
 	var source string
-	if err := db.QueryRow(ctx, `SELECT reading->>'sourceUrl' FROM knowledge_episode_revisions WHERE work='new-series' AND revision=1`).Scan(&source); err != nil || source != "https://example.test/cn/episode/2" {
+	if err := db.QueryRow(ctx, sqltest.ReadNewSeriesSourceURL).Scan(&source); err != nil || source != "https://example.test/cn/episode/2" {
 		t.Fatalf("release proof: %q (%v)", source, err)
 	}
-	if err := db.QueryRow(ctx, `SELECT count(*) FROM anime_follow_changes`).Scan(&changes); err != nil || changes != 4 {
+	if err := db.QueryRow(ctx, sqltest.CountFollowChanges).Scan(&changes); err != nil || changes != 4 {
 		t.Fatalf("source history changed on replay: %d (%v)", changes, err)
 	}
 	published := decodeState(editor("state", "{"+keyJSON+"}", 200))
@@ -275,14 +276,14 @@ func TestOpsEpisodeWorkflow(t *testing.T) {
 func TestOpsLegacyBinding(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := context.Background()
-	if _, err := db.Exec(ctx, `UPDATE knowledge_sources SET type='world-original' WHERE name='bebop-tv-guide'`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.UseOriginalBebopSource); err != nil {
 		t.Fatal(err)
 	}
 	if err := knowledge.Sweep(ctx, db, "bebop-tv-guide", true, false); err != nil {
 		t.Fatal(err)
 	}
 	const work = "cowboy-bebop-tv"
-	if _, err := db.Exec(ctx, `DELETE FROM work_sources s USING work_worlds w WHERE s.work_id=w.work_id AND w.slug=$1 AND s.provider='bangumi'`, work); err != nil {
+	if _, err := db.Exec(ctx, sqltest.RemoveBangumiSources, work); err != nil {
 		t.Fatal(err)
 	}
 	h, err := Handler(db, discoveryTestToken, editorTestToken)
@@ -314,15 +315,14 @@ func TestOpsLegacyBinding(t *testing.T) {
 	if w := opsRequest(h, "ingest", discoveryTestToken, "", "", ingest); w.Code != 200 {
 		t.Fatalf("source ingest: %d %s", w.Code, w.Body.String())
 	}
-	if _, err := db.Exec(ctx, `INSERT INTO work_sources(work_id,provider,external_id,url)
-SELECT work_id,'bangumi','99','https://bgm.tv/subject/99' FROM work_worlds WHERE slug=$1`, work); err != nil {
+	if _, err := db.Exec(ctx, sqltest.AddConflictingBangumiSource, work); err != nil {
 		t.Fatal(err)
 	}
 	inventory("99")
 	if w := opsRequest(h, "bind", editorTestToken, actor, "contradiction", body); w.Code != 409 {
 		t.Fatalf("contradictory evidence binding: %d %s", w.Code, w.Body.String())
 	}
-	if _, err := db.Exec(ctx, `DELETE FROM work_sources WHERE provider='bangumi' AND external_id='99'`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.DeleteConflictingBangumiSource); err != nil {
 		t.Fatal(err)
 	}
 	if w := opsRequest(h, "bind", editorTestToken, actor, "missing-source", body); w.Code != 200 {
@@ -330,7 +330,7 @@ SELECT work_id,'bangumi','99','https://bgm.tv/subject/99' FROM work_worlds WHERE
 	}
 	inventory("563")
 	var legacyID string
-	if err := db.QueryRow(ctx, `SELECT legacy_work_id::text FROM knowledge_editorial_works WHERE work=$1`, work).Scan(&legacyID); err != nil || legacyID == "" {
+	if err := db.QueryRow(ctx, sqltest.ReadEditorialLegacyID, work).Scan(&legacyID); err != nil || legacyID == "" {
 		t.Fatalf("legacy catalogue ID: %q (%v)", legacyID, err)
 	}
 	for chapter, reading := range map[string]bool{"asteroid-blues": false, "episode-100": true} {

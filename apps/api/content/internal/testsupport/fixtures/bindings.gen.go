@@ -86,6 +86,51 @@ var (
 	ReadCompletenessResults              = completenessQueries["ReadCompletenessResults"]
 )
 
+//go:embed content.queries
+var contentSource string
+
+var contentQueries = resources.Statements(contentSource)
+
+var (
+	ReplaceChapterText     = contentQueries["ReplaceChapterText"]
+	RejectContentUpdate    = contentQueries["RejectContentUpdate"]
+	AllowContentUpdate     = contentQueries["AllowContentUpdate"]
+	SeedLatestPublication  = contentQueries["SeedLatestPublication"]
+	SeedLatestWorld        = contentQueries["SeedLatestWorld"]
+	SeedLatestRevision     = contentQueries["SeedLatestRevision"]
+	SeedLatestChapter      = contentQueries["SeedLatestChapter"]
+	PublishLatestRoleplay  = contentQueries["PublishLatestRoleplay"]
+	DeleteTideRoleplay     = contentQueries["DeleteTideRoleplay"]
+	SeedHeardPublication   = contentQueries["SeedHeardPublication"]
+	SeedHeardPages         = contentQueries["SeedHeardPages"]
+	SeedWeeklyPublications = contentQueries["SeedWeeklyPublications"]
+	SeedWeeklyPages        = contentQueries["SeedWeeklyPages"]
+)
+
+//go:embed editor.queries
+var editorSource string
+
+var editorQueries = resources.Statements(editorSource)
+
+var (
+	UseOriginalBebopSource = editorQueries["UseOriginalBebopSource"]
+	BlockFixtureRevision   = editorQueries["BlockFixtureRevision"]
+	UnblockFixtureRevision = editorQueries["UnblockFixtureRevision"]
+	SeedBebopFollowSources = editorQueries["SeedBebopFollowSources"]
+	SeedEditorialChanges   = editorQueries["SeedEditorialChanges"]
+	SeedCollectedEpisodes  = editorQueries["SeedCollectedEpisodes"]
+)
+
+//go:embed embedded_content.queries
+var embedded_contentSource string
+
+var embedded_contentQueries = resources.Statements(embedded_contentSource)
+
+var (
+	SeedEmbeddedContent     = embedded_contentQueries["SeedEmbeddedContent"]
+	WithdrawEmbeddedContent = embedded_contentQueries["WithdrawEmbeddedContent"]
+)
+
 //go:embed exploration_runtime.queries
 var exploration_runtimeSource string
 
@@ -130,6 +175,15 @@ var (
 	SceneJobLease                        = exploration_runtimeQueries["SceneJobLease"]
 	ExpireSceneJobLease                  = exploration_runtimeQueries["ExpireSceneJobLease"]
 	SceneJobDiagnostic                   = exploration_runtimeQueries["SceneJobDiagnostic"]
+)
+
+//go:embed feed.queries
+var feedSource string
+
+var feedQueries = resources.Statements(feedSource)
+
+var (
+	CountPublishedTidepost = feedQueries["CountPublishedTidepost"]
 )
 
 //go:embed growth.queries
@@ -259,6 +313,21 @@ var (
 	OpsExistingMediaCandidateCount   = opsQueries["OpsExistingMediaCandidateCount"]
 	ResetOpsMigration059             = opsQueries["ResetOpsMigration059"]
 	AgentHeartbeatRows               = opsQueries["AgentHeartbeatRows"]
+)
+
+//go:embed ops_editorial.queries
+var ops_editorialSource string
+
+var ops_editorialQueries = resources.Statements(ops_editorialSource)
+
+var (
+	CountFollowChanges             = ops_editorialQueries["CountFollowChanges"]
+	CountNewSeriesSources          = ops_editorialQueries["CountNewSeriesSources"]
+	ReadNewSeriesSourceURL         = ops_editorialQueries["ReadNewSeriesSourceURL"]
+	RemoveBangumiSources           = ops_editorialQueries["RemoveBangumiSources"]
+	AddConflictingBangumiSource    = ops_editorialQueries["AddConflictingBangumiSource"]
+	DeleteConflictingBangumiSource = ops_editorialQueries["DeleteConflictingBangumiSource"]
+	ReadEditorialLegacyID          = ops_editorialQueries["ReadEditorialLegacyID"]
 )
 
 //go:embed plans.queries

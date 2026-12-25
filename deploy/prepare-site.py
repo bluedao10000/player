@@ -18,18 +18,15 @@ def prepare():
         raise SystemExit("Expected a DNS domain in .local/site-domain")
 
     # A new directory keeps running builds and previous releases independent.
-    bundle = Path(tempfile.mkdtemp(prefix="site-", dir=PRIVATE))
-    release = bundle / ROOT.name
+    release = Path(tempfile.mkdtemp(prefix="site-", dir=PRIVATE))
     try:
-        # Preserve the API's relative Go module and Compose build context paths.
         with tempfile.TemporaryFile() as archive:
-            subprocess.run(["git", "archive", "--format=tar", "HEAD", "--",
-                            ROOT.name, "folio-agent/go"], cwd=ROOT.parent,
+            subprocess.run(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT,
                            stdout=archive, check=True)
             archive.seek(0)
-            subprocess.run(["tar", "-xf", "-", "-C", str(bundle)], stdin=archive, check=True)
+            subprocess.run(["tar", "-xf", "-", "-C", str(release)], stdin=archive, check=True)
 
-        for folder in ("apps", "deploy", "evals"):
+        for folder in ("apps", "deploy", "packages"):
             for path in (release / folder).rglob("*"):
                 if path.is_symlink() or not path.is_file() or path == release / "deploy/prepare-site.py":
                     continue
@@ -41,7 +38,7 @@ def prepare():
                 if rendered != data:
                     path.write_bytes(rendered)
     except BaseException:
-        shutil.rmtree(bundle)
+        shutil.rmtree(release)
         raise
     return release
 

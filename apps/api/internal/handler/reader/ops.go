@@ -131,7 +131,7 @@ func (s service) packMetrics(c *gin.Context) {
 // The domestic catalog can serve published scenes without a separate roleplay origin.
 // Never substitute catalog data for a missing or withdrawn remote publication.
 func (s service) previewScene(ctx context.Context, scope roleplayScope, id string) (roleplay.Scene, error) {
-	if os.Getenv("ROLEPLAY_CONTENT_API_URL") != "" || os.Getenv("CONTENT_API_URL") != "" || (config.OpsChapterOrigin() != nil && strings.HasPrefix(scope.chapter, "episode-")) {
+	if scope.usesPublishedContent(ctx) {
 		pub, err := scope.publication(ctx)
 		if err != nil {
 			return roleplay.Scene{}, err

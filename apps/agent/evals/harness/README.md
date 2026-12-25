@@ -2,13 +2,13 @@
 
 `manifest.json` 固定 harness schema、父版本、prompt/policy bundle、离线 runtime、评测套件、随机种子、holdout 和预算。候选配置只有 `promptVersion`、`strategy`、`model` 和安全参数，不能覆盖 verifier、evaluator、fixture、线上 state 或 egress，也不允许把 grader verdict 写入 candidate prompt。
 
-`role-dialogue.json`（v1）、`role-dialogue-v2.json`（v2，8 条训练 + 4 条完全独立留出，含 5 例真多轮 `questions[]` 与有效 `history`）与 `story-qa.json` 是版本化 fixture set，各自包含独立 holdout。`manifest.json` 和 `story-qa-manifest.json` 分别固定两类基线评测的 parent、bundle 与预算；`propose-compose-role-dialogue-manifest.json`（v1 保留不动）、`propose-compose-role-dialogue-v2-manifest.json`（当前版本 `role-dialogue-propose-compose-v2-004`，`parent` 指向 `role-dialogue-propose-compose-v2-003`。`v2-002` 将 36 句 `voice.samples` 替换为无关日常/工作语料，`v2-003` 进一步清理全部 12 例 `scene` 中提前预告后续轮次、虚假前提或评分要求的字段并去掉 `scene.id` 的 `-v2` 后缀，保持题面、人设、分组、历史、问题与 `voice.samples` 不动。`v2-004` 仅更新提示词与硬校验的源码引用，保留既有用例和分组。清单显式包含第五维 `liveliness`，且 `promptBundle.sha256` 对应 `go/roleplay/turn.go` 源文件、`policyBundle.sha256` 对应 `go/roleplay/guard.go` 源文件的复现 SHA-256）和 `propose-compose-story-qa-manifest.json` 额外配置了 P2 的 `maxProposals`、`maxComposes` 与 `proposeCompose` 维度。Go 包 `folio.local/agent/harness` 的 `RoleplayAdapter`、`StoryAdapter` 及其离线 `RoleplayCandidateRunner`、`StoryCandidateRunner` 复用生产离线 Turn/Orchestrator，固定 evidence 工具并记录统一 `folio-trace/v1` trace。adapter 与生成器只接受注入接口，不会发起网络调用，也不写死具体模型、厂商或 API。
+`role-dialogue.json`（v1）、`role-dialogue-v2.json`（v2，8 条训练 + 4 条完全独立留出，含 5 例真多轮 `questions[]` 与有效 `history`）与 `story-qa.json` 是版本化 fixture set，各自包含独立 holdout。`manifest.json` 和 `story-qa-manifest.json` 分别固定两类基线评测的 parent、bundle 与预算；`propose-compose-role-dialogue-manifest.json`（v1 保留不动）、`propose-compose-role-dialogue-v2-manifest.json`（当前版本 `role-dialogue-propose-compose-v2-004`，`parent` 指向 `role-dialogue-propose-compose-v2-003`。`v2-002` 将 36 句 `voice.samples` 替换为无关日常/工作语料，`v2-003` 进一步清理全部 12 例 `scene` 中提前预告后续轮次、虚假前提或评分要求的字段并去掉 `scene.id` 的 `-v2` 后缀，保持题面、人设、分组、历史、问题与 `voice.samples` 不动。`v2-004` 仅更新提示词与硬校验的源码引用，保留既有用例和分组。清单显式包含第五维 `liveliness`，且 `promptBundle.sha256` 对应 `roleplay/turn.go` 源文件、`policyBundle.sha256` 对应 `roleplay/guard.go` 源文件的复现 SHA-256）和 `propose-compose-story-qa-manifest.json` 额外配置了 P2 的 `maxProposals`、`maxComposes` 与 `proposeCompose` 维度。Go 包 `folio.local/apps/agent/harness` 的 `RoleplayAdapter`、`StoryAdapter` 及其离线 `RoleplayCandidateRunner`、`StoryCandidateRunner` 复用生产离线 Turn/Orchestrator，固定 evidence 工具并记录统一 `folio-trace/v1` trace。adapter 与生成器只接受注入接口，不会发起网络调用，也不写死具体模型、厂商或 API。
 
 ## 离线测试与 A/B 评估
 
 ```sh
-go -C ../../go test -count=1 ./...
-go -C ../../go test ./harness -run 'TestEvaluateAB'
+go -C ../.. test -count=1 ./...
+go -C ../.. test ./harness -run 'TestEvaluateAB'
 ```
 
 `EvaluateAB` 是最小离线 A/B 入口。调用方先用 `DecodeManifest` 和 `DecodeFixtureSet` 读取本目录文件，再传入 baseline 与 candidate 的 `CandidateRunner`。它会对 training 与 holdout 各执行一次，返回每个 fixture 的 trace 和完成/错误比较。candidate 只收到 manifest 的 `CandidateConfig`，holdout 通过副本用于评估，固定集合不会被写回。
@@ -27,20 +27,20 @@ go -C ../../go test ./harness -run 'TestEvaluateAB'
 
 ```sh
 # 角色对话 v2（默认套件：8 训练 + 4 独立留出）
-go -C ../../go run ../evals/harness/propose_compose.go \
-  -manifest ../evals/harness/propose-compose-role-dialogue-v2-manifest.json \
-  -fixtures ../evals/harness/role-dialogue-v2.json \
+go -C ../.. run ./evals/harness \
+  -manifest ./evals/harness/propose-compose-role-dialogue-v2-manifest.json \
+  -fixtures ./evals/harness/role-dialogue-v2.json \
   -eval-holdout -quality-gate
 
 # 角色对话 v1（保留可选）
-go -C ../../go run ../evals/harness/propose_compose.go \
-  -manifest ../evals/harness/propose-compose-role-dialogue-manifest.json \
-  -fixtures ../evals/harness/role-dialogue.json \
+go -C ../.. run ./evals/harness \
+  -manifest ./evals/harness/propose-compose-role-dialogue-manifest.json \
+  -fixtures ./evals/harness/role-dialogue.json \
   -eval-holdout
 
-go -C ../../go run ../evals/harness/propose_compose.go \
-  -manifest ../evals/harness/propose-compose-story-qa-manifest.json \
-  -fixtures ../evals/harness/story-qa.json \
+go -C ../.. run ./evals/harness \
+  -manifest ./evals/harness/propose-compose-story-qa-manifest.json \
+  -fixtures ./evals/harness/story-qa.json \
   -eval-holdout
 ```
 
@@ -54,9 +54,9 @@ go -C ../../go run ../evals/harness/propose_compose.go \
 FOLIO_HARNESS_STAGING_BASE_URL="https://gateway.example/v1" \
 FOLIO_HARNESS_STAGING_API_KEY="..." \
 FOLIO_HARNESS_STAGING_MODEL="provider/model" \
-go -C ../../go run ../evals/harness/staging_eval.go \
-  -manifest ../evals/harness/propose-compose-story-qa-manifest.json \
-  -fixtures ../evals/harness/story-qa.json \
+go -C ../.. run ./evals/harness/staging \
+  -manifest ./evals/harness/propose-compose-story-qa-manifest.json \
+  -fixtures ./evals/harness/story-qa.json \
   -evolution-rounds 3 \
   -out /tmp/story-qa-staging-artifact.json
 ```

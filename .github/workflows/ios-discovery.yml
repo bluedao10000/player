@@ -5,20 +5,20 @@ on:
     branches: [main]
     paths:
       - .github/workflows/ios-discovery.yml
-      - folio-player/apps/ios/**
-      - folio-player/apps/web/src/features/reader/ios-*.ts
-      - folio-player/apps/web/src/reader-api.ts
-      - folio-player/packages/shared/**
-      - folio-player/apps/api/internal/handler/reader/**
+      - apps/ios/**
+      - apps/web/src/features/reader/ios-*.ts
+      - apps/web/src/reader-api.ts
+      - packages/shared/**
+      - apps/api/internal/handler/reader/**
   pull_request:
     branches: [main]
     paths:
       - .github/workflows/ios-discovery.yml
-      - folio-player/apps/ios/**
-      - folio-player/apps/web/src/features/reader/ios-*.ts
-      - folio-player/apps/web/src/reader-api.ts
-      - folio-player/packages/shared/**
-      - folio-player/apps/api/internal/handler/reader/**
+      - apps/ios/**
+      - apps/web/src/features/reader/ios-*.ts
+      - apps/web/src/reader-api.ts
+      - packages/shared/**
+      - apps/api/internal/handler/reader/**
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 25
     defaults:
       run:
-        working-directory: folio-player/apps/ios
+        working-directory: apps/ios
         shell: bash
     steps:
       - uses: actions/checkout@v4

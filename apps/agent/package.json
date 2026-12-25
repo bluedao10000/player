@@ -6,8 +6,8 @@
     "node": ">=24.13.0 <25"
   },
   "scripts": {
-    "dev": "node apps/agent/src/server.ts",
-    "check": "tsc --noEmit && node --test apps/agent/test/*.test.mjs"
+    "dev": "node src/server.ts",
+    "check": "tsc --noEmit && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@earendil-works/chord": "1.5.2",

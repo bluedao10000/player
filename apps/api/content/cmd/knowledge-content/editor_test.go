@@ -15,13 +15,14 @@ import (
 	"folio.local/apps/api/content/internal/handler/content"
 	"folio.local/apps/api/content/internal/service/knowledge"
 	"folio.local/apps/api/content/internal/testsupport"
+	sqltest "folio.local/apps/api/content/internal/testsupport/fixtures"
 )
 
 func TestEpisodeEditorWorkflow(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := context.Background()
 	// Use the existing, bundled episodes without the fixture's optional upstream enrichment.
-	if _, err := db.Exec(ctx, `UPDATE knowledge_sources SET type='world-original' WHERE name='bebop-tv-guide'`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.UseOriginalBebopSource); err != nil {
 		t.Fatal(err)
 	}
 	if err := knowledge.Sweep(ctx, db, "bebop-tv-guide", true, false); err != nil {
@@ -176,15 +177,14 @@ func TestEpisodeEditorWorkflow(t *testing.T) {
 	if draft.Revision != 2 || !bytes.Equal(read(private, token, 200), published) {
 		t.Fatal("a saved draft affected the live publication")
 	}
-	if _, err := db.Exec(ctx, `ALTER TABLE knowledge_content_pages ADD CONSTRAINT block_fixture_revision
-CHECK (page <> 'roleplay/asteroid-blues' OR body->>'revision' <> '2')`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.BlockFixtureRevision); err != nil {
 		t.Fatal(err)
 	}
 	fail("block_fixture_revision", "", "episode-correct", work, chapter, "1", "2")
 	if !bytes.Equal(read(private, token, 200), published) {
 		t.Fatal("the failed correction changed roleplay content")
 	}
-	if _, err := db.Exec(ctx, `ALTER TABLE knowledge_content_pages DROP CONSTRAINT block_fixture_revision`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.UnblockFixtureRevision); err != nil {
 		t.Fatal(err)
 	}
 	run(&release, "", "episode-correct", work, chapter, "1", "2")
@@ -253,14 +253,7 @@ CHECK (page <> 'roleplay/asteroid-blues' OR body->>'revision' <> '2')`); err != 
 	run(nil, "", "publish", work)
 	read(private, token, 404)
 
-	if _, err := db.Exec(ctx, `INSERT INTO work_sources(work_id,provider,external_id,url)
-SELECT work_id,'bangumi','54321','https://bgm.tv/subject/54321' FROM work_worlds WHERE slug='cowboy-bebop-tv';
-INSERT INTO anime_follow_source_status(source,scope,last_attempt_at,last_success_at)
-VALUES ('bangumi','calendar',now(),now()),('bangumi','episodes:54321',now(),now());
-INSERT INTO anime_follow_records
-(source,scope,record_key,external_work_id,episode,region,kind,source_url,fetched_at,payload) VALUES
-('bangumi','calendar','54321:work','54321',NULL,'und','work','https://bgm.tv/subject/54321',now(),'{"title":"Cowboy Bebop"}'),
-('bangumi','episodes:54321','54321:episode:3','54321',3,'und','episode','https://bgm.tv/ep/3',now(),'{"title":"sample"}')`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.SeedBebopFollowSources); err != nil {
 		t.Fatal(err)
 	}
 	var bound knowledge.EditorialWork
@@ -298,17 +291,7 @@ INSERT INTO anime_follow_records
 func TestEditorialChangesCursor(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := context.Background()
-	if _, err := db.Exec(ctx, `INSERT INTO anime_follow_source_status
-(source,scope,last_attempt_at,last_success_at,error) VALUES
-('bangumi','calendar','2026-12-11 12:00:00Z','2026-12-10 12:00:00Z','upstream unavailable');
-INSERT INTO anime_follow_records
-(source,scope,record_key,external_work_id,season_year,season,region,kind,source_url,fetched_at,payload) VALUES
-('bangumi','calendar','work:123','123',2026,'FALL','und','work','https://bgm.tv/subject/123','2026-12-10 12:00:00Z','{"title":"Sample"}');
-INSERT INTO anime_follow_changes
-(source,scope,record_key,external_work_id,season_year,season,episode,region,kind,source_url,fetched_at,previous,payload) VALUES
-('bangumi','episodes:123','schedule:123:2','123',2026,'FALL',2,'und','schedule','https://bgm.tv/ep/2','2026-12-10 12:00:00Z',
- '{"air_date":"2026-12-11"}','{"air_date":"2026-12-18"}'),
-('bangumi','episodes:123','episode:123:2','123',2026,'FALL',2,'und','episode','https://bgm.tv/ep/2','2026-12-11 11:00:00Z',NULL,'{"title":"Second episode"}')`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.SeedEditorialChanges); err != nil {
 		t.Fatal(err)
 	}
 	type changePage struct {
@@ -356,17 +339,7 @@ INSERT INTO anime_follow_changes
 func TestPublishCollectedWorkAndSecondEpisode(t *testing.T) {
 	db := testsupport.Database(t)
 	ctx := context.Background()
-	if _, err := db.Exec(ctx, `INSERT INTO anime_follow_source_status(source,scope,last_attempt_at,last_success_at)
-VALUES ('bangumi','calendar',now(),now()),('bangumi','episodes:123',now(),now());
-INSERT INTO anime_follow_records
-(source,scope,record_key,external_work_id,episode,region,kind,source_url,fetched_at,payload) VALUES
-('bangumi','calendar','123:work','123',NULL,'und','work','https://bgm.tv/subject/123',now(),'{"title":"Studio test","title_zh":"月台试映"}'),
-('bangumi','episodes:123','123:episode:1','123',1,'und','episode','https://bgm.tv/ep/1',now(),'{"title":"upstream episode 1 upstream-only"}'),
-('bangumi','episodes:123','123:episode:2','123',2,'und','episode','https://bgm.tv/ep/2',now(),'{"title":"upstream episode 2 upstream-only"}'),
-('bangumi','calendar','456:schedule:1','456',1,'und','schedule','https://bgm.tv/ep/456',now(),'{"air_date":"2026-12-11"}');
-INSERT INTO anime_follow_changes
-(source,scope,record_key,external_work_id,episode,region,kind,source_url,fetched_at,payload)
-SELECT source,scope,record_key,external_work_id,episode,region,kind,source_url,fetched_at,payload FROM anime_follow_records`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.SeedCollectedEpisodes); err != nil {
 		t.Fatal(err)
 	}
 	if err := (knowledge.Catalog{Files: testsupport.WorldFiles}).Sweep(ctx, db, "tidepost-original", true, false); err != nil {

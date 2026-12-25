@@ -1,0 +1,9 @@
+**
+!apps/image/Cargo.toml
+!apps/image/Cargo.lock
+!apps/image/openapi.yaml
+!apps/image/src/**
+!apps/image/tests/**
+!apps/image/ops/backup.sh
+**/.env*
+**/*.key

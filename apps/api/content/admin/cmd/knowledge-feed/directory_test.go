@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"folio.local/apps/api/content/internal/service/knowledge"
 	"folio.local/apps/api/content/internal/testsupport"
+	sqltest "folio.local/apps/api/content/internal/testsupport/fixtures"
 	"os"
 	"path/filepath"
 	"testing"
@@ -51,7 +52,7 @@ func TestTwoIndependentSubscribers(t *testing.T) {
 		}
 		local[i] = func() int {
 			var count int
-			if err := dst.QueryRow(ctx, "SELECT count(*) FROM published_worlds WHERE slug='tidepost'").Scan(&count); err != nil {
+			if err := dst.QueryRow(ctx, sqltest.CountPublishedTidepost).Scan(&count); err != nil {
 				t.Fatal(err)
 			}
 			return count

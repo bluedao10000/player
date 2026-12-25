@@ -9,6 +9,7 @@ import (
 	"unicode/utf8"
 
 	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/config"
 	q "folio.local/apps/api/internal/repository/queries/reader"
 	"github.com/gin-gonic/gin"
@@ -122,6 +123,18 @@ func weeklyFollowAvailability(ctx context.Context, work string) int {
 	pilot := config.WeeklyPilotWorks()
 	if len(pilot) > 0 && !pilot[work] {
 		return http.StatusNotFound
+	}
+	if reader := content.ForRoute(ctx, content.Weekly); reader != nil {
+		ctx, cancel := context.WithTimeout(ctx, roleplayContentHTTP.Timeout)
+		defer cancel()
+		exists, err := reader.WorldExists(ctx, work)
+		if err != nil {
+			return http.StatusServiceUnavailable
+		}
+		if !exists {
+			return http.StatusNotFound
+		}
+		return http.StatusOK
 	}
 	origin := config.WeeklyContentOrigin()
 	if origin == nil {

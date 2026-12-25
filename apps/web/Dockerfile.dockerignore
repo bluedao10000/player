@@ -2,11 +2,7 @@
 !package.json
 !package-lock.json
 !tsconfig.base.json
-!apps/
-!apps/web/
 !apps/web/**
-!packages/
-!packages/shared/
 !packages/shared/**
 **/node_modules
 **/dist

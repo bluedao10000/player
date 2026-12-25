@@ -79,9 +79,7 @@ func PublishKnowledge(ctx context.Context, db *pgx.Conn, market, slug string, wi
 		if err != nil {
 			return err
 		}
-		err = tx.QueryRow(ctx, `INSERT INTO knowledge_channel_heads(market,work,digest,revision) VALUES($1,$2,$3,1)
-  ON CONFLICT(market,work) DO UPDATE SET digest=excluded.digest,
-  revision=knowledge_channel_heads.revision+(knowledge_channel_heads.digest<>excluded.digest)::int RETURNING revision`, market, slug, hash).Scan(&snap.Revision)
+		err = tx.QueryRow(ctx, q.UpsertChannelHead, market, slug, hash).Scan(&snap.Revision)
 		if err != nil {
 			return err
 		}
@@ -95,8 +93,7 @@ func PublishKnowledge(ctx context.Context, db *pgx.Conn, market, slug string, wi
 func publicEdition(ctx context.Context, tx pgx.Tx, slug string) (*publicWork, error) {
 	var w publicWork
 	var manifest []byte
-	err := tx.QueryRow(ctx, `SELECT w.version_id,w.work_id::text,coalesce(k.type,''),w.origin,s.metadata->'manifest'
- FROM published_worlds w JOIN works k ON k.id=w.work_id JOIN knowledge_source_versions s ON s.id=w.version_id WHERE w.slug=$1`, slug).Scan(&w.SourceVersion, &w.ID, &w.Kind, &w.Origin, &manifest)
+	err := tx.QueryRow(ctx, q.ReadPublicEdition, slug).Scan(&w.SourceVersion, &w.ID, &w.Kind, &w.Origin, &manifest)
 	if err != nil {
 		return nil, err
 	}
@@ -111,7 +108,7 @@ func publicEdition(ctx context.Context, tx pgx.Tx, slug string) (*publicWork, er
 		return nil, err
 	}
 	var members json.RawMessage
-	if err = tx.QueryRow(ctx, `SELECT coalesce(jsonb_agg(jsonb_build_object('slug',slug,'episode',episode,'position',position,'title',title,'card',card) ORDER BY position,slug),'[]') FROM companion_published_members WHERE v=$1`, w.SourceVersion).Scan(&members); err != nil {
+	if err = tx.QueryRow(ctx, q.ReadEditionMembers, w.SourceVersion).Scan(&members); err != nil {
 		return nil, err
 	}
 	w.Pages["members"] = members
@@ -152,13 +149,7 @@ func publicPages(ctx context.Context, tx pgx.Tx, slug string) (map[string]json.R
 	if err := fetch("world", catalog.World, slug); err != nil {
 		return nil, err
 	}
-	rows, err := tx.Query(ctx, `SELECT kind, item FROM (
- SELECT 'chapter' AS kind,m.slug AS item FROM companion_published_members m JOIN published_worlds w ON w.version_id=m.v WHERE w.slug=$1
- UNION SELECT 'character',c.slug FROM published_characters c JOIN published_worlds w ON w.version_id=c.v WHERE w.slug=$1
- UNION SELECT 'character',p.slug FROM extension_people p JOIN published_worlds w ON w.version_id=p.v WHERE w.slug=$1
- UNION SELECT 'scene',s.slug FROM published_scenes s JOIN published_worlds w ON w.version_id=s.v WHERE w.slug=$1
- UNION SELECT 'scene',e.scene_slug FROM published_extensions e JOIN published_worlds w ON w.version_id=e.v WHERE w.slug=$1
- ) x ORDER BY kind,item`, slug)
+	rows, err := tx.Query(ctx, q.ListPublicResources, slug)
 	if err != nil {
 		return nil, err
 	}
@@ -174,7 +165,7 @@ func publicPages(ctx context.Context, tx pgx.Tx, slug string) (map[string]json.R
 		}
 	}
 	for key, query := range map[string]string{"home": catalog.HomeWorlds, "discovery": catalog.Discovery} {
-		err = fetch(key, "SELECT x FROM ("+query+") AS t(page),jsonb_array_elements(t.page->'items') x WHERE x->>'slug'=$1", slug)
+		err = fetch(key, fmt.Sprintf(q.FeedPageBySlug, query), slug)
 		if errors.Is(err, pgx.ErrNoRows) {
 			continue
 		}
@@ -203,12 +194,12 @@ func InstallKnowledge(ctx context.Context, db *pgx.Conn, market string, r Knowle
 		}
 	}
 	return pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
-		if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1, 73019))`, s.Work); err != nil {
+		if _, err := tx.Exec(ctx, q.LockFeedInstallation, s.Work); err != nil {
 			return err
 		}
 		var revision int64
 		var current, priorMarket string
-		err := tx.QueryRow(ctx, `SELECT revision,digest,market FROM site_knowledge_heads WHERE work=$1`, s.Work).Scan(&revision, &current, &priorMarket)
+		err := tx.QueryRow(ctx, q.ReadSiteHead, s.Work).Scan(&revision, &current, &priorMarket)
 		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 			return err
 		}
@@ -225,7 +216,7 @@ func InstallKnowledge(ctx context.Context, db *pgx.Conn, market string, r Knowle
 			return errors.New("conflicting knowledge revision")
 		}
 		if s.Content == nil {
-			_, err = tx.Exec(ctx, `UPDATE works k SET active=false FROM work_worlds w WHERE k.id=w.work_id AND w.slug=$1`, s.Work)
+			_, err = tx.Exec(ctx, q.DeactivateSiteWork, s.Work)
 		} else {
 			err = installPublicEdition(ctx, tx, s)
 		}
@@ -237,7 +228,7 @@ func InstallKnowledge(ctx context.Context, db *pgx.Conn, market string, r Knowle
 		if w := s.Content; w != nil {
 			upstreamID = &w.ID
 			var local string
-			if err = tx.QueryRow(ctx, `SELECT work_id::text FROM work_worlds WHERE slug=$1`, s.Work).Scan(&local); err != nil {
+			if err = tx.QueryRow(ctx, q.WorldIDBySlug, s.Work).Scan(&local); err != nil {
 				return err
 			}
 			pages = w.Pages
@@ -249,17 +240,14 @@ func InstallKnowledge(ctx context.Context, db *pgx.Conn, market string, r Knowle
 				pages = mapped
 			}
 		}
-		tag, err := tx.Exec(ctx, `INSERT INTO site_knowledge_heads(work,market,revision,digest,pages,source_work_id) VALUES($1,$2,$3,$4,$5,$6)
- ON CONFLICT(work) DO UPDATE SET revision=excluded.revision,digest=excluded.digest,pages=excluded.pages,
- source_work_id=coalesce(site_knowledge_heads.source_work_id,excluded.source_work_id)
- WHERE site_knowledge_heads.source_work_id IS NULL OR excluded.source_work_id IS NULL OR excluded.source_work_id=site_knowledge_heads.source_work_id`, s.Work, market, s.Revision, r.SHA256, pages, upstreamID)
+		tag, err := tx.Exec(ctx, q.UpsertSiteHead, s.Work, market, s.Revision, r.SHA256, pages, upstreamID)
 		if err == nil && tag.RowsAffected() != 1 {
 			return errors.New("another source owns this work slug")
 		}
 		if err != nil {
 			return err
 		}
-		if _, err = tx.Exec(ctx, `DELETE FROM site_knowledge_asset_refs WHERE work=$1`, s.Work); err != nil {
+		if _, err = tx.Exec(ctx, q.ClearSiteAssetRefs, s.Work); err != nil {
 			return err
 		}
 		if s.Content != nil {
@@ -267,10 +255,10 @@ func InstallKnowledge(ctx context.Context, db *pgx.Conn, market string, r Knowle
 				if err = a.validate(id); err != nil {
 					return err
 				}
-				if _, err = tx.Exec(ctx, `INSERT INTO site_knowledge_assets(digest,mime,body) VALUES($1,$2,$3) ON CONFLICT DO NOTHING`, id, a.MIME, a.Bytes); err != nil {
+				if _, err = tx.Exec(ctx, q.InsertSiteAsset, id, a.MIME, a.Bytes); err != nil {
 					return err
 				}
-				if _, err = tx.Exec(ctx, `INSERT INTO site_knowledge_asset_refs(work,digest) VALUES($1,$2)`, s.Work, id); err != nil {
+				if _, err = tx.Exec(ctx, q.InsertSiteAssetRef, s.Work, id); err != nil {
 					return err
 				}
 			}
@@ -283,14 +271,12 @@ func installPublicEdition(ctx context.Context, tx pgx.Tx, s editionSnapshot) err
 	w := s.Content
 	edition := w.World
 	var source int
-	err := tx.QueryRow(ctx, `INSERT INTO knowledge_sources(name,type,repository_url,data_url,check_url,asset_name,enabled)
- VALUES($1,'knowledge-release','local:feed','local:feed','local:feed',$2,false)
- ON CONFLICT(name) DO UPDATE SET enabled=false RETURNING id`, "feed/"+s.Market+"/"+s.Work, s.Work).Scan(&source)
+	err := tx.QueryRow(ctx, q.EnsureFeedSource, "feed/"+s.Market+"/"+s.Work, s.Work).Scan(&source)
 	if err != nil {
 		return err
 	}
 	var run string
-	err = tx.QueryRow(ctx, `INSERT INTO knowledge_sync_runs(source_id,status,finished_at) VALUES($1,'success',now()) RETURNING id::text`, source).Scan(&run)
+	err = tx.QueryRow(ctx, q.InsertFeedSyncRun, source).Scan(&run)
 	if err != nil {
 		return err
 	}
@@ -300,23 +286,21 @@ func installPublicEdition(ctx context.Context, tx pgx.Tx, s editionSnapshot) err
 		return err
 	}
 	ver := strconv.FormatInt(s.Revision, 10)
-	err = tx.QueryRow(ctx, `INSERT INTO knowledge_source_versions(source_id,version,checksum,metadata,run_id)
- VALUES($1,$2,$3,'{}',$4) RETURNING id`, source, ver, releaseHash, run).Scan(&v)
+	err = tx.QueryRow(ctx, q.InsertFeedSourceVersion, source, ver, releaseHash, run).Scan(&v)
 	if err != nil {
 		return err
 	}
 	// Preserve an existing installation's work UUID so reader bookmarks retain their owner.
 	id := w.ID
-	err = tx.QueryRow(ctx, `SELECT work_id::text FROM work_worlds WHERE slug=$1`, s.Work).Scan(&id)
+	err = tx.QueryRow(ctx, q.WorldIDBySlug, s.Work).Scan(&id)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return err
 	}
-	if _, err = tx.Exec(ctx, `INSERT INTO works(id,canonical_title,type,synopsis) VALUES($1,$2,$3,$4)
- ON CONFLICT(id) DO UPDATE SET active=true,canonical_title=excluded.canonical_title,type=excluded.type,synopsis=excluded.synopsis`, id, edition.Name, w.Kind, edition.Intro); err != nil {
+	if _, err = tx.Exec(ctx, q.UpsertFeedWork, id, edition.Name, w.Kind, edition.Intro); err != nil {
 		return err
 	}
 	var other bool
-	if err = tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM work_worlds WHERE work_id=$1 AND slug<>$2)`, id, s.Work).Scan(&other); err != nil {
+	if err = tx.QueryRow(ctx, q.HasOtherWorldSlug, id, s.Work).Scan(&other); err != nil {
 		return err
 	}
 	if other {
@@ -362,11 +346,9 @@ func installPublicEdition(ctx context.Context, tx pgx.Tx, s editionSnapshot) err
 		return err
 	}
 	if _, onHome := w.Pages["home"]; onHome {
-		_, err = tx.Exec(ctx, `INSERT INTO home_world_slots(position,work_id)
-  SELECT CASE WHEN EXISTS(SELECT FROM home_world_slots WHERE position=$1) THEN (SELECT max(position)+1 FROM home_world_slots) ELSE $1 END,$2
-  ON CONFLICT(work_id) DO NOTHING`, edition.Position, id)
+		_, err = tx.Exec(ctx, q.AssignFeedHomeSlot, edition.Position, id)
 	} else {
-		_, err = tx.Exec(ctx, `DELETE FROM home_world_slots WHERE work_id=$1`, id)
+		_, err = tx.Exec(ctx, q.ClearFeedHomeSlot, id)
 	}
 	return err
 }

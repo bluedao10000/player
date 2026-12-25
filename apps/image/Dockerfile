@@ -5,12 +5,12 @@ WORKDIR /src
 
 FROM toolchain AS test
 RUN rustup component add rustfmt clippy
-COPY . .
+COPY apps/image/ ./
 RUN --mount=type=cache,target=/usr/local/cargo/registry --mount=type=cache,target=/src/target \
     cargo fmt --all -- --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked
 
 FROM toolchain AS build
-COPY . .
+COPY apps/image/ ./
 RUN --mount=type=cache,target=/usr/local/cargo/registry --mount=type=cache,target=/src/target \
     cargo build --release --locked && install -Dm755 target/release/folio-image /out/folio-image
 
@@ -18,7 +18,7 @@ FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl libvips42t64 libheif-plugin-aomenc libheif-plugin-dav1d sqlite3 && rm -rf /var/lib/apt/lists/* \
     && mkdir /data && chown 10001:10001 /data
 COPY --from=build /out/folio-image /usr/local/bin/
-COPY ops/backup.sh /usr/local/bin/folio-image-backup
+COPY apps/image/ops/backup.sh /usr/local/bin/folio-image-backup
 ENV IMAGE_BIND=0.0.0.0:14580 IMAGE_DATA_DIR=/data
 USER 10001:10001
 EXPOSE 14580

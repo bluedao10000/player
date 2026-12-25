@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/config"
 )
 
@@ -69,13 +70,13 @@ func (s service) activityMetadata(ctx context.Context, rows []activityRow) (map[
 			continue
 		}
 		scope := roleplayScope{work: row.Work, chapter: row.Chapter}
-		if scope.usesRemotePublication() {
+		if scope.usesPublishedContent(ctx) {
 			remote[row.episode()] = true
 		} else if row.Kind == "roleplay" {
 			local[row.episode()] = true
 		}
 	}
-	if err := loadRemoteActivityMetadata(ctx, remote, items); err != nil {
+	if err := loadPublishedActivityMetadata(ctx, remote, items); err != nil {
 		return nil, err
 	}
 	for episode := range local {
@@ -99,16 +100,12 @@ func (s service) activityMetadata(ctx context.Context, rows []activityRow) (map[
 	return items, nil
 }
 
-func loadRemoteActivityMetadata(ctx context.Context, requested map[activityEpisode]bool, items map[activityEpisode]activityMetadata) error {
+func loadPublishedActivityMetadata(ctx context.Context, requested map[activityEpisode]bool, items map[activityEpisode]activityMetadata) error {
 	if len(requested) == 0 {
 		return nil
 	}
-	origin := config.RoleplayContentOrigin()
-	if origin == nil && os.Getenv("ROLEPLAY_CONTENT_API_URL") == "" && os.Getenv("CONTENT_API_URL") == "" {
-		origin = config.OpsChapterOrigin()
-	}
 	token := strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN"))
-	if origin == nil || token == "" {
+	if token == "" || len(requested) > 60 {
 		return errors.New("roleplay activity metadata endpoint unavailable")
 	}
 	input := struct {
@@ -117,6 +114,26 @@ func loadRemoteActivityMetadata(ctx context.Context, requested map[activityEpiso
 	}{Region: "cn", Episodes: make([]activityEpisode, 0, len(requested))}
 	for episode := range requested {
 		input.Episodes = append(input.Episodes, episode)
+	}
+	if reader := content.ForRoute(ctx, content.Roleplay); reader != nil {
+		keys, err := json.Marshal(input.Episodes)
+		if err != nil {
+			return err
+		}
+		ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+		defer cancel()
+		body, err := reader.Activity(ctx, token, keys)
+		if err != nil {
+			return err
+		}
+		return decodeActivityMetadata(bytes.NewReader(body), requested, items)
+	}
+	origin := config.RoleplayContentOrigin()
+	if origin == nil && os.Getenv("ROLEPLAY_CONTENT_API_URL") == "" && os.Getenv("CONTENT_API_URL") == "" {
+		origin = config.OpsChapterOrigin()
+	}
+	if origin == nil {
+		return errors.New("roleplay activity metadata endpoint unavailable")
 	}
 	body, err := json.Marshal(input)
 	if err != nil {
@@ -138,10 +155,14 @@ func loadRemoteActivityMetadata(ctx context.Context, requested map[activityEpiso
 	if response.StatusCode != http.StatusOK {
 		return errors.New("roleplay activity metadata unavailable")
 	}
+	return decodeActivityMetadata(response.Body, requested, items)
+}
+
+func decodeActivityMetadata(body io.Reader, requested map[activityEpisode]bool, items map[activityEpisode]activityMetadata) error {
 	var result struct {
 		Items []activityMetadata `json:"items"`
 	}
-	decoder := json.NewDecoder(io.LimitReader(response.Body, (512<<10)+1))
+	decoder := json.NewDecoder(io.LimitReader(body, (512<<10)+1))
 	if err := decoder.Decode(&result); err != nil {
 		return err
 	}

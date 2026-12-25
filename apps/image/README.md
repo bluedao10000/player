@@ -94,7 +94,7 @@ docker run --rm --entrypoint folio-image-backup \
 本地恢复演练从在线快照还原了 100,003 条资产记录，三个原图摘要与备份清单一致。新卷启动后，原发布 UUID 的 HTTP 响应摘要与源文件相同，十万条目录的索引查询可用。
 
 ```sh
-docker build --target test .
+docker build --target test -f Dockerfile ../..
 docker compose config --quiet
 ```
 

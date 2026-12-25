@@ -1,0 +1,78 @@
+-- name: HasReceipts
+SELECT to_regclass('knowledge_ops_receipts') IS NOT NULL
+
+-- name: ReadEditorialState
+WITH latest AS (
+    SELECT r.revision,r.draft_revision,r.publication IS NOT NULL AS published
+    FROM knowledge_episode_revisions r WHERE (r.work,r.chapter)=($1,$2) ORDER BY r.revision DESC LIMIT 1
+), known AS (
+    SELECT slug AS work FROM published_worlds WHERE slug=$1
+    UNION
+    SELECT e.work FROM knowledge_editorial_works e LEFT JOIN works w ON w.id=e.legacy_work_id
+    WHERE e.work=$1 AND (e.legacy_work_id IS NULL OR w.active)
+)
+SELECT coalesce(d.revision,0),coalesce(r.revision,0),r.draft_revision,
+       coalesce(r.published,false) AND coalesce(p.published,false)
+       AND EXISTS(SELECT FROM knowledge_content_pages WHERE work=$1 AND page='roleplay/'||$2)
+       AND EXISTS(SELECT FROM knowledge_content_pages WHERE work=$1 AND page='chapter/'||$2),
+       NOT EXISTS(SELECT FROM published_worlds w JOIN companion_published_members m ON m.v=w.version_id
+           WHERE w.slug=$1 AND m.slug=$2 AND m.episode > 0),d.body
+FROM known
+LEFT JOIN knowledge_episode_drafts d ON (d.work,d.chapter)=(known.work,$2)
+LEFT JOIN latest r ON true
+LEFT JOIN knowledge_content_publications p ON p.work=known.work
+
+-- name: ReadEpisodeIntro
+SELECT coalesce(m.card->>'intro','')
+FROM published_worlds w JOIN companion_published_members m ON m.v=w.version_id
+WHERE (w.slug,m.slug)=($1,$2)
+
+-- name: LockDraftRevision
+SELECT revision FROM knowledge_episode_drafts WHERE (work,chapter)=($1,$2) FOR UPDATE
+
+-- name: ReadScheduleEvidence
+WITH bound AS (
+    SELECT external_work_id AS id FROM knowledge_editorial_works WHERE work=$1
+), canonical AS (
+    SELECT DISTINCT s.external_id AS id
+    FROM work_worlds w JOIN work_sources s USING(work_id)
+    WHERE w.slug=$1 AND s.provider='bangumi'
+      AND NOT EXISTS(SELECT FROM work_sources other JOIN works k ON k.id=other.work_id AND k.active
+                     WHERE other.provider='bangumi' AND other.external_id=s.external_id AND other.work_id<>s.work_id)
+)
+SELECT r.source_url,r.fetched_at,r.payload->>'aired_at'
+FROM anime_follow_records r
+WHERE r.external_work_id IN (
+    SELECT id FROM bound
+    UNION ALL SELECT min(id) FROM canonical WHERE NOT EXISTS(SELECT FROM bound) HAVING count(*)=1
+) AND r.source IN ('bangumi','bangumi-data') AND r.episode=$2 AND lower(r.region)='cn' AND r.kind='schedule'
+  AND r.payload->>'status'='aired' AND jsonb_typeof(r.payload->'aired_at')='string'
+ORDER BY r.fetched_at DESC,r.source,r.scope,r.record_key
+
+-- name: ReadPreviousAirTime
+SELECT publication#>>'{regions,cn}' FROM knowledge_episode_revisions
+WHERE (work,chapter)=($1,$2) AND (publication->>'episode')::integer=$3 AND publication#>>'{regions,cn}' IS NOT NULL
+ORDER BY revision DESC LIMIT 1
+
+-- name: InsertReceipt
+INSERT INTO knowledge_ops_receipts(actor,request_key,operation,request_digest) VALUES ($1,$2,$3,$4)
+ON CONFLICT(actor,request_key) DO NOTHING
+
+-- name: ReadReceipt
+SELECT operation,request_digest,response FROM knowledge_ops_receipts WHERE (actor,request_key)=($1,$2)
+
+-- name: WriteReceiptResponse
+UPDATE knowledge_ops_receipts SET response=$3 WHERE (actor,request_key)=($1,$2) RETURNING response
+
+-- name: ReadJapanEvidence
+SELECT s.source_url,s.fetched_at FROM anime_follow_records s
+JOIN anime_follow_records e ON e.source=s.source AND e.scope=s.scope AND e.external_work_id=s.external_work_id
+ AND e.episode=s.episode AND e.source_url=s.source_url AND e.kind='episode' AND e.record_key=$3||':episode'
+WHERE s.source='bangumi' AND s.scope='episodes:'||$1 AND s.external_work_id=$1 AND s.episode=$2
+ AND s.record_key=$3||':schedule' AND s.kind='schedule' AND s.source_url='https://bgm.tv/ep/'||$3
+ AND s.payload->>'air_date'=$4 AND s.payload->>'status'='date_passed' AND s.payload->>'regular'='true'
+ AND e.payload->>'summary'=$5 AND EXISTS(
+ SELECT FROM published_worlds w JOIN work_sources ws USING(work_id)
+ WHERE w.slug=$6 AND ws.provider='bangumi' AND ws.external_id=$1)
+ AND (SELECT count(*) FROM anime_follow_records a WHERE a.source=s.source AND a.scope=s.scope
+ AND a.kind='episode' AND a.episode=s.episode)=1

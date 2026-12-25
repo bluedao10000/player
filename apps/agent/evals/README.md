@@ -1,13 +1,13 @@
 # 对话评测
 
-在 folio-agent 下离线核对角色视角、历史记忆、重抽、跨集问答证据与固定输入指纹。
+在 `apps/agent` 下离线核对角色视角、历史记忆、重抽、跨集问答证据与固定输入指纹。
 
 ```sh
-go -C go test -count=1 ./roleplay ./exploration
-go -C go run ../evals/reader-quality/capture.go < evals/reader-quality/cases.json
+go test -count=1 ./roleplay ./exploration
+go run ./evals/reader-quality/capture.go < evals/reader-quality/cases.json
 ```
 
-角色多轮采样使用 `go -C go run ../evals/role-dialogue/candidate.go /绝对路径/模型适配器`，
+角色多轮采样使用 `go run ./evals/role-dialogue/candidate.go /绝对路径/模型适配器`，
 从标准输入读取含 scene 和 questions 的 JSON。适配器接收 system 与 input，返回包含 id、model 和 text 的 JSON。
 
 [角色陪聊评测](companionship/README.md)提供固定历史和连续对话用例，默认离线运行。
@@ -17,12 +17,12 @@ go -C go run ../evals/reader-quality/capture.go < evals/reader-quality/cases.jso
 ## FolioHarness 离线递归优化基线
 
 `harness/` 固定两类任务的 manifest、训练 fixture 和 holdout fixture。Go 包
-`folio.local/agent/harness` 提供 `RoleplayAdapter` 与 `StoryAdapter`，复用线上领域
+`folio.local/apps/agent/harness` 提供 `RoleplayAdapter` 与 `StoryAdapter`，复用线上领域
 执行器的注入接口，记录统一 `folio-trace/v1`。adapter 默认禁止网络工具和生产状态写入。
 
 ```sh
-go -C go test -count=1 ./harness
-go -C go vet ./...
+go test -count=1 ./harness
+go vet ./...
 ```
 
 角色质量字段包含声线、情绪、共情、角色一致性和鲜活度。语义分数由离线 `MetricsHook` 或盲评器

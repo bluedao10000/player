@@ -1,0 +1,156 @@
+-- name: PublishedPage
+SELECT p.body FROM knowledge_content_pages p
+JOIN knowledge_content_publications publication ON publication.work=p.work AND publication.published
+WHERE p.work=$1 AND p.page=$2
+
+-- name: PublishedHome
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(home ORDER BY home_position,work),'[]'))
+FROM knowledge_content_publications WHERE home IS NOT NULL
+
+-- name: PublishedDiscovery
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(discovery ORDER BY home_position,work),'[]'))
+FROM knowledge_content_publications WHERE discovery IS NOT NULL
+
+-- name: PublishedSitemap
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_build_object('href',href,'lastmod',lastmod) ORDER BY href),'[]'))
+FROM (
+	SELECT entry->>'href' AS href,max((entry->>'lastmod')::timestamptz) AS lastmod
+	FROM knowledge_content_publications p CROSS JOIN LATERAL jsonb_array_elements(p.sitemap->'items') entry
+	GROUP BY entry->>'href'
+) x
+
+-- name: CheckPublishedContent
+SELECT 1 FROM knowledge_content_publications, knowledge_content_pages LIMIT 0
+
+-- name: LatestUpdates
+WITH eligible AS (
+ SELECT p.work, p.body->>'chapter' AS chapter,
+   w.body#>>'{work,title}' AS work_name, c.body#>>'{chapter,href}' AS href,
+   w.body#>>'{work,hero_asset_key}' AS cover,
+   (p.body->>'episode')::integer AS episode, (p.body->>'revision')::bigint AS revision,
+   coalesce(p.body#>>'{regions,cn}',p.body->>'jpPublishedAt')::timestamptz AS aired_at,
+   coalesce(p.first_cn_published_at,(p.body->>'jpPublishedAt')::timestamptz) AS first_cn_published_at
+ FROM knowledge_content_pages p
+ JOIN knowledge_content_publications publication ON publication.work=p.work AND publication.published
+ JOIN knowledge_content_pages w ON w.work=p.work AND w.page='world'
+ JOIN knowledge_content_pages c ON c.work=p.work AND c.page='chapter/'||(p.body->>'chapter')
+ WHERE p.page='roleplay/'||(p.body->>'chapter') AND p.body->>'work'=p.work
+   AND p.body->'scenes' @> '[{}]'::jsonb
+   AND ((p.first_cn_published_at IS NOT NULL AND p.body#>>'{regions,cn}' IS NOT NULL)
+     OR (p.body->'regions' ? 'jp' AND p.body->>'jpPublishedAt' IS NOT NULL))
+   AND (cardinality($2::text[])=0 OR p.work=ANY($2))
+   AND (cardinality($3::text[])=0 OR p.work||'/'||(p.body->>'chapter')=ANY($3))
+), per_work AS (
+ SELECT DISTINCT ON (work) *, greatest(aired_at,first_cn_published_at) AS available_at
+ FROM eligible
+ WHERE aired_at <= $1 AND first_cn_published_at <= $1 AND episode>0 AND revision>0 AND btrim(work_name)<>''
+   AND href='/work/'||work||'/chapter/'||chapter
+ ORDER BY work, episode DESC, aired_at DESC, chapter
+), latest AS (
+ SELECT * FROM per_work ORDER BY available_at DESC, work LIMIT 12
+)
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
+ 'work',work,'chapter',chapter,'workName',work_name,'episode',episode,'href',href,'airedAt',aired_at,
+ 'status','aired','availableAt',available_at,'revision',revision,
+ 'image',CASE WHEN cover ~ '^(/art/([a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(webp|jpe?g|png)|/i/([a-f0-9]{64}|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}))$' THEN cover END
+)) ORDER BY available_at DESC, work),'[]')) FROM latest
+
+-- name: RegionalRoleplay
+WITH available AS (
+    SELECT p.work,p.page, CASE WHEN $3='cn' AND p.body->'regions' ? 'jp' AND p.body ? 'jpPublishedAt'
+      THEN jsonb_set(p.body,'{regions,cn}',p.body->'jpPublishedAt')
+      ELSE p.body END AS body
+    FROM knowledge_content_pages p WHERE p.work=$1 AND p.page LIKE 'roleplay/%'
+),
+published_target AS (
+    SELECT p.work, p.body, $5::jsonb -> ($1 || '/' || $2) AS link
+    FROM available p
+    JOIN knowledge_content_publications published ON published.work=p.work AND published.published
+    WHERE p.work=$1 AND p.page='roleplay/'||$2 AND p.body->'regions'->>$3 IS NOT NULL
+),
+target AS (
+    SELECT p.work, CASE WHEN link IS NOT NULL
+      AND p.body->'revision'=link->'revision' AND p.body->'episode'=link->'episode'
+      AND p.body->>'work'=$1 AND p.body->>'chapter'=$2
+      AND (p.body->'regions'->>$3)::timestamptz <= statement_timestamp()
+      AND jsonb_typeof(p.body->'scenes')='array' AND p.body->'scenes'<>'[]'::jsonb
+      AND strpos(link->>'paragraph',nullif(link->>'report','')) > 0
+      AND EXISTS (
+        SELECT FROM knowledge_content_pages g
+        WHERE g.work=p.work AND g.page='chapter/'||$2
+          AND g.body->>'content_kind'='editorial_guide'
+          AND g.body#>>'{chapter,read_state}'='readable' AND g.body#>>'{chapter,slug}'=$2
+          AND g.body#>'{chapter,episode}'=link->'episode'
+          AND g.body->'blocks' @> jsonb_build_array(jsonb_build_object('key',link->'block','text',link->'paragraph'))
+      )
+      THEN jsonb_set(p.body,'{scenes}',(
+        SELECT jsonb_agg(CASE WHEN scene @> (link->'scene')
+          AND coalesce(scene->>'knowledge','[]')='[]'
+          THEN scene || jsonb_build_object('knowledge',jsonb_build_array(
+            jsonb_strip_nulls(jsonb_build_object('kind','heard','text',link->>'report','source',link->>'source'))))
+          ELSE scene END ORDER BY n)
+        FROM jsonb_array_elements(p.body->'scenes') WITH ORDINALITY AS scenes(scene,n)
+      ))
+      ELSE p.body END AS body
+    FROM published_target p
+),
+regional_episodes AS MATERIALIZED (
+    SELECT p.body
+    FROM available p JOIN target ON target.work=p.work
+    WHERE p.page LIKE 'roleplay/%' AND (p.body->'regions'->>$3)::timestamptz <= statement_timestamp()
+),
+projection AS (
+    SELECT target.body || jsonb_build_object('editorial',
+        coalesce(nullif(target.body->'editorial','null'),'{}') || jsonb_build_object('followups', (
+            SELECT coalesce(jsonb_agg(followup ORDER BY position),'[]')
+            FROM jsonb_array_elements(nullif(target.body#>'{editorial,followups}','null')) WITH ORDINALITY AS refs(followup,position)
+            WHERE EXISTS (
+                SELECT FROM regional_episodes earlier
+                WHERE earlier.body->>'chapter'=followup->>'chapter'
+                  AND earlier.body->>'revision'=followup->>'revision'
+                  AND (earlier.body->>'episode')::integer < (target.body->>'episode')::integer
+            )
+        ))
+    ) AS body,
+    CASE WHEN $4 THEN EXISTS (
+        SELECT FROM regional_episodes later
+        WHERE (later.body->>'episode')::integer > (target.body->>'episode')::integer
+        AND (
+            (later.body->>'episode')::integer = (target.body->>'episode')::integer + 1
+            OR EXISTS (
+                SELECT FROM jsonb_array_elements(nullif(later.body#>'{editorial,followups}','null')) AS refs(followup)
+                WHERE followup->>'chapter'=$2
+            )
+        )
+    ) ELSE false END AS guesses_closed
+    FROM target
+)
+SELECT CASE WHEN $4 THEN jsonb_build_object('publication',body,'guessesClosed',guesses_closed)
+    ELSE body END FROM projection
+
+-- name: WeeklyUpdates
+WITH aired AS (
+ SELECT p.work, p.body->>'chapter' AS chapter,
+   w.body#>>'{work,title}' AS work_name, c.body#>>'{chapter,href}' AS href,
+   (p.body->>'episode')::integer AS episode,
+   -- Match the roleplay gate: JP releases open here at publication, not at broadcast.
+   (CASE
+      WHEN $1::text='global' AND p.body->'regions' ? 'global' THEN p.body#>>'{regions,global}'
+      WHEN $1::text='global' AND p.body#>>'{regions,jp}' IS NOT NULL AND p.body->>'jpPublishedAt' IS NOT NULL
+        AND p.page='roleplay/'||(p.body->>'chapter') AND p.work=p.body->>'work'
+        AND p.body->'scenes' @> '[{}]'::jsonb
+        THEN greatest((p.body#>>'{regions,jp}')::timestamptz,(p.body->>'jpPublishedAt')::timestamptz)::text
+      WHEN $1::text='global' THEN NULL
+      WHEN p.body->'regions' ? 'jp' AND p.body ? 'jpPublishedAt'
+         THEN p.body->>'jpPublishedAt' ELSE p.body->'regions'->>$1 END)::timestamptz AS aired_at
+ FROM knowledge_content_pages p
+ JOIN knowledge_content_publications publication ON publication.work=p.work AND publication.published
+ JOIN knowledge_content_pages w ON w.work=p.work AND w.page='world'
+ JOIN knowledge_content_pages c ON c.work=p.work AND c.page='chapter/'||(p.body->>'chapter')
+ WHERE p.page LIKE 'roleplay/%' AND ($5::text[] IS NULL OR p.work=ANY($5))
+)
+SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_build_object(
+ 'work',work,'chapter',chapter,'workName',work_name,'episode',episode,'href',href,'airedAt',aired_at,
+ 'status',CASE WHEN aired_at<=$4 THEN 'aired' ELSE 'scheduled' END
+) ORDER BY aired_at,work,episode,chapter),'[]'))
+FROM aired WHERE aired_at >= $2 AND aired_at < $3 AND work_name IS NOT NULL AND href IS NOT NULL

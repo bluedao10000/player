@@ -14,6 +14,15 @@
 | P3 四端接入 | 5–8 天 | 保留旧客户端路径。接入独立 Ops 工作台与定时任务，依次验证国内站、国际站与 iOS | 逐端验证账号、市场、支付与内容范围。每端独立回切，定时任务只有一个写入者 |
 | P4 清理 | 1–2 天 | 核对旧调用和凭据使用量，演练备份恢复后再移除空闲服务与旧转发 | 仍有活跃客户端的接口继续保留。保留原 Ops 仓库、旧镜像和配置以便回滚 |
 
+## P1 切换与回退
+
+根目录只有一份 go.mod 和一份 npm 锁文件。先按[部署说明](../deploy/README.md)核对私有配置路径、镜像和原有数据卷。读者库与内容库继续独立迁移，旧的内容服务和发布命令仍可单独运行。以下选项默认关闭。
+
+- 在 API 私有环境文件中设置 `FOLIO_CONTENT_READ_MODE=embedded` 和 `CONTENT_DATABASE_URL`。后者应使用仅可读取已发布页面和发布记录的账号，不能复用读者库或发布账号。保留站点配置的 `CONTENT_ROLEPLAY_TOKEN` 和各试点范围。应用连接默认只读。
+- 小流量切换前先保留旧服务地址。通过 `FOLIO_CONTENT_HTTP_ROUTES=weekly,latest,worlds,roleplay` 指定继续走 HTTP 的入口，逐项移除并重启 API。周更与最新可聊使用 WEEKLY_CONTENT_API_URL，作品使用 CONTENT_API_URL，开聊和进度使用 ROLEPLAY_CONTENT_API_URL。失败不会自动切换来源。回退时加回对应入口，全部回退时同时移除两个开关。
+- 发布单独切换。先暂停旧写入口并核对未完成回执，再启用 `FOLIO_CONTENT_WRITE_MODE=embedded`，私有环境文件提供 CONTENT_PUBLISH_DATABASE_URL 和互不相同的 KNOWLEDGE_DISCOVERY_TOKEN、KNOWLEDGE_EDITOR_TOKEN。运营 API 只绑定 KNOWLEDGE_OPS_LISTEN 指定的回环或私网 IP，默认 127.0.0.1:4325。容器回环只对同一网络命名空间可用。跨主机必须经受控私网和加密入口访问，禁止从公网反代该端口。回退时先停新写入口，恢复独立 knowledge-ops，沿用原回执键核对未决请求。
+- 生产版 deploy/origin/compose.yaml 使用 READER_ENV_FILE。站点的 CONTENT_ROLEPLAY_TOKEN 和三个旧服务地址仍由 Compose 的环境变量注入。API 的两个监听器共同启动，任一端口占用则整个实例启动失败。切换前用隔离库运行两轮分集测试并确认私网可达。
+
 ## 目标目录
 
 - `apps/web` 共用组件、SSR 和页面，`sites/cn` 与 `sites/global` 分别构建和发布。按可信站点配置确定市场，缓存键包含市场、语言和修订。
@@ -24,7 +33,7 @@
 
 ## 广州与硅谷
 
-当前 Go Agent 仍在业务进程内。P0 通过[广州节点配置](../folio-player/deploy/origin/README.md#广州节点使用硅谷-magpie)固定指定的 Go 推理路径。P2 才把 Agent 拆成广州私网服务，API 与 Agent 同区，客户端、Ops 和数据库均无需跨区直连模型。ChatGPT 请求由广州 Agent 通过认证的 HTTPS 连接硅谷 Magpie，再由 Magpie 访问上游。供应商密钥仅由硅谷持有。可直连的国内模型保留独立配置，不能在网关故障时自动替换模型。
+当前 Go Agent 仍在业务进程内。P0 通过[广州节点配置](../deploy/origin/README.md#广州节点使用硅谷-magpie)固定指定的 Go 推理路径。P2 才把 Agent 拆成广州私网服务，API 与 Agent 同区，客户端、Ops 和数据库均无需跨区直连模型。ChatGPT 请求由广州 Agent 通过认证的 HTTPS 连接硅谷 Magpie，再由 Magpie 访问上游。供应商密钥仅由硅谷持有。可直连的国内模型保留独立配置，不能在网关故障时自动替换模型。
 
 1. 业务 API 在短事务中记录请求号、内容修订、会话版本和额度预留。同一会话最多一轮进行中。
 2. 事务外向广州 Agent 发送一次授权范围内的任务，附截止时间和取消信号。复用同一条流返回事件，跨区仅传推理所需材料。首段返回后不自动重放。既有硬校验允许的一次重写单独记录成本。
@@ -33,6 +42,6 @@
 ## 验证范围
 
 - 每个 PR 都对最终提交运行自动检查。P0 的 CI 包括共用模块路径、Go 与 Node 测试、离线评测工具、站点导出、镜像构建、网关、Chrome 回归、部署配置隔离以及 iOS 模拟器 StoreTests。
-- 数据库测试使用隔离的 PostgreSQL 17。分集发布链另跑 `python3 folio-knowledge/tests/episode_workflow.py --tcp`。旧场景制图协议只用于兼容验证，`TestConfiguredSceneMediaPipeline` 依赖历史版本 `863ac877` 的 Node 服务。当前版本使用现有制图工具、角色卡和发布撤回回归。
+- 数据库测试使用隔离的 PostgreSQL 17。分集发布链另跑 `python3 tests/episode_workflow.py --tcp`。旧场景制图协议只用于兼容验证，`TestConfiguredSceneMediaPipeline` 依赖历史版本 `863ac877` 的 Node 服务。当前版本使用现有制图工具、角色卡和发布撤回回归。
 - 启用广州配置前，在私网测试路由验证 TLS、鉴权、首字、取消、断连、超时、调用数与用量回执。对照同模型同输入的 P95 首字时间、连接池等待、单轮费用及首页响应。模拟测试无法替代跨区实测。
 - 重复扣费、草稿泄露、跨区误展示、取消后继续推理、预览污染记忆或旧客户端无法登录时，停止切换，按表中对应批次恢复。

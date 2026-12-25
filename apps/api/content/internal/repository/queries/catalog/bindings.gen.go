@@ -15,6 +15,22 @@ var (
 	RoleplayActivityMetadata = activityQueries["RoleplayActivityMetadata"]
 )
 
+//go:embed published_content.queries
+var published_contentSource string
+
+var published_contentQueries = resources.Statements(published_contentSource)
+
+var (
+	PublishedPage         = published_contentQueries["PublishedPage"]
+	PublishedHome         = published_contentQueries["PublishedHome"]
+	PublishedDiscovery    = published_contentQueries["PublishedDiscovery"]
+	PublishedSitemap      = published_contentQueries["PublishedSitemap"]
+	CheckPublishedContent = published_contentQueries["CheckPublishedContent"]
+	LatestUpdates         = published_contentQueries["LatestUpdates"]
+	RegionalRoleplay      = published_contentQueries["RegionalRoleplay"]
+	WeeklyUpdates         = published_contentQueries["WeeklyUpdates"]
+)
+
 //go:embed works.queries
 var worksSource string
 

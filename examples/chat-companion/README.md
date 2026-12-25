@@ -118,6 +118,6 @@ pnpm qa:browser       # Playwright 多视口浏览器验收 + 真实无声录屏
 
 ## 6. 未来接入 Folio `SceneChat` / `WorkChat` 的最小改动
 
-1. 在 `folio-player/apps/web/src/features/worlds/` 中引入共享的 `<SpriteCanvas>` 与 `companionScheduler` 模块（约 2 个无副作用文件），资源包放置于静态目录 `public/characters/<characterId>/`。
+1. 在 `apps/web/src/features/worlds/` 中引入共享的 `<SpriteCanvas>` 与 `companionScheduler` 模块（约 2 个无副作用文件），资源包放置于静态目录 `public/characters/<characterId>/`。
 2. 在 `episode-roleplay.tsx` 的 `SceneChat` 中，于 `onTurn` 拿到新回复（或 `reroll` 替换最后一轮）时，将 `{ workId, characterId, sessionId, turnId, requestId, mood, cue, answer }` 经 `normalizeRoleplayReply` 送入调度器；首次恢复历史会话时把已有 `requestId` 预标记为已消费，不补播入场与历史动作。
 3. 在 `scene-stage.tsx` 与 `work-chat.tsx` 的输入框容器（`.scene-compose` / `.wc-fan-dock`）上方挂载 `pointer-events: none` 的小人活动条，并直接复用 `scene-stage.tsx` 现有的 `window.visualViewport` 软键盘检测与 `following` 滚动状态（上滑读历史时自动靠边、软键盘弹出时缩回顶栏静态小头像）。

@@ -10,13 +10,23 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"go.uber.org/zap"
 
+	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/handler/billing"
 	"folio.local/apps/api/internal/handler/knowledge"
 	"folio.local/apps/api/internal/handler/reader"
 )
 
 func New(db *pgxpool.Pool, logger *zap.Logger, runtime ...*reader.ExplorationRuntime) *gin.Engine {
+	return NewWithContent(db, logger, nil, runtime...)
+}
+
+func NewWithContent(db *pgxpool.Pool, logger *zap.Logger, publications *content.Reader, runtime ...*reader.ExplorationRuntime) *gin.Engine {
 	engine := gin.New()
+	if publications != nil {
+		engine.Use(func(c *gin.Context) {
+			c.Request = c.Request.WithContext(content.WithReader(c.Request.Context(), publications))
+		})
+	}
 	engine.Use(func(c *gin.Context) {
 		start := time.Now()
 		c.Next()
@@ -25,7 +35,7 @@ func New(db *pgxpool.Pool, logger *zap.Logger, runtime ...*reader.ExplorationRun
 	engine.GET("/healthz", func(c *gin.Context) {
 		ctx, cancel := context.WithTimeout(c.Request.Context(), 3*time.Second)
 		defer cancel()
-		if db.Ping(ctx) != nil {
+		if db.Ping(ctx) != nil || (publications != nil && publications.Check(ctx) != nil) {
 			c.JSON(503, gin.H{"service": "api", "status": "unavailable"})
 			return
 		}

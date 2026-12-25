@@ -1,9 +1,9 @@
 # 读者站部署
 
-在 `folio-player` 下按 [.env-example](.env-example) 配置私有 `.env`，设置数据库密码、内容地址和模型凭证。
+在仓库根目录按 [.env-example](.env-example) 配置私有 `.env`，设置数据库密码、内容地址和模型凭证。
 保留已有 Compose 项目名和数据卷映射。
 
-构建 Go 镜像时，Player 与同一提交的 `folio-agent/go` 必须位于同一父目录下。使用支持附加构建上下文的 Docker Compose 与 BuildKit。单独构建 API 可在 `folio-player` 目录运行 `docker build --build-context shared_agent=../folio-agent/go -f apps/api/Dockerfile .`。使用下文的站点导出脚本时，这两个目录会一起导出，传输部署包请保留它们的相对位置。
+所有镜像以仓库根目录为构建上下文。单独构建 Reader API 可以运行 `docker build -f apps/api/Dockerfile .`。站点导出的目录直接作为仓库根目录使用，传输部署包时请保留完整目录结构。
 
 ```sh
 docker compose --env-file .env -f deploy/docker-compose.yml config --quiet
@@ -19,7 +19,20 @@ curl -fsS http://127.0.0.1:4321/healthz
 | 业务节点图片服务 | [systemd 单元](image-service/folio-image.service) |
 | iOS 沙盒账户与验单服务 | [独立 Compose](compose.ios-sandbox.yaml) |
 
-Folio Ops 负责新分集制作，通过知识底座发布。仍使用旧定稿投递的站点可按需部署管理工具。[投递手册](../../folio-knowledge/apps/admin/ops/reader-release/README.md)
+Folio Ops 负责新分集制作，通过知识底座发布。仍使用旧定稿投递的站点可按需部署管理工具。[投递手册](../apps/api/content/admin/ops/reader-release/README.md)
+
+## 旧部署迁移与独立内容服务
+
+- 将旧 `folio-player/` 下的私有 `.env` 和 `.local/` 配置迁至仓库根目录，保留原访问权限。部署根为 `/opt/player` 时，一并更新 systemd 工作目录及 SSH 强制接收命令，参见[业务节点部署顺序](origin/README.md)。
+- 内容服务仍可独立部署。用 `--env-file` 显式指定原内容服务配置，避免读取读者站凭据。将原 `.ops.env` 放至 `deploy/content/.ops.env`，或将 `KNOWLEDGE_OPS_ENV_FILE` 指向原文件的绝对路径。管理工具默认导出目录是 `deploy/content/.local/releases`，沿用旧目录时用 `KNOWLEDGE_EXPORT_DIR` 指定绝对路径。
+- 保持原 Compose 项目名（默认 `folio-player`、`folio-knowledge`、`player-origin`）及数据卷。更新前核对私有覆盖文件中的相对路径。广州部署应同时加载[对应的 Magpie 配置](origin/README.md)。
+
+从仓库根目录检查和构建独立内容服务。仅本地开发时按需追加 `-f deploy/content/compose.ops-local.yaml`。
+
+```sh
+docker compose --env-file /etc/folio-knowledge/settings -f deploy/content/compose.yaml --profile ops config --quiet
+docker compose --env-file /etc/folio-knowledge/settings -f deploy/content/compose.yaml --profile ops build migrate content ops
+```
 
 ## 现有环境使用公开模板
 
@@ -29,7 +42,7 @@ Folio Ops 负责新分集制作，通过知识底座发布。仍使用旧定稿�
 
 ## 配置自己的域名
 
-公开源码使用保留域名 `folio.example`。要构建自己的站点，在仓库根目录创建 `.local/site-domain`，只写根域名（不带协议、端口或路径）。该文件和生成目录均由 Git 忽略。使用 Python 3 与 tar生成部署副本：
+公开源码使用保留域名 `folio.example`。要构建自己的站点，在仓库根目录创建 `.local/site-domain`，只写根域名（不带协议、端口或路径）。该文件和生成目录均由 Git 忽略。使用 Python 3 与 tar 生成部署副本：
 
 ```sh
 umask 077
@@ -42,7 +55,7 @@ cd "$(python3 deploy/prepare-site.py)"
 
 ## 国内 H5 图片发布
 
-从 Player 目录运行 `./deploy/production.sh`。首次在未跟踪的 `.local/` 中配置三个单行文件。用 `site-domain` 记录根域名，`edge-host` 记录 SSH 主机，`edge-site` 记录边缘节点上以 /site 结尾的静态目录绝对路径。发布机使用 Node 24、Chrome 和无交互 SSH。可用 CHROME_BIN 指定浏览器。边缘节点需要 sudo、flock 和 systemd。
+从仓库根目录运行 `./deploy/production.sh`。首次在未跟踪的 `.local/` 中配置三个单行文件。用 `site-domain` 记录根域名，`edge-host` 记录 SSH 主机，`edge-site` 记录边缘节点上以 /site 结尾的静态目录绝对路径。发布机使用 Node 24、Chrome 和无交互 SSH。可用 CHROME_BIN 指定浏览器。边缘节点需要 sudo、flock 和 systemd。
 
 脚本快进更新干净的 main，保留已提交的本地版本。它从同一根域推导并校验 FOLIO_SITE_DOMAIN、VITE_IMAGE_PUBLIC_ORIGIN、VITE_MEDIA_PUBLIC_ORIGIN。Reader API 使用同一域的 IMAGE_PUBLIC_ORIGIN。开发模式保留示例地址。禁用手动拷贝 dist 到生产站点。Docker 和原生网关首次部署也须给出上述三个构建变量。
 

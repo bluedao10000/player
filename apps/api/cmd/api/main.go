@@ -12,11 +12,13 @@ import (
 	"syscall"
 	"time"
 
+	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/config"
 	"folio.local/apps/api/internal/handler/reader"
 	"folio.local/apps/api/internal/observability"
 	"folio.local/apps/api/internal/repository/database"
 	"folio.local/apps/api/internal/router"
+	"folio.local/apps/api/internal/servers"
 	"folio.local/apps/api/internal/service/aiprovider"
 	"folio.local/apps/api/internal/service/modelusage"
 )
@@ -34,6 +36,13 @@ func run() error {
 		return err
 	}
 	defer db.Close()
+	publications, err := content.OpenReader(ctx, os.Getenv("FOLIO_CONTENT_READ_MODE"), os.Getenv("CONTENT_DATABASE_URL"), os.Getenv("CONTENT_ROLEPLAY_TOKEN"))
+	if err != nil {
+		return err
+	}
+	if publications != nil {
+		defer publications.Close()
+	}
 	var executor reader.TurnExecutor
 	model, err := aiprovider.CompanionConfig()
 	if err == nil {
@@ -57,25 +66,22 @@ func run() error {
 		<-runtimeDone
 	}()
 	cfg := config.LoadAPI()
-	server := &http.Server{Addr: net.JoinHostPort(cfg.Host, cfg.Port), Handler: router.New(db, logger, runtime)}
-	done := make(chan error, 1)
-	go func() { done <- server.ListenAndServe() }()
-	select {
-	case err := <-done:
-		return err
-	case <-cleanup.Done():
-		shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-		if err := server.Shutdown(shutdown); err != nil {
+	server := &http.Server{Addr: net.JoinHostPort(cfg.Host, cfg.Port), Handler: router.NewWithContent(db, logger, publications, runtime)}
+	switch os.Getenv("FOLIO_CONTENT_WRITE_MODE") {
+	case "":
+		return servers.Serve(cleanup, server)
+	case "embedded":
+		ops, closeOps, err := content.OpenOperations(ctx, true)
+		if err != nil {
 			return err
 		}
-		err := <-done
-		if errors.Is(err, http.ErrServerClosed) {
-			return nil
-		}
-		return err
+		defer closeOps()
+		return servers.Serve(cleanup, server, ops)
+	default:
+		return errors.New("invalid FOLIO_CONTENT_WRITE_MODE")
 	}
 }
+
 func migrateOnly() error {
 	_, verifyOnly := config.Database()
 	if verifyOnly {

@@ -1,0 +1,84 @@
+-- name: ReplaceChapterText
+UPDATE chapter_blocks SET text=$1
+WHERE chapter='last-ferry' AND text LIKE '%船票少了一张%'
+
+-- name: RejectContentUpdate
+ALTER TABLE knowledge_content_pages ADD CONSTRAINT fixture_reject_update
+CHECK (body::text NOT LIKE '%隔离快照标记%')
+
+-- name: AllowContentUpdate
+ALTER TABLE knowledge_content_pages DROP CONSTRAINT fixture_reject_update
+
+-- name: SeedLatestPublication
+INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap)
+VALUES ($1,99,'fixture',$2,CASE WHEN $2 THEN '{"items":[]}'::jsonb END)
+
+-- name: SeedLatestWorld
+INSERT INTO knowledge_content_pages(work,page,body) VALUES ($1,'world',
+jsonb_build_object('work',jsonb_build_object('title',$1::text,'hero_asset_key',$2::text)))
+
+-- name: SeedLatestRevision
+INSERT INTO knowledge_episode_revisions(work,chapter,revision,draft_revision,href,publication,released_at)
+VALUES ($1,$2,$3,$3,$4,jsonb_build_object('work',$1::text,'chapter',$2::text,'revision',$3::bigint,'episode',$5::integer,
+  'regions',jsonb_build_object($6::text,$7::timestamptz),'source','private evidence','scenes',
+  CASE WHEN $9 THEN '[{"id":"scene","opening":"private draft"}]'::jsonb ELSE '[]'::jsonb END),$8)
+
+-- name: SeedLatestChapter
+INSERT INTO knowledge_content_pages(work,page,body)
+VALUES ($1,'chapter/'||$2,jsonb_build_object('chapter',jsonb_build_object('href',$3::text))) ON CONFLICT DO NOTHING
+
+-- name: PublishLatestRoleplay
+INSERT INTO knowledge_content_pages(work,page,body)
+SELECT work,'roleplay/'||chapter,publication FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 AND revision=$3
+ON CONFLICT (work,page) DO UPDATE SET body=excluded.body
+
+-- name: DeleteTideRoleplay
+DELETE FROM knowledge_content_pages WHERE work='tide' AND page='roleplay/episode-12'
+
+-- name: SeedHeardPublication
+INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap) VALUES ($1,1,'fixture',true,'{}')
+
+-- name: SeedHeardPages
+INSERT INTO knowledge_content_pages(work,page,body) VALUES
+ ($1,'roleplay/episode-11',jsonb_build_object('work',$1::text,'chapter','episode-11','episode',11,'revision',$2::int,
+ 'regions',jsonb_build_object('cn','2026-01-01T00:00:00Z'),'scenes',jsonb_build_array(
+ jsonb_build_object('id','episode-conversation','character',$3::text,'characterName','玛蒂娜','knowledge',$6::jsonb),
+ jsonb_build_object('id','other','character','lily','characterName','莉莉')))),
+ ($1,'chapter/episode-11',jsonb_build_object('content_kind','editorial_guide','chapter',
+ jsonb_build_object('slug','episode-11','episode',11,'read_state',$4::text),
+ 'blocks',jsonb_build_array(jsonb_build_object('key','paragraph-1','text',$5::text),
+ jsonb_build_object('key','paragraph-2','text','莉莉的计划'))))
+ ON CONFLICT (work,page) DO UPDATE SET body=excluded.body
+
+-- name: SeedWeeklyPublications
+INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap) VALUES
+('sample','1','x',true,'{"items":[]}'),('withdrawn','1','x',false,NULL)
+
+-- name: SeedWeeklyPages
+INSERT INTO knowledge_content_pages(work,page,body) VALUES
+('sample','world','{"work":{"title":"Sample work","intro":"hidden"}}'),
+('sample','chapter/episode-1','{"chapter":{"title":"hidden","href":"/work/sample/chapter/episode-1"}}'),
+('sample','chapter/episode-2','{"chapter":{"title":"hidden","href":"/work/sample/chapter/episode-2"}}'),
+('sample','roleplay/episode-1',jsonb_build_object('chapter','episode-1','episode',1,'editorial','hidden',
+    'regions',jsonb_build_object('cn',$1::timestamptz))),
+('sample','roleplay/episode-2',jsonb_build_object('chapter','episode-2','episode',2,
+    'regions',jsonb_build_object('cn',$2::timestamptz,'global',$3::timestamptz))),
+('sample','chapter/episode-3','{"chapter":{"href":"/work/sample/chapter/episode-3"}}'),
+('sample','roleplay/episode-3',jsonb_build_object('work','sample','chapter','episode-3','episode',3,
+    'regions',jsonb_build_object('jp',$3::timestamptz - interval '7 days'),'jpPublishedAt',$3::timestamptz,
+    'scenes','[{"opening":"hidden"}]'::jsonb)),
+('sample','chapter/episode-4','{"chapter":{"href":"/work/sample/chapter/episode-4"}}'),
+('sample','roleplay/episode-4',jsonb_build_object('chapter','episode-4','episode',4,
+    'regions',jsonb_build_object('jp',$3::timestamptz))),
+('sample','chapter/episode-5','{"chapter":{"href":"/work/sample/chapter/episode-5"}}'),
+('sample','roleplay/episode-5',jsonb_build_object('chapter','episode-5','episode',5,
+    'regions',jsonb_build_object('jp',$3::timestamptz),'jpPublishedAt',$2::timestamptz)),
+('sample','chapter/episode-6','{"chapter":{"href":"/work/sample/chapter/episode-6"}}'),
+('sample','roleplay/episode-6',jsonb_build_object('chapter','episode-6','episode',6,
+    'regions','{}'::jsonb,'jpPublishedAt',$3::timestamptz)),
+('sample','roleplay/no-public-chapter',jsonb_build_object('chapter','no-public-chapter','episode',3,
+    'regions',jsonb_build_object('cn',$1::timestamptz))),
+('withdrawn','world','{"work":{"title":"Withdrawn work"}}'),
+('withdrawn','chapter/episode-1','{"chapter":{"href":"/work/withdrawn/chapter/episode-1"}}'),
+('withdrawn','roleplay/episode-1',jsonb_build_object('chapter','episode-1','episode',1,
+    'regions',jsonb_build_object('cn',$1::timestamptz)))

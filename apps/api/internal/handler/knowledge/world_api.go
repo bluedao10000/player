@@ -12,12 +12,21 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"folio.local/apps/api/content"
 	reads "folio.local/apps/api/internal/repository/catalog"
 )
 
 func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 	g.Match([]string{http.MethodGet, http.MethodHead}, "/weekly-updates", weeklyUpdatesRelay())
 	g.Match([]string{http.MethodGet, http.MethodHead}, "/latest-updates", latestUpdatesRelay(db, verify))
+	// These are the only public content routes. The reader's roleplay and
+	// activity endpoints retain their own authentication and projection.
+	g = g.Group("", func(c *gin.Context) {
+		if reader := content.ForRoute(c.Request.Context(), content.Worlds); reader != nil {
+			c.Abort()
+			reader.Public().ServeHTTP(c.Writer, c.Request)
+		}
+	})
 	if origin := os.Getenv("CONTENT_API_URL"); origin != "" {
 		g = g.Group("", publicContentRelay(origin))
 	}

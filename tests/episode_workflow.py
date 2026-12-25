@@ -16,9 +16,9 @@ from datetime import datetime,timedelta,timezone
 from http.client import HTTPConnection
 from uuid import uuid4
 
-root=Path(__file__).resolve().parents[2]
-knowledge=root/'folio-knowledge'
-fixtures=knowledge/'apps/api/cmd/knowledge-content/testdata'
+root=Path(__file__).resolve().parents[1]
+knowledge=root/'apps/api/content'
+fixtures=knowledge/'cmd/knowledge-content/testdata'
 fixture=fixtures/'bebop-episode-1.json'
 work,chapter='cowboy-bebop-tv','asteroid-blues'
 def run(args,env=None,stdin=None):
@@ -70,8 +70,8 @@ def main():
         def dsn(n,user='postgres'): return f'postgresql://{user}@/{n}?host={pg_host}&port={pg_port}&sslmode=disable'
         def sql(n,cmd): return run(['psql','-XAt','-v','ON_ERROR_STOP=1',dsn(n),'-c',cmd],env)
         for name in ('knowledge','cn'):run(['createdb','-h',pg_host,'-p',str(pg_port),'-U','postgres',name],env)
-        for name,proj,cmd in [('admin',knowledge/'apps/admin','knowledge'),('ops',knowledge/'apps/api','knowledge-ops'),
-                              ('editor',knowledge/'apps/api','knowledge-content'),('cn',root/'folio-player/apps/api','api')]:build(proj,cmd,d/name)
+        for name,proj,cmd in [('admin',knowledge/'admin','knowledge'),('ops',knowledge,'knowledge-ops'),
+                              ('editor',knowledge,'knowledge-content'),('cn',root/'apps/api','api')]:build(proj,cmd,d/name)
         write={**env,'DATABASE_URL':dsn('knowledge'),'CONTENT_PUBLISH_DATABASE_URL':dsn('knowledge'),'KNOWLEDGE_ARCHIVE_DIR':str(d/'archive')}
         run([d/'admin','migrate'],write)
         sql('knowledge',"UPDATE knowledge_sources SET type='world-original' WHERE name='bebop-tv-guide'")
@@ -96,8 +96,20 @@ def main():
         activity='/api/v1/reader/activity'
         market='cn'
         p=port()
+        service_port=port()
+        discovery_token, editor_token=secrets.token_hex(32),secrets.token_hex(32)
+        ops_env={**write,'KNOWLEDGE_OPS_LISTEN':f'127.0.0.1:{service_port}',
+                 'KNOWLEDGE_DISCOVERY_TOKEN':discovery_token,'KNOWLEDGE_EDITOR_TOKEN':editor_token}
+        embedded='--embedded' in sys.argv
+        modes={}
         origin=f'http://127.0.0.1:{content}'
-        serve(stack,d/market,{**env,'API_PORT':str(p),'API_HOST':'127.0.0.1','DATABASE_URL':dsn(market),'KNOWLEDGE_ARCHIVE_DIR':str(d/('archive-'+market)),
+        if embedded:
+            # Leave all three legacy origins deliberately unreachable. The old
+            # server is used only as an independent reference for comparisons.
+            origin='http://127.0.0.1:1'
+            modes={**ops_env,'FOLIO_CONTENT_READ_MODE':'embedded','FOLIO_CONTENT_WRITE_MODE':'embedded',
+                   'CONTENT_DATABASE_URL':dsn('knowledge','content_reader')}
+        serve(stack,d/market,{**env,**modes,'API_PORT':str(p),'API_HOST':'127.0.0.1','DATABASE_URL':dsn(market),'KNOWLEDGE_ARCHIVE_DIR':str(d/('archive-'+market)),
               'CONTENT_API_URL':origin,'WEEKLY_CONTENT_API_URL':origin,'ROLEPLAY_CONTENT_API_URL':origin,'CONTENT_ROLEPLAY_TOKEN':token},d/(market+'.log'),p)
         headers=create_reader(market,'demo@example.invalid')
         other=create_reader(market,'other@example.invalid')
@@ -150,7 +162,7 @@ def main():
             start=time.perf_counter();expect(p,path,headers=headers);times.append((time.perf_counter()-start)*1000)
         print(market,'episode API -> shared content + reader DB, local sequential 100 requests, p95 %.2f ms'%sorted(times)[94],flush=True)
         if '--web' in sys.argv:
-            site=root/'folio-player'
+            site=root
             bundle=site/'apps/web/dist/reader-api/reader-api.js'; assert bundle.is_file(),f'build {site.name} web first'
             webport=port()
             serve(stack,['node',bundle],{**env,'READER_API_PORT':str(webport),'KNOWLEDGE_API_URL':f'http://127.0.0.1:{p}',
@@ -184,11 +196,8 @@ def main():
         expect(content,material,404,headers={'Authorization':'Bearer '+token})
         assert edit('release-show',work,chapter,'1')['href']==first['href']
         # A season entry reaches the shared content via normalized private ingress and explicit publication.
-        service_port=port()
-        discovery_token, editor_token=secrets.token_hex(32),secrets.token_hex(32)
-        ops_env={**write,'KNOWLEDGE_OPS_LISTEN':f'127.0.0.1:{service_port}',
-                 'KNOWLEDGE_DISCOVERY_TOKEN':discovery_token,'KNOWLEDGE_EDITOR_TOKEN':editor_token}
-        serve(stack,d/'ops',ops_env,d/'ops.log',service_port)
+        if not embedded:
+            serve(stack,d/'ops',ops_env,d/'ops.log',service_port)
         discovery_headers={'Authorization':'Bearer '+discovery_token}
         stamp=(datetime.now(timezone.utc)-timedelta(minutes=1)).isoformat()
         collected_work={'record_key':'123','external_work_id':'123','region':'JP','kind':'work',
@@ -206,6 +215,9 @@ def main():
         batches=[{'source':'bangumi','scope':'calendar','records':[collected_work]},
                  {'source':'bangumi','scope':'episodes:123','records':records}]
         ingress='/internal/ops/ingest'
+        expect(p,ingress,404,body=batches[0],headers=discovery_headers)
+        expect(service_port,ingress,401,body=batches[0])
+        expect(service_port,'/internal/ops/publish',401,body={},headers=discovery_headers)
         for batch in batches:
             assert expect(service_port,ingress,body=batch,headers=discovery_headers)=={'ok':True}
         changes=edit('changes','--external-work-id','123')
@@ -255,7 +267,7 @@ def main():
         opening['editorial']['predictions'].append(alternate)
         first_series=publish_series(1,opening)
         verify_publication(1,first_series,opening)
-        run([sys.executable,knowledge/'apps/admin/ops/verify-handoff.py','--approved-change','integration-fixture',
+        run([sys.executable,knowledge/'admin/ops/verify-handoff.py','--approved-change','integration-fixture',
              '--work',new,'--chapter','episode-1','--revision','1','--ops-port',str(service_port),'--content-port',str(content)],ops_env)
         no_guess=create_reader(market,'no-guess@example.invalid')
         stale=create_reader(market,'stale@example.invalid')

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/config"
 	q "folio.local/apps/api/internal/repository/queries/reader"
 	"folio.local/apps/api/internal/service/aiprovider"
@@ -123,12 +124,30 @@ func (p roleplayScope) checkPublication(publication roleplay.Publication) error 
 
 func (p roleplayScope) fetchPublication(ctx context.Context, progress bool, result any) error {
 	token := strings.TrimSpace(os.Getenv("CONTENT_ROLEPLAY_TOKEN"))
+	if token == "" || !roleplay.ValidSlug(p.work) || !roleplay.ValidSlug(p.chapter) ||
+		!config.RoleplayEpisodeEnabled(p.work, p.chapter) {
+		return roleplay.ErrPublicationUnavailable
+	}
+	if reader := content.ForRoute(ctx, content.Roleplay); reader != nil {
+		ctx, cancel := context.WithTimeout(ctx, roleplayContentHTTP.Timeout)
+		defer cancel()
+		body, err := reader.Roleplay(ctx, token, p.work, p.chapter, progress)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return roleplay.ErrPublicationUnavailable
+		}
+		if err != nil {
+			return err
+		}
+		if len(body) > 512<<10 {
+			return errors.New("roleplay publication too large")
+		}
+		return json.Unmarshal(body, result)
+	}
 	origin := config.RoleplayContentOrigin()
 	if origin == nil && os.Getenv("ROLEPLAY_CONTENT_API_URL") == "" && os.Getenv("CONTENT_API_URL") == "" && strings.HasPrefix(p.chapter, "episode-") {
 		origin = config.OpsChapterOrigin()
 	}
-	if origin == nil || token == "" || !roleplay.ValidSlug(p.work) || !roleplay.ValidSlug(p.chapter) ||
-		!config.RoleplayEpisodeEnabled(p.work, p.chapter) {
+	if origin == nil {
 		return roleplay.ErrPublicationUnavailable
 	}
 	target := origin.JoinPath("api", "v1", "knowledge", "worlds", p.work, "episodes", p.chapter, "roleplay")

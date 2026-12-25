@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"folio.local/apps/agent/roleplay"
+	q "folio.local/apps/api/content/internal/repository/queries/knowledge"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -66,8 +67,7 @@ func saveEpisodeDraft(ctx context.Context, tx pgx.Tx, work, chapter string, base
 		return draft, err
 	}
 	var unchanged bool
-	err := tx.QueryRow(ctx, `SELECT revision, updated_at, body=$3::jsonb
-FROM knowledge_episode_drafts WHERE work=$1 AND chapter=$2 FOR UPDATE`, work, chapter, body).Scan(&draft.Revision, &draft.UpdatedAt, &unchanged)
+	err := tx.QueryRow(ctx, q.CompareDraftForUpdate, work, chapter, body).Scan(&draft.Revision, &draft.UpdatedAt, &unchanged)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return draft, err
 	}
@@ -77,15 +77,12 @@ FROM knowledge_episode_drafts WHERE work=$1 AND chapter=$2 FOR UPDATE`, work, ch
 	if draft.Revision != base {
 		return draft, fmt.Errorf("%w: expected %d, current %d", errEpisodeDraftConflict, base, draft.Revision)
 	}
-	err = tx.QueryRow(ctx, `INSERT INTO knowledge_episode_drafts AS d(work,chapter,revision,body)
-VALUES ($1,$2,1,$3) ON CONFLICT (work,chapter) DO UPDATE
-SET revision=d.revision+1, body=excluded.body, updated_at=clock_timestamp()
-RETURNING revision, updated_at`, work, chapter, body).Scan(&draft.Revision, &draft.UpdatedAt)
+	err = tx.QueryRow(ctx, q.UpsertEpisodeDraft, work, chapter, body).Scan(&draft.Revision, &draft.UpdatedAt)
 	return draft, err
 }
 
 func lockEpisodeDraft(ctx context.Context, tx pgx.Tx, work, chapter string) error {
-	_, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1 || '/' || $2, 85212))`, work, chapter)
+	_, err := tx.Exec(ctx, q.LockEpisodeDraft, work, chapter)
 	return err
 }
 
@@ -102,15 +99,12 @@ func readEpisodeDraft(ctx context.Context, db rowQuerier, work, chapter string) 
 	if !validEpisodeKey(work, chapter) {
 		return draft, errors.New("expected work and chapter slugs")
 	}
-	err := db.QueryRow(ctx, `SELECT revision, body, updated_at FROM knowledge_episode_drafts
-WHERE work=$1 AND chapter=$2`, work, chapter).Scan(&draft.Revision, &draft.Body, &draft.UpdatedAt)
+	err := db.QueryRow(ctx, q.ReadEpisodeDraft, work, chapter).Scan(&draft.Revision, &draft.Body, &draft.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		err = fmt.Errorf("no draft for %s/%s", work, chapter)
 	}
 	return draft, err
 }
-
-const episodeReleaseColumns = `work,chapter,revision,draft_revision,href,publication IS NOT NULL,released_at,publication,reading`
 
 func scanEpisodeRelease(row pgx.Row) (EpisodeRelease, error) {
 	var release EpisodeRelease
@@ -123,8 +117,7 @@ func ReadEpisodeRelease(ctx context.Context, db *pgxpool.Pool, work, chapter str
 	if !validEpisodeKey(work, chapter) || revision < 1 {
 		return EpisodeRelease{}, errors.New("expected work and chapter slugs and a positive release revision")
 	}
-	release, err := scanEpisodeRelease(db.QueryRow(ctx, `SELECT `+episodeReleaseColumns+`
-FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 AND revision=$3`, work, chapter, revision))
+	release, err := scanEpisodeRelease(db.QueryRow(ctx, q.ReadEpisodeRelease, work, chapter, revision))
 	if errors.Is(err, pgx.ErrNoRows) {
 		err = fmt.Errorf("release %d not found for %s/%s", revision, work, chapter)
 	}
@@ -135,8 +128,7 @@ var errEpisodeSourceMissing = errors.New("catalogue chapter not found")
 
 func episodeSource(ctx context.Context, db rowQuerier, work, chapter string, episode int) (href, title string, err error) {
 	var sourceEpisode *int
-	err = db.QueryRow(ctx, `SELECT m.episode,m.card->>'href',w.name FROM companion_published_members m
-JOIN published_worlds w ON w.version_id=m.v WHERE w.slug=$1 AND m.slug=$2`, work, chapter).Scan(&sourceEpisode, &href, &title)
+	err = db.QueryRow(ctx, q.EpisodeSource, work, chapter).Scan(&sourceEpisode, &href, &title)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return "", "", errEpisodeSourceMissing
 	}
@@ -174,8 +166,7 @@ func prepareEpisode(ctx context.Context, db rowQuerier, draft EpisodeDraft, revi
 	for i := range p.Editorial.Followups {
 		followup := &p.Editorial.Followups[i]
 		var earlier roleplay.Publication
-		err := db.QueryRow(ctx, `SELECT publication FROM knowledge_episode_revisions
-WHERE work=$1 AND chapter=$2 AND revision=$3 AND publication IS NOT NULL`,
+		err := db.QueryRow(ctx, q.ReadPublishedEpisode,
 			p.Work, followup.Chapter, followup.Revision).Scan(&earlier)
 		if errors.Is(err, pgx.ErrNoRows) {
 			return p, "", nil, fmt.Errorf("followup %d has no published source revision", i)
@@ -355,8 +346,7 @@ type episodeReleaseSource struct {
 
 func releaseEpisode(ctx context.Context, tx pgx.Tx, work, chapter string, base, draftRevision int64, readingOverride *episodeReleaseSource) (EpisodeRelease, error) {
 	var result EpisodeRelease
-	head, err := scanEpisodeRelease(tx.QueryRow(ctx, `SELECT `+episodeReleaseColumns+`
-FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 ORDER BY revision DESC LIMIT 1`, work, chapter))
+	head, err := scanEpisodeRelease(tx.QueryRow(ctx, q.ReadLatestEpisodeRelease, work, chapter))
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return result, err
 	}
@@ -393,7 +383,7 @@ FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 ORDER BY revision 
 		href = target
 		pinned = &draftRevision
 		reading = collected
-		if err := tx.QueryRow(ctx, `SELECT $1::jsonb`, publication).Scan(&body); err != nil {
+		if err := tx.QueryRow(ctx, q.EncodeEpisodePublication, publication).Scan(&body); err != nil {
 			return result, err
 		}
 		if len(body) > 512<<10 {
@@ -401,10 +391,7 @@ FROM knowledge_episode_revisions WHERE work=$1 AND chapter=$2 ORDER BY revision 
 		}
 	}
 
-	result, err = scanEpisodeRelease(tx.QueryRow(ctx, `INSERT INTO knowledge_episode_revisions
-(work,chapter,revision,draft_revision,href,publication,reading) VALUES ($1,$2,$3,$4,$5,$6,$7)
-ON CONFLICT (work,chapter,revision) DO NOTHING
-RETURNING `+episodeReleaseColumns, work, chapter, next, pinned, href, body, reading))
+	result, err = scanEpisodeRelease(tx.QueryRow(ctx, q.InsertEpisodeRelease, work, chapter, next, pinned, href, body, reading))
 	if err != nil {
 		return result, err
 	}

@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"folio.local/apps/api/content/internal/repository/queries/catalog"
+	q "folio.local/apps/api/content/internal/repository/queries/knowledge"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -55,7 +56,7 @@ func releaseTransaction(ctx context.Context, db *pgxpool.Pool, work string, chan
 }
 
 func lockContentWork(ctx context.Context, tx pgx.Tx, work string) error {
-	_, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1, 85211))`, work)
+	_, err := tx.Exec(ctx, q.LockContentPublication, work)
 	return err
 }
 
@@ -89,8 +90,7 @@ func sourceContentSnapshot(ctx context.Context, tx pgx.Tx, slug string) (content
 
 func catalogueContentSnapshot(ctx context.Context, tx pgx.Tx, slug string) (contentSnapshot, error) {
 	var snapshot contentSnapshot
-	if err := tx.QueryRow(ctx, `SELECT h.position FROM published_worlds w LEFT JOIN home_world_slots h USING(work_id)
-WHERE w.slug=$1`, slug).Scan(&snapshot.Position); err != nil {
+	if err := tx.QueryRow(ctx, q.ReadPublishedPosition, slug).Scan(&snapshot.Position); err != nil {
 		return snapshot, fmt.Errorf("find published work %q: %w", slug, err)
 	}
 	var err error
@@ -105,17 +105,7 @@ WHERE w.slug=$1`, slug).Scan(&snapshot.Position); err != nil {
 }
 
 func overlayEpisodeReleases(ctx context.Context, tx pgx.Tx, slug string, snapshot *contentSnapshot) error {
-	rows, err := tx.Query(ctx, `SELECT latest.chapter, (latest.publication->>'episode')::integer,
-latest.href,CASE WHEN latest.publication->'regions' ? 'jp'
- THEN latest.publication || jsonb_build_object('jpPublishedAt',latest.released_at)
- ELSE latest.publication END,latest.reading,latest.released_at,m.slug IS NOT NULL FROM (
-    SELECT DISTINCT ON (chapter) chapter, href, publication, reading, released_at FROM knowledge_episode_revisions
-    WHERE work=$1 ORDER BY chapter,revision DESC
-) latest
-LEFT JOIN published_worlds w ON w.slug=$1
-LEFT JOIN companion_published_members m ON (m.v,m.slug)=(w.version_id,latest.chapter)
-    AND (latest.publication->>'episode')::integer=m.episode
-WHERE latest.publication IS NOT NULL ORDER BY 2,1`, slug)
+	rows, err := tx.Query(ctx, q.ListActiveReadings, slug)
 	if err != nil {
 		return err
 	}
@@ -148,8 +138,7 @@ func activeContentSnapshot(ctx context.Context, tx pgx.Tx, slug string) (content
 	snapshot := contentSnapshot{Pages: make(map[string]json.RawMessage)}
 	var published bool
 	var home, discovery json.RawMessage
-	err := tx.QueryRow(ctx, `SELECT published, home_position, home, discovery, sitemap
-FROM knowledge_content_publications WHERE work=$1`, slug).Scan(&published, &snapshot.Position, &home, &discovery, &snapshot.Sitemap)
+	err := tx.QueryRow(ctx, q.ReadContentSnapshot, slug).Scan(&published, &snapshot.Position, &home, &discovery, &snapshot.Sitemap)
 	if err != nil {
 		return snapshot, err
 	}
@@ -160,7 +149,7 @@ FROM knowledge_content_publications WHERE work=$1`, slug).Scan(&published, &snap
 		snapshot.Pages["home"] = home
 		snapshot.Pages["discovery"] = discovery
 	}
-	rows, err := tx.Query(ctx, `SELECT page, body FROM knowledge_content_pages WHERE work=$1`, slug)
+	rows, err := tx.Query(ctx, q.ReadContentPages, slug)
 	if err != nil {
 		return snapshot, err
 	}
@@ -182,30 +171,21 @@ func writeContentSnapshot(ctx context.Context, tx pgx.Tx, slug string, snapshot 
 		return 0, err
 	}
 	var revision int64
-	err = tx.QueryRow(ctx, `
-INSERT INTO knowledge_content_publications AS current
-    (work,revision,digest,published,home_position,home,discovery,sitemap)
-VALUES ($1,1,$2,$3,$4,$5,$6,$7)
-ON CONFLICT(work) DO UPDATE SET
-    revision=current.revision+1,digest=excluded.digest,published=excluded.published,
-    home_position=excluded.home_position,home=excluded.home,discovery=excluded.discovery,sitemap=excluded.sitemap
-WHERE current.digest<>excluded.digest
-RETURNING revision`, slug, digest, snapshot.Sitemap != nil, snapshot.Position, snapshot.Pages["home"],
+	err = tx.QueryRow(ctx, q.UpsertContentPublication, slug, digest, snapshot.Sitemap != nil, snapshot.Position, snapshot.Pages["home"],
 		snapshot.Pages["discovery"], snapshot.Sitemap).Scan(&revision)
 	switch {
 	case errors.Is(err, pgx.ErrNoRows):
-		err = tx.QueryRow(ctx, `SELECT revision FROM knowledge_content_publications WHERE work=$1`, slug).Scan(&revision)
+		err = tx.QueryRow(ctx, q.ReadContentRevision, slug).Scan(&revision)
 		return revision, err
 	case err != nil:
 		return 0, err
 	}
-	if _, err := tx.Exec(ctx, `DELETE FROM knowledge_content_pages WHERE work=$1`, slug); err != nil {
+	if _, err := tx.Exec(ctx, q.DeleteContentPages, slug); err != nil {
 		return 0, err
 	}
 	if snapshot.Sitemap == nil {
 		return revision, nil
 	}
-	_, err = tx.Exec(ctx, `INSERT INTO knowledge_content_pages(work,page,body)
-SELECT $1,key,value FROM jsonb_each($2::jsonb) WHERE key NOT IN ('home', 'discovery')`, slug, snapshot.Pages)
+	_, err = tx.Exec(ctx, q.InsertContentPages, slug, snapshot.Pages)
 	return revision, err
 }

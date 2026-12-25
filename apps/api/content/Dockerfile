@@ -1,26 +1,26 @@
 FROM golang:1.25-alpine AS go-base
 WORKDIR /src
-COPY --from=shared_agent / /folio-agent/go/
-COPY database/go.mod database/go.sum ./database/
-COPY database/migrations ./database/migrations/
-COPY apps/api/go.mod apps/api/go.sum ./apps/api/
-RUN go -C apps/api mod download
-COPY apps/api/internal ./apps/api/internal/
+COPY go.mod go.sum ./
+RUN go mod download
+COPY db/content ./db/content
+COPY apps/agent ./apps/agent
+COPY apps/api/content/internal ./apps/api/content/internal
 ENV CGO_ENABLED=0
 
 FROM go-base AS content-build
-COPY apps/api/cmd/knowledge-content ./apps/api/cmd/knowledge-content/
-RUN go -C apps/api build -trimpath -o /out/knowledge-content ./cmd/knowledge-content
+COPY apps/api/content/cmd/knowledge-content ./apps/api/content/cmd/knowledge-content
+RUN go build -trimpath -o /out/knowledge-content ./apps/api/content/cmd/knowledge-content
 
 FROM go-base AS ops-build
-COPY apps/api/cmd/knowledge-ops ./apps/api/cmd/knowledge-ops/
-RUN go -C apps/api build -trimpath -o /out/knowledge-ops ./cmd/knowledge-ops
+COPY apps/api/content/*.go ./apps/api/content/
+COPY apps/api/internal/servers ./apps/api/internal/servers
+COPY apps/api/internal/config ./apps/api/internal/config
+COPY apps/api/content/cmd/knowledge-ops ./apps/api/content/cmd/knowledge-ops
+RUN go build -trimpath -o /out/knowledge-ops ./apps/api/content/cmd/knowledge-ops
 
 FROM go-base AS admin-build
-COPY apps/admin/go.mod apps/admin/go.sum ./apps/admin/
-RUN go -C apps/admin mod download
-COPY apps/admin/cmd ./apps/admin/cmd/
-RUN go -C apps/admin build -trimpath -o /out/ ./cmd/knowledge ./cmd/knowledge-feed ./cmd/backup-report ./cmd/reader-release
+COPY apps/api/content/admin/cmd ./apps/api/content/admin/cmd
+RUN go build -trimpath -o /out/ ./apps/api/content/admin/cmd/...
 
 FROM alpine:3.22 AS runtime
 RUN apk add --no-cache ca-certificates

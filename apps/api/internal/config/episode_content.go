@@ -46,6 +46,8 @@ func OpsChapterOrigin() *url.URL {
 	}
 	return episodeContentOrigin("OPS_CHAPTER_CONTENT_URL")
 }
+func ContentOrigin() *url.URL { return episodeContentOrigin("CONTENT_API_URL") }
+
 func WeeklyContentOrigin() *url.URL { return episodeContentOrigin("WEEKLY_CONTENT_API_URL") }
 
 func RoleplayContentOrigin() *url.URL { return episodeContentOrigin("ROLEPLAY_CONTENT_API_URL") }

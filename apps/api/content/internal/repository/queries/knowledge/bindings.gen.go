@@ -49,6 +49,23 @@ var (
 	ListReviewCandidates = cliQueries["ListReviewCandidates"]
 )
 
+//go:embed collected_editorial.queries
+var collected_editorialSource string
+
+var collected_editorialQueries = resources.Statements(collected_editorialSource)
+
+var (
+	ReadEditorialWork     = collected_editorialQueries["ReadEditorialWork"]
+	FindEditorialSource   = collected_editorialQueries["FindEditorialSource"]
+	FindCanonicalSlugs    = collected_editorialQueries["FindCanonicalSlugs"]
+	WorldIDBySlug         = collected_editorialQueries["WorldIDBySlug"]
+	CheckLegacyBinding    = collected_editorialQueries["CheckLegacyBinding"]
+	HasContentPublication = collected_editorialQueries["HasContentPublication"]
+	InsertEditorialWork   = collected_editorialQueries["InsertEditorialWork"]
+	HasCatalogueEpisode   = collected_editorialQueries["HasCatalogueEpisode"]
+	FindEpisodeEvidence   = collected_editorialQueries["FindEpisodeEvidence"]
+)
+
 //go:embed companion_media.queries
 var companion_mediaSource string
 
@@ -81,6 +98,23 @@ var (
 	WorkCompleteness      = completenessQueries["WorkCompleteness"]
 )
 
+//go:embed content_release.queries
+var content_releaseSource string
+
+var content_releaseQueries = resources.Statements(content_releaseSource)
+
+var (
+	LockContentPublication   = content_releaseQueries["LockContentPublication"]
+	ReadPublishedPosition    = content_releaseQueries["ReadPublishedPosition"]
+	ListActiveReadings       = content_releaseQueries["ListActiveReadings"]
+	ReadContentSnapshot      = content_releaseQueries["ReadContentSnapshot"]
+	ReadContentPages         = content_releaseQueries["ReadContentPages"]
+	UpsertContentPublication = content_releaseQueries["UpsertContentPublication"]
+	ReadContentRevision      = content_releaseQueries["ReadContentRevision"]
+	DeleteContentPages       = content_releaseQueries["DeleteContentPages"]
+	InsertContentPages       = content_releaseQueries["InsertContentPages"]
+)
+
 //go:embed curation.queries
 var curationSource string
 
@@ -110,6 +144,17 @@ var (
 	RecordDecision      = curationQueries["RecordDecision"]
 )
 
+//go:embed editor.queries
+var editorSource string
+
+var editorQueries = resources.Statements(editorSource)
+
+var (
+	ListEpisodeDrafts    = editorQueries["ListEpisodeDrafts"]
+	ListEpisodeRevisions = editorQueries["ListEpisodeRevisions"]
+	ListEditorialChanges = editorQueries["ListEditorialChanges"]
+)
+
 //go:embed enrichment.queries
 var enrichmentSource string
 
@@ -119,6 +164,52 @@ var (
 	CachedWorldPage  = enrichmentQueries["CachedWorldPage"]
 	SetSourceBackoff = enrichmentQueries["SetSourceBackoff"]
 	SupplementURL    = enrichmentQueries["SupplementURL"]
+)
+
+//go:embed episode_editorial.queries
+var episode_editorialSource string
+
+var episode_editorialQueries = resources.Statements(episode_editorialSource)
+
+var (
+	CompareDraftForUpdate    = episode_editorialQueries["CompareDraftForUpdate"]
+	UpsertEpisodeDraft       = episode_editorialQueries["UpsertEpisodeDraft"]
+	LockEpisodeDraft         = episode_editorialQueries["LockEpisodeDraft"]
+	ReadEpisodeDraft         = episode_editorialQueries["ReadEpisodeDraft"]
+	ReadEpisodeRelease       = episode_editorialQueries["ReadEpisodeRelease"]
+	EpisodeSource            = episode_editorialQueries["EpisodeSource"]
+	ReadPublishedEpisode     = episode_editorialQueries["ReadPublishedEpisode"]
+	ReadLatestEpisodeRelease = episode_editorialQueries["ReadLatestEpisodeRelease"]
+	EncodeEpisodePublication = episode_editorialQueries["EncodeEpisodePublication"]
+	InsertEpisodeRelease     = episode_editorialQueries["InsertEpisodeRelease"]
+)
+
+//go:embed feed.queries
+var feedSource string
+
+var feedQueries = resources.Statements(feedSource)
+
+var (
+	FeedSiteRevision        = feedQueries["FeedSiteRevision"]
+	UpsertChannelHead       = feedQueries["UpsertChannelHead"]
+	ReadPublicEdition       = feedQueries["ReadPublicEdition"]
+	ReadEditionMembers      = feedQueries["ReadEditionMembers"]
+	ListPublicResources     = feedQueries["ListPublicResources"]
+	FeedPageBySlug          = feedQueries["FeedPageBySlug"]
+	LockFeedInstallation    = feedQueries["LockFeedInstallation"]
+	ReadSiteHead            = feedQueries["ReadSiteHead"]
+	DeactivateSiteWork      = feedQueries["DeactivateSiteWork"]
+	UpsertSiteHead          = feedQueries["UpsertSiteHead"]
+	ClearSiteAssetRefs      = feedQueries["ClearSiteAssetRefs"]
+	InsertSiteAsset         = feedQueries["InsertSiteAsset"]
+	InsertSiteAssetRef      = feedQueries["InsertSiteAssetRef"]
+	EnsureFeedSource        = feedQueries["EnsureFeedSource"]
+	InsertFeedSyncRun       = feedQueries["InsertFeedSyncRun"]
+	InsertFeedSourceVersion = feedQueries["InsertFeedSourceVersion"]
+	UpsertFeedWork          = feedQueries["UpsertFeedWork"]
+	HasOtherWorldSlug       = feedQueries["HasOtherWorldSlug"]
+	AssignFeedHomeSlot      = feedQueries["AssignFeedHomeSlot"]
+	ClearFeedHomeSlot       = feedQueries["ClearFeedHomeSlot"]
 )
 
 //go:embed history.queries

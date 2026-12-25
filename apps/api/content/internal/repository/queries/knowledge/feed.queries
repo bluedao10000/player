@@ -1,0 +1,77 @@
+-- name: FeedSiteRevision
+SELECT coalesce((SELECT revision FROM site_knowledge_heads WHERE work=$1 AND market=$2),0)
+
+-- name: UpsertChannelHead
+INSERT INTO knowledge_channel_heads(market,work,digest,revision) VALUES($1,$2,$3,1)
+  ON CONFLICT(market,work) DO UPDATE SET digest=excluded.digest,
+  revision=knowledge_channel_heads.revision+(knowledge_channel_heads.digest<>excluded.digest)::int RETURNING revision
+
+-- name: ReadPublicEdition
+SELECT w.version_id,w.work_id::text,coalesce(k.type,''),w.origin,s.metadata->'manifest'
+ FROM published_worlds w JOIN works k ON k.id=w.work_id JOIN knowledge_source_versions s ON s.id=w.version_id WHERE w.slug=$1
+
+-- name: ReadEditionMembers
+SELECT coalesce(jsonb_agg(jsonb_build_object('slug',slug,'episode',episode,'position',position,'title',title,'card',card) ORDER BY position,slug),'[]') FROM companion_published_members WHERE v=$1
+
+-- name: ListPublicResources
+SELECT kind, item FROM (
+ SELECT 'chapter' AS kind,m.slug AS item FROM companion_published_members m JOIN published_worlds w ON w.version_id=m.v WHERE w.slug=$1
+ UNION SELECT 'character',c.slug FROM published_characters c JOIN published_worlds w ON w.version_id=c.v WHERE w.slug=$1
+ UNION SELECT 'character',p.slug FROM extension_people p JOIN published_worlds w ON w.version_id=p.v WHERE w.slug=$1
+ UNION SELECT 'scene',s.slug FROM published_scenes s JOIN published_worlds w ON w.version_id=s.v WHERE w.slug=$1
+ UNION SELECT 'scene',e.scene_slug FROM published_extensions e JOIN published_worlds w ON w.version_id=e.v WHERE w.slug=$1
+ ) x ORDER BY kind,item
+
+-- name: FeedPageBySlug
+SELECT x FROM (%s) AS t(page),jsonb_array_elements(t.page->'items') x WHERE x->>'slug'=$1
+
+-- name: LockFeedInstallation
+SELECT pg_advisory_xact_lock(hashtextextended($1, 73019))
+
+-- name: ReadSiteHead
+SELECT revision,digest,market FROM site_knowledge_heads WHERE work=$1
+
+-- name: DeactivateSiteWork
+UPDATE works k SET active=false FROM work_worlds w WHERE k.id=w.work_id AND w.slug=$1
+
+-- name: UpsertSiteHead
+INSERT INTO site_knowledge_heads(work,market,revision,digest,pages,source_work_id) VALUES($1,$2,$3,$4,$5,$6)
+ ON CONFLICT(work) DO UPDATE SET revision=excluded.revision,digest=excluded.digest,pages=excluded.pages,
+ source_work_id=coalesce(site_knowledge_heads.source_work_id,excluded.source_work_id)
+ WHERE site_knowledge_heads.source_work_id IS NULL OR excluded.source_work_id IS NULL OR excluded.source_work_id=site_knowledge_heads.source_work_id
+
+-- name: ClearSiteAssetRefs
+DELETE FROM site_knowledge_asset_refs WHERE work=$1
+
+-- name: InsertSiteAsset
+INSERT INTO site_knowledge_assets(digest,mime,body) VALUES($1,$2,$3) ON CONFLICT DO NOTHING
+
+-- name: InsertSiteAssetRef
+INSERT INTO site_knowledge_asset_refs(work,digest) VALUES($1,$2)
+
+-- name: EnsureFeedSource
+INSERT INTO knowledge_sources(name,type,repository_url,data_url,check_url,asset_name,enabled)
+ VALUES($1,'knowledge-release','local:feed','local:feed','local:feed',$2,false)
+ ON CONFLICT(name) DO UPDATE SET enabled=false RETURNING id
+
+-- name: InsertFeedSyncRun
+INSERT INTO knowledge_sync_runs(source_id,status,finished_at) VALUES($1,'success',now()) RETURNING id::text
+
+-- name: InsertFeedSourceVersion
+INSERT INTO knowledge_source_versions(source_id,version,checksum,metadata,run_id)
+ VALUES($1,$2,$3,'{}',$4) RETURNING id
+
+-- name: UpsertFeedWork
+INSERT INTO works(id,canonical_title,type,synopsis) VALUES($1,$2,$3,$4)
+ ON CONFLICT(id) DO UPDATE SET active=true,canonical_title=excluded.canonical_title,type=excluded.type,synopsis=excluded.synopsis
+
+-- name: HasOtherWorldSlug
+SELECT EXISTS(SELECT FROM work_worlds WHERE work_id=$1 AND slug<>$2)
+
+-- name: AssignFeedHomeSlot
+INSERT INTO home_world_slots(position,work_id)
+  SELECT CASE WHEN EXISTS(SELECT FROM home_world_slots WHERE position=$1) THEN (SELECT max(position)+1 FROM home_world_slots) ELSE $1 END,$2
+  ON CONFLICT(work_id) DO NOTHING
+
+-- name: ClearFeedHomeSlot
+DELETE FROM home_world_slots WHERE work_id=$1

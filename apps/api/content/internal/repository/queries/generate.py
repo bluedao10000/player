@@ -29,7 +29,7 @@ def generate(directory, check=False):
     target = directory / "bindings.gen.go"
     if check:
         if not target.exists() or target.read_text() != output:
-            raise SystemExit(f"SQL bindings are stale: {target}. Run go -C apps/api generate ./internal/repository/queries")
+            raise SystemExit(f"SQL bindings are stale: {target}. Run go -C apps/api/content generate ./internal/repository/queries")
     else:
         target.write_text(output)
 
@@ -39,7 +39,7 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Check generated bindings without writing files")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    for domain in ("administration", "billing", "catalog", "companion", "exploration", "knowledge", "reader", "release"):
+    for domain in ("administration", "billing", "catalog", "companion", "exploration", "knowledge", "ops", "reader", "release"):
         if (root / domain).is_dir():
             generate(root / domain, args.check)
     generate(root.parents[1] / "testsupport/fixtures", args.check)

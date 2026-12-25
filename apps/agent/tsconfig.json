@@ -1,15 +1,11 @@
 {
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
     "module": "NodeNext",
     "allowImportingTsExtensions": true,
     "types": ["node"],
-    "strict": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "verbatimModuleSyntax": true
+    "noUnusedParameters": true
   },
-  "include": ["apps/agent/src"]
+  "include": ["src"]
 }

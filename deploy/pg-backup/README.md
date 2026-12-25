@@ -22,10 +22,10 @@ pg_dump 与逐表计数使用同一导出快照。任务写入独立快照卷，
 ### 部署采集器
 
 1. 在业务节点应用迁移 `047.sql` 至 `049.sql`，创建普通登录角色 `folio_backup_report`，使用独立随机密码并应用 [回执表授权](report-grants.psql)。将同一密码保存在命名空间 Secret `backup-report-login` 的 `password` 字段。备份读取与回执写入使用各自凭据。
-2. 在 `folio-knowledge/` 构建节点架构对应的二进制，把二进制和 [Dockerfile](Reporter.Dockerfile) 复制到节点上的独立构建目录。当前节点为 linux/amd64。
+2. 在仓库根目录构建节点架构对应的二进制，把二进制和 [Dockerfile](Reporter.Dockerfile) 复制到节点上的独立构建目录。当前节点为 linux/amd64。
 
    ```sh
-   CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go -C apps/admin build -trimpath -o /tmp/backup-report ./cmd/backup-report
+   CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o /tmp/backup-report ./apps/api/content/admin/cmd/backup-report
    ```
 
 3. 在节点构建目录制作镜像并导入 K3s。改版时同步更新镜像标签与 [CronJob](reporter.yaml) 的 image 字段。
@@ -45,7 +45,7 @@ pg_dump 与逐表计数使用同一导出快照。任务写入独立快照卷，
 
 1. 业务节点按[图片手册](../../apps/image/README.md#备份与恢复)在私有暂存区生成新包。目录名使用 UTC 的 image-YYYYMMDDTHHMMSSZ；确认 COMPLETE 后在同一文件系统将目录 rename 到只读导出根，将仅含该目录名的临时文件 rename 为 LATEST。保留拉取窗口内的源包。业务节点先验证 rrsync 及其脚本解释器可执行。sshd 的专用受限密钥固定执行 rrsync -ro 导出根，强制 restrict 和对端来源，用只读 Unix 身份运行。导出目录只包含完整包和 LATEST。
 2. 在业务节点和 K3s 的现有 Mesh 项目叠加[图片备份中继](../gateway/mesh/image-backup.yaml)，只启用本节点对应服务。明确填写 ORIGIN_PRIVATE_SSH_IP、ORIGIN_PRIVATE_SSH_PORT（从业务节点 mesh 命名空间可达的私有 sshd）、双方已登记 /32 和 ORIGIN_IMAGE_BACKUP_PORT。K3s 的 IMAGE_BACKUP_SOCKET_DIR 由 UID 10001 独占，主机上先创建该目录。只放行 BACKUP_MESH_IP 到业务节点此端口。
-3. 从仓库根目录构建备份镜像：`docker build --build-arg IMAGE_RUNTIME="$VERIFIED_IMAGE_RUNTIME" -t "$IMAGE_BACKUP_IMAGE" deploy/pg-backup/image`。使用与生产一致的已验收图片运行时，归档构建后镜像摘要。准备独立 PVC image-snapshots，容量覆盖七份成功包、进行中的第八份及恢复临时空间；Secret image-backup-ssh 含 config、专用密钥、known_hosts。config 的 Host source 使用 ProxyCommand /usr/bin/nc -U /mesh/image-backup.sock、HostKeyAlias、StrictHostKeyChecking yes、IdentityFile、UserKnownHostsFile、IdentitiesOnly yes 和专用只读 User。通过独立途径核对主机公钥。
+3. 从仓库根目录构建备份镜像：`docker build --build-arg IMAGE_RUNTIME="$VERIFIED_IMAGE_RUNTIME" -t "$IMAGE_BACKUP_IMAGE" -f deploy/pg-backup/image/Dockerfile .`。使用与生产一致的已验收图片运行时，归档构建后镜像摘要。准备独立 PVC image-snapshots，容量覆盖七份成功包、进行中的第八份及恢复临时空间；Secret image-backup-ssh 含 config、专用密钥、known_hosts。config 的 Host source 使用 ProxyCommand /usr/bin/nc -U /mesh/image-backup.sock、HostKeyAlias、StrictHostKeyChecking yes、IdentityFile、UserKnownHostsFile、IdentitiesOnly yes 和专用只读 User。通过独立途径核对主机公钥。
 4. 对 [CronJob 模板](image/cronjob.yaml.in) 仅替换 BACKUP_NODE、IMAGE_BACKUP_IMAGE、IMAGE_BACKUP_SOCKET_DIR，先在独立命名空间验证配置，再创建一次手动作业验收。每日作业使用同一快照校验对象清单和所有摘要，启动恢复的 Axum 实例，以临时签名密钥读取样本资产并比对 SHA-256，通过后才纳入轮换。SSH、传输、校验或恢复失败时保留上次成功包。旧预览 key、旧 library 和生产签名密钥独立备份，另行定期从受限保管位置恢复并验证既有签名。[拉取与恢复脚本](image/pull-verify.sh)
 
 CronJob 显式声明源库和备份账号。每份新快照记录 source-database.txt。迁移时先核对 socket 指向、数据库与对象创建角色，再给不同源库使用独立恢复库和 PVC，分别完成恢复验收。

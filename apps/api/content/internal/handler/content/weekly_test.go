@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"folio.local/apps/api/content/internal/testsupport"
+	sqltest "folio.local/apps/api/content/internal/testsupport/fixtures"
 )
 
 func TestBroadcastWeek(t *testing.T) {
@@ -33,37 +34,10 @@ func TestPublicWeeklyUpdates(t *testing.T) {
 	now := time.Date(2026, time.December, 13, 18, 0, 0, 0, time.UTC)
 	cnStart, cnEnd, _ := broadcastWeek(now, "cn")
 	ctx := context.Background()
-	if _, err := db.Exec(ctx, `INSERT INTO knowledge_content_publications(work,revision,digest,published,sitemap) VALUES
-('sample','1','x',true,'{"items":[]}'),('withdrawn','1','x',false,NULL)`); err != nil {
+	if _, err := db.Exec(ctx, sqltest.SeedWeeklyPublications); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := db.Exec(ctx, `INSERT INTO knowledge_content_pages(work,page,body) VALUES
-('sample','world','{"work":{"title":"Sample work","intro":"hidden"}}'),
-('sample','chapter/episode-1','{"chapter":{"title":"hidden","href":"/work/sample/chapter/episode-1"}}'),
-('sample','chapter/episode-2','{"chapter":{"title":"hidden","href":"/work/sample/chapter/episode-2"}}'),
-('sample','roleplay/episode-1',jsonb_build_object('chapter','episode-1','episode',1,'editorial','hidden',
-    'regions',jsonb_build_object('cn',$1::timestamptz))),
-('sample','roleplay/episode-2',jsonb_build_object('chapter','episode-2','episode',2,
-    'regions',jsonb_build_object('cn',$2::timestamptz,'global',$3::timestamptz))),
-('sample','chapter/episode-3','{"chapter":{"href":"/work/sample/chapter/episode-3"}}'),
-('sample','roleplay/episode-3',jsonb_build_object('work','sample','chapter','episode-3','episode',3,
-    'regions',jsonb_build_object('jp',$3::timestamptz - interval '7 days'),'jpPublishedAt',$3::timestamptz,
-    'scenes','[{"opening":"hidden"}]'::jsonb)),
-('sample','chapter/episode-4','{"chapter":{"href":"/work/sample/chapter/episode-4"}}'),
-('sample','roleplay/episode-4',jsonb_build_object('chapter','episode-4','episode',4,
-    'regions',jsonb_build_object('jp',$3::timestamptz))),
-('sample','chapter/episode-5','{"chapter":{"href":"/work/sample/chapter/episode-5"}}'),
-('sample','roleplay/episode-5',jsonb_build_object('chapter','episode-5','episode',5,
-    'regions',jsonb_build_object('jp',$3::timestamptz),'jpPublishedAt',$2::timestamptz)),
-('sample','chapter/episode-6','{"chapter":{"href":"/work/sample/chapter/episode-6"}}'),
-('sample','roleplay/episode-6',jsonb_build_object('chapter','episode-6','episode',6,
-    'regions','{}'::jsonb,'jpPublishedAt',$3::timestamptz)),
-('sample','roleplay/no-public-chapter',jsonb_build_object('chapter','no-public-chapter','episode',3,
-    'regions',jsonb_build_object('cn',$1::timestamptz))),
-('withdrawn','world','{"work":{"title":"Withdrawn work"}}'),
-('withdrawn','chapter/episode-1','{"chapter":{"href":"/work/withdrawn/chapter/episode-1"}}'),
-('withdrawn','roleplay/episode-1',jsonb_build_object('chapter','episode-1','episode',1,
-    'regions',jsonb_build_object('cn',$1::timestamptz)))`,
+	if _, err := db.Exec(ctx, sqltest.SeedWeeklyPages,
 		cnStart.Add(3*time.Hour), cnEnd, cnStart); err != nil {
 		t.Fatal(err)
 	}

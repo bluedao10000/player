@@ -1,7 +1,7 @@
 # Folio Agent
 
 Go 模块负责角色知情范围、声纹约束、重抽和基于证据的剧情问答。
-Player、Knowledge API 和管理工具通过各自 go.mod 的本地替换直接引用本目录的 `go/`。三个消费者均从同一提交构建。
+读者 API、内容模块和管理工具共用仓库根目录的 go.mod，直接引用本目录的 Go 包。
 
 ## 对话上下文
 
@@ -18,10 +18,8 @@ Player、Knowledge API 和管理工具通过各自 go.mod 的本地替换直接�
 ## 本地验证
 
 ```sh
-go -C go test ./...
-go -C ../folio-player/apps/api test ./...
-go -C ../folio-knowledge/apps/api test ./...
-go -C ../folio-knowledge/apps/admin test ./...
+go test ./...
+go -C ../api test -p=1 ./...
 ```
 
 [离线评测](evals/README.md)可检查角色对话和固定证据下的问答请求。
@@ -29,12 +27,12 @@ go -C ../folio-knowledge/apps/admin test ./...
 ## FolioHarness 离线优化基线
 
 `evals/harness/` 保存 role-dialogue 和 story-qa 的 manifest、固定 fixture 与 holdout，以及 P2 离线 Propose–Compose 示例。
-`go/harness` 提供复用 `Turn` 和 `Orchestrator` 的离线 adapter、统一 `folio-trace/v1` trace、最小 A/B
+`harness` 提供复用 `Turn` 和 `Orchestrator` 的离线 adapter、统一 `folio-trace/v1` trace、最小 A/B
 runner 与有界预算的 Propose–Compose 生成器。adapter 默认禁止网络工具和生产状态写入，候选只能携带 prompt/model/strategy 配置，且不会接触 holdout 或把 grader verdict 写入 candidate prompt。
 
 ```sh
-go -C go test ./harness
-go -C go test ./harness -run 'TestEvaluateAB|TestGenerator'
+go test ./harness
+go test ./harness -run 'TestEvaluateAB|TestGenerator'
 ```
 
 ## 按需启动设定卡制图服务

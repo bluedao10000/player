@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	q "folio.local/apps/api/content/internal/repository/queries/knowledge"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -37,8 +38,6 @@ type collectedReading struct {
 	SourceFetchedAt time.Time `json:"sourceFetchedAt"`
 }
 
-const editorialWorkColumns = `work,coalesce(legacy_work_id,id)::text,legacy_work_id::text,external_work_id,source,title,source_url,source_fetched_at`
-
 func scanEditorialWork(row pgx.Row) (EditorialWork, error) {
 	var work EditorialWork
 	err := row.Scan(&work.Work, &work.ID, &work.LegacyWorkID, &work.ExternalWorkID, &work.Source,
@@ -47,7 +46,7 @@ func scanEditorialWork(row pgx.Row) (EditorialWork, error) {
 }
 
 func readEditorialWork(ctx context.Context, db rowQuerier, work string) (EditorialWork, error) {
-	return scanEditorialWork(db.QueryRow(ctx, `SELECT `+editorialWorkColumns+` FROM knowledge_editorial_works WHERE work=$1`, work))
+	return scanEditorialWork(db.QueryRow(ctx, q.ReadEditorialWork, work))
 }
 
 // BindEditorialWork reserves a public key for one collected Bangumi subject.
@@ -86,14 +85,7 @@ func bindEditorialWork(ctx context.Context, tx pgx.Tx, work, source, externalID,
 	}
 
 	var named bool
-	if err := tx.QueryRow(ctx, `WITH candidates AS (
- SELECT r.*, CASE WHEN kind='work' THEN coalesce(nullif(btrim(payload->>'title_zh'),''),nullif(btrim(payload->>'title'),'')) END AS observed_title
- FROM anime_follow_records r WHERE external_work_id=$1 AND source IN ('bangumi','bangumi-data')
- AND EXISTS (SELECT FROM anime_follow_records WHERE external_work_id=$1 AND (source=$2 OR $2=''))
-)
-SELECT coalesce(observed_title,$3),source,source_url,fetched_at,observed_title IS NOT NULL FROM candidates
-WHERE observed_title IS NOT NULL OR ($3<>'' AND (source=$2 OR $2=''))
-ORDER BY (observed_title IS NOT NULL) DESC,(source=coalesce(nullif($2,''),'bangumi')) DESC,fetched_at DESC,scope,record_key LIMIT 1`,
+	if err := tx.QueryRow(ctx, q.FindEditorialSource,
 		externalID, source, strings.TrimSpace(editorTitle)).Scan(&bound.Title, &bound.Source, &bound.SourceURL, &bound.SourceFetchedAt, &named); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return result, fmt.Errorf("%w: collect a named work record for this subject, or supply a verified title for an existing collection record", errEditorialSourceMissing)
@@ -105,18 +97,13 @@ ORDER BY (observed_title IS NOT NULL) DESC,(source=coalesce(nullif($2,''),'bangu
 	}
 
 	var canonicalSlugs []string
-	if err := tx.QueryRow(ctx, `SELECT ARRAY(
- SELECT DISTINCT w.slug FROM work_worlds w JOIN work_sources s ON s.work_id=w.work_id
- WHERE s.provider='bangumi' AND s.external_id=$1
- UNION SELECT DISTINCT w.slug FROM work_worlds w JOIN anime_follow_records r ON r.work_id=w.work_id
- WHERE r.source IN ('bangumi','bangumi-data') AND r.external_work_id=$1
-)`, externalID).Scan(&canonicalSlugs); err != nil {
+	if err := tx.QueryRow(ctx, q.FindCanonicalSlugs, externalID).Scan(&canonicalSlugs); err != nil {
 		return result, err
 	}
 	if len(canonicalSlugs) > 1 || len(canonicalSlugs) == 1 && canonicalSlugs[0] != work {
 		return result, fmt.Errorf("%w: subject %s is already mapped to existing work %s", errEditorialBindingConflict, externalID, strings.Join(canonicalSlugs, ", "))
 	}
-	err = tx.QueryRow(ctx, `SELECT work_id::text FROM work_worlds WHERE slug=$1`, work).Scan(&bound.LegacyWorkID)
+	err = tx.QueryRow(ctx, q.WorldIDBySlug, work).Scan(&bound.LegacyWorkID)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return result, err
 	}
@@ -125,10 +112,7 @@ ORDER BY (observed_title IS NOT NULL) DESC,(source=coalesce(nullif($2,''),'bangu
 			return result, fmt.Errorf("work %q belongs to a different catalogue identity", work)
 		}
 		var active, contradictory bool
-		err := tx.QueryRow(ctx, `SELECT w.active, EXISTS (
- SELECT FROM work_sources s WHERE (s.work_id=w.id AND s.provider='bangumi' AND s.external_id<>$2)
- OR (s.work_id<>w.id AND s.provider='bangumi' AND s.external_id=$2)
- ) FROM works w WHERE w.id=$1`, bound.LegacyWorkID, externalID).Scan(&active, &contradictory)
+		err := tx.QueryRow(ctx, q.CheckLegacyBinding, bound.LegacyWorkID, externalID).Scan(&active, &contradictory)
 		if err != nil {
 			return result, err
 		}
@@ -141,16 +125,14 @@ ORDER BY (observed_title IS NOT NULL) DESC,(source=coalesce(nullif($2,''),'bangu
 	}
 	if bound.LegacyWorkID == nil {
 		var taken bool
-		if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM knowledge_content_publications WHERE work=$1)`, work).Scan(&taken); err != nil {
+		if err := tx.QueryRow(ctx, q.HasContentPublication, work).Scan(&taken); err != nil {
 			return result, err
 		}
 		if taken {
 			return result, fmt.Errorf("%w: work %q is already reserved by a content publication", errEditorialBindingConflict, work)
 		}
 	}
-	result, err = scanEditorialWork(tx.QueryRow(ctx, `INSERT INTO knowledge_editorial_works
-(work,legacy_work_id,external_work_id,source,title,source_url,source_fetched_at)
-VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (external_work_id) DO NOTHING RETURNING `+editorialWorkColumns,
+	result, err = scanEditorialWork(tx.QueryRow(ctx, q.InsertEditorialWork,
 		work, bound.LegacyWorkID, externalID, bound.Source, bound.Title, bound.SourceURL, bound.SourceFetchedAt))
 	if errors.Is(err, pgx.ErrNoRows) {
 		return result, fmt.Errorf("%w: subject %s is already bound to a work", errEditorialBindingConflict, externalID)
@@ -191,8 +173,7 @@ func resolveEpisodeReading(ctx context.Context, db rowQuerier, draft EpisodeDraf
 	}
 
 	var collision bool
-	err = db.QueryRow(ctx, `SELECT EXISTS(SELECT FROM published_worlds w JOIN companion_published_members m ON m.v=w.version_id
-WHERE w.slug=$1 AND (m.episode=$2 OR m.slug=$3))`, work, episode, chapter).Scan(&collision)
+	err = db.QueryRow(ctx, q.HasCatalogueEpisode, work, episode, chapter).Scan(&collision)
 	if err != nil {
 		return "", "", nil, err
 	}
@@ -200,9 +181,7 @@ WHERE w.slug=$1 AND (m.episode=$2 OR m.slug=$3))`, work, episode, chapter).Scan(
 		return "", "", nil, fmt.Errorf("episode %d is already represented by a catalogue chapter", episode)
 	}
 	reading := &collectedReading{EpisodeReading: *draft.Body.Reading}
-	err = db.QueryRow(ctx, `SELECT source_url,fetched_at FROM anime_follow_records
-WHERE source IN ('bangumi','bangumi-data') AND external_work_id=$1 AND episode=$2 AND kind IN ('episode','schedule')
-ORDER BY (kind='episode') DESC,fetched_at DESC,source,scope,record_key LIMIT 1`, bound.ExternalWorkID, episode).
+	err = db.QueryRow(ctx, q.FindEpisodeEvidence, bound.ExternalWorkID, episode).
 		Scan(&reading.SourceURL, &reading.SourceFetchedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return "", "", nil, fmt.Errorf("collect episode or schedule data for subject %s episode %d before releasing it", bound.ExternalWorkID, episode)

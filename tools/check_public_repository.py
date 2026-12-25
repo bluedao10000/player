@@ -12,14 +12,28 @@ IPV6 = re.compile(r"(?<![\w:.])(?:[0-9a-f]{0,4}:){2,}[0-9a-f:.]*(?![\w:.])", re.
 EXAMPLE_NETWORKS = tuple(map(ipaddress.ip_network, (
     "192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24", "2001:db8::/32",
 )))
+# Boundary literals in the Agent listener policy and its negative tests.
+BIND_RANGES = {"10.0.0.0", "172.16.0.0", "192.168.0.0", "100.64.0.0", "fc00::"}
 FIXTURE_ADDRESSES = {
+    "apps/agent/src/agent-config.ts": BIND_RANGES,
+    "apps/agent/test/agent-config.test.mjs": BIND_RANGES | {
+        "10.255.255.255", "172.31.255.255", "192.168.255.255", "100.127.255.255",
+        "fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff", "8.8.8.8", "172.15.255.255", "172.32.0.0",
+        "100.63.255.255", "100.128.0.0", "169.254.1.1", "fe80::1", "fd00::1",
+        "2001:4860::1", "fbff::1", "fe00::1",
+    },
     "deploy/gateway/tests/smoke.sh": {
         "172.31.250.0", "172.31.250.3", "172.31.250.4",
         "172.31.250.5", "172.31.250.6", "172.31.250.7",
     },
     "deploy/cloudflare/mesh/configure-peer.py": {"100.96.0.0"},
 }
+FIXTURE_HOSTS = {
+    ".github/workflows/folio-player.yml": {"example.org", "img.example.org", "media.example.org"},
+}
 FIXTURE_CREDENTIALS = {
+    ".github/workflows/folio-core.yml": {"local-reader-only"},
+    "deploy/content/compose.yaml": {"knowledge"},
     "deploy/.env-example": {"anime"},
     "deploy/compose.services.yml": {"anime"},
     "deploy/compose.ios-sandbox.yaml": {"sandbox"},
@@ -133,7 +147,7 @@ def rules_for(line, path, deny):
         value = re.sub(r"\$\{\{.*?\}\}", "", match[1]).strip()
         if not value.startswith(("${", "$", "<")):
             for host in DOMAIN.findall(value.lower()):
-                if host not in PUBLIC_DEPENDENCIES and not host.endswith((".example", ".invalid", ".test", ".localhost", ".svc.cluster.local")):
+                if host not in PUBLIC_DEPENDENCIES and host not in FIXTURE_HOSTS.get(path, set()) and not host.endswith((".example", ".invalid", ".test", ".localhost", ".svc.cluster.local")):
                     yield "literal deployment hostname"
                     break
 

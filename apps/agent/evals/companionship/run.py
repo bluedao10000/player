@@ -11,7 +11,7 @@ import time
 import urllib.request
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[3]
 URL = "https://api.deepseek.com/chat/completions"
 OPTIONS = dict(model="deepseek-flash", temperature=0.8, top_p=1, max_tokens=512,
                thinking={"type": "disabled"}, stream=False)
@@ -72,10 +72,20 @@ def generate(request):
 def prepare(tmp, base):
     revision = subprocess.check_output(["git", "rev-parse", "--verify", base+"^{commit}"],
                                        cwd=ROOT, text=True).strip()
-    archive = subprocess.check_output(["git", "archive", revision+":folio-agent/go"], cwd=ROOT)
+    # Keep historical baselines reproducible across the module move. Compile
+    # the same probe against both sources, adapting only the old import path.
+    legacy = subprocess.run(["git", "cat-file", "-e", revision+":folio-agent/go/go.mod"],
+                            cwd=ROOT, stderr=subprocess.DEVNULL).returncode == 0
+    tree = [revision+":folio-agent/go"] if legacy else [revision, "go.mod", "go.sum", "apps/agent"]
+    archive = subprocess.check_output(["git", "archive", *tree], cwd=ROOT)
     subprocess.run(["tar", "-xf", "-"], input=archive, check=True, cwd=tmp)
-    for name, src in [("base", tmp), ("new", HERE.parents[1]/"go")]:
-        subprocess.run(["go", "build", "-o", tmp/name, HERE/"capture.go"], cwd=src, check=True)
+    source = HERE/"capture.go"
+    baseline = source
+    if legacy:
+        baseline = tmp/"probe.go"
+        baseline.write_text(source.read_text().replace("folio.local/apps/agent/", "folio.local/agent/"))
+    for name, src, probe in [("base", tmp, baseline), ("new", ROOT, source)]:
+        subprocess.run(["go", "build", "-o", tmp/name, probe], cwd=src, check=True)
     return revision
 
 

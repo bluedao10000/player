@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"time"
 
+	q "folio.local/apps/api/content/internal/repository/queries/knowledge"
 	"folio.local/apps/api/content/internal/service/knowledge"
 	"github.com/jackc/pgx/v5"
 )
@@ -111,7 +112,7 @@ func catchUp(ctx context.Context, db *pgx.Conn, market, dir string) error {
 	for _, w := range works {
 		h := latest[w]
 		var seen int64
-		err = db.QueryRow(ctx, `SELECT coalesce((SELECT revision FROM site_knowledge_heads WHERE work=$1 AND market=$2),0)`, w, market).Scan(&seen)
+		err = db.QueryRow(ctx, q.FeedSiteRevision, w, market).Scan(&seen)
 		if err != nil {
 			return err
 		}

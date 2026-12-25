@@ -1,7 +1,8 @@
 {
-  "name": "folio-player",
+  "name": "folio",
   "private": true,
   "workspaces": [
+    "apps/agent",
     "apps/web",
     "packages/*"
   ],
@@ -12,10 +13,13 @@
     "dev": "dotenv -e .env -- concurrently --kill-others --names web,api \"npm run dev:web\" \"npm run dev:api\"",
     "dev:web": "npm run dev -w @anime/web",
     "dev:api": "dotenv -e .env -- go -C apps/api run ./cmd/api",
+    "dev:agent": "npm run dev -w folio-agent",
     "build:web": "npm run build -w @anime/web",
     "check:imports": "node tools/check-imports.mjs",
-    "check:sql-bindings": "python3 apps/api/internal/repository/queries/generate.py --check",
-    "check": "npm run check:sql-bindings && npm run check:imports && FOLIO_SITE_DOMAIN=${FOLIO_SITE_DOMAIN:-example.org} VITE_IMAGE_PUBLIC_ORIGIN=${VITE_IMAGE_PUBLIC_ORIGIN:-https://img.example.org} VITE_MEDIA_PUBLIC_ORIGIN=${VITE_MEDIA_PUBLIC_ORIGIN:-https://media.example.org} npm run build:web && npm run check --workspaces --if-present && go -C database vet ./... && go -C database test ./... && go -C apps/api vet ./... && go -C apps/api test ./...",
+    "check:sql-bindings": "python3 apps/api/internal/repository/queries/generate.py --check && python3 apps/api/content/internal/repository/queries/generate.py --check",
+    "check:node": "npm run check:sql-bindings && npm run check:imports && FOLIO_SITE_DOMAIN=${FOLIO_SITE_DOMAIN:-example.org} VITE_IMAGE_PUBLIC_ORIGIN=${VITE_IMAGE_PUBLIC_ORIGIN:-https://img.example.org} VITE_MEDIA_PUBLIC_ORIGIN=${VITE_MEDIA_PUBLIC_ORIGIN:-https://media.example.org} npm run build:web && npm run check --workspaces --if-present",
+    "check:go": "go vet ./... && go test ./...",
+    "check": "npm run check:node && npm run check:go",
     "knowledge:import": "docker compose run --rm -T knowledge-import"
   },
   "devDependencies": {

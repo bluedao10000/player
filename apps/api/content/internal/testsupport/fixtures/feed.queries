@@ -1,0 +1,2 @@
+-- name: CountPublishedTidepost
+SELECT count(*) FROM published_worlds WHERE slug='tidepost'

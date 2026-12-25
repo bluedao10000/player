@@ -39,8 +39,8 @@ docker compose --env-file /etc/player-origin/settings -f deploy/origin/public-re
 从仓库根分别验证配置。第二条用于私有预览服务，需要同时设置 `KNOWLEDGE_OPS_ENV_FILE`。使用 `--quiet` 避免输出凭据。
 
 ```sh
-docker compose --env-file /etc/player-origin/settings -f folio-player/deploy/origin/compose.yaml -f folio-player/deploy/origin/compose.magpie.yaml config --quiet
-docker compose --env-file /etc/folio-knowledge/settings -f folio-knowledge/compose.yaml -f folio-knowledge/compose.magpie.yaml --profile ops config --quiet
+docker compose --env-file /etc/player-origin/settings -f deploy/origin/compose.yaml -f deploy/origin/compose.magpie.yaml config --quiet
+docker compose --env-file /etc/folio-knowledge/settings -f deploy/content/compose.yaml -f deploy/content/compose.magpie.yaml --profile ops config --quiet
 ```
 
 两份覆盖配置只给目标进程设置 `CONTENT_AI_MODE=magpie-only`。读者节点不再加载旧模型文件，请勿在业务配置中存放供应商凭据。命令行试演需单独注入同样的模式和网关变量。保留原有 `magpie` 模式供本地开发使用。

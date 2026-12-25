@@ -8,25 +8,12 @@ import (
 	"time"
 
 	"folio.local/apps/api/content/internal/repository/database"
+	"folio.local/apps/api/content/internal/repository/queries/catalog"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 const prefix = "/api/v1/knowledge/"
-
-const (
-	pageQuery = `SELECT body FROM knowledge_content_pages WHERE work=$1 AND page=$2`
-	homeQuery = `SELECT jsonb_build_object('items',coalesce(jsonb_agg(home ORDER BY home_position,work),'[]'))
-FROM knowledge_content_publications WHERE home IS NOT NULL`
-	discoveryQuery = `SELECT jsonb_build_object('items',coalesce(jsonb_agg(discovery ORDER BY home_position,work),'[]'))
-FROM knowledge_content_publications WHERE discovery IS NOT NULL`
-	sitemapQuery = `SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_build_object('href',href,'lastmod',lastmod) ORDER BY href),'[]'))
-FROM (
-	SELECT entry->>'href' AS href,max((entry->>'lastmod')::timestamptz) AS lastmod
-	FROM knowledge_content_publications p CROSS JOIN LATERAL jsonb_array_elements(p.sitemap->'items') entry
-	GROUP BY entry->>'href'
-) x`
-)
 
 // Handler exposes published projections only. It has no reader, payment, or editor routes.
 func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
@@ -34,7 +21,7 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
 		defer cancel()
-		_, err := db.Exec(ctx, `SELECT 1 FROM knowledge_content_publications, knowledge_content_pages LIMIT 0`)
+		_, err := db.Exec(ctx, catalog.CheckPublishedContent)
 		if err != nil {
 			http.Error(w, "content unavailable", http.StatusServiceUnavailable)
 			return
@@ -62,15 +49,15 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 			writeContentJSON(ctx, w, r, db, "no-cache", query, args...)
 		})
 	}
-	register("discovery", discoveryQuery, "")
-	register("sitemap-entries", sitemapQuery, "")
+	register("discovery", catalog.PublishedDiscovery, "")
+	register("sitemap-entries", catalog.PublishedSitemap, "")
 	mux.HandleFunc("GET "+prefix+"weekly-updates", weeklyUpdates(db, time.Now))
 	mux.HandleFunc("GET "+prefix+"latest-updates", latestUpdates(db, time.Now))
-	register("worlds", homeQuery, "")
-	register("worlds/{work}", pageQuery, "world")
-	register("worlds/{work}/characters/{slug}", pageQuery, "character")
-	register("worlds/{work}/chapters/{slug}", pageQuery, "chapter")
-	register("worlds/{work}/scenes/{slug}", pageQuery, "scene")
+	register("worlds", catalog.PublishedHome, "")
+	register("worlds/{work}", catalog.PublishedPage, "world")
+	register("worlds/{work}/characters/{slug}", catalog.PublishedPage, "character")
+	register("worlds/{work}/chapters/{slug}", catalog.PublishedPage, "chapter")
+	register("worlds/{work}/scenes/{slug}", catalog.PublishedPage, "scene")
 	if roleplayToken != "" {
 		mux.HandleFunc("POST "+prefix+"roleplay/activity-metadata", withRoleplayToken(roleplayToken, roleplayActivityMetadata(db)))
 		mux.HandleFunc("GET "+prefix+"worlds/{work}/episodes/{slug}/roleplay", withRoleplayToken(roleplayToken, func(w http.ResponseWriter, r *http.Request) {
@@ -80,14 +67,14 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 			query := r.URL.Query()
 			region, progress := query.Get("region"), query.Get("readerProgress") == "1"
 			if region == "cn" {
-				writeContentJSON(ctx, w, r, db, "no-store", regionalRoleplayQuery, work, chapter, region, progress, heardBindings)
+				writeContentJSON(ctx, w, r, db, "no-store", catalog.RegionalRoleplay, work, chapter, region, progress, heardBindings)
 				return
 			}
 			if region != "" || progress {
 				http.NotFound(w, r)
 				return
 			}
-			writeContentJSON(ctx, w, r, db, "no-store", pageQuery, work, "roleplay/"+chapter)
+			writeContentJSON(ctx, w, r, db, "no-store", catalog.PublishedPage, work, "roleplay/"+chapter)
 		}))
 	}
 	return mux

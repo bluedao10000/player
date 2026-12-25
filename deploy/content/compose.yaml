@@ -1,8 +1,7 @@
 name: folio-knowledge
 x-build: &build
-  context: .
-  additional_contexts:
-    shared_agent: ../folio-agent/go
+  context: ../..
+  dockerfile: apps/api/content/Dockerfile
 x-admin: &admin
   build:
     <<: *build
