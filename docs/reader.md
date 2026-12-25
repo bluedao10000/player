@@ -34,11 +34,12 @@ Web 监听 4310，Go API 监听 4311。本机运行 Go 时请将 KNOWLEDGE_API_U
 
 ## 验证
 
-设置指向隔离 PostgreSQL 库的 KNOWLEDGE_TEST_DATABASE_URL，启用数据库集成测试。
+设置指向隔离 PostgreSQL 库的 KNOWLEDGE_TEST_DATABASE_URL，并通过 CHROME_BIN 指定可用的 Chromium。
+根入口会构建 Web 和 Reader relay，再执行风险契约及浏览器旅程；缺依赖或跳过必跑场景会失败。
+完整分层、场景边界和报告位置见 [测试说明](../tests/README.md)。
 
 ```sh
 GOFLAGS=-p=1 npm run check
-npm run build:reader-api -w @anime/web
 python3 tools/check_public_repository.py --index
 ```
 
