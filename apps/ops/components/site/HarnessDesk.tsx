@@ -11,6 +11,7 @@ import type {
 import {
   STOP_REASON_LABELS,
   aggregateHoldoutDeltas,
+  aggregateTrainingDeltas,
   evaluatePromotionEligibility,
   explainEvolutionFocus,
   getMetricLabel,
@@ -256,6 +257,13 @@ export function HarnessDesk({ compact = false }: { compact?: boolean }) {
                   <small>
                     当前指针 <code>{p.activeCandidateId}</code>　·　上一指针 <code>{p.previousCandidateId}</code>　·　v{p.version}
                   </small>
+                  {item.activeHoldoutBlock && (
+                    <div role="alert" data-testid="active-holdout-warning">
+                      当前指针关联的评测 <code>{p.activeRunId}</code> 未通过独立留出校验。
+                      {item.activeHoldoutBlock}。控制器刷新后读者端使用基线，面板比例不代表实际流量。
+                      请先回滚并确认基线流量为 100%，再重新评测和灰度。
+                    </div>
+                  )}
                   <small>
                     回滚阈值 错误率 &gt; {fmtPct(p.thresholds.maxErrorRate)} · 超时率 &gt; {fmtPct(p.thresholds.maxTimeoutRate)} · 质量回归 &gt; {fmtScore(p.thresholds.maxQualityRegression)}
                   </small>
@@ -433,6 +441,7 @@ export function HarnessDesk({ compact = false }: { compact?: boolean }) {
             const stopInfo = evo ? STOP_REASON_LABELS[evo.stopReason] : null;
             const promo = evaluatePromotionEligibility(selectedRun);
             const holdout = aggregateHoldoutDeltas(selectedRun);
+            const training = aggregateTrainingDeltas(selectedRun);
             return (
               <div className="edition-row" data-testid="harness-run-detail" style={{ marginTop: 10, padding: 12, borderRadius: 10, display: "grid", gap: 8 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -451,6 +460,9 @@ export function HarnessDesk({ compact = false }: { compact?: boolean }) {
 
                 <div data-testid="evolution-detail" style={{ fontSize: 12, padding: 10, borderRadius: 8, background: "rgba(128,128,128,0.08)", display: "grid", gap: 6 }}>
                   <strong>第 1 步 训练集自动优化（相对基线均值分差）</strong>
+                  {Object.keys(training).length > 0 && (
+                    <div>最终候选训练各维分差 {formatOrderedMetrics(selectedRun.taskFamily, training, true)}</div>
+                  )}
                   {evo && stopInfo ? (
                     <>
                       <div>
@@ -513,6 +525,9 @@ export function HarnessDesk({ compact = false }: { compact?: boolean }) {
 
                 <div data-testid="holdout-detail" style={{ fontSize: 12, padding: 10, borderRadius: 8, background: "rgba(128,128,128,0.06)", display: "grid", gap: 4 }}>
                   <strong>第 2 步 最终留出复核（仅留出样本）</strong>
+                  {selectedRun.fixtureSetId === "role-dialogue-v2" && (
+                    <div>独立留出要求共情均值严格提升，其他四维均值及每条用例的综合分均不退步。</div>
+                  )}
                   {holdout.status === "not_run" ? (
                     <div>本次未跑留出复核（0 条留出样本），记录仅留档，不可放量。</div>
                   ) : holdout.status === "complete" ? (

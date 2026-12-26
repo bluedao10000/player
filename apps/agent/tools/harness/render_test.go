@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -28,14 +29,15 @@ func makeValidArtifact(t *testing.T, withEvolution bool, mutate func(*harness.Ev
 	baseID := harness.StableCandidateID(manifestID, harness.CandidateConfig{PromptVersion: "baseline"})
 
 	checks := map[string]bool{
-		"selected":           true,
-		"candidateEvaluated": true,
-		"holdoutEvaluated":   true,
-		"candidateErrors":    true,
-		"holdoutErrors":      true,
-		"compositeScore":     true,
-		"metricScore":        true,
-		"candidateWins":      true,
+		"selected":               true,
+		"independentRoleHoldout": true,
+		"candidateEvaluated":     true,
+		"holdoutEvaluated":       true,
+		"candidateErrors":        true,
+		"holdoutErrors":          true,
+		"compositeScore":         true,
+		"metricScore":            true,
+		"candidateWins":          true,
 	}
 	var evo *harness.EvolutionSummary
 	if withEvolution {
@@ -110,6 +112,13 @@ func makeValidArtifact(t *testing.T, withEvolution bool, mutate func(*harness.Ev
 			HoldoutTraces:      8,
 			Evolution:          evo,
 		},
+	}
+	for i := 0; i < 12; i++ {
+		a.Pairwise.Cases = append(a.Pairwise.Cases, harness.PairwiseCaseDelta{
+			FixtureID: fmt.Sprintf("fixture-%d", i), Holdout: i >= 8, Winner: "candidate",
+			BaselineComposite: .78, CandidateComposite: .86, CompositeDelta: .08,
+			MetricDelta: map[string]float64{"empathy": .08, "liveliness": .08, "voice": .08, "emotion": .08, "characterConsistency": .08},
+		})
 	}
 	if mutate != nil {
 		mutate(&a)
@@ -235,6 +244,30 @@ func TestRenderArtifact_RejectsMissingRealHoldout(t *testing.T) {
 			raw := makeValidArtifact(t, true, tc.mutate)
 			if _, err := renderArtifact(raw); err == nil {
 				t.Fatalf("expected %s to be rejected", tc.name)
+			}
+		})
+	}
+}
+
+func TestRenderArtifactRechecksIndependentRoleHoldout(t *testing.T) {
+	for name, mutate := range map[string]func(*harness.EvalArtifact){
+		"old verdict":         func(a *harness.EvalArtifact) { delete(a.QualityGate.Checks, "independentRoleHoldout") },
+		"missing pairs":       func(a *harness.EvalArtifact) { a.Pairwise.Cases = nil },
+		"overlap":             func(a *harness.EvalArtifact) { a.Pairwise.Cases[8].FixtureID = a.Pairwise.Cases[0].FixtureID },
+		"missing dimension":   func(a *harness.EvalArtifact) { delete(a.Pairwise.Cases[8].MetricDelta, "voice") },
+		"regressed dimension": func(a *harness.EvalArtifact) { a.Pairwise.Cases[8].MetricDelta["voice"] = -.3 },
+		"empathy tie": func(a *harness.EvalArtifact) {
+			for i, d := range []float64{.1, .2, -.3, 0} {
+				a.Pairwise.Cases[8+i].MetricDelta["empathy"] = d
+			}
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			for _, evo := range []bool{false, true} {
+				raw := makeValidArtifact(t, evo, mutate)
+				if _, err := renderArtifact(raw); err == nil {
+					t.Fatalf("render accepted insufficient evidence (evolution=%t)", evo)
+				}
 			}
 		})
 	}

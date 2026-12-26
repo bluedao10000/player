@@ -1,4 +1,5 @@
 import type { PoolClient } from "pg";
+import { roleHoldoutBlock } from "./evolution";
 import { inTransaction, pool, requireDatabase } from "../db/postgres";
 import { OpsError, parseOps } from "../db/validation";
 import {
@@ -74,6 +75,7 @@ export interface HarnessFamilySummary {
   totalRuns: number;
   passedRuns: number;
   latestRun: StoredEvalRun | null;
+  activeHoldoutBlock?: string;
   pointer: ReleasePointer;
   recentAudit: ReleaseAuditEntry[];
 }
@@ -399,8 +401,16 @@ export async function getSummary(): Promise<HarnessSummary> {
       updatedBy: "system",
       lastReason: "initial baseline pointer",
     };
+    // A rollback can restore an old run outside the most recent 40.
+    // The controller validates this exact run when refreshing the reader.
+    let activeHoldoutBlock: string | undefined;
+    if (family === "role-dialogue" && pointer.activeRunId && pointer.canaryPercent > 0) {
+      const active = familyRuns.find((r) => r.runId === pointer.activeRunId) ?? await getRun(pointer.activeRunId);
+      if (active) activeHoldoutBlock = roleHoldoutBlock(active);
+    }
     families[family] = {
       taskFamily: family,
+      activeHoldoutBlock,
       totalRuns: stat.total,
       passedRuns: stat.passed,
       latestRun: familyRuns[0] ?? null,

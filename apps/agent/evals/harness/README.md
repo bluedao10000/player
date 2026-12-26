@@ -50,6 +50,8 @@ go -C ../.. run ./evals/harness \
 
 `staging_eval.go` 支持 `-evolution-rounds` 参数，直接调用 CLI 默认为 0，只接受 0 到 3，并内置 450 秒 context timeout。设为 0 时走旧单轮流程且不写演进字段。设为 1 时只跑首轮不做后续改写。设为 3 时含首轮最多跑 3 轮。开启后单次运行冻结训练基线，训练未达标时按反馈重新组合候选策略块与安全参数，不训练模型。角色对话要求共情严格提升，灵动、人设一致性、声线、情绪各自不退。剧情问答只看证据和引用安全。只有先通过训练集才会跑一次留出集，要求各留出用例综合分与留出组各维度均值均不退。遇到基线封顶（`plateau`）、技术错误（`technical`）、候选重复（`duplicate`）、校验或留出不达标（`validation`）以及轮数耗尽（`budget`）都会停止并输出单个最终 artifact，把结果写入 `traceSummary.evolution` 与 `qualityGate.checks.evolutionPassed`。
 
+角色 v2 在上述演进和 0 轮模式下都检查 `qualityGate.checks.independentRoleHoldout`。冻结候选后，仅汇总 `pairwise.cases` 中 `holdout=true` 的逐例差值。留出共情均值必须严格提升，其他四维均值和每条综合分不得下降。训练分差与留出分差在 Ops 分开展示。训练改善而留出打平时，演进以 `validation` 结束，不用留出结果调整候选。生成后缀及 Ops 放量前会再次核对门禁和配对明细。旧报告仍可查看。
+
 ```sh
 FOLIO_HARNESS_STAGING_BASE_URL="https://gateway.example/v1" \
 FOLIO_HARNESS_STAGING_API_KEY="..." \
