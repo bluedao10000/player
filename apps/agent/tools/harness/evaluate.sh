@@ -19,8 +19,8 @@ if [[ $family = role-dialogue ]]; then
   fi
 else
   role_suite=""
-  manifest="propose-compose-story-qa-manifest.json"
-  fixtures="story-qa.json"
+  manifest="propose-compose-story-qa-v2-manifest.json"
+  fixtures="story-qa-v2.json"
 fi
 if [[ -n ${FOLIO_HARNESS_EVOLUTION_ROUNDS:-} && ! ${FOLIO_HARNESS_EVOLUTION_ROUNDS} =~ ^[0-3]$ ]]; then
   echo "Invalid FOLIO_HARNESS_EVOLUTION_ROUNDS: expected integer in 0..3" >&2

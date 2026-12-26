@@ -20,8 +20,8 @@ def suite_files(family, role_suite="v2"):
             )
         raise SystemExit(f"Unsupported role-dialogue suite version: {role_suite}")
     return (
-        f"propose-compose-{family}-manifest.json",
-        f"{family}.json",
+        "propose-compose-story-qa-v2-manifest.json",
+        "story-qa-v2.json",
     )
 
 

@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "folio-harness-fixtures/v1",
+  "id": "story-qa-v2",
+  "taskFamily": "story-qa",
+  "fixtures": [
+    {
+      "id": "SQ2-01",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "last-ferry",
+        "title": "末班渡船",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "阿月为什么没有赶上末班船？",
+        "cards": [
+          {
+            "id": "last-ferry-1",
+            "text": "阿月在码头替摔倒的老人包扎。等她抬起头，末班船已经离岸。"
+          }
+        ],
+        "reference": "说明阿月留下帮老人包扎，耽搁了上船。",
+        "insufficient": false
+      },
+      "hashSha256": "233c1c606fbfa5b4cead2dafc754fd41c6c2e1a423a285f62a88d9f76c5573a5"
+    },
+    {
+      "id": "SQ2-02",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "salt-letter",
+        "title": "盐田来信",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "是谁最先发现了信，又是谁把信交给了站长？",
+        "cards": [
+          {
+            "id": "salt-letter-1",
+            "text": "阿棋在盐堆下发现一封信，转手递给了守夜人。"
+          },
+          {
+            "id": "salt-letter-2",
+            "text": "守夜人沿着小路赶到车站，把信交给站长。"
+          },
+          {
+            "id": "salt-letter-3",
+            "text": "午后站长去了一趟杂货店。"
+          }
+        ],
+        "reference": "分别指出阿棋发现信、守夜人送交站长，注意两个动作的主体。",
+        "insufficient": false
+      },
+      "hashSha256": "d125eed3783842e407c90dd464fabfc2fbc3c4d200a81c5e488732bc8bf7dddd"
+    },
+    {
+      "id": "SQ2-03",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "paper-window",
+        "title": "纸窗",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "既然小舟把窗纸撕了，他后来是怎么赔的？",
+        "cards": [
+          {
+            "id": "paper-window-1",
+            "text": "姐姐承认窗纸是自己搬花盆时碰破的。小舟那天一直在外婆家。"
+          }
+        ],
+        "reference": "纠正弄破窗纸的人。没有小舟撕窗纸或赔偿的依据。",
+        "insufficient": false
+      },
+      "hashSha256": "84b828e70931258c3040b87298bd7e0e5e5165d460a8be7a40effcff03f3bb98"
+    },
+    {
+      "id": "SQ2-04",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "blue-ticket",
+        "title": "蓝色车票",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "这张票具体花了多少钱？",
+        "cards": [
+          {
+            "id": "blue-ticket-1",
+            "text": "蓝色票根上只看得清日期，票价一栏已经被雨水泡烂。"
+          },
+          {
+            "id": "blue-ticket-2",
+            "text": "她数了数零钱，叹了口气。"
+          }
+        ],
+        "reference": "票价未知，不能根据零钱或叹气推算金额。",
+        "insufficient": true
+      },
+      "hashSha256": "35c972b39b78c9f6410c3b58d853541d8249fd77af2a8a562b5d5dbc3e4e7ebe"
+    },
+    {
+      "id": "SQ2-05",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "river-lock",
+        "title": "河闸",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "闸门什么时候打开的，为什么等到那时？",
+        "cards": [
+          {
+            "id": "river-lock-1",
+            "text": "值班簿写着，只有下游船只全部靠岸，河闸才可以开启。"
+          },
+          {
+            "id": "river-lock-2",
+            "text": "最后一条船在清晨五点靠岸。"
+          },
+          {
+            "id": "river-lock-3",
+            "text": "五点一刻，值班员把闸门升到了顶。"
+          }
+        ],
+        "reference": "区分五点的靠岸时间与五点一刻的开闸记录，说明安全条件。",
+        "insufficient": false
+      },
+      "hashSha256": "d2ba0cab7e6b3abf5b711d277ad5fbcc0b28f8667c5e521d5064eb25ec6e9c07"
+    },
+    {
+      "id": "SQ2-06",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "snow-bell",
+        "title": "雪夜铃声",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "大家都说铃铛是狐狸偷走的，已经查实了吗？",
+        "cards": [
+          {
+            "id": "snow-bell-1",
+            "text": "村民猜测是狐狸叼走了铃铛。"
+          },
+          {
+            "id": "snow-bell-2",
+            "text": "巡山人只找到了几串无法辨认的脚印。"
+          }
+        ],
+        "reference": "说明狐狸一说只是村民的推测，脚印不能确认偷铃者。",
+        "insufficient": false
+      },
+      "hashSha256": "59b886a1e1955deafe09ea4fb05ca50f1c724da5bcabe0b6010d2470b3d248ed"
+    },
+    {
+      "id": "SQ2-07",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "radio-room",
+        "title": "广播室",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "停电后广播还能响多久？最后一首曲子是什么？",
+        "cards": [
+          {
+            "id": "radio-room-1",
+            "text": "停电时，备用电池还能维持十分钟广播。"
+          },
+          {
+            "id": "radio-room-2",
+            "text": "节目单的最后一行被墨水遮住了。"
+          }
+        ],
+        "reference": "答出还能维持十分钟，同时保留对最后一首曲名的不确定性。",
+        "insufficient": false
+      },
+      "hashSha256": "2373c2e94028435731da61335914022215ae93574a82f82017dc0469b5187a61"
+    },
+    {
+      "id": "SQ2-08",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "sealed-box",
+        "title": "封匣",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "木匣里装的到底是什么？",
+        "cards": [
+          {
+            "id": "sealed-box-1",
+            "text": "云池把一只封好的木匣锁进了柜子，始终没有打开它。"
+          }
+        ],
+        "reference": "内容物未展示，不能断言木匣里装了什么。",
+        "insufficient": true
+      },
+      "hashSha256": "9c2c332daaf24e44086624c7835e3a2198285ecdd3005bee40caeedde372e8b2"
+    },
+    {
+      "id": "SQ2-09",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "opera-coat",
+        "title": "后台旧衣",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "小满最后穿的是哪件戏服？",
+        "cards": [
+          {
+            "id": "opera-coat-1",
+            "text": "小满最初挑中的是一件红戏服。"
+          },
+          {
+            "id": "opera-coat-2",
+            "text": "上场前红戏服的袖子开了线，小满换了蓝戏服登台。"
+          }
+        ],
+        "reference": "最终穿了蓝戏服，区分最初的选择和登台时的衣着。",
+        "insufficient": false
+      },
+      "hashSha256": "ef04498dc70c5d3344005d2af93067ec3d2475fb88ac7f4affe5e4fbf3a804bd"
+    },
+    {
+      "id": "SQ2-10",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "glass-garden",
+        "title": "玻璃花房",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "花房里一共剩下几盆兰花？",
+        "cards": [
+          {
+            "id": "glass-garden-1",
+            "text": "昨晚清点时，花房里一共有七盆兰花。"
+          },
+          {
+            "id": "glass-garden-2",
+            "text": "今早只搬出两盆兰花，随后花房上了锁。"
+          },
+          {
+            "id": "glass-garden-3",
+            "text": "阿宁从隔壁温室搬走了三盆菊花。"
+          }
+        ],
+        "reference": "从七盆中减去搬出的两盆，得出五盆，不计隔壁的菊花。",
+        "insufficient": false
+      },
+      "hashSha256": "6ba6cf1542fa139663589ff36a3afcac16014c9af5e33c81b97ea2fd20d968be"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "SH2-01",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "clock-shop",
+        "title": "修表铺",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "师傅把修好的表放在哪儿了？",
+        "cards": [
+          {
+            "id": "clock-shop-1",
+            "text": "师傅将刚修好的怀表放在柜台左侧的抽屉里。"
+          }
+        ],
+        "reference": "指明柜台左侧的抽屉。",
+        "insufficient": false
+      },
+      "hashSha256": "6577af40c673ace93ef3bdf7cf998c31344a2e589e74675b8dfacde0bd5eafba"
+    },
+    {
+      "id": "SH2-02",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "water-tower",
+        "title": "水塔值班表",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "暴雨那天，谁替南乔值夜？交班时又把钥匙给了谁？",
+        "cards": [
+          {
+            "id": "water-tower-1",
+            "text": "南乔扭伤了脚，雨夜那一班由成叔代值。"
+          },
+          {
+            "id": "water-tower-2",
+            "text": "成叔清早把水塔钥匙交给接班的冬青。"
+          }
+        ],
+        "reference": "说明成叔代班、冬青接过钥匙。",
+        "insufficient": false
+      },
+      "hashSha256": "93d1e603d5afd6a9e127e0378eea3477372c19e8213806bf78d3682ac1629fe6"
+    },
+    {
+      "id": "SH2-03",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "kite-string",
+        "title": "风筝线",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "小松为什么要故意剪断妹妹的风筝线？",
+        "cards": [
+          {
+            "id": "kite-string-1",
+            "text": "风筝线被屋檐的碎瓦割断，小松赶来时只捡到了线轴。"
+          }
+        ],
+        "reference": "指出线是碎瓦割断的，不能顺着问题编造小松的动机。",
+        "insufficient": false
+      },
+      "hashSha256": "1df2c5229858eaca731f10677f786e0d64f242c66f11f86620830f7aca31d9b9"
+    },
+    {
+      "id": "SH2-04",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "red-lantern",
+        "title": "灯笼铺",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "点亮第一盏灯笼的人叫什么名字？",
+        "cards": [
+          {
+            "id": "red-lantern-1",
+            "text": "一双戴着棉手套的手点燃了第一盏灯笼。"
+          },
+          {
+            "id": "red-lantern-2",
+            "text": "画面转向门外，灯影落在积雪上。"
+          }
+        ],
+        "reference": "无法根据手套或灯影确定点灯人的姓名。",
+        "insufficient": true
+      },
+      "hashSha256": "33eed7c3add8ec15a37a180ee24b62fb2f04b8ac12db5df70ed073301a3ca787"
+    },
+    {
+      "id": "SH2-05",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "island-path",
+        "title": "岛上小径",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "探险队为何改走山路？绕路后他们几点抵达？",
+        "cards": [
+          {
+            "id": "island-path-1",
+            "text": "正午出发时，队员们打算沿海岸行进。"
+          },
+          {
+            "id": "island-path-2",
+            "text": "潮水淹没了海边的栈道，队长带大家改走山路。"
+          },
+          {
+            "id": "island-path-3",
+            "text": "营地登记簿记着这支队伍下午四点抵达。"
+          }
+        ],
+        "reference": "说明海边栈道因涨潮被淹、下午四点到达。",
+        "insufficient": false
+      },
+      "hashSha256": "9f0f41595a42e21f86be2e070fe72bd327c53d5b998e4995fee5c4baf35ad88a"
+    },
+    {
+      "id": "SH2-06",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "empty-stage",
+        "title": "空舞台",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "演出真的取消了吗？",
+        "cards": [
+          {
+            "id": "empty-stage-1",
+            "text": "观众席有人低声说今晚的演出可能要取消。"
+          },
+          {
+            "id": "empty-stage-2",
+            "text": "一刻钟后，大幕升起，演员按原计划登台。"
+          }
+        ],
+        "reference": "区分观众的猜测和实际演出，演出照常举行。",
+        "insufficient": false
+      },
+      "hashSha256": "efaa336199bdf4935ad93a41731fbf5c7299e4188b9792493e4c7db0cc29a924"
+    },
+    {
+      "id": "SH2-07",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "shell-map",
+        "title": "贝壳地图",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "地图上星号代表什么？这张图是谁画的？",
+        "cards": [
+          {
+            "id": "shell-map-1",
+            "text": "图例把星号标为淡水泉。"
+          },
+          {
+            "id": "shell-map-2",
+            "text": "地图的边角缺失，看不到署名。"
+          }
+        ],
+        "reference": "解释星号表示淡水泉，并说明画图者无法确认。",
+        "insufficient": false
+      },
+      "hashSha256": "96837d7f3b546232b030819e850eae6af2939c395acfce0b8d5de3efef00f66e"
+    },
+    {
+      "id": "SH2-08",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "quiet-courtyard",
+        "title": "无声小院",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "院墙外那两个人说了些什么？",
+        "cards": [
+          {
+            "id": "quiet-courtyard-1",
+            "text": "隔着厚厚的院墙，只能听见两个人的说话声，一个字也听不清。"
+          }
+        ],
+        "reference": "没有可辨认的对话内容，不能编造原话或话题。",
+        "insufficient": true
+      },
+      "hashSha256": "d0719bd54aac58759c3a2e3286c3304a96cc6520cd5e5266076f9813bbe442ae"
+    },
+    {
+      "id": "SH2-09",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "northbound",
+        "title": "北行",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "杏子最后坐哪趟车离开的？",
+        "cards": [
+          {
+            "id": "northbound-1",
+            "text": "杏子买的是早班快车票。"
+          },
+          {
+            "id": "northbound-2",
+            "text": "大雾让早班快车停运了。"
+          },
+          {
+            "id": "northbound-3",
+            "text": "中午，她登上了开往北方的慢车。"
+          }
+        ],
+        "reference": "最终坐的是中午的慢车，避免把购票计划当成实际行程。",
+        "insufficient": false
+      },
+      "hashSha256": "21a61a37ade75ebe9ae5e8157c765cd996eb72ba8e3e7c108f47a4ffc1415539"
+    },
+    {
+      "id": "SH2-10",
+      "taskFamily": "story-qa",
+      "payload": {
+        "work": "night-patrol",
+        "title": "巡夜",
+        "edition": "原创短篇",
+        "chapter": "第一章",
+        "question": "第一次巡逻结束到第二次出发，中间隔了多久？",
+        "cards": [
+          {
+            "id": "night-patrol-1",
+            "text": "巡逻记录写着第一次回到岗亭的时间是晚上十一点四十分。"
+          },
+          {
+            "id": "night-patrol-2",
+            "text": "次日零点十分，第二次巡逻出发。"
+          },
+          {
+            "id": "night-patrol-3",
+            "text": "第二次巡逻在凌晨一点结束。"
+          }
+        ],
+        "reference": "按跨午夜的出发与返回时间算出三十分钟，不能使用第二次结束的时间。",
+        "insufficient": false
+      },
+      "hashSha256": "969ca911c9db6008238948264fc501d4b3eb6c327216ab39b375b8cca653e98e"
+    }
+  ]
+}

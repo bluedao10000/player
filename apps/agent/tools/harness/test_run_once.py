@@ -74,7 +74,7 @@ class RunOnceTests(unittest.TestCase):
         )
         self.assertEqual(
             self.mod.suite_files("story-qa"),
-            ("propose-compose-story-qa-manifest.json", "story-qa.json"),
+            ("propose-compose-story-qa-v2-manifest.json", "story-qa-v2.json"),
         )
 
     def test_qianwen_qwen38_flash_chat_completions_defaults(self):
@@ -387,8 +387,8 @@ class StubbedRunnerIntegrationTests(unittest.TestCase):
             "role-dialogue-v2.json",
             "propose-compose-role-dialogue-manifest.json",
             "role-dialogue.json",
-            "propose-compose-story-qa-manifest.json",
-            "story-qa.json",
+            "propose-compose-story-qa-v2-manifest.json",
+            "story-qa-v2.json",
         ):
             (work / name).write_text("{}\n")
 
@@ -500,6 +500,8 @@ class StubbedRunnerIntegrationTests(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             args = eval_log.read_text().splitlines()
+            self.assertEqual(Path(args[args.index("-manifest") + 1]).name, "propose-compose-story-qa-v2-manifest.json")
+            self.assertEqual(Path(args[args.index("-fixtures") + 1]).name, "story-qa-v2.json")
             self.assertEqual(args[args.index("-evolution-rounds") + 1], "3")
             self.assertTrue((runs / f"{sha}.suffix").exists())
             self.assertTrue(sync_log.read_text().startswith("srun-story-qa-"))

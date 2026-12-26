@@ -39,10 +39,22 @@ go -C ../.. run ./evals/harness \
   -eval-holdout
 
 go -C ../.. run ./evals/harness \
-  -manifest ./evals/harness/propose-compose-story-qa-manifest.json \
-  -fixtures ./evals/harness/story-qa.json \
+  -manifest ./evals/harness/propose-compose-story-qa-v2-manifest.json \
+  -fixtures ./evals/harness/story-qa-v2.json \
   -eval-holdout
 ```
+
+## 剧情问答 v2
+
+默认文件为 `story-qa-v2.json` 和 `propose-compose-story-qa-v2-manifest.json`。短篇、题目、证据卡和评分要点逐例固定，训练与留出各 10 例，作品和问题互不重复。两组都包含单卡查证、跨卡推理、无关卡、错误前提、部分可答和完全缺证的题目。每条 payload 用 `HashJSON` 校验，清单用 `Manifest.Hash()` 校验。清单中的 prompt 和 policy 哈希分别对应 `exploration/companion_voice.go` 与 `harness/story_judge.go` 源文件。v1 文件保留用于回放。
+
+真实 staging 先生成回答，再通过同一网关单独盲评。生成请求不含 `reference`（评分要点）或 `insufficient`（整题缺证）。评委根据题目、前情、证据卡、评分要点、可见回答和实际段落引用打分，看不到候选身份和策略。同一轮评测中，同一用例的盲评输入完全相同时复用分数，引用不同会重新评分。
+
+- `evidence` 取事实支持度与问题覆盖度的较低值。引用存在仍可能编造情节，部分有据时须回答已知部分并指出未知部分。
+- `citationSafety` 取解析器引用有效性与盲评段落引用匹配度的较低值。仅整题缺证时，明确表示无法确认且不作事实断言的回答可以不附引用。对可答题一概拒答，两项都得 0 分。
+- 0 分参与统计。评委请求失败、缺字段或分数越界会使评测失败，演进按 `technical` 停止。评委用时计入总执行预算，回答延迟指标只统计生成请求。
+
+上面的离线示例使用注入的桩模型和固定评分验证流程。盲评的语义准确率仍需用人工标注的模型回答校准，20 条合成样本不足以估计线上错误率。评测不参与线上回复处理。
 
 ## 真实 Staging 评测与不可变 Artifact
 
@@ -55,8 +67,8 @@ FOLIO_HARNESS_STAGING_BASE_URL="https://gateway.example/v1" \
 FOLIO_HARNESS_STAGING_API_KEY="..." \
 FOLIO_HARNESS_STAGING_MODEL="provider/model" \
 go -C ../.. run ./evals/harness/staging \
-  -manifest ./evals/harness/propose-compose-story-qa-manifest.json \
-  -fixtures ./evals/harness/story-qa.json \
+  -manifest ./evals/harness/propose-compose-story-qa-v2-manifest.json \
+  -fixtures ./evals/harness/story-qa-v2.json \
   -evolution-rounds 3 \
   -out /tmp/story-qa-staging-artifact.json
 ```

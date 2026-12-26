@@ -928,12 +928,15 @@ func TestStagingEvolutionPlateauAtBaselineCeiling(t *testing.T) {
 		}
 	})
 
-	t.Run("story-qa default storyMetrics double-1 ceiling stops with plateau after round 1", func(t *testing.T) {
+	t.Run("story-qa judged double-1 ceiling stops with plateau after round 1", func(t *testing.T) {
 		m, set := makeTestStoryEvolutionFixtureSet(t)
 		candCalls := 0
 		holdoutCalls := 0
 
 		provider := StagingProviderFunc(func(_ context.Context, req StagingCompletionRequest, onDelta func(string) error) (StagingCompletionResponse, error) {
+			if req.TaskFamily == "story-qa-blind-judge" {
+				return StagingCompletionResponse{Text: `{"support":1,"coverage":1,"citationAlignment":1,"abstained":false}`}, nil
+			}
 			if req.CaseID == "SQ-HOLD-1" {
 				holdoutCalls++
 			}
@@ -949,7 +952,7 @@ func TestStagingEvolutionPlateauAtBaselineCeiling(t *testing.T) {
 			return StagingCompletionResponse{Model: req.Model, Text: text, TTFTMs: 20, TotalMs: 40}, nil
 		})
 
-		// Uses real default storyMetrics (valid citation -> evidence=1, citationSafety=1).
+		// A genuinely supported and correctly cited baseline is already at the ceiling.
 		art, err := EvaluateStaging(context.Background(), m, set, provider, StagingEvalOptions{EvolutionRounds: 3})
 		if err != nil {
 			t.Fatalf("EvaluateStaging error: %v", err)
