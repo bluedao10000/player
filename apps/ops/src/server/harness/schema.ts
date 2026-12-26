@@ -181,6 +181,17 @@ export const releaseThresholdsSchema = z.strictObject({
 
 export type ReleaseThresholds = z.infer<typeof releaseThresholdsSchema>;
 
+// Bind traffic and thresholds to the prior immutable run. A missing or
+// inconsistent snapshot must never make a candidate eligible for more traffic.
+export const previousRolloutSchema = z.strictObject({
+  runId: nonEmpty(200),
+  state: z.enum(["canary", "active"]),
+  canaryPercent: z.number().int().min(1).max(100),
+  thresholds: releaseThresholdsSchema,
+}).refine(r => (r.state === "active") === (r.canaryPercent === 100));
+
+export type PreviousRollout = z.infer<typeof previousRolloutSchema>;
+
 export const promoteRequestSchema = z.strictObject({
   taskFamily: z.enum(harnessTaskFamilies),
   runId: nonEmpty(200),

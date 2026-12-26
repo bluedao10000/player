@@ -399,7 +399,11 @@ test("Release canary enforces qualityGate+staging PASS, tracks previous pointer,
   assert.equal(autoRes.status, 200);
   const autoPayload = await autoRes.json();
   assert.equal(autoPayload.rolledBack, true);
-  assert.equal(autoPayload.pointer.state, "rolled_back");
+  assert.equal(autoPayload.pointer.state, "canary");
+  assert.equal(autoPayload.pointer.canaryPercent, 10);
+  assert.equal(autoPayload.pointer.activeArtifactSha256, passRun1.artifactSha256);
+  assert.equal(autoPayload.audit.toCanaryPercent, 10);
+  assert.equal(autoPayload.audit.toState, "canary");
   assert.equal(autoPayload.pointer.activeCandidateId, "cand-pass-1");
   assert.equal(autoPayload.pointer.activeRunId, "srun-pass-1");
   assert.equal(autoPayload.audit.action, "auto_rollback");
@@ -426,6 +430,119 @@ test("Release canary enforces qualityGate+staging PASS, tracks previous pointer,
 
   const remainingRuns = await db.pool.query("SELECT count(*)::int AS c FROM harness.eval_runs");
   assert.equal(remainingRuns.rows[0].c, 5);
+});
+
+async function switchCanary(previousPercent = 10) {
+  const { importArtifact, promoteRelease } = await import("../src/server/harness");
+  const taskFamily = "role-dialogue";
+  const previous = buildArtifact({ runId: "srun-a", selectedCandidateId: "cand-a" });
+  const next = buildArtifact({ runId: "srun-b", selectedCandidateId: "cand-b" });
+  await importArtifact(previous);
+  await importArtifact(next);
+  const thresholds = { maxErrorRate: 0.02, maxTimeoutRate: 0.03, maxQualityRegression: 0.04 };
+  const { pointer: first } = await promoteRelease({
+    taskFamily, runId: previous.runId, canaryPercent: previousPercent, thresholds, reason: "A",
+  });
+  await promoteRelease({
+    taskFamily, runId: next.runId, canaryPercent: 25, reason: "B",
+    thresholds: { ...thresholds, maxErrorRate: 0.4 },
+  });
+  const { pointer: second } = await promoteRelease({
+    taskFamily, runId: next.runId, canaryPercent: 50, reason: "expand B",
+  });
+  return { first, second, taskFamily };
+}
+
+test("automatic rollback restores the prior traffic and thresholds, then rolls back again on fresh failures", async () => {
+  const { first, second, taskFamily } = await switchCanary();
+  const { autoRollbackRelease } = await import("../src/server/harness");
+  const breach = { taskFamily, errorRate: 1, timeoutRate: 0, sampleSize: 100 };
+  const back = await autoRollbackRelease(breach, "watch", second.version);
+  assert.equal(back.rolledBack, true);
+  assert.equal(back.pointer.activeRunId, first.activeRunId);
+  assert.equal(back.pointer.state, "canary");
+  assert.equal(back.pointer.canaryPercent, 10);
+  assert.deepEqual(back.pointer.thresholds, first.thresholds);
+  assert.equal(back.pointer.previousCandidateId, "baseline");
+  assert.equal(back.audit?.fromCanaryPercent, 50);
+  assert.equal(back.audit?.toCanaryPercent, 10);
+  await assert.rejects(autoRollbackRelease(breach, "watch", second.version), /旧版本观测/);
+  const fallback = await autoRollbackRelease({ ...breach, errorRate: 0.03 }, "watch", back.pointer.version);
+  assert.equal(fallback.rolledBack, true);
+  assert.equal(fallback.pointer.canaryPercent, 0);
+  assert.equal(fallback.pointer.activeCandidateId, "baseline");
+  assert.equal(fallback.pointer.activeRunId, null);
+  assert.equal(fallback.pointer.activeArtifactSha256, null);
+  assert.equal(fallback.audit?.fromCanaryPercent, 10);
+  assert.equal(fallback.audit?.toCanaryPercent, 0);
+  assert.equal((await autoRollbackRelease(breach)).rolledBack, false);
+});
+
+for (const percent of [10, 100]) {
+  test(`manual rollback restores a monitored ${percent}% rollout after resizing the replacement`, async () => {
+    const { first, second, taskFamily } = await switchCanary(percent);
+    const { rollbackRelease, autoRollbackRelease } = await import("../src/server/harness");
+    await assert.rejects(rollbackRelease({ taskFamily, expectedVersion: first.version, reason: "stale" }), /版本已变化/);
+    const { pointer, audit } = await rollbackRelease({ taskFamily, expectedVersion: second.version, reason: "restore A" });
+    assert.equal(pointer.state, first.state);
+    assert.equal(pointer.canaryPercent, percent);
+    assert.equal(pointer.activeRunId, first.activeRunId);
+    assert.deepEqual(pointer.thresholds, first.thresholds);
+    assert.equal(audit.action, "rollback");
+    assert.equal(audit.toCanaryPercent, percent);
+    const fallback = await autoRollbackRelease({ taskFamily, errorRate: 1, timeoutRate: 1, sampleSize: 100 });
+    assert.equal(fallback.rolledBack, true);
+    assert.equal(fallback.pointer.activeCandidateId, "baseline");
+  });
+}
+
+test("a pre-upgrade candidate has no trustworthy previous traffic, so rollback goes to baseline", async () => {
+  const { taskFamily } = await switchCanary();
+  const { rollbackRelease } = await import("../src/server/harness");
+  await db.pool.query("UPDATE harness.release_pointers SET previous_rollout = NULL WHERE task_family = $1", [taskFamily]);
+  const { pointer, audit } = await rollbackRelease({ taskFamily, reason: "missing previous rollout" });
+  assert.equal(pointer.activeCandidateId, "baseline");
+  assert.equal(pointer.canaryPercent, 0);
+  assert.equal(pointer.activeRunId, null);
+  assert.equal(pointer.activeArtifactSha256, null);
+  assert.equal(audit.toCandidateId, "baseline");
+});
+
+test("a mismatched run or inconsistent percentage cannot restore a previous candidate", async () => {
+  const { autoRollbackRelease } = await import("../src/server/harness");
+  for (const patch of [{ runId: "srun-other" }, { canaryPercent: 100 }, { thresholds: {} }]) {
+    const { taskFamily } = await switchCanary();
+    await db.pool.query(
+      "UPDATE harness.release_pointers SET previous_rollout = previous_rollout || $1::jsonb WHERE task_family = $2",
+      [patch, taskFamily],
+    );
+    const { pointer } = await autoRollbackRelease({ taskFamily, errorRate: 1, timeoutRate: 1, sampleSize: 100 });
+    assert.equal(pointer.activeCandidateId, "baseline");
+    assert.equal(pointer.canaryPercent, 0);
+    assert.equal(pointer.previousRollout, null);
+  }
+});
+
+test("migration retires legacy unmonitored rollbacks once and preserves active canaries", async () => {
+  const { taskFamily, second } = await switchCanary();
+  const { getReleaseStatus } = await import("../src/server/harness");
+  await db.migrate();
+  assert.deepEqual((await getReleaseStatus("role-dialogue")).pointers[0], second);
+  await db.pool.query(
+    "UPDATE harness.release_pointers SET state = 'rolled_back', canary_percent = 100 WHERE task_family = $1", [taskFamily],
+  );
+  await db.migrate();
+  await db.migrate();
+  const { pointers: [pointer], audit } = await getReleaseStatus("role-dialogue");
+  assert.equal(pointer.version, second.version + 1);
+  assert.equal(pointer.activeCandidateId, "baseline");
+  assert.equal(pointer.canaryPercent, 0);
+  assert.equal(pointer.previousCandidateId, "baseline");
+  assert.equal(pointer.previousRollout, null);
+  assert.equal(audit.filter(a => a.action === "auto_rollback").length, 1);
+  assert.equal(audit[0].runId, second.activeRunId);
+  assert.equal(audit[0].fromCanaryPercent, 100);
+  assert.equal(audit[0].toCanaryPercent, 0);
 });
 
 function buildEvolutionArtifact(

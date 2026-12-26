@@ -58,6 +58,7 @@ async function watch(p: ReleasePointer, counts?: Counts) {
 }
 
 async function release(p: ReleasePointer) {
+  if (p.state !== "canary" && p.state !== "active") return [];
   if (!p.activeRunId || p.canaryPercent <= 0 || p.activeCandidateId === "baseline") return [];
   const a = await localRun(p.activeRunId);
   if (!eligible(a) || p.activeArtifactSha256 !== a.artifactSha256 ||
