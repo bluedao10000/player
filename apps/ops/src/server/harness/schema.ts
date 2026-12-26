@@ -213,6 +213,7 @@ export type RollbackRequest = z.infer<typeof rollbackRequestSchema>;
 
 export const autoRollbackRequestSchema = z.strictObject({
   taskFamily: z.enum(harnessTaskFamilies),
+  expectedVersion: z.number().int().min(1),
   errorRate: finiteNum.min(0).max(1),
   timeoutRate: finiteNum.min(0).max(1),
   baselineComposite: finiteNum.optional(),

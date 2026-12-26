@@ -357,13 +357,14 @@ test("Release canary enforces qualityGate+staging PASS, tracks previous pointer,
 
   const { autoRollbackRelease } = await import("../src/server/harness");
   await assert.rejects(autoRollbackRelease({
-    taskFamily: "role-dialogue", errorRate: 1, timeoutRate: 1, sampleSize: 1,
-  }, "watch", p1.version), /旧版本观测/);
+    taskFamily: "role-dialogue", expectedVersion: p1.version, errorRate: 1, timeoutRate: 1, sampleSize: 1,
+  }, "watch"), /旧版本观测/);
 
   // Healthy telemetry does NOT trigger auto-rollback.
   const healthyRes = await autoRollbackRoute.POST(
     jsonReq("http://localhost/api/harness/release/auto-rollback", {
       taskFamily: "role-dialogue",
+      expectedVersion: p2.version,
       errorRate: 0.01,
       timeoutRate: 0.01,
       baselineComposite: 0.85,
@@ -385,17 +386,21 @@ test("Release canary enforces qualityGate+staging PASS, tracks previous pointer,
   assert.match(regEval.reasons[0], /qualityRegression/);
 
   // Breached errorRate + timeoutRate triggers automatic rollback to previous pointer (cand-pass-1).
-  const autoRes = await autoRollbackRoute.POST(
-    jsonReq("http://localhost/api/harness/release/auto-rollback", {
-      taskFamily: "role-dialogue",
-      errorRate: 0.12,
-      timeoutRate: 0.08,
-      baselineComposite: 0.90,
-      candidateComposite: 0.82,
-      sampleSize: 100,
-      reason: "canary monitor alert",
-    }),
+  const alert = {
+    taskFamily: "role-dialogue",
+    expectedVersion: p2.version,
+    errorRate: 0.12,
+    timeoutRate: 0.08,
+    baselineComposite: 0.90,
+    candidateComposite: 0.82,
+    sampleSize: 100,
+    reason: "canary monitor alert",
+  };
+  const report = (body: unknown) => autoRollbackRoute.POST(
+    jsonReq("http://localhost/api/harness/release/auto-rollback", body),
   );
+  assert.equal((await report({ ...alert, expectedVersion: undefined })).status, 400);
+  const autoRes = await report(alert);
   assert.equal(autoRes.status, 200);
   const autoPayload = await autoRes.json();
   assert.equal(autoPayload.rolledBack, true);
@@ -407,12 +412,15 @@ test("Release canary enforces qualityGate+staging PASS, tracks previous pointer,
   assert.equal(autoPayload.pointer.activeCandidateId, "cand-pass-1");
   assert.equal(autoPayload.pointer.activeRunId, "srun-pass-1");
   assert.equal(autoPayload.audit.action, "auto_rollback");
+  // Replaying B's alert must never roll back the restored A.
+  assert.equal((await report(alert)).status, 409);
 
   // Manual rollback returns to baseline.
   const manualRes = await rollbackRoute.POST(
     jsonReq("http://localhost/api/harness/release/rollback", {
       taskFamily: "role-dialogue",
       reason: "manual rollback to baseline",
+      expectedVersion: autoPayload.pointer.version,
     }),
   );
   assert.equal(manualRes.status, 200);
@@ -456,8 +464,8 @@ async function switchCanary(previousPercent = 10) {
 test("automatic rollback restores the prior traffic and thresholds, then rolls back again on fresh failures", async () => {
   const { first, second, taskFamily } = await switchCanary();
   const { autoRollbackRelease } = await import("../src/server/harness");
-  const breach = { taskFamily, errorRate: 1, timeoutRate: 0, sampleSize: 100 };
-  const back = await autoRollbackRelease(breach, "watch", second.version);
+  const breach = { taskFamily, expectedVersion: second.version, errorRate: 1, timeoutRate: 0, sampleSize: 100 };
+  const back = await autoRollbackRelease(breach, "watch");
   assert.equal(back.rolledBack, true);
   assert.equal(back.pointer.activeRunId, first.activeRunId);
   assert.equal(back.pointer.state, "canary");
@@ -466,8 +474,8 @@ test("automatic rollback restores the prior traffic and thresholds, then rolls b
   assert.equal(back.pointer.previousCandidateId, "baseline");
   assert.equal(back.audit?.fromCanaryPercent, 50);
   assert.equal(back.audit?.toCanaryPercent, 10);
-  await assert.rejects(autoRollbackRelease(breach, "watch", second.version), /旧版本观测/);
-  const fallback = await autoRollbackRelease({ ...breach, errorRate: 0.03 }, "watch", back.pointer.version);
+  await assert.rejects(autoRollbackRelease(breach, "watch"), /旧版本观测/);
+  const fallback = await autoRollbackRelease({ ...breach, expectedVersion: back.pointer.version, errorRate: 0.03 }, "watch");
   assert.equal(fallback.rolledBack, true);
   assert.equal(fallback.pointer.canaryPercent, 0);
   assert.equal(fallback.pointer.activeCandidateId, "baseline");
@@ -475,7 +483,7 @@ test("automatic rollback restores the prior traffic and thresholds, then rolls b
   assert.equal(fallback.pointer.activeArtifactSha256, null);
   assert.equal(fallback.audit?.fromCanaryPercent, 10);
   assert.equal(fallback.audit?.toCanaryPercent, 0);
-  assert.equal((await autoRollbackRelease(breach)).rolledBack, false);
+  assert.equal((await autoRollbackRelease({ ...breach, expectedVersion: fallback.pointer.version })).rolledBack, false);
 });
 
 for (const percent of [10, 100]) {
@@ -490,7 +498,7 @@ for (const percent of [10, 100]) {
     assert.deepEqual(pointer.thresholds, first.thresholds);
     assert.equal(audit.action, "rollback");
     assert.equal(audit.toCanaryPercent, percent);
-    const fallback = await autoRollbackRelease({ taskFamily, errorRate: 1, timeoutRate: 1, sampleSize: 100 });
+    const fallback = await autoRollbackRelease({ taskFamily, expectedVersion: pointer.version, errorRate: 1, timeoutRate: 1, sampleSize: 100 });
     assert.equal(fallback.rolledBack, true);
     assert.equal(fallback.pointer.activeCandidateId, "baseline");
   });
@@ -511,12 +519,12 @@ test("a pre-upgrade candidate has no trustworthy previous traffic, so rollback g
 test("a mismatched run or inconsistent percentage cannot restore a previous candidate", async () => {
   const { autoRollbackRelease } = await import("../src/server/harness");
   for (const patch of [{ runId: "srun-other" }, { canaryPercent: 100 }, { thresholds: {} }]) {
-    const { taskFamily } = await switchCanary();
+    const { taskFamily, second } = await switchCanary();
     await db.pool.query(
       "UPDATE harness.release_pointers SET previous_rollout = previous_rollout || $1::jsonb WHERE task_family = $2",
       [patch, taskFamily],
     );
-    const { pointer } = await autoRollbackRelease({ taskFamily, errorRate: 1, timeoutRate: 1, sampleSize: 100 });
+    const { pointer } = await autoRollbackRelease({ taskFamily, expectedVersion: second.version, errorRate: 1, timeoutRate: 1, sampleSize: 100 });
     assert.equal(pointer.activeCandidateId, "baseline");
     assert.equal(pointer.canaryPercent, 0);
     assert.equal(pointer.previousRollout, null);

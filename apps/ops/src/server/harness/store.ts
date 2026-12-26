@@ -542,7 +542,6 @@ export async function rollbackRelease(
 export async function autoRollbackRelease(
   raw: unknown,
   actor = "auto-rollback",
-  expectedVersion?: number,
 ): Promise<{
   rolledBack: boolean;
   evaluation: AutoRollbackEvaluation;
@@ -555,7 +554,7 @@ export async function autoRollbackRelease(
   return inTransaction(async (db) => {
     const pointer = await lockPointer(db, input.taskFamily);
     // Observations collected before a concurrent operator change are stale.
-    if (expectedVersion !== undefined && pointer.version !== expectedVersion) {
+    if (pointer.version !== input.expectedVersion) {
       throw new OpsError(409, "灰度指针已变化，丢弃旧版本观测");
     }
     const evaluation = evaluateAutoRollback(pointer, input);
