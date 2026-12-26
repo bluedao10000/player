@@ -166,7 +166,12 @@ test("companion scenes are additive, chapter-bound and valid editor drafts", () 
     const body = { ...blankDraft(task, false), episode: source.episode };
     const scene = sceneForDraft(source.work, chapter, body)!;
     assert.equal(scene.character, source.character);
-    assert.equal(scene.evidence?.[0].chapter, chapter);
+    assert.deepEqual(scene.evidence, [
+      { label: "Bangumi 分集简介", chapter, url: "https://bgm.tv/ep/" + source.bangumiEpisode },
+    ]);
+    assert.equal("bangumiEpisode" in scene, false);
+    assert.deepEqual(scene.knowledge?.map(item => item.kind), ["witnessed", "unknown"]);
+    assert.ok(!JSON.stringify([scene.label, scene.opening, scene.prompt]).includes(source.unknown));
     assert.equal(sceneForDraft("other", chapter, body), undefined);
     assert.equal(sceneForDraft(source.work, "other", body), undefined);
     const draft = { ...body, scenes: [...body.scenes!, scene] };
