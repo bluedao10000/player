@@ -46,6 +46,7 @@ type Context = (
   chapter?: ChapterCard
   scene?: SceneCard
   person?: CharacterCard
+  characterTopics?: string[]
   chapters?: ChapterCard[]
   scenes?: SceneCard[]
 }
@@ -89,7 +90,7 @@ export function Exploration(props: Context) {
 }
 
 function ExplorationPanel({
-  work, overview, chatView: WorkChat, chapter, scene, person, chapters, scenes, workEntry, stageKey, readerId: accountId, requestedSession, accountPending, accountError,
+  work, overview, chatView: WorkChat, chapter, scene, person, characterTopics, chapters, scenes, workEntry, stageKey, readerId: accountId, requestedSession, accountPending, accountError,
 }: Context & {
   readerId?: string
   requestedSession?: string
@@ -644,21 +645,16 @@ function ExplorationPanel({
   const fullChatHref = chapter || person
     ? explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)
     : undefined
-  const personPrompts = person
-    ? [
-        `${person.name}在这部作品里最关键的选择是什么？`,
-        `${person.name}和身边其他角色之间有什么隐含关系？`,
-        `目前出场剧情里，${person.name}有哪些容易被忽略的细节？`,
-        `${person.name}的性格反差或成长变化体现在哪里？`,
-      ]
-    : []
-  const rawTopics = [
-    ...personPrompts,
-    ...companionTopics(currentPosition.contextKind ?? 'work', work, currentChapter),
-  ]
+  const rawTopics = person
+    ? (characterTopics ?? []).map(item => item.trim()).filter(Boolean)
+    : currentPosition.contextKind === 'scene'
+      ? []
+      : companionTopics(currentPosition.contextKind ?? 'work', work, currentChapter)
   const detailStarters: ComposerStarter[] = [...new Set(rawTopics)]
     .slice(0, 4)
     .map(prompt => ({ icon: 'spark', label: prompt, prompt }))
+  const firstScreenStarters = detailStarters.slice(0, 2)
+  const menuStarters = detailStarters.slice(firstScreenStarters.length)
   const dockScope = person ? '角色' : scene ? '本幕' : chapter ? '本章' : '作品'
   const dockTitle = person?.name || scene?.title || chapter?.title || work.title
   const composerContext: ComposerContext = {
@@ -709,7 +705,7 @@ function ExplorationPanel({
     >
       <header className="exploration-head">
         <div className="exploration-head-copy">
-          <h2 id="exploration" ref={heading}>聊聊《{work.title}》</h2>
+          <h2 id="exploration" ref={heading}>{person ? `跟 Folio 聊${person.name}` : `聊聊《${work.title}》`}</h2>
           {context && <p className="exploration-context">{context}</p>}
         </div>
         <div className="exploration-head-actions">
@@ -777,14 +773,20 @@ function ExplorationPanel({
             {loading && !session && !connectionIssue && <p className="exploration-meta">正在加载对话…</p>}
           </div>
         )}
-        {!loading && !missingSession && !hasConversation && (
+        {!(readerId && !session) && !missingSession && !hasConversation && (
           <div className="exploration-empty">
             <p className="exploration-empty-lead">
-              {person ? `围绕${person.name}的动机、关系与关键剧情，向 Folio 提问：` : '你想聊哪段剧情，或是哪个角色？'}
+              {person
+                ? firstScreenStarters.length > 0
+                  ? `挑一句改改再发，或直接问 Folio 关于${person.name}的事`
+                  : `直接写下你想跟 Folio 聊的，关于${person.name}的剧情或细节`
+                : firstScreenStarters.length > 0
+                  ? '挑一句改改再发，或直接写下你的问题'
+                  : '你想聊哪段剧情，或是哪个角色？'}
             </p>
-            {detailStarters.length > 0 && (
+            {firstScreenStarters.length > 0 && (
               <div className="exploration-starter-grid" aria-label="快捷提问">
-                {detailStarters.map(item => (
+                {firstScreenStarters.map(item => (
                   <button
                     key={item.prompt}
                     type="button"
@@ -808,7 +810,7 @@ function ExplorationPanel({
               controls={controls}
               send={submit}
               context={composerContext}
-              starters={detailStarters}
+              starters={hasConversation ? detailStarters : menuStarters}
               topSlot={companionNode}
               label={person ? `关于${person.name}的问题` : scene ? '关于这个场景的问题' : '关于这部作品的问题'}
               placeholder={person ? `关于${person.name}，你想问 Folio 什么？` : scene ? '想聊这一幕的哪一段？' : '关于这部作品，你想聊什么？'}

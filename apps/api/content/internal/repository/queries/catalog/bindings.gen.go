@@ -32,6 +32,15 @@ var (
 	WeeklyUpdates         = published_contentQueries["WeeklyUpdates"]
 )
 
+//go:embed suggestions.queries
+var suggestionsSource string
+
+var suggestionsQueries = resources.Statements(suggestionsSource)
+
+var (
+	LookupChatSuggestions = suggestionsQueries["LookupChatSuggestions"]
+)
+
 //go:embed works.queries
 var worksSource string
 

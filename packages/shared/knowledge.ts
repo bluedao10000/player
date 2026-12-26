@@ -93,6 +93,7 @@ export type WorldOverview = {
 }
 export type CharacterDetail = {
   intro: string | null
+  characterTopics?: string[]
   scene_previews: SceneCard[]
   work: WorldCard
   character: CharacterCard

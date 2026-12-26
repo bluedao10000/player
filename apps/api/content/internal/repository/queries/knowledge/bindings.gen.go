@@ -357,6 +357,20 @@ var (
 	SaveSourceReviews = source_reviewQueries["SaveSourceReviews"]
 )
 
+//go:embed suggestions.queries
+var suggestionsSource string
+
+var suggestionsQueries = resources.Statements(suggestionsSource)
+
+var (
+	ListPublishedContentCharacters = suggestionsQueries["ListPublishedContentCharacters"]
+	ListLegacyCharacters           = suggestionsQueries["ListLegacyCharacters"]
+	ListPublishedContentRoleplay   = suggestionsQueries["ListPublishedContentRoleplay"]
+	HasChatSuggestions             = suggestionsQueries["HasChatSuggestions"]
+	UpsertContentChatSuggestions   = suggestionsQueries["UpsertContentChatSuggestions"]
+	ModerateChatSuggestions        = suggestionsQueries["ModerateChatSuggestions"]
+)
+
 //go:embed sync.queries
 var syncSource string
 

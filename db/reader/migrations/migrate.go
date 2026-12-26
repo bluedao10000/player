@@ -146,6 +146,9 @@ var readerChatAllowances string
 //go:embed 103_roleplay_runs.sql
 var roleplayRuns string
 
+//go:embed 104_chat_suggestions.sql
+var chatSuggestionsSchema string
+
 //go:embed upgrade_checks.sql
 var upgradeChecks string
 
@@ -209,6 +212,7 @@ func versions() []migration {
 		migration{"101.sql", executeSQL(packMetricsSchema)},
 		migration{"102.sql", executeSQL(readerChatAllowances)},
 		migration{"103.sql", executeSQL(roleplayRuns)},
+		migration{"104.sql", executeSQL(chatSuggestionsSchema)},
 	)
 }
 

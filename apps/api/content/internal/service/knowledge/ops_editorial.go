@@ -132,7 +132,7 @@ func PublishOpsEpisode(ctx context.Context, db *pgxpool.Pool, actor OpsActor, in
 	if !input.valid() || input.DraftRevision <= 0 || input.ReleaseRevision == nil || *input.ReleaseRevision < 0 {
 		return nil, ErrOpsInvalid
 	}
-	return opsMutation(ctx, db, actor, "publish", input.Work, input, func(tx pgx.Tx) (any, error) {
+	body, err := opsMutation(ctx, db, actor, "publish", input.Work, input, func(tx pgx.Tx) (any, error) {
 		if err := requireOpsDraftRevision(ctx, tx, input.OpsEpisodeKey, input.DraftRevision); err != nil {
 			return nil, err
 		}
@@ -152,6 +152,10 @@ func PublishOpsEpisode(ctx context.Context, db *pgxpool.Pool, actor OpsActor, in
 		}
 		return readOpsEditorialState(ctx, tx, input.OpsEpisodeKey)
 	})
+	if err == nil {
+		ScheduleChatSuggestions(db, input.Work)
+	}
+	return body, err
 }
 
 func WithdrawOpsEpisode(ctx context.Context, db *pgxpool.Pool, actor OpsActor, input OpsWithdraw) (json.RawMessage, error) {

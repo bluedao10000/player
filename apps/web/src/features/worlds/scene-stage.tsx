@@ -49,13 +49,14 @@ export type SceneStageContext = {
 
 type StageProps = {
   work: string; chapter: string; storage: string; embedded?: WorldOverview
-  character?: string; name: string; label: string; identity: string; opening: string; prompt: string; share?: string
+  character?: string; name: string; label: string; identity: string; opening: string; prompt: string
+  readerStarters?: string[]; invitationPrompt?: string; share?: string
   draft: string; busy: boolean; pending: ReturnType<typeof usePendingReply>; onDraft: (value: string) => void
   started: boolean; children: (portrait?: string, context?: SceneStageContext) => ReactNode; header: ReactNode; canSpeak: boolean
   companionActive?: boolean
 }
 
-export function SceneStage({ work, chapter, storage, embedded, character, name, label, identity, opening, prompt, share,
+export function SceneStage({ work, chapter, storage, embedded, character, name, label, identity, opening, prompt, readerStarters, invitationPrompt, share,
   draft, busy, pending, onDraft, started, children, header, canSpeak, companionActive }: StageProps) {
   const [world, setWorld] = useState(embedded)
   const [failed, setFailed] = useState(false)
@@ -149,14 +150,14 @@ export function SceneStage({ work, chapter, storage, embedded, character, name, 
   const portrait = scenePortrait(world?.characters, character, name)
   const art = episode?.image || world?.work.hero_asset_key
   const scene = label || episode?.title || name
-  const options = sceneReplies(opening, prompt)
+  const options = sceneReplies(opening, prompt, readerStarters, invitationPrompt)
   const compact = (started || !!pending.message) && !expanded
   const roleName = copy.role.replace('{name}', name)
   const selected = options.includes(draft)
   useEffect(() => {
     if (pending.message && !ask) latest()
   }, [pending.message])
-  const first = !started && !pending.message && canSpeak
+  const first = !started && !pending.message && canSpeak && options.length > 0
   async function copyLink() {
     if (!share) return
     try { await navigator.clipboard.writeText(share); setCopied(true) }

@@ -115,6 +115,7 @@ export function PersonPage({
   character,
   appearances,
   intro,
+  characterTopics,
 }: CharacterDetail) {
   return (
     <Layout active="cast">
@@ -149,7 +150,7 @@ export function PersonPage({
           </div>
         </header>
         <div className="world-body">
-          <Exploration work={work} person={character} chapters={appearances} />
+          <Exploration work={work} person={character} characterTopics={characterTopics} chapters={appearances} />
           {appearances.length > 0 && (
             <section className="world-section" aria-label="出场章节">
               <SectionHeader>出场章节</SectionHeader>

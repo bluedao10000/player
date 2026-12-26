@@ -13,8 +13,10 @@ import (
 	"time"
 
 	"folio.local/apps/agent/roleplay"
+	"folio.local/apps/agent/suggestions"
 	"folio.local/apps/api/content"
 	"folio.local/apps/api/internal/config"
+	"folio.local/apps/api/internal/repository/queries/catalog"
 	q "folio.local/apps/api/internal/repository/queries/reader"
 	"folio.local/apps/api/internal/service/aiprovider"
 	"folio.local/apps/api/internal/service/readerquota"
@@ -300,6 +302,7 @@ func (s service) respondRoleplayEpisode(c *gin.Context, scope roleplayScope, pub
 	}
 	if response.Watched {
 		response.Revision = publication.Revision
+		s.attachRoleplayStarters(ctx, &publication)
 		for _, scene := range publication.Scenes {
 			response.Entries = append(response.Entries, roleplaySceneEntry{Entry: scene.Entry(), Opening: scene.Opening})
 		}
@@ -452,8 +455,52 @@ func (s service) createRoleplaySession(c *gin.Context) {
 		roleplayFailure(c, err)
 		return
 	}
+	s.attachRoleplayStarters(ctx, &publication)
 	session.present(publication)
 	c.JSON(http.StatusOK, session)
+}
+
+func (s service) attachRoleplayStarters(ctx context.Context, publication *roleplay.Publication) {
+	if publication == nil || len(publication.Scenes) == 0 {
+		return
+	}
+	if !config.ChatOpeningSuggestionsEnabled() {
+		for i := range publication.Scenes {
+			publication.Scenes[i].ReaderStarters = nil
+		}
+		return
+	}
+	if s.db == nil {
+		return
+	}
+	for i := range publication.Scenes {
+		scene := &publication.Scenes[i]
+		if len(scene.ReaderStarters) > 0 {
+			scene.ReaderStarters = suggestions.MergePublicSuggestions(nil, scene.ReaderStarters, suggestions.MaxSceneOpeners)
+			continue
+		}
+		in := suggestions.SceneOpenerInputFromScene(*publication, *scene, suggestions.DefaultLocale)
+		var rawSuggestions, rawPinned []byte
+		var disabled bool
+		err := s.db.QueryRow(ctx, catalog.LookupChatSuggestions,
+			suggestions.DefaultMarket,
+			suggestions.DefaultLocale,
+			string(suggestions.TaskSceneOpeners),
+			publication.Work,
+			in.TargetKey(),
+			in.Digest(),
+			suggestions.PolicyVersion,
+		).Scan(&rawSuggestions, &rawPinned, &disabled)
+		if err != nil || disabled {
+			continue
+		}
+		var generated, pinned []string
+		_ = json.Unmarshal(rawSuggestions, &generated)
+		_ = json.Unmarshal(rawPinned, &pinned)
+		if merged := suggestions.MergePublicSuggestions(pinned, generated, suggestions.MaxSceneOpeners); len(merged) > 0 {
+			scene.ReaderStarters = merged
+		}
+	}
 }
 
 func (s *roleplaySession) present(publication roleplay.Publication) {
@@ -467,6 +514,9 @@ func (s *roleplaySession) present(publication roleplay.Publication) {
 		return
 	}
 	entry := scene.Entry()
+	if !config.ChatOpeningSuggestionsEnabled() {
+		entry.ReaderStarters = nil
+	}
 	s.Entry, s.Opening = &entry, scene.Opening
 	s.RerollAvailable = uuid4.MatchString(s.State.RerollTarget())
 	s.Evidence = publication.ReaderEvidence(scene.Evidence)
@@ -504,6 +554,7 @@ func (s service) readRoleplaySession(c *gin.Context) {
 		roleplayFailure(c, err)
 		return
 	}
+	s.attachRoleplayStarters(ctx, &publication)
 	session.present(publication)
 	if history && session.RevisionChanged {
 		roleplayFailure(c, errRoleplayRevision)

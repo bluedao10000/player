@@ -86,7 +86,11 @@ func ReleasedRoleplay(ctx context.Context, db *pgxpool.Pool, work, chapter strin
 }
 
 func releasedRoleplay(ctx context.Context, db *pgxpool.Pool, work, chapter, region string, progress bool) ([]byte, error) {
-	return database.ReadJSON(ctx, db, catalog.RegionalRoleplay, work, chapter, region, progress, heardBindings)
+	body, err := database.ReadJSON(ctx, db, catalog.RegionalRoleplay, work, chapter, region, progress, heardBindings)
+	if err != nil {
+		return nil, err
+	}
+	return attachRoleplaySceneOpeners(ctx, db, region, progress, body), nil
 }
 
 func (r *Reader) Activity(ctx context.Context, token string, keys []byte) ([]byte, error) {

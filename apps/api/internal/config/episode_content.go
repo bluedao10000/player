@@ -13,6 +13,14 @@ func WeeklyEnabled() bool { return episodeFeatureEnabled("WEEKLY_ENABLED") }
 
 func RoleplayEnabled() bool { return episodeFeatureEnabled("ROLEPLAY_ENABLED") }
 
+func ChatOpeningSuggestionsEnabled() bool {
+	return episodeFeatureEnabled("CHAT_OPENING_SUGGESTIONS_ENABLED")
+}
+
+func RoleplayNextSuggestionsEnabled() bool {
+	return episodeFeatureEnabled("ROLEPLAY_NEXT_SUGGESTIONS_ENABLED")
+}
+
 func episodeFeatureEnabled(name string) bool {
 	raw := strings.TrimSpace(os.Getenv(name))
 	enabled, err := strconv.ParseBool(raw)

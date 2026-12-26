@@ -6,6 +6,16 @@ import _ "embed"
 
 import resources "folio.local/apps/api/internal/repository/queries"
 
+//go:embed suggestions.queries
+var suggestionsSource string
+
+var suggestionsQueries = resources.Statements(suggestionsSource)
+
+var (
+	LookupChatSuggestions = suggestionsQueries["LookupChatSuggestions"]
+	UpsertChatSuggestions = suggestionsQueries["UpsertChatSuggestions"]
+)
+
 //go:embed works.queries
 var worksSource string
 

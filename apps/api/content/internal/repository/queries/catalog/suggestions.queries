@@ -1,0 +1,5 @@
+-- name: LookupChatSuggestions
+SELECT suggestions, pinned, disabled
+FROM chat_suggestions
+WHERE market = $1 AND locale = $2 AND kind = $3 AND work = $4 AND target_key = $5
+  AND content_digest = $6 AND policy_version = $7

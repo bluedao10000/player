@@ -131,6 +131,9 @@ var knowledgeOpsReceiptsSchema string
 //go:embed 098_latest_episode_updates.sql
 var latestEpisodeUpdatesSchema string
 
+//go:embed 099_chat_suggestions.sql
+var chatSuggestionsSchema string
+
 //go:embed upgrade_checks.sql
 var upgradeChecks string
 
@@ -189,6 +192,7 @@ func versions() []migration {
 		migration{"096.sql", executeSQL(collectedEditorialSchema)},
 		migration{"097.sql", executeSQL(knowledgeOpsReceiptsSchema)},
 		migration{"098.sql", executeSQL(latestEpisodeUpdatesSchema)},
+		migration{"099.sql", executeSQL(chatSuggestionsSchema)},
 	)
 }
 

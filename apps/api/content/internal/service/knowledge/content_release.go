@@ -43,6 +43,9 @@ func ReleaseContent(ctx context.Context, db *pgxpool.Pool, slug string, withdraw
 	if err != nil {
 		return 0, err
 	}
+	if !withdraw {
+		ScheduleChatSuggestions(db, slug)
+	}
 	return revision, nil
 }
 

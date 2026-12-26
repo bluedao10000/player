@@ -50,6 +50,12 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 				writeContentJSON(ctx, w, r, db, "no-cache", catalog.PublishedGlobalWorld, r.PathValue("work"))
 				return
 			}
+			if kind == "character" {
+				writeTransformedContentJSON(ctx, w, r, db, "no-cache", func(body []byte) []byte {
+					return attachCharacterTopics(ctx, db, r.PathValue("work"), r.PathValue("slug"), body)
+				}, query, args...)
+				return
+			}
 			writeContentJSON(ctx, w, r, db, "no-cache", query, args...)
 		})
 	}
@@ -71,7 +77,9 @@ func Handler(db *pgxpool.Pool, roleplayToken string) http.Handler {
 			query := r.URL.Query()
 			region, progress := query.Get("region"), query.Get("readerProgress") == "1"
 			if (region == "cn" || region == "global") && len(query["region"]) == 1 {
-				writeContentJSON(ctx, w, r, db, "no-store", catalog.RegionalRoleplay, work, chapter, region, progress, heardBindings)
+				writeTransformedContentJSON(ctx, w, r, db, "no-store", func(body []byte) []byte {
+					return attachRoleplaySceneOpeners(ctx, db, region, progress, body)
+				}, catalog.RegionalRoleplay, work, chapter, region, progress, heardBindings)
 				return
 			}
 			if query.Has("region") || progress {
@@ -96,6 +104,10 @@ func withRoleplayToken(token string, handler http.HandlerFunc) http.HandlerFunc 
 }
 
 func writeContentJSON(ctx context.Context, w http.ResponseWriter, r *http.Request, db *pgxpool.Pool, cache, query string, args ...any) {
+	writeTransformedContentJSON(ctx, w, r, db, cache, nil, query, args...)
+}
+
+func writeTransformedContentJSON(ctx context.Context, w http.ResponseWriter, r *http.Request, db *pgxpool.Pool, cache string, transform func([]byte) []byte, query string, args ...any) {
 	body, err := database.ReadJSON(ctx, db, query, args...)
 	switch {
 	case errors.Is(err, pgx.ErrNoRows):
@@ -105,6 +117,9 @@ func writeContentJSON(ctx context.Context, w http.ResponseWriter, r *http.Reques
 		w.Header().Set("Cache-Control", "no-store")
 		http.Error(w, "content unavailable", http.StatusServiceUnavailable)
 	default:
+		if transform != nil {
+			body = transform(body)
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.Header().Set("Cache-Control", cache)
 		if r.Method != http.MethodHead {

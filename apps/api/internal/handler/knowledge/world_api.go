@@ -69,7 +69,12 @@ func worldRoutes(g *gin.RouterGroup, db *pgxpool.Pool, verify CatalogVerifier) {
 	g.GET("/worlds/:work/characters/:person", func(c *gin.Context) {
 		ctx, cancel := readContext(c)
 		defer cancel()
-		body, err := reads.Character(ctx, db, c.Param("work"), c.Param("person"))
+		c.Header("Cache-Control", "no-cache")
+		work, person := c.Param("work"), c.Param("person")
+		body, err := reads.Character(ctx, db, work, person)
+		if err == nil {
+			body = attachCharacterTopics(ctx, db, work, person, body)
+		}
 		writeJSON(c, body, err)
 	})
 	g.GET("/worlds/:work/chapters/:chapter", func(c *gin.Context) {

@@ -22,6 +22,7 @@ type Action = 'speak' | 'reroll'
 
 type Entry = {
   id: string; character?: string; characterName: string; readerIdentity?: string; label: string; prompt: string; opening?: string
+  readerStarters?: string[]
   moodPortraits?: Partial<Record<Mood, string>>
 }
 type Prediction = { title: string }
@@ -81,6 +82,7 @@ function entry(value: unknown): value is Entry {
   return record(value) && stringFields(value, 'id', 'characterName', 'label', 'prompt') &&
     (value.character === undefined || roleplaySlug(value.character)) &&
     (value.opening === undefined || typeof value.opening === 'string') &&
+    (value.readerStarters === undefined || (Array.isArray(value.readerStarters) && value.readerStarters.every(item => typeof item === 'string'))) &&
     (value.moodPortraits === undefined || (record(value.moodPortraits) &&
       Object.entries(value.moodPortraits).every(([key, path]) => isMood(key) && typeof path === 'string'))) &&
     (value.readerIdentity === undefined || typeof value.readerIdentity === 'string')
@@ -354,9 +356,10 @@ type SceneChatCompanionProps = {
   fallbackCast?: WorldOverview['characters']
 }
 
-export function SceneChat({ work, chapter, reply, storage, card, current, scene, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous, companion }: {
+export function SceneChat({ work, chapter, reply, storage, card, current, scene, invitationPrompt, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous, companion }: {
   work: string; chapter: string; reply: ReturnType<typeof usePendingReply>; storage: string
   draftText?: string
+  invitationPrompt?: string
   onDraftChange: (text: string) => void
   notice?: ReactNode
   card?: { work: string; chapter: string }
@@ -403,7 +406,9 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
     </div>
   </form>
   return <SceneStage work={work} chapter={chapter} storage={storage} embedded={placement?.world}
-    character={scene.character} label={scene.label} name={name} opening={opening || ''} prompt={scene.prompt} share={current?.revisionChanged ? undefined : shareHref}
+    character={scene.character} label={scene.label} name={name} opening={opening || ''} prompt={scene.prompt}
+    readerStarters={scene.readerStarters} invitationPrompt={turns.length === 0 ? invitationPrompt : undefined}
+    share={current?.revisionChanged ? undefined : shareHref}
     identity={scene.readerIdentity ? copy.identity.replace('{name}', scene.readerIdentity) : copy.self}
     draft={text} busy={busy} pending={reply} onDraft={onDraftChange} canSpeak={canSpeak} started={turns.length > 0}
     companionActive={companionActive}
@@ -1014,6 +1019,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         onClick={() => void refresh()}>{copy.retry}</button></p>}
       {!scene && notice}
       {scene && composerKey ? <SceneChat work={work} chapter={chapter} reply={reply} storage={storage} onBack={back} key={storage} current={current} scene={scene}
+        invitationPrompt={invited && scene.id === invited.id ? invitation?.prompt : undefined}
         draftText={draft?.id === composerKey ? draft?.text : undefined}
         card={{ work: publicTitle || scene.label, chapter: '第 ' + available.episode + ' 集' }}
         shareHref={shareHref} notice={notice} backHref={directBack}

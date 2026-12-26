@@ -48,7 +48,7 @@ async function fixtureWorld(slug, origin) {
 }
 const bebop = await fixtureWorld('cowboy-bebop-tv', 'external')
 test('SSR uses the same workspace for curated series and film editions without loading details', () => {
-  const model = { ...world, work: { ...world.work, href: '/work/naruto-tv-2002' },
+  const model = { ...world, work: { ...world.work, href: '/work/naruto-tv-2002', companion_topics: workTopics },
     storylines: [{ slug: 'opening', title: '开篇', chapters: [{ slug: 'enter-naruto', title: '毕业考试', href: '/work/naruto-tv-2002/chapter/enter-naruto' }] }],
     characters: [{ slug: 'naruto', name: '鸣人', href: '/work/naruto-tv-2002/character/naruto' }], scenes: [] }
   const html = renderToStaticMarkup(createElement(WorkPage, { ...model, search: '?explore=1' }))
@@ -56,11 +56,11 @@ test('SSR uses the same workspace for curated series and film editions without l
   assert.match(html, /class="wc-shortcuts"/)
   assert.ok(html.includes('href="/work/naruto-tv-2002/chapter/enter-naruto?explore=1"'))
   assert.ok(html.includes('href="/work/naruto-tv-2002/character/naruto?explore=1"'))
-  for (const overview of [bebop.overview, { ...model, work: { ...model.work, slug: 'another', format: 'film' } }]) {
+  for (const overview of [bebop.overview, { ...model, work: { ...model.work, slug: 'another', format: 'film', companion_topics: undefined } }]) {
     const page = renderToStaticMarkup(createElement(WorkPage, { ...overview, search: '?explore=1' }))
     assert.equal(page.match(/<textarea\b/g)?.length, 1)
     assert.ok(page.includes('想聊哪段剧情，或者哪个角色？'))
-    assert.doesNotMatch(page, /预写故事/)
+    assert.doesNotMatch(page, /预写故事|class="wc-shortcuts"/)
   }
   assert.equal(globalThis.fetch.mock.callCount(), 0)
 })
@@ -136,7 +136,7 @@ test('incomplete world fixtures have no composer; published empty worlds can ask
   assert.equal((markup.match(/<textarea\b/g) ?? []).length, 1)
   assert.match(markup, /和 Folio 聊剧情、伏笔和角色关系/)
   assert.doesNotMatch(markup, /角色试聊|或指定一个角色/)
-  assert.match(markup, /aria-label="快捷提问"/)
+  assert.doesNotMatch(markup, /aria-label="快捷提问"/)
   assert.doesNotMatch(markup, /可聊 0 篇/)
   const invalid = { ...published, work: { ...published.work, slug: 'missing/edition' } }
   assert.doesNotMatch(renderToStaticMarkup(createElement(WorkPage, { ...invalid, search: '?explore=1' })), /<textarea\b/)
@@ -255,17 +255,14 @@ test('source panel shows the selected turn’s actual web attempts; only cited p
   }
 })
 
-test('the selected scene offers only questions about this scene and links back to the work', async () => {
+test('the selected scene never disguises episode topics or invents template shortcuts and links back to the work', async () => {
   const { WorkChat } = await vite.ssrLoadModule('/src/features/worlds/work-chat.tsx')
   const world = bebop.overview, chapter = { ...world.storylines[0].chapters[0], companion_topics: ['酒吧里那瓶药为什么重要？'] }, scene = world.scenes[0]
   const html = renderToStaticMarkup(createElement(WorkChat, { world, chapter, scene, turns: [], signedIn: true,
     linkTo: href => href, loading: false, controls: { draft: '', mode: 'ready' } }))
   const welcome = html.match(/class="wc-welcome">([\s\S]*?)<\/h2>/)[1]
-  const shortcuts = html.match(/<nav class="wc-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1]
   assert.ok(welcome.includes(scene.title))
-  assert.match(shortcuts, /这一幕哪个细节最像伏笔/)
-  assert.doesNotMatch(shortcuts, /酒吧里那瓶药为什么重要/)
-  assert.doesNotMatch(shortcuts, /换一组|第 2 集/)
+  assert.doesNotMatch(html, /class="wc-shortcuts"|这一幕哪个细节最像伏笔|酒吧里那瓶药为什么重要|换一组/)
   assert.ok(html.includes('href="' + world.work.href + '"'))
 })
 
@@ -355,16 +352,16 @@ test('local-only citations avoid duplicate inspect buttons and hide the topic st
   assert.equal(formatted[2].displayTitle, '新对话')
 })
 
-test('dimension groups prioritize editorial questions and supply diverse opening cards', async () => {
+test('dimension groups classify real editorial questions without template fallback', async () => {
   const { topicGroups, openingTopics, questionKey } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
   const model = { ...bebop.overview, work: { ...bebop.overview.work, companion_topics: ['谁的选择最关键？', '谁的选择最关键!', '这集有哪些线索？', '谁负责配音？'] } }
   const groups = topicGroups(model, 'work')
-  const first = id => groups.find(g => g.id === id).items[0].question
+  const first = id => groups.find(g => g.id === id)?.items[0]?.question
   assert.equal(first('people'), '谁的选择最关键？')
   assert.equal(first('details'), '这集有哪些线索？')
   assert.equal(first('production'), '谁负责配音？')
-  assert.deepEqual(openingTopics(groups).map(t => t.question), ['intro','people','plot','details'].map(first))
-  assert.ok(groups.every(g => g.items.length >= 3 && g.items.length <= 5))
+  assert.deepEqual(openingTopics(groups).map(t => t.question), ['谁的选择最关键？', '这集有哪些线索？', '谁负责配音？'])
+  assert.ok(groups.every(g => g.items.length >= 1 && g.items.length <= 5))
   const keys = groups.flatMap(g => g.items.map(t => questionKey(t.question)))
   assert.equal(keys.length, new Set(keys).size)
 })
@@ -445,12 +442,20 @@ test('chat cast leads with scene and episode characters, then fills eight unique
 test('optional dimensions require published material and eligible roleplay characters', async () => {
   const { topicGroups } = await vite.ssrLoadModule('/src/features/worlds/work-chat-data.ts')
   const model = { work: { title: '测试作品', origin: 'original' }, characters: [], storylines: [], scenes: [] }
-  assert.deepEqual(topicGroups(model, 'work').map(g => g.id), ['intro', 'people', 'plot', 'details'])
+  assert.deepEqual(topicGroups(model, 'work'), [])
   const person = { slug: 'cat', name: '猫猫', portrait: '/i/cat' }
-  const groups = topicGroups({ ...model, characters: [person], world_setting: '宫中' }, 'work', undefined, undefined, { fanNames: ['猫猫'] })
+  const withTopics = {
+    ...model,
+    work: { ...model.work, companion_topics: ['宫中的世界观设定最怪在哪？', '猫猫为什么死盯着试毒勺？', '和猫猫来一段同人对话'] },
+    characters: [person],
+    world_setting: '宫中',
+  }
+  const groups = topicGroups(withTopics, 'work', undefined, undefined, { fanNames: ['猫猫'] })
   assert.ok(groups.some(g => g.id === 'setting'))
   assert.ok(groups.find(g => g.id === 'fan').items.every(t => t.question.includes('猫猫')))
   assert.equal(groups.find(g => g.id === 'people').items[0].person, person)
+  const noFan = topicGroups(withTopics, 'work', undefined, undefined, { fanNames: [] })
+  assert.equal(noFan.find(g => g.id === 'fan'), undefined)
 })
 
 test('scoped topic suggestions omit other chapters, places, characters and broader editorial questions', async () => {
@@ -460,12 +465,11 @@ test('scoped topic suggestions omit other chapters, places, characters and broad
   const scene = { slug: 's', title: '早饭', chapter_slug: 'one', place: '绿青馆' }
   const model = { work: { title: '剧', companion_topics: ['全作的结局是什么？'] }, chapters: [chapter, next], storylines: [],
     scenes: [scene, { title: '夜谈', place: '别院', chapter_slug: 'two' }], characters: ['猫猫','壬氏'].map(name => ({ name, slug: name })) }
-  for (const kind of ['chapter','scene']) {
-    const questions = topicGroups(model, kind, chapter, scene, { fanNames: ['壬氏'] }).flatMap(g => g.items.map(i => i.question)).join(' ')
-    assert.match(questions, /猫猫/)
-    assert.doesNotMatch(questions, /壬氏|第 2 集|第九集|后续转折|别院|全作的结局/)
-    assert.equal(questions.includes('猫猫的动机是什么'), kind === 'chapter')
-  }
+  const chapterQuestions = topicGroups(model, 'chapter', chapter, scene, { fanNames: ['壬氏'] }).flatMap(g => g.items.map(i => i.question)).join(' ')
+  assert.match(chapterQuestions, /猫猫的动机是什么/)
+  assert.doesNotMatch(chapterQuestions, /壬氏|第 2 集|第九集|后续转折|别院|全作的结局/)
+  const sceneGroups = topicGroups(model, 'scene', chapter, scene, { fanNames: ['壬氏'] })
+  assert.deepEqual(sceneGroups, [])
 })
 
 test('credit errors link to membership and ordinary failures keep retry and edit actions', async () => {

@@ -1,0 +1,63 @@
+-- name: ListPublishedContentCharacters
+SELECT p.work, substr(p.page, 11) AS slug, p.body
+FROM knowledge_content_pages p
+JOIN knowledge_content_publications pub ON pub.work = p.work AND pub.published
+WHERE p.page LIKE 'character/%' AND ($1 = '' OR p.work = $1)
+ORDER BY p.work, p.page
+
+-- name: ListLegacyCharacters
+WITH legacy_people AS (
+    SELECT w.slug AS work, c.slug AS character_slug
+    FROM published_worlds w
+    JOIN published_characters c ON c.v = w.version_id
+    UNION
+    SELECT w.slug AS work, e.slug AS character_slug
+    FROM published_worlds w
+    JOIN extension_people e ON e.v = w.version_id
+)
+SELECT lp.work, lp.character_slug, editor_public_profile(p, lp.work, 'person/' || lp.character_slug) AS body
+FROM legacy_people lp
+CROSS JOIN LATERAL editor_raw_person(lp.work, lp.character_slug) p
+WHERE p IS NOT NULL
+  AND NOT EXISTS (
+      SELECT FROM knowledge_content_publications pub
+      WHERE pub.work = lp.work AND pub.published
+  )
+  AND ($1 = '' OR lp.work = $1)
+ORDER BY lp.work, lp.character_slug
+
+-- name: ListPublishedContentRoleplay
+SELECT p.work, substr(p.page, 10) AS chapter, p.body
+FROM knowledge_content_pages p
+JOIN knowledge_content_publications pub ON pub.work = p.work AND pub.published
+WHERE p.page LIKE 'roleplay/%' AND ($1 = '' OR p.work = $1)
+ORDER BY p.work, p.page
+
+-- name: HasChatSuggestions
+SELECT EXISTS (
+    SELECT FROM chat_suggestions
+    WHERE market = $1 AND locale = $2 AND kind = $3 AND work = $4 AND target_key = $5
+      AND content_digest = $6 AND policy_version = $7
+)
+
+-- name: UpsertContentChatSuggestions
+INSERT INTO chat_suggestions(
+    market, locale, kind, work, target_key, content_digest, policy_version,
+    suggestions, missing_reason, model, meta, updated_at
+)
+VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, now())
+ON CONFLICT (market, locale, kind, work, target_key, content_digest, policy_version)
+DO UPDATE SET
+    suggestions = EXCLUDED.suggestions,
+    missing_reason = EXCLUDED.missing_reason,
+    model = EXCLUDED.model,
+    meta = EXCLUDED.meta,
+    updated_at = now()
+
+-- name: ModerateChatSuggestions
+UPDATE chat_suggestions
+SET disabled = COALESCE($6, disabled),
+    pinned = COALESCE($7, pinned),
+    updated_at = now()
+WHERE market = $1 AND locale = $2 AND kind = $3 AND work = $4 AND target_key = $5
+  AND policy_version = $8

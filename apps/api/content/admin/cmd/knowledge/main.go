@@ -25,7 +25,7 @@ const usage = `knowledge migrate
 knowledge source-import SOURCE [--refresh]
 knowledge image-resume WORK | image-resume-corrected CANDIDATE
 knowledge episode-accept-legacy
-knowledge quality|review|rebuild|diff|project|usage-import|companion-packs|companion-media
+knowledge quality|review|rebuild|diff|project|usage-import|companion-packs|companion-media|chat-suggestions
 knowledge episode-register|episode-source-rule-attach|episode-capture-claim|episode-plan-load
 knowledge episode-evidence-due|episode-evidence-import|episode-inventory-import
 knowledge story-sources|story-propose|story-verify|story-reject|story-publish`
@@ -48,6 +48,12 @@ func main() {
 	}
 	if os.Args[1] == "companion-media" {
 		if err := companionMediaCommand(ctx, os.Args[2:]); err != nil && err != flag.ErrHelp {
+			log.Fatal(err)
+		}
+		return
+	}
+	if os.Args[1] == "chat-suggestions" {
+		if err := chatSuggestionsCommand(ctx, os.Args[2:]); err != nil && err != flag.ErrHelp {
 			log.Fatal(err)
 		}
 		return

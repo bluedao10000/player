@@ -50,6 +50,7 @@ type Scene struct {
 	InteractionHabits []string        `json:"interactionHabits,omitempty"`
 	UnlockTurns       int             `json:"unlockTurns,omitempty"`
 	MoodPortraits     map[Mood]string `json:"moodPortraits,omitempty"`
+	ReaderStarters    []string        `json:"readerStarters,omitempty"`
 }
 
 type Interaction string
@@ -125,12 +126,14 @@ type Entry struct {
 	Label          string          `json:"label"`
 	Prompt         string          `json:"prompt"`
 	MoodPortraits  map[Mood]string `json:"moodPortraits,omitempty"`
+	ReaderStarters []string        `json:"readerStarters,omitempty"`
 }
 
 func (s Scene) Entry() Entry {
 	return Entry{
 		ID: s.ID, Character: s.Character, CharacterName: s.CharacterName,
 		ReaderIdentity: s.ReaderIdentity, Label: s.Label, Prompt: s.Prompt, MoodPortraits: s.MoodPortraits,
+		ReaderStarters: slices.Clone(s.ReaderStarters),
 	}
 }
 

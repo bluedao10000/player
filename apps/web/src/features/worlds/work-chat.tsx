@@ -221,6 +221,12 @@ export function WorkChat({
   const fanNames = fanAvailable ? catalog.names.filter(name => world.characters.filter(person => person.name === name).length === 1) : []
   const groups = topicGroups(world, kind, chapter, scene, { sceneCast: scenePage?.scene_cast, fanNames, editorialReady: topicsReady })
   const suggestions = hasChapters || workOnly || turns.length ? openingTopics(groups) : []
+  const shownQuestions = new Set(suggestions.map(item => item.question))
+  const menuTopics = hasMessages
+    ? suggestions
+    : groups.flatMap(g => g.items.map(item => ({ category: g.label, icon: g.icon, question: item.question })))
+        .filter(item => !shownQuestions.has(item.question))
+        .slice(0, 6)
   const topicDockGroups = groups.map(group => ({
     id: group.id, title: group.label, items: group.items.map(({ question, person }) => ({
       id: question, label: question, payload: question,
@@ -446,7 +452,7 @@ export function WorkChat({
               const next = scopes.find(item => item.kind === value)
               if (next) setSelection({ key: scopeKey, kind: next.kind })
             } }}
-          starters={suggestions.map(({ category, icon, question }) => ({ label: category, icon, prompt: question }))}
+          starters={menuTopics.map(({ category, icon, question }) => ({ label: category, icon, prompt: question }))}
           label={`关于《${work.title}》的问题`} compactPlaceholder="想聊点什么？" placeholder={hasMessages ? '接着聊点什么…' : workOnly ? '关于这部作品，你想聊什么？' : '想聊哪段剧情，或者哪个角色？'}>
           {hasMessages && suggestions.length > 0 && <button type="button" data-topic-dock-trigger className="wc-browse" aria-label={'挑个话题'} title={'挑个话题'} aria-expanded={topicsOpen} onClick={() => setTopicsOpen(open => !open)}><Icon name="book" size={15}/><span>挑个话题</span></button>}
           {!signedIn && !loading && !controls.loginHref && loginHref && <a href={loginHref}>登录保存对话</a>}

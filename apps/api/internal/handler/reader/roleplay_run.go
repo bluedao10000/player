@@ -58,6 +58,7 @@ func (s service) runRoleplay(ctx context.Context, c *gin.Context, r *roleplayRun
 	}
 	if r.id == "" {
 		// A stored reply or an exit never invokes the model.
+		s.attachRoleplayStarters(ctx, &pub)
 		r.session.present(pub)
 		return nil
 	}
@@ -88,6 +89,7 @@ func (s service) runRoleplay(ctx context.Context, c *gin.Context, r *roleplayRun
 	}
 	committed = true
 	r.session.State = next
+	s.attachRoleplayStarters(ctx, &latest)
 	r.session.present(latest)
 	return nil
 }
@@ -226,6 +228,7 @@ func (s service) waitRoleplay(ctx context.Context, r *roleplayRun) error {
 	} else if !matched {
 		return errTurnConflict
 	}
+	s.attachRoleplayStarters(ctx, &pub)
 	session.present(pub)
 	return nil
 }
