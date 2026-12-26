@@ -74,6 +74,9 @@ func TestStoryAdapterOfflineReplayCapturesEvidenceAndFollowups(t *testing.T) {
 	if got.Metrics.CitationSafety != 1 {
 		t.Fatalf("metrics=%+v", got.Metrics)
 	}
+	if _, ok := ExtractTraceMetrics(got.Trace)[MetricEvidence]; ok {
+		t.Fatal("parser-only replay cannot establish factual support")
+	}
 }
 
 var _ exploration.StreamModel = storyFake{}

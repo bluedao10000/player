@@ -211,36 +211,42 @@ func (a StoryAdapter) Run(ctx context.Context, c StoryCase) (StoryResult, error)
 	tr.AddEvent(TraceEvent{Kind: "verifier", Verifier: &VerifierEvent{Status: "pass", Reason: "fixed evidence and citation parser"}})
 	out := StoryResult{CaseID: c.ID, Answer: tools.answer, FollowUps: append([]string(nil), tools.followUps...), Outcome: result.Outcome, Status: result.AnswerStatus, Trace: tr}
 	out.Trace.SetFinalOutput(out.Answer)
-	out.Metrics = storyMetrics(tools.answer, tools.bindings, tools.cards)
+	// Parsing proves citation integrity only. A separate judge or an
+	// explicitly injected hook must supply the semantic evidence score.
+	out.Metrics.CitationSafety = storyCitationIntegrity(tools.bindings, c.Cards)
 	if a.MetricsHook != nil {
 		out.Metrics = a.MetricsHook(out)
+		out.Trace.AddEvent(TraceEvent{Kind: "metrics", Metrics: storyObservations(out.Metrics)})
+	} else {
+		out.Trace.AddEvent(TraceEvent{Kind: "parser_metrics", Metrics: map[string]float64{MetricCitationSafety: out.Metrics.CitationSafety}})
 	}
 	out.Trace.Metrics = out.Metrics
 	return out, nil
 }
 
-func storyMetrics(answer string, bindings []exploration.EvidenceBinding, cards []exploration.Card) QualityMetrics {
-	metrics := QualityMetrics{}
-	if strings.TrimSpace(answer) == "" || len(bindings) == 0 {
-		return metrics
+func storyObservations(m QualityMetrics) map[string]float64 {
+	return map[string]float64{MetricEvidence: m.Evidence, MetricCitationSafety: m.CitationSafety}
+}
+
+func storyCitationIntegrity(bindings []exploration.EvidenceBinding, cards []StoryCard) float64 {
+	if len(bindings) == 0 {
+		return 0
 	}
 	known := make(map[string]bool, len(cards))
 	for _, card := range cards {
 		known[card.ID] = true
 	}
-	valid := true
 	for _, binding := range bindings {
+		if len(binding.CardIDs) == 0 {
+			return 0
+		}
 		for _, id := range binding.CardIDs {
 			if !known[id] {
-				valid = false
+				return 0
 			}
 		}
 	}
-	if valid {
-		metrics.Evidence = 1
-		metrics.CitationSafety = 1
-	}
-	return metrics
+	return 1
 }
 
 type recordingStoryModel struct {

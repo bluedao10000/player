@@ -524,6 +524,7 @@ func DefaultStagingPolicy() StagingPolicy {
 
 // StagingEvalOptions configures a real staging pairwise evaluation run.
 type StagingEvalOptions struct {
+	storyJudgeScores    map[storyJudgeKey]QualityMetrics
 	RunID               string
 	Source              string // defaults to "staging"
 	Model               string // overrides model name recorded on baseline/candidate if unset
@@ -558,6 +559,10 @@ func EvaluateStaging(
 	}
 	if manifest.Budget.MaxCases < len(set.Fixtures)+len(set.Holdout) {
 		return EvalArtifact{}, fmt.Errorf("staging eval: fixture count %d exceeds maxCases %d", len(set.Fixtures)+len(set.Holdout), manifest.Budget.MaxCases)
+	}
+	if manifest.TaskFamily == "story-qa" && opts.StoryMetricsHook == nil {
+		// Both sides and all rounds of this comparison share one set of verdicts.
+		opts.storyJudgeScores = make(map[storyJudgeKey]QualityMetrics)
 	}
 	if opts.EvolutionRounds != 0 {
 		if opts.EvolutionRounds < 1 || opts.EvolutionRounds > 3 {
@@ -1296,6 +1301,15 @@ func buildStagingRunner(manifest Manifest, fixtureSetID string, provider Staging
 					Kind:    "latency",
 					Metrics: map[string]float64{"ttftMs": float64(t.ttftMs), "totalMs": float64(t.totalMs)},
 				})
+			}
+			if err == nil && opts.StoryMetricsHook == nil {
+				scored, judgeErr := evaluateStoryBlindJudge(ctx, provider, cfg.Model, fixture, tr, opts.storyJudgeScores)
+				if judgeErr != nil {
+					tr.SetError("blind_judge_failed", judgeErr.Error())
+					return tr, judgeErr
+				}
+				tr.Metrics = scored
+				tr.AddEvent(TraceEvent{Kind: "metrics", Metrics: storyObservations(scored)})
 			}
 			return tr, err
 		}), nil

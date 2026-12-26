@@ -14,7 +14,9 @@ sudo journalctl -u 'folio-harness-eval@*.service' -n 30 --no-pager
 
 任务按需手动启动一次，不会自动定时执行。单次执行沿用原有时间上限，`propose_compose` 上限 30 秒，`staging_eval` 外层 480 秒且内部超时 450 秒，总时长低于主机 540 秒上限。任务先从训练集生成首轮种子候选，`.candidate` 仅作首轮临时文件并在结束后删除，最终候选保存在单个 artifact 的 `candidateConfig` 中。
 
-角色对话默认使用 v2 套件（`propose-compose-role-dialogue-v2-manifest.json` 与 `role-dialogue-v2.json`，8 条训练加 4 条独立留出，含真多轮与有效前情），角色盲评另发一次模型请求，评估声线、情绪、共情、人设一致性与鲜活度（`liveliness`）五维。需要对比时可通过 `--role-suite v1` 或 `FOLIO_HARNESS_ROLE_SUITE_VERSION=v1` 切回 v1。剧情问答仍使用原文件（`propose-compose-story-qa-manifest.json` 与 `story-qa.json`），只看证据（`evidence`）与引用安全（`citationSafety`）。
+角色对话默认使用 v2 套件（`propose-compose-role-dialogue-v2-manifest.json` 与 `role-dialogue-v2.json`，8 条训练加 4 条独立留出，含真多轮与有效前情），角色盲评另发一次模型请求，评估声线、情绪、共情、人设一致性与鲜活度（`liveliness`）五维。需要对比时可通过 `--role-suite v1` 或 `FOLIO_HARNESS_ROLE_SUITE_VERSION=v1` 切回 v1。
+
+剧情问答默认使用 [v2 套件](../../evals/harness/README.md#剧情问答-v2)。部署时将 `propose-compose-story-qa-v2-manifest.json`、`story-qa-v2.json` 和新编译的评测程序一起放入发布目录，使用 `run-once.py story-qa --check` 预检。10 条训练和 10 条独立留出都检查事实依据与段落引用。每次生成回答后至多追加一次盲评，同一次运行中完全相同的盲评输入复用结果。首轮通过并跑完留出最多请求 80 次，第三轮通过并跑完留出最多请求 120 次。两种情况均受原有 450 秒总预算限制，超时会阻止放量。
 
 轮数通过 `FOLIO_HARNESS_EVOLUTION_ROUNDS` 控制，可选 0 到 3。设为 0 时走旧单轮流程，不写入演进字段，角色 v1 即使全局设了 1 到 3 也会强制用 0。设为 1 时只跑首轮，不做后续改写。设为 3 时含首轮在内最多跑 3 轮，角色 v2 与剧情问答默认用 3。
 
