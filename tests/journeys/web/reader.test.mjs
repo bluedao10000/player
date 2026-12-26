@@ -5,14 +5,14 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { chromium } from 'playwright-core'
-import { createFixture, episode, chapterPath, chatPath, character, answer } from './fixture.mjs'
+import { createFixture, episode, chapterPath, chatPath, character, answer, uuid4 } from './fixture.mjs'
 
 let browser
 const startedAt = new Date().toISOString()
 const runId = startedAt.replace(/[:.]/g, '-') + '-' + randomUUID().slice(0, 8)
 const artifacts = resolve(process.env.FOLIO_TEST_ARTIFACT_DIR || '.local/test-results/web-journeys', runId)
 const report = { schema: 'folio-browser-contracts/v1', runId, startedAt, status: 'running', problems: [],
-  scenarios: ['WEB-01', 'WEB-02', 'WEB-03', 'WEB-04'].map(id => ({ id, status: 'pending' })) }
+  scenarios: ['WEB-01', 'WEB-02', 'WEB-03', 'WEB-04', 'WEB-05'].map(id => ({ id, status: 'pending' })) }
 const saveReport = () => writeFile(resolve(artifacts, 'report.json'), JSON.stringify(report, null, 2) + '\n')
 before(async () => {
   await mkdir(artifacts, { recursive: true })
@@ -146,25 +146,42 @@ test('WEB-03 · a stale recommendation recovers to the same episode before confi
   })
 })
 
-test('WEB-04 · a failed reply preserves the draft and retries the same turn once', { timeout: 30_000 }, async () => {
-  await journey('WEB-04', { turnFailures: 1 }, async ({ page, origin, writes, sessions }) => {
+async function retryTurn(id, options, committedBeforeRetry) {
+  const draft = '今晚还有人陪我等车吗？'
+  await journey(id, options, async ({ page, origin, writes, sessions }) => {
     await page.goto(origin)
     await openButton(page).click()
-    await composer(page).fill('今晚还有人陪我等车吗？')
+    await composer(page).fill(draft)
     await page.getByRole('button', { name: '发送', exact: true }).click()
     const alert = page.getByRole('alert')
     await alert.getByRole('button', { name: '重试', exact: true }).waitFor()
-    assert.equal(await composer(page).inputValue(), '今晚还有人陪我等车吗？')
+    assert.equal(await composer(page).inputValue(), draft)
+    assert.equal(sessions.size, 1)
+    const [session] = sessions.values()
+    assert.match(session.id, uuid4)
+    assert.equal(session.state.turns.length, committedBeforeRetry)
     await alert.getByRole('button', { name: '重试', exact: true }).click()
     await page.getByText(answer, { exact: true }).waitFor()
     assert.equal(await composer(page).inputValue(), '')
     assert.equal(await page.getByText(answer, { exact: true }).count(), 1)
     assert.equal(sessions.size, 1)
-    const turns = writes.filter(write => write.path.includes('/sessions/') && write.body.action === 'speak')
+    const turns = writes.filter(write => write.path.includes('/sessions/'))
     assert.equal(turns.length, 2)
-    assert.equal(turns[0].body.id, turns[1].body.id, 'A retry must retain the idempotency key')
-    assert.equal([...sessions.values()][0].state.turns.length, 1)
+    assert.equal(turns[0].path, `/reader-auth/roleplay/${episode.work}/${episode.chapter}/sessions/${session.id}`)
+    assert.match(turns[0].body.id, uuid4)
+    assert.equal(turns[0].body.action, 'speak')
+    assert.equal(turns[0].body.text, draft)
+    assert.deepEqual(turns[1], turns[0], 'A retry must preserve the session, idempotency key and complete input')
+    assert.equal(session.state.turns.length, 1)
+    assert.equal(session.state.turns[0].id, turns[0].body.id)
+    assert.equal(session.state.turns[0].text, draft)
     assert.equal(new URL(page.url()).pathname, chapterPath)
-    assert.ok(!page.url().includes(encodeURIComponent('今晚还有人陪我等车吗？')))
+    assert.ok(!page.url().includes(encodeURIComponent(draft)))
   })
-})
+}
+
+test('WEB-04 · a failed reply preserves the draft and retries the same turn once', { timeout: 30_000 },
+  () => retryTurn('WEB-04', { turnFailures: 1 }, 0))
+
+test('WEB-05 · a lost response after commit replays the original turn', { timeout: 30_000 },
+  () => retryTurn('WEB-05', { loseFirstResponse: true }, 1))

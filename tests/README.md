@@ -35,7 +35,7 @@ npm run test:journey:web
 npm run test:journey:reader
 ```
 
-Go 契约入口显式记录必跑测试名，并解析 `go test -json -count=1`。缺数据库、假 Go 命令、不可用浏览器、缺构建、零匹配、跳过、失败或超时都会返回非零状态。`--list` / `--dry-run` 仅展示计划，不是验收结果。新根入口不再把默认 `go test ./...` 的退出码直接视作完整验收。严格拒绝空跑的自动判定覆盖 Go 清单和新增 Web 场景；历史 Node 回归仍使用 Node runner，评审需查看实际执行计数，skip 不计为通过。
+Go 契约入口显式覆盖外部 `-skip` 过滤条件，按 `replies.json` 逐名核对送达子用例的启动和通过事件，拒绝空清单和重复名称。它解析 `go test -json -count=1`。缺数据库、假 Go 命令、不可用浏览器、缺构建、零匹配、跳过、失败或超时都会返回非零状态。`--list` / `--dry-run` 仅展示计划，不是验收结果。新根入口不再把默认 `go test ./...` 的退出码直接视作完整验收。严格拒绝空跑的自动判定覆盖 Go 清单和新增 Web 场景；历史 Node 回归仍使用 Node runner，评审需查看实际执行计数，skip 不计为通过。
 
 ## 场景与运行边界
 
@@ -44,7 +44,8 @@ Go 契约入口显式记录必跑测试名，并解析 `go test -json -count=1`�
 | WEB-01 | 首页打开进入对应详情，选择本集角色后直接开始聊天 | [Web 浏览器契约](journeys/web/README.md)，真实 production bundle，API 是严格本地 fixture |
 | WEB-02 | 剧集状态查询接口 503 后可重试，不误记已看 | 同上，不证明后端真实数据库事务 |
 | WEB-03 | 已发布版本变更后恢复到同一集，不掉回首页 | 同上 |
-| WEB-04 | 发送失败保留输入，重试复用请求 ID | 同上；服务端幂等由 Go 契约另外验证 |
+| WEB-04 | 提交前 503 保留输入，重试使用原会话、合法 UUIDv4 和完整原文 | 浏览器比对两次完整写入请求 |
+| WEB-05 | 提交后网关 504，重试只展示一条回答，模拟服务只保留一轮 | Go 会话契约另用固定模型和真实数据库验证调用与扣费各一次 |
 | Reader 会话与计费 | 看过确认、私有会话、重复请求只扣一次、改版/撤回生效 | 真实 Go 路由、Agent、PostgreSQL；模型与内容源 HTTP fixture |
 | Reader 浏览器 | 游客额度/登录恢复、章节恢复、流式回复/回退、已发布媒体展示 | 现有 Go browser tests，真实 API/数据库/Vite 页面；外部执行器固定回复 |
 | 发布与撤回 | 发布可读、未登录发布被拒绝且状态不变、修订冲突、撤回后不可读 | [Ops handoff](../apps/ops/tests/README.md)，真实 Ops/Go/BFF/PostgreSQL；两个 API 模式 |

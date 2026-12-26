@@ -184,6 +184,7 @@ function build(project, command) {
 }
 async function request(url, headers = {}, body, expected = 200) {
   const r = await fetch(url, {
+    redirect: "manual",
     method: body ? "POST" : "GET",
     headers: { "content-type": "application/json", ...headers },
     body: body ? JSON.stringify(body) : undefined,

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { analyzeGoTestOutput, redactLog } from '../../tools/quality/go-contracts.mjs'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { analyzeGoTestOutput, deliverySubtests, redactLog } from '../../tools/quality/go-contracts.mjs'
 
 const packageName = 'folio.local/contract'
 const requiredTests = ['TestReaderJourney']
@@ -9,6 +11,28 @@ const inspect = (events, overrides = {}) => analyzeGoTestOutput(events.map(item 
   packageName, requiredTests, exitCode: 0, ...overrides,
 })
 const complete = [event('run', requiredTests[0]), event('pass', requiredTests[0]), event('pass')]
+
+test('a passing parent cannot cover a filtered fixture without events', () => {
+  const requiredSubtests = deliverySubtests([{ name: 'one case' }])
+  const result = inspect(complete, { requiredSubtests })
+  assert.equal(result.passed, false)
+  assert.deepEqual(result.missingTests, requiredSubtests)
+  assert.throws(() => deliverySubtests([]), /empty/)
+  assert.throws(() => deliverySubtests([{ name: ' ' }]), /Missing/)
+  assert.throws(() => deliverySubtests([{ name: 'one case' }, { name: 'one_case' }]), /Duplicate/)
+})
+
+test('reply delivery runs every fixture even with a GOFLAGS subtest filter', () => {
+  const root = new URL('../../', import.meta.url)
+  const output = execFileSync(process.execPath, ['tools/quality/go-contracts.mjs', '--suite', 'reply-delivery'], {
+    cwd: root, encoding: 'utf8', env: { ...process.env, GOFLAGS: '-skip=^TestSemanticFindingsNeverWithholdReplies$/.*' },
+  })
+  const readJSON = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
+  const report = readJSON(output.match(/^Report: (.+)$/m)[1])
+  const cases = readJSON('apps/agent/evals/reply-contract/replies.json')
+  assert.deepEqual(report.runs[0].passedSubtests, deliverySubtests(cases))
+  assert.equal(report.status, 'passed')
+})
 
 test('accepts completed required contracts and their completed subtests', () => {
   const result = inspect([

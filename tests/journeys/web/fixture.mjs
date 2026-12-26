@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
+import { isDeepStrictEqual } from 'node:util'
 
 const site = new URL('../../../apps/web/dist/site/', import.meta.url)
 export const episode = { work: 'night-station', chapter: 'episode-four', episode: 4, revision: 7, workName: '末班站台' }
@@ -7,6 +8,7 @@ export const chapterPath = `/work/${episode.work}/chapter/${episode.chapter}`
 export const chatPath = `${chapterPath}?roleplay=1&latestRevision=7#episode-roleplay`
 export const character = '小雪'
 export const answer = '先坐一会儿，我陪你等到灯亮。'
+export const uuid4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 const entry = { id: 'platform', character: 'xiaoxue', characterName: character, label: '末班车站', prompt: '还在等谁？', opening: '站台的灯还亮着。' }
 const guest = { id: '70000000-0000-4000-a000-000000000001' }
 const contentType = path => path.endsWith('.js') ? 'text/javascript' : path.endsWith('.css') ? 'text/css' : 'application/octet-stream'
@@ -19,6 +21,7 @@ export async function createFixture(options = {}) {
   })
   const state = { watched: false, guest: false, revision: 7, statusFailures: 0, turnFailures: 0, ...options }
   const writes = [], unexpected = [], sessions = new Map()
+  const committed = new Map()
   const status = () => ({ episode: episode.episode, title: '第四集', workTitle: episode.workName,
     status: 'aired', revision: state.revision, characters: [entry.character] })
   const record = () => ({ ...status(), watched: state.watched, entries: state.watched ? [entry] : [],
@@ -72,7 +75,7 @@ export async function createFixture(options = {}) {
         return json(record())
       }
       if (method === 'POST' && pathname === base + '/sessions') {
-        if (!state.watched || body.scene !== entry.id || body.expectedRevision !== state.revision || body.expectedCharacter !== entry.character)
+        if (!uuid4.test(body.id) || !state.watched || body.scene !== entry.id || body.expectedRevision !== state.revision || body.expectedCharacter !== entry.character)
           return json({ error: 'Invalid scene contract' }, 422)
         if (!sessions.has(body.id)) sessions.set(body.id, { id: body.id, scene: entry.id, revision: state.revision,
           entry, opening: entry.opening, revisionChanged: false, state: { mode: 'acting', turns: [] } })
@@ -82,10 +85,18 @@ export async function createFixture(options = {}) {
         const session = sessions.get(pathname.slice((base + '/sessions/').length))
         if (!session) return json({}, 404)
         if (method === 'POST') {
+          if (!uuid4.test(body.id) || body.action !== 'speak' || !body.text?.trim()) return json({}, 422)
+          const key = session.id + '/' + body.id
+          if (committed.has(key)) return isDeepStrictEqual(committed.get(key), body) ? json(session) : json({}, 409)
           if (state.turnFailures-- > 0) return json({ error: 'temporary inference failure' }, 503)
-          if (body.action !== 'speak' || !body.text?.trim()) return json({}, 422)
-          if (!session.state.turns.some(turn => turn.id === body.id))
-            session.state.turns.push({ id: body.id, text: body.text, answer, mode: 'acting' })
+          committed.set(key, body)
+          session.state.turns.push({ id: body.id, text: body.text, answer, mode: 'acting' })
+          if (state.loseFirstResponse) {
+            state.loseFirstResponse = false
+            // A gateway lost the committed reply. A TCP reset can trigger an
+            // automatic browser retry before the reader sees the retry button.
+            return json({ error: 'upstream response timed out' }, 504)
+          }
         }
         return json(session)
       }

@@ -48,15 +48,35 @@ test("a missing service executable rejects without an uncaught process error", {
   }), /ENOENT/);
 });
 
-test("shutdown kills descendants that ignore TERM and keep inherited pipes open", {
+test("a redirect to a healthy login page is not a healthy service", { timeout: 6000 }, async () => {
+  const value = await port();
+  const code = `require('node:http').createServer((req, res) => {
+    if (req.url === '/healthz') res.writeHead(302, { location: '/login' });
+    else res.writeHead(200);
+    res.end();
+  }).listen(${value}, '127.0.0.1')`;
+  let server;
+  try {
+    await assert.rejects(async () => {
+      server = await startLocalService({
+        command: process.execPath, args: ["-e", code], probe: `http://127.0.0.1:${value}/healthz`,
+        startupTimeoutMs: 1000,
+      });
+    }, /expected HTTP 200, last HTTP 302/);
+  } finally {
+    await server?.stop();
+  }
+});
+
+for (const pipes of ["inherit", "ignore"]) test(`shutdown kills TERM-resistant descendants with stdio=${pipes}`, {
   timeout: 10_000, skip: process.platform === "win32",
 }, async () => {
   const value = await port();
   const code = `
     const child = require('node:child_process').spawn(process.execPath, ['-e',
-      "process.on('SIGTERM',()=>{});setInterval(()=>{},1000);process.send('ready')"],
-      {stdio:['ignore','inherit','inherit','ipc']});
-    child.on('message',()=>{${service(value, 200)}});
+      "process.on('SIGTERM',()=>{});setTimeout(()=>process.exit(),8000);process.send('ready')"],
+      {stdio:['ignore','${pipes}','${pipes}','ipc']});
+    child.on('message',()=>{console.log(child.pid);${service(value, 200)}});
   `;
   let output = "";
   const server = await startLocalService({
@@ -64,5 +84,7 @@ test("shutdown kills descendants that ignore TERM and keep inherited pipes open"
     shutdownTimeoutMs: 100, killTimeoutMs: 2_000, onOutput: chunk => { output += chunk; },
   });
   await server.stop();
-  gone(Number(output.trim()));
+  const pids = output.trim().split(/\s+/).map(Number);
+  assert.equal(pids.length, 2);
+  for (const pid of pids) gone(pid);
 });

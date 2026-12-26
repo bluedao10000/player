@@ -8,33 +8,38 @@ export async function startLocalService({ command, args = [], cwd, env, probe, e
   const grouped = process.platform !== "win32";
   const child = spawn(command, args, { cwd, env, detached: grouped, stdio: ["ignore", "pipe", "pipe"] });
   let didClose = false, startupError;
-  const closed = new Promise(resolve => child.once("close", () => { didClose = true; resolve(); }));
+  child.once("close", () => { didClose = true; });
   child.once("error", error => { startupError = error; onOutput(error.message); });
   child.stdout.on("data", onOutput);
   child.stderr.on("data", onOutput);
   const alive = () => child.exitCode === null && child.signalCode === null && !startupError;
+  // A group may outlive its leader even when no descendant inherits our pipes.
   const signal = name => {
-    if (!child.pid || didClose) return;
+    if (!child.pid || (!grouped && didClose)) return false;
     try {
-      if (grouped) process.kill(-child.pid, name);
-      else child.kill(name);
-    } catch (error) { if (error.code !== "ESRCH") throw error; }
+      return grouped ? process.kill(-child.pid, name) : child.kill(name);
+    } catch (error) {
+      if (error.code === "ESRCH") return false;
+      throw error;
+    }
   };
-  async function waitForClose(timeout) {
-    if (didClose) return true;
-    let timer;
-    try {
-      return await Promise.race([closed.then(() => true), new Promise(resolve => {
-        timer = setTimeout(() => resolve(false), timeout);
-      })]);
-    } finally { clearTimeout(timer); }
+  async function waitForShutdown(timeout) {
+    const deadline = Date.now() + timeout;
+    while (!didClose || (grouped && signal(0))) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) return false;
+      await pause(Math.min(25, remaining));
+    }
+    return true;
   }
-  async function stop() {
-    if (didClose) return;
+  let stopping;
+  const stop = () => stopping ??= shutdown();
+  async function shutdown() {
+    if (!child.pid) return;
     signal("SIGTERM");
-    if (await waitForClose(shutdownTimeoutMs)) return;
+    if (await waitForShutdown(shutdownTimeoutMs)) return;
     signal("SIGKILL");
-    if (await waitForClose(killTimeoutMs)) return;
+    if (await waitForShutdown(killTimeoutMs)) return;
     // Do not let an inherited pipe prevent the failed runner from exiting.
     child.stdout.destroy();
     child.stderr.destroy();
@@ -46,6 +51,7 @@ export async function startLocalService({ command, args = [], cwd, env, probe, e
     const deadline = Date.now() + startupTimeoutMs;
     while (alive() && Date.now() < deadline) {
       const response = await fetch(probe, {
+        redirect: "manual",
         signal: AbortSignal.timeout(Math.max(1, Math.min(2_000, deadline - Date.now()))),
       }).catch(() => undefined);
       if (response) {

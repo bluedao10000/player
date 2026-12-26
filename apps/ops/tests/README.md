@@ -53,8 +53,9 @@ A nonzero exit remains a failure. Missing tooling, startup failures, missing
 assertions or unavailable services must be fixed or reported; do not turn them
 into skips or replace the core services with mocks to make the run green.
 
-Local services have a 30-second readiness deadline and require their declared
-HTTP status. On Linux/macOS, cleanup owns the service process group, waits up to
-five seconds after TERM, then two seconds after KILL. The small runner regression
-suite checks failed startup, a missing executable and inherited-pipe shutdown;
+Local services have a 30-second readiness deadline. Probes and API requests
+check the first HTTP response without following redirects. On Linux/macOS,
+cleanup checks both process-group exit and closure of the parent's pipes, waiting
+up to five seconds after TERM and two seconds after KILL. The runner regression
+suite covers failed startup, redirects and descendants with shared or independent pipes;
 it needs only Node and runs with `node --test scripts/journey-service.test.mjs`.

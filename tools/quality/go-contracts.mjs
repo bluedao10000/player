@@ -10,6 +10,18 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const reader = './apps/api/internal/handler/reader'
 const globalReader = './apps/api/global/internal/handler/reader'
 const target = (packagePath, ...tests) => ({ packagePath, tests })
+const deliveryTest = 'TestSemanticFindingsNeverWithholdReplies'
+
+// Go reports no skip event for subtests filtered out before t.Run.
+export function deliverySubtests(cases) {
+  if (!Array.isArray(cases) || !cases.length) throw new Error('The reply delivery fixture is empty.')
+  const names = cases.map(row => {
+    if (typeof row?.name !== 'string' || !row.name.trim()) throw new Error('Missing reply delivery case name.')
+    return deliveryTest + '/' + row.name.replace(/\s/gu, '_')
+  })
+  if (new Set(names).size !== names.length) throw new Error('Duplicate reply delivery case name.')
+  return names
+}
 
 // These are existing input/output contracts, not a replacement for the complete
 // regression suite. A renamed or removed contract must be reviewed here too.
@@ -20,7 +32,7 @@ export const contractSuites = [
   },
   {
     id: 'reply-delivery', title: 'Reply delivery and bounded hard-validation retries', database: false,
-    targets: [target('./apps/agent/roleplay', 'TestSemanticFindingsNeverWithholdReplies', 'TestHardViolationsRewriteOnce', 'TestProviderFailureAndCancellationAreNotRetried')],
+    targets: [target('./apps/agent/roleplay', deliveryTest, 'TestHardViolationsRewriteOnce', 'TestProviderFailureAndCancellationAreNotRetried')],
   },
   {
     id: 'reader-session', title: 'Private sessions, watched confirmation, idempotent billing and withdrawal', database: true,
@@ -59,7 +71,7 @@ const readerJourneys = {
 }
 
 /** Reject empty, skipped, truncated or failed runs even when Go exits with 0. */
-export function analyzeGoTestOutput(stdout, { packageName, requiredTests, exitCode, signal, timedOut = false, processError = null }) {
+export function analyzeGoTestOutput(stdout, { packageName, requiredTests, requiredSubtests = [], exitCode, signal, timedOut = false, processError = null }) {
   const started = new Set()
   const passed = new Set()
   const failed = new Set()
@@ -82,12 +94,14 @@ export function analyzeGoTestOutput(stdout, { packageName, requiredTests, exitCo
       if (['pass', 'fail', 'skip'].includes(event.Action)) finished.add(event.Test)
     } else if (event.Action === 'pass') packagePassed = true
   }
-  const missing = requiredTests.filter(name => !started.has(name))
+  const missing = [...requiredTests, ...requiredSubtests].filter(name => !started.has(name))
+  const passedSubtests = requiredSubtests.filter(name => started.has(name) && passed.has(name))
   const incomplete = [...started].filter(name => !finished.has(name))
   const requiredPassed = requiredTests.filter(name => started.has(name) && passed.has(name))
   if (!requiredTests.length) problems.push('No required contracts were selected.')
   if (missing.length) problems.push('Required contracts did not run: ' + missing.join(', '))
   if (requiredPassed.length !== requiredTests.length) problems.push('Not every required contract completed successfully.')
+  if (passedSubtests.length !== requiredSubtests.length) problems.push('Not every required subtest completed successfully.')
   if (incomplete.length) problems.push('Tests started but did not finish: ' + incomplete.join(', '))
   if (failed.size) problems.push('Failed tests or packages: ' + [...failed].join(', '))
   if (skipped.size) problems.push('Skipped tests or packages: ' + [...skipped].join(', '))
@@ -98,7 +112,7 @@ export function analyzeGoTestOutput(stdout, { packageName, requiredTests, exitCo
   if (timedOut) problems.push('The runner time limit was exceeded.')
   if (processError) problems.push(processError)
   return {
-    passed: problems.length === 0, requiredTests, passedTests: requiredPassed,
+    passed: problems.length === 0, requiredTests, passedTests: requiredPassed, requiredSubtests, passedSubtests,
     observedTestCount: started.size, skippedTests: [...skipped], failedTests: [...failed],
     missingTests: missing, incompleteTests: incomplete, problems,
   }
@@ -203,7 +217,7 @@ Reports: .local/quality/go-contracts/<suite>/<run-id>/report.json
 Full regressions remain available separately; this runner never deletes tests.
 `
 
-const commandArgs = (item, seconds) => ['test', '-json', '-count=1', '-p=1', '-timeout=' + seconds + 's', item.packagePath,
+const commandArgs = (item, seconds) => ['test', '-json', '-count=1', '-p=1', '-skip=^$', '-timeout=' + seconds + 's', item.packagePath,
   '-run', '^(' + item.tests.join('|') + ')$']
 
 export async function main(argv = process.argv.slice(2)) {
@@ -275,10 +289,13 @@ export async function main(argv = process.argv.slice(2)) {
 
     for (const [index, { suite, item }] of planned.entries()) {
       const args = commandArgs(item, seconds)
+      const requiredSubtests = item.tests.includes(deliveryTest)
+        ? deliverySubtests(JSON.parse(await readFile(join(root, 'apps/agent/evals/reply-contract/replies.json'), 'utf8')))
+        : []
       console.log('[' + suite.id + '] ' + item.packagePath + ' (' + item.tests.length + ' required contracts)')
       const result = await execute(go, args, env, (seconds + 120) * 1000)
       const analysis = analyzeGoTestOutput(result.stdout, {
-        packageName: 'folio.local/' + item.packagePath.slice(2), requiredTests: item.tests, ...result,
+        packageName: 'folio.local/' + item.packagePath.slice(2), requiredTests: item.tests, requiredSubtests, ...result,
       })
       const logStem = String(index + 1).padStart(2, '0') + '-' + suite.id
       // Redact decoded Output strings before serializing so escaped URLs and
@@ -291,7 +308,8 @@ export async function main(argv = process.argv.slice(2)) {
       await writeFile(join(reportDir, logStem + '.stderr.log'), redact(result.stderr), { mode: 0o600 })
       report.runs.push({ suite: suite.id, packagePath: item.packagePath, command: ['go', ...args], ...analysis,
         exitCode: result.exitCode, signal: result.signal, log: logStem + '.jsonl', stderrLog: logStem + '.stderr.log' })
-      console.log('[' + suite.id + '] ' + (analysis.passed ? 'PASS' : 'FAIL') + ' ' + analysis.passedTests.length + '/' + item.tests.length)
+      const details = requiredSubtests.length ? ' + ' + analysis.passedSubtests.length + '/' + requiredSubtests.length + ' subtests' : ''
+      console.log('[' + suite.id + '] ' + (analysis.passed ? 'PASS' : 'FAIL') + ' ' + analysis.passedTests.length + '/' + item.tests.length + details)
       if (!analysis.passed) {
         report.problems.push(...analysis.problems)
         break

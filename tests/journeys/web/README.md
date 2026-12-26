@@ -17,7 +17,8 @@ No live account, production service or paid model is used.
 | WEB-01 | Homepage → episode detail or direct character chat; browsing alone records no watched progress. |
 | WEB-02 | Temporary API failure leaves progress untouched; the visible retry reaches the same chat. |
 | WEB-03 | An outdated recommendation offers the same episode with the new revision before confirmation. |
-| WEB-04 | Failed reply keeps the draft; retry reuses the turn ID and displays one answer. |
+| WEB-04 | A 503 before commit keeps the draft. The retry uses the same session, valid UUIDv4 and original message. |
+| WEB-05 | The fixture commits a turn before a gateway 504. Replaying the same request displays one answer and keeps one stored turn. |
 
 These are **browser contracts**, not full E2E coverage. They do not prove real API,
 database, model quality, delivery configuration, image delivery or authentication
@@ -26,7 +27,7 @@ episode workflows for those boundaries. The broader existing CN and internationa
 browser suites remain available for their domain-specific scenarios.
 
 Each run has its own `.local/test-results/web-journeys/<run-id>/report.json`, with
-the actual status of all four scenarios. Setup and cleanup errors fail the run;
+the actual status of all five scenarios. Setup and cleanup errors fail the run;
 missing browsers or built bundles never become skipped successes. Failure screenshots,
 Playwright traces and fixture request evidence belong to the same run directory.
 Override the parent directory with `FOLIO_TEST_ARTIFACT_DIR` for CI. Compare the
