@@ -63,6 +63,7 @@ struct AgentHero: View {
     let work: Work?
     let artwork: String?
     var episodeAction: (title: String, confirm: () -> Void)?
+    var askFolio: (() -> Void)?
     let open: () -> Void
     @Environment(\.horizontalSizeClass) private var widthClass
     @Environment(\.dynamicTypeSize) private var textSize
@@ -80,7 +81,7 @@ struct AgentHero: View {
     var body: some View {
         let regular = widthClass == .regular
         let radius: CGFloat = regular ? 28 : 22
-        let titleSize: CGFloat = regular ? 49 : 41
+        let titleSize: CGFloat = regular ? 43 : 33
         let shape = RoundedRectangle(cornerRadius: radius)
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
@@ -106,6 +107,9 @@ struct AgentHero: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, 20)
+                    if let hook = episode?.hook, !hook.isEmpty {
+                        Text(hook).font(.subheadline).foregroundStyle(starlight).lineLimit(3).padding(.top, 12)
+                    }
                     if episode == nil {
                         Text(summary)
                             .font(.subheadline)
@@ -130,9 +134,10 @@ struct AgentHero: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("agent-hero")
             if let episodeAction {
-                Button(action: episodeAction.confirm) { heroAction(episodeAction.title) }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("agent-roleplay-confirm")
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 16) { actions(episodeAction) }.fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading, spacing: 4) { actions(episodeAction) }
+                }
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -152,6 +157,21 @@ struct AgentHero: View {
         .clipShape(shape)
         .overlay { shape.strokeBorder(.white.opacity(0.19), lineWidth: 1).allowsHitTesting(false) }
         .contentShape(shape)
+    }
+
+    @ViewBuilder private func actions(_ episode: (title: String, confirm: () -> Void)) -> some View {
+        Button(action: episode.confirm) { heroAction(episode.title) }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("agent-roleplay-confirm")
+        if let askFolio {
+            Button(action: askFolio) {
+                Label("问 Folio", systemImage: "text.bubble")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(starlight)
+                    .frame(minHeight: 44).padding(.top, 8)
+            }
+            .accessibilityHint("打开剧情陪聊")
+            .accessibilityIdentifier("episode-companion")
+        }
     }
 
     private func heroAction(_ label: String) -> some View {

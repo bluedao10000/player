@@ -10,8 +10,7 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
   const headers = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex', 'Content-Type': 'application/json'}
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') return new Response(null, {status: 405, headers})
-  const rawRoleplay = roleplayRequest(path, post)
-  const roleplay = rawRoleplay === 'suggestions' ? undefined : rawRoleplay
+  const roleplay = roleplayRequest(path, post)
   const authorization = request.headers.get('authorization')
   if ((path === 'weekly-follows' || roleplay === 'account') && !/^Bearer [a-f0-9]{64}$/i.test(authorization ?? '')) return new Response(null, {status: 401, headers})
   const exploration = explorationRequestAllowed(path, post)
@@ -20,7 +19,7 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
   // Native clients store the grant in Keychain. Never derive identity from web cookies
   // or accept an IP from the caller. An account credential always takes precedence.
   const provision = path === 'guest/session'
-  const chat = roleplay === 'reader' || roleplay === 'turn' || exploration
+  const chat = roleplay === 'reader' || roleplay === 'turn' || roleplay === 'suggestions' || exploration
   const events = !post && explorationTurnEventsPath(path)
   const cursor = events ? request.headers.get('last-event-id') : null
   if (cursor !== null && !isExplorationSequence(cursor)) return new Response(null, {status: 400, headers})
@@ -48,7 +47,9 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
         ...(guest ? { 'X-Guest-Token': guest } : {}),
         ...(clientIP && (provision || (guest && chat && post)) ? { 'X-Guest-IP': clientIP } : {}),
       },
-      body, signal: events ? request.signal : AbortSignal.timeout(roleplay === 'turn' ? 40000 : 15000),
+      body, signal: events ? request.signal
+        : roleplay === 'suggestions' ? AbortSignal.any([request.signal, AbortSignal.timeout(12000)])
+        : AbortSignal.timeout(roleplay === 'turn' ? 40000 : 15000),
     })
     if (events && r.ok) {
       if (!r.body || r.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'text/event-stream') {

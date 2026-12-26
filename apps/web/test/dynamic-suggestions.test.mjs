@@ -22,15 +22,16 @@ before(async () => {
 })
 after(() => vite?.close())
 
-test('roleplay suggestions route is allowed for domestic Web proxy (guest & account) and closed on iOS', async () => {
+test('roleplay suggestions route is allowed for domestic Web and iOS proxies (guest & account)', async () => {
   const session = '11111111-1111-4111-8111-111111111111'
   const path = `roleplay/lantern-ferry/ep-1/sessions/${session}/suggestions`
   assert.equal(roleplayRequest(path, true), 'suggestions')
   assert.equal(roleplayRequest(path, false), undefined)
 
-  let upstreamCalls = 0
+  let upstreamCalls = 0, lastHeaders
   const upstream = createHttpServer((req, res) => {
     upstreamCalls++
+    lastHeaders = req.headers
     res.writeHead(200, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify({ turnId: '22222222-2222-4222-8222-222222222222', suggestions: ['我坐这儿。'] }))
   })
@@ -41,13 +42,8 @@ test('roleplay suggestions route is allowed for domestic Web proxy (guest & acco
     const token = 'a'.repeat(64)
     const body = JSON.stringify({ turnId: '22222222-2222-4222-8222-222222222222', locale: 'zh-CN' })
 
-    // iOS proxy must reject with 404 without forwarding upstream.
-    const iosRes = await iosAccountRequest(new Request('https://example.org/ios/' + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body,
-    }), path)
-    assert.equal(iosRes.status, 404)
+    const iosUrl = 'https://example.org/ios-account/' + path
+    assert.equal((await iosAccountRequest(new Request(iosUrl), path)).status, 404)
     assert.equal(upstreamCalls, 0)
 
     // Web proxy rejects GET on /suggestions.
@@ -84,6 +80,22 @@ test('roleplay suggestions route is allowed for domestic Web proxy (guest & acco
     }), path)
     assert.equal(webGuest.status, 200)
     assert.equal(upstreamCalls, 2)
+
+    const iosPost = headers => iosAccountRequest(new Request(iosUrl, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body,
+    }), path, '127.0.0.1')
+    const guestHeaders = { 'X-Guest-Token': 'b'.repeat(64), 'X-Guest-IP': '192.0.2.1' }
+    const iosGuest = await iosPost(guestHeaders)
+    assert.equal(iosGuest.status, 200)
+    assert.equal(iosGuest.headers.get('cache-control'), 'private, no-store')
+    assert.equal(lastHeaders['x-guest-token'], 'b'.repeat(64))
+    assert.equal(lastHeaders['x-guest-ip'], '127.0.0.1')
+    const iosAccount = await iosPost({ ...guestHeaders, Authorization: 'Bearer ' + token })
+    assert.equal(iosAccount.status, 200)
+    assert.equal(lastHeaders.authorization, 'Bearer ' + token)
+    assert.equal(lastHeaders['x-guest-token'], undefined)
+    assert.equal(lastHeaders['x-guest-ip'], undefined)
+    assert.equal(upstreamCalls, 4)
   } finally {
     process.env.KNOWLEDGE_API_URL = prevApi
     upstream.close()

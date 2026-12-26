@@ -179,6 +179,8 @@ struct RoleplayEpisode: Decodable {
   struct Scene: Decodable, Identifiable {
     let id, characterName, label, prompt: String
     let readerIdentity, character: String?
+    var readerStarters: [String]? = nil
+    var moodPortraits: [String: String]? = nil
     var identityLabel: String { readerIdentity.map { "这次，你是 " + $0 } ?? "这次就做你自己" }
   }
   struct Previous: Decodable {
@@ -202,7 +204,7 @@ struct RoleplayEpisode: Decodable {
   let status: String
   let watched: Bool?
   let revision: Int64?
-  var characterAvailable: Bool? = nil
+  var characters: [String]? = nil
   let entries: [Scene]?
   let sessions: [Previous]?
   let editorial: Editorial?
@@ -596,6 +598,48 @@ private struct RoleplaySharePreview: View {
   }
 }
 
+private struct RoleplaySpeaker: View {
+  let scene: RoleplayEpisode.Scene
+  let portrait: String?
+  var mood: String?
+
+  private var emotion: String? {
+    switch mood {
+    case "guarded": "戒备"
+    case "wavering": "动摇"
+    case "flustered": "微慌"
+    case "warm": "柔和"
+    case "sharp": "锋利"
+    default: nil
+    }
+  }
+
+  private var fallback: some View {
+    Artwork(path: portrait, monogram: scene.characterName, imageAlignment: .top)
+  }
+
+  var body: some View {
+    HStack(spacing: 8) {
+      Group {
+        if let mood, let reference = scene.moodPortraits?[mood],
+           let url = LibraryAPI.image(reference.hasPrefix("/i/") ? "https://img.codeiy.com" + reference : reference) {
+          ReaderArtworkImage(url: url) { phase in
+            if case .success(let image) = phase {
+              image.resizable().scaledToFill()
+            } else { fallback }
+          }
+        } else { fallback }
+      }
+      .frame(width: 34, height: 34).clipShape(Circle()).accessibilityHidden(true)
+      Text(scene.characterName).font(.subheadline.weight(.semibold)).foregroundStyle(starlight)
+      if let emotion {
+        Text(emotion).font(.caption).foregroundStyle(sky)
+          .padding(.horizontal, 9).padding(.vertical, 4).background(surfaceElevated, in: Capsule())
+      }
+    }
+  }
+}
+
 private struct RoleplayLine: View {
   let name, line, messageID: String
   let animate: Bool
@@ -657,6 +701,100 @@ private struct RoleplayLine: View {
   }
 }
 
+extension RoleplayEpisode.Scene {
+  func replies(opening: String?) -> [String] {
+    let options = (readerStarters ?? []).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    return ChatSuggestions.unique(options.isEmpty ? [prompt] : options, limit: 3, excluding: opening ?? "")
+  }
+}
+
+extension RoleplaySession {
+  var suggestionTurn: Turn? {
+    guard canSpeak, !revisionChanged, let turn = state.turns.last(where: {
+      $0.mode == "acting" && $0.text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+        && $0.answer?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+    }), let answer = turn.answer, answer.contains(where: { !$0.isWhitespace && !"….。—-".contains($0) })
+    else { return nil }
+    return turn
+  }
+}
+
+struct NextReplies: Decodable {
+  let turnId: String
+  let rerollId: String?
+  let suggestions: [String]
+
+  func options(for turn: RoleplaySession.Turn) -> [String]? {
+    guard turnId == turn.id, (rerollId ?? "") == (turn.rerollId ?? "") else { return nil }
+    return ChatSuggestions.unique(suggestions, limit: 2)
+  }
+}
+
+private struct NextReplyPanel: View {
+  let path: String
+  let turn: RoleplaySession.Turn
+  let companionTap: Int
+  @Binding var draft: String
+  @FocusState.Binding var focused: Bool
+  @Environment(Shelf.self) private var shelf
+  @State private var expanded = false
+  @State private var loading = false
+  @State private var cached: [String]?
+  @State private var highlighted = false
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack(spacing: 8) {
+        Button {
+          expanded.toggle()
+          if expanded {
+            focused = false
+            loading = cached == nil
+          }
+        } label: {
+          Label(loading ? "想想怎么接…" : expanded ? "收起建议" : "怎么接？",
+            systemImage: expanded ? "chevron.down" : "sparkles")
+            .font(.subheadline.weight(.medium)).foregroundStyle(sky)
+            .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("roleplay-next")
+        .background(highlighted ? sky.opacity(0.15) : .clear, in: Capsule().inset(by: -4))
+        if loading { ProgressView().controlSize(.small) }
+        if expanded && !loading && cached?.isEmpty != false {
+          Text(cached == nil ? "暂时没连上，稍后再试。" : "这句没有合适的建议。")
+            .font(.footnote).foregroundStyle(editorialMuted)
+        }
+      }
+      if expanded, let cached, !cached.isEmpty {
+        DraftSuggestions(questions: cached, draft: $draft, focused: $focused)
+      }
+    }
+    .onChange(of: companionTap) {
+      if cached?.isEmpty == false { expanded = true }
+      else if !expanded { highlighted = true }
+    }
+    .task(id: highlighted) {
+      guard highlighted else { return }
+      try? await Task.sleep(for: .seconds(1.4))
+      highlighted = false
+    }
+    .task(id: expanded) {
+      guard expanded, cached == nil else { return }
+      let reader = shelf.readerGeneration
+      var body = ["turnId": turn.id, "locale": "zh-CN"]
+      if let reroll = turn.rerollId, !reroll.isEmpty { body["rerollId"] = reroll }
+      let data = try? await shelf.chatCall(path + "/suggestions", body)
+      guard !Task.isCancelled, reader == shelf.readerGeneration else { return }
+      loading = false
+      if let data, let response = try? JSONDecoder().decode(NextReplies.self, from: data) {
+        cached = response.options(for: turn)
+      }
+    }
+    .onDisappear { expanded = false; loading = false }
+    .onChange(of: expanded) { if !expanded { loading = false } }
+  }
+}
+
 private struct EpisodeRoleplayPanel: View {
   let work, chapter, title: String
   let expectedRevision: Int64?
@@ -690,6 +828,8 @@ private struct EpisodeRoleplayPanel: View {
   @State private var pending: (id: String, text: String)?
   @State private var sent = 0
   @State private var arrivingID: String?
+  @State private var reaction: CompanionReaction?
+  @State private var companionTap = 0
   @State private var highlight: RoleplayHighlight?
   @State private var showGuess = false
   @State private var feedback: String?
@@ -977,7 +1117,7 @@ private struct EpisodeRoleplayPanel: View {
     let entry = catalogWork?.chapters?.first { $0.slug == chapter }
     let image = entry?.image
     return VStack(alignment: .leading, spacing: 8) {
-      if LibraryAPI.image(image) != nil {
+      if showIntro && LibraryAPI.image(image) != nil {
         Artwork(path: image, imageAlignment: .top).frame(height: 116)
           .overlay(LinearGradient(colors: [ink.opacity(0.03), ink.opacity(0.38)],
             startPoint: .top, endPoint: .bottom))
@@ -999,25 +1139,11 @@ private struct EpisodeRoleplayPanel: View {
 
   private static let messageLimit = 1500
 
-  @ViewBuilder private func openingSuggestion(_ prompt: String) -> some View {
-    let edit: (String) -> Void = {
-      guard draft.isEmpty, pending == nil, !busy, !loading else { return }
-      draft = $0
-      composerFocused = true
-    }
-    if prompt.unicodeScalars.count > Self.messageLimit {
-      Button { edit(prompt) } label: {
-        Label("编辑开场台词", systemImage: "pencil")
-      }
-      .buttonStyle(EditorialButtonStyle(fullWidth: false))
-      .accessibilityIdentifier("roleplay-edit-opening-suggestion")
-    } else {
-      VStack(alignment: .leading, spacing: 8) {
-        Text("点按填入，可修改后发送").font(.caption).foregroundStyle(editorialMuted)
-        ConversationChips(questions: [prompt], edit: edit)
-          .fixedSize(horizontal: false, vertical: true)
-      }
-    }
+  private func companion(_ room: RoleplaySession, _ scene: RoleplayEpisode.Scene) -> CompanionContext? {
+    guard room.canSpeak, let id = scene.character, let people = catalogWork?.characters,
+          let slug = ChatCast.identities(people)[id] else { return nil }
+    return CompanionContext(key: work + "/" + slug, name: scene.characterName,
+      session: room.id, focused: composerFocused, reaction: reaction, onTap: { companionTap += 1 })
   }
 
   private func dialogue(_ episode: RoleplayEpisode, _ room: RoleplaySession, _ scene: RoleplayEpisode.Scene) -> some View {
@@ -1025,11 +1151,14 @@ private struct EpisodeRoleplayPanel: View {
     let milestones = room.milestones
     let ended = !room.canSpeak
     let rerollTarget = availableReroll(in: room)?.id
-    return ConversationThread(latest: pending?.id ?? turns.last?.id, sent: sent) {
+    return ConversationThread(latest: pending?.id ?? turns.last?.id, sent: sent, companion: companion(room, scene)) {
       stage(scene, showIntro: turns.isEmpty && pending == nil)
       if let opening = room.opening, !opening.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-        RoleplayLine(name: scene.characterName, line: opening, messageID: room.id, animate: false,
-          feedback: $feedback)
+        VStack(alignment: .leading, spacing: 8) {
+          RoleplaySpeaker(scene: scene, portrait: portrait(scene))
+          RoleplayLine(name: scene.characterName, line: opening, messageID: room.id, animate: false,
+            feedback: $feedback)
+        }
       } else if turns.isEmpty && pending == nil && !ended {
         HStack(spacing: 12) {
           Artwork(path: portrait(scene), monogram: scene.characterName)
@@ -1038,21 +1167,34 @@ private struct EpisodeRoleplayPanel: View {
             .font(.headline).fixedSize(horizontal: false, vertical: true)
         }
       }
-      if !ended && turns.isEmpty && pending == nil && draft.isEmpty && !composerFocused && trialNotice == nil
-          && !scene.prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-        openingSuggestion(scene.prompt).disabled(busy || loading)
+      if !ended && turns.isEmpty && pending == nil && trialNotice == nil {
+        let replies = scene.replies(opening: room.opening)
+        if !replies.isEmpty && (replies.count > 1 || draft.isEmpty) {
+          VStack(alignment: .leading, spacing: 8) {
+            Text("选一句再改，或自己写").font(.caption).foregroundStyle(editorialMuted)
+            DraftSuggestions(questions: replies, draft: $draft, focused: $composerFocused)
+          }.disabled(busy || loading)
+        }
       }
       ForEach(turns) { turn in
         VStack(alignment: .leading, spacing: 14) {
           if let text = turn.text { ConversationReaderLine(text: text) }
           if let answer = turn.answer {
-            RoleplayLine(name: scene.characterName, line: answer, messageID: turn.replyID, animate: arrivingID == turn.id,
-                         mood: turn.mood, cue: turn.cue, milestone: milestones[turn.id],
-                         share: turn.mode == nil || turn.mode == "acting" ? {
-                           highlight = RoleplayHighlight(room: room, through: turn)
-                         } : nil,
-                         reroll: rerollTarget == turn.id ? { askToReroll() } : nil,
-                         feedback: $feedback)
+            VStack(alignment: .leading, spacing: 8) {
+              RoleplaySpeaker(scene: scene, portrait: portrait(scene), mood: turn.mood)
+              RoleplayLine(name: scene.characterName, line: answer, messageID: turn.replyID, animate: arrivingID == turn.id,
+                mood: turn.mood, cue: turn.cue, milestone: milestones[turn.id],
+                share: turn.mode == nil || turn.mode == "acting" ? {
+                  highlight = RoleplayHighlight(room: room, through: turn)
+                } : nil,
+                reroll: rerollTarget == turn.id ? { askToReroll() } : nil,
+                feedback: $feedback)
+              if rerollTarget == turn.id && pendingReroll == nil {
+                Button("换个回答", systemImage: "arrow.clockwise") { askToReroll() }
+                  .font(.footnote.weight(.medium)).foregroundStyle(sky).frame(minHeight: 44)
+                  .accessibilityIdentifier("roleplay-reroll-inline")
+              }
+            }
             rerollStatus(turn.id)
           }
         }.conversationTurn(turn.id)
@@ -1091,6 +1233,11 @@ private struct EpisodeRoleplayPanel: View {
       if !ended {
         if let trialNotice { TrialPrompt(notice: trialNotice, signIn: $signIn) }
         if let feedback { Text("已在本机标记 · " + feedback).font(.footnote).foregroundStyle(editorialMuted) }
+        if !busy && !loading && pending == nil && trialNotice == nil, let turn = room.suggestionTurn {
+          NextReplyPanel(path: path + "/sessions/" + room.id, turn: turn, companionTap: companionTap, draft: $draft,
+            focused: $composerFocused)
+            .id([String(accountID), room.id, String(episode.revision ?? 0), scene.id, turn.id, turn.rerollId ?? ""])
+        }
         ConversationComposer(draft: Binding(get: { pending == nil ? draft : "" }, set: { draft = $0 }),
           placeholder: turns.isEmpty ? (room.opening == nil ? "写下第一句话…" : "想对\(scene.characterName)说什么？") : "接着\(scene.characterName)的话聊…",
           identifier: "roleplay-question", limit: Self.messageLimit,
@@ -1371,7 +1518,8 @@ private struct EpisodeRoleplayPanel: View {
     install(room)
   }
 
-  private func install(_ room: RoleplaySession) {
+  private func install(_ room: RoleplaySession, reaction: CompanionReaction? = nil) {
+    self.reaction = reaction
     chat = room
     loadedRoomReload = reload
     activeScene = room.entry?.id ?? activeScene
@@ -1435,7 +1583,7 @@ private struct EpisodeRoleplayPanel: View {
         try activeRoom.validate(updated)
         guard operation.wasApplied(in: updated, replacing: chat) else { throw URLError(.badServerResponse) }
         arrivingID = nil
-        install(updated)
+        install(updated, reaction: CompanionReaction(turns: updated.state.turns, request: operation.id, replacing: target.id))
       } catch {
         guard reader == accountID else { return }
         await rerollFailed(error, target: target.id)
@@ -1537,7 +1685,7 @@ private struct EpisodeRoleplayPanel: View {
       } else if action == "speak" {
         throw URLError(.badServerResponse)
       }
-      install(next)
+      install(next, reaction: action == "speak" ? CompanionReaction(turns: next.state.turns, request: id) : nil)
     }
   }
 

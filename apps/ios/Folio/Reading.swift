@@ -35,25 +35,24 @@ struct Destination: View {
       ActivityGuessDetail(guess: guess, title: title)
     case .world(let work, let session):
       RemotePage(path: "works/" + work) { (w: World) in
-        let context = ExplorationContext(work: work, title: w.work.title, edition: w.work.edition, session: session)
-        ExplorationDetail(context: context) {
-          Cover(path: w.work.image, title: w.work.title, label: w.work.edition, height: 268)
-          if !w.premise.isEmpty { Text(w.premise).lineLimit(2).foregroundStyle(editorialMuted) }
-        } details: {
-          Links(title: "角色", items: w.characters) { .person(work, $0, session) }
-          ForEach(Array(w.stories.enumerated().reversed()), id: \.offset) { _, story in
-            Links(title: story.title, items: story.chapters) { .chapter(work, $0, nil, session) }
-          }
-        }.navigationTitle(w.work.title)
+        WorkOverview(world: w, session: session)
       }
     case .person(let work, let slug, let session):
       RemotePage(path: "works/\(work)/characters/\(slug)") { (p: Person) in
         DetailScroll {
-          Cover(path: p.person.image, title: p.person.title, label: p.person.subtitle, height: 294)
+          HStack(alignment: .center, spacing: 16) {
+            Artwork(path: p.person.image, monogram: p.person.title, imageAlignment: .top)
+              .frame(width: 98, height: 118).clipShape(.rect(cornerRadius: 20))
+            VStack(alignment: .leading, spacing: 6) {
+              if let title = p.worldTitle {
+                NavigationLink(title, value: Page.world(work, session)).font(.subheadline).foregroundStyle(sky)
+              }
+              Text(p.person.title).font(.title.bold()).accessibilityAddTraits(.isHeader)
+              Text(p.person.subtitle).font(.subheadline).foregroundStyle(editorialMuted)
+            }
+          }
+          CharacterActions(work: work, person: p, session: session)
           if let intro = p.intro, !intro.isEmpty { Prose(text: intro) }
-          ExplorationEntry(context: .init(work: work, title: p.worldTitle ?? p.person.title,
-            edition: p.edition ?? "", location: p.person.title, person: p.person.title, session: session))
-          CharacterRoleplayLink(work: work, person: p)
           Links(title: "出场章节", items: p.chapters) { .chapter(work, $0, nil, session) }
           Links(title: "相关场景", items: p.scenes) { .scene(work, $0, session) }
         }.navigationTitle(p.person.title)
@@ -88,6 +87,7 @@ struct Destination: View {
 
 private struct RoleplayLink: View {
   let work, chapter, title: String
+  var label = "进入角色对话"
   @Environment(Shelf.self) private var shelf
   @Environment(\.openRoleplay) private var openRoleplay
   @State private var available = false
@@ -96,7 +96,7 @@ private struct RoleplayLink: View {
     Group {
       if available {
         Button { openRoleplay(.init(work: work, chapter: chapter, title: title), nil) } label: {
-          Label("进入角色对话", systemImage: "person.bubble").frame(minHeight: 44)
+          Label(label, systemImage: "person.bubble").frame(minHeight: 44)
         }.buttonStyle(EditorialButtonStyle(prominent: true)).accessibilityIdentifier("chapter-roleplay-entry")
       } else {
         Color.clear.frame(height: 0).task(id: shelf.accountReady) {
@@ -111,41 +111,87 @@ private struct RoleplayLink: View {
   }
 }
 
-private struct CharacterRoleplayLink: View {
-  let work: String
-  let person: Person
+private struct WorkOverview: View {
+  let world: World
+  let session: String?
   @Environment(Shelf.self) private var shelf
-  @Environment(\.openRoleplay) private var openRoleplay
-  @State private var availableChapter: String?
+  @Environment(\.readerCatalog) private var catalog
+  @State private var newestFirst = true
 
   var body: some View {
-    Group {
-      if let availableChapter {
-        Button {
-          openRoleplay(.init(work: work, chapter: availableChapter, title: person.worldTitle ?? person.person.title,
-            selection: .character(person.person.slug)), nil)
-        } label: {
-          Label("和\(person.person.title)说话", systemImage: "person.bubble")
+    let work = world.work
+    let chapters = world.chapters ?? world.stories.flatMap(\.chapters)
+    let film = work.format == "film"
+    let descending = newestFirst && !film
+    let stories = world.stories.isEmpty ? [Storyline(title: film ? "片段" : "分集", chapters: chapters)] : world.stories
+    let recent = shelf.activityConversations.filter { $0.work == work.slug }
+    DetailScroll {
+      Cover(path: work.image, title: work.title, label: work.edition, height: 202)
+      VStack(spacing: 10) {
+        if let latest = film ? chapters.first : chapters.last {
+          RoleplayLink(work: work.slug, chapter: latest.slug, title: work.title,
+            label: film ? "聊这部电影" : latest.episode.map { "聊第 \($0) 集" } ?? "聊最新一集")
         }
-        .buttonStyle(EditorialButtonStyle(fullWidth: false))
-        .accessibilityIdentifier("character-roleplay-entry")
-      } else {
-        Color.clear.frame(height: 0).accessibilityHidden(true)
-          .task(id: shelf.accountReady) { await findAvailableChapter() }
+        ExplorationEntry(context: .init(work: work.slug, title: work.title, edition: work.edition, session: session))
       }
-    }
+      if !world.characters.isEmpty {
+        ReaderSection(title: "找角色聊聊") {
+          ScrollView(.horizontal) {
+            ChatPortraits(work: work, people: world.characters, chapters: chapters, session: session)
+          }.scrollIndicators(.hidden)
+        }
+      }
+      if !recent.isEmpty {
+        ReaderSection(title: "接着聊") {
+          ActivityConversationRows(conversations: Array(recent.prefix(3)), catalog: catalog,
+            identifierPrefix: "work-conversation-")
+        }
+      }
+      if !world.premise.isEmpty { Text(world.premise).lineLimit(3).foregroundStyle(editorialMuted) }
+      if !film && chapters.count > 1 {
+        Button(newestFirst ? "最新在前 ↓" : "正序 ↑") { newestFirst.toggle() }
+          .font(.subheadline.weight(.medium)).foregroundStyle(sky).frame(minHeight: 44)
+          .accessibilityIdentifier("work-episode-order")
+      }
+      ForEach(Array((descending ? Array(stories.reversed()) : stories).enumerated()), id: \.offset) { _, story in
+        Links(title: story.title, items: descending ? Array(story.chapters.reversed()) : story.chapters) {
+          .chapter(work.slug, $0, nil, session)
+        }
+      }
+      Links(title: "角色资料", items: world.characters) { .person(work.slug, $0, session) }
+    }.navigationTitle(work.title)
   }
+}
 
-  private func findAvailableChapter() async {
-    guard shelf.accountReady else { return }
-    let query = [URLQueryItem(name: "character", value: person.person.slug)]
-    for chapter in person.chapters.reversed().prefix(8) {
-      guard !Task.isCancelled else { return }
-      if let data = try? await shelf.call("roleplay/\(work)/\(chapter.slug)/status", query: query),
-         let status = try? JSONDecoder().decode(RoleplayEpisode.self, from: data),
-         status.status == "aired", status.characterAvailable == true, !Task.isCancelled {
-        availableChapter = chapter.slug
-        return
+private struct CharacterActions: View {
+  let work: String
+  let person: Person
+  let session: String?
+  @Environment(\.readerCatalog) private var catalog
+  @Environment(\.openRoleplay) private var openRoleplay
+
+  var body: some View {
+    let source = catalog?.items.first { $0.slug == work }
+    let title = person.worldTitle ?? person.person.title
+    let people = source?.characters ?? []
+    let cast = people.contains { $0.slug == person.person.slug } ? people : people + [person.person]
+    let lookup = ChatCast(work: work, title: title, chapters: person.chapters + (source?.chapters ?? []),
+      people: cast, showing: [person.person])
+    ChatCastLinks(cast: lookup) { routes in
+      VStack(spacing: 10) {
+        if let route = routes[person.person.slug], let episode = route.episode {
+          Button { openRoleplay(route, nil) } label: {
+            Label("和\(person.person.title)说话 · 第 \(episode) 集", systemImage: "person.bubble")
+          }
+          .buttonStyle(EditorialButtonStyle(prominent: true))
+          .accessibilityIdentifier("character-roleplay-entry")
+        }
+        ExplorationEntry(context: .init(work: work, title: title, edition: person.edition ?? "",
+          location: person.person.title, person: person.person.title, session: session,
+          characterTopics: person.characterTopics, portrait: person.person.image, personSlug: person.person.slug))
+        NavigationLink("进入作品对话", value: Page.exploration(.init(work: work, title: title,
+          edition: person.edition ?? "", session: session)))
+          .font(.subheadline).foregroundStyle(sky).frame(minHeight: 44)
       }
     }
   }
@@ -224,14 +270,14 @@ struct Reader: View {
     DetailScroll {
       Cover(path: data.chapter.image, title: data.chapter.title,
         label: data.chapter.subtitle, height: 204)
-      if let intro = data.chapter.intro, !intro.isEmpty {
-        Text(intro).font(.title3.weight(.medium)).foregroundStyle(sky)
-      }
       RoleplayLink(work: work, chapter: data.chapter.slug, title: data.worldTitle)
       ExplorationEntry(context: .init(
         work: work, title: data.worldTitle, edition: data.edition ?? "",
         chapter: data.chapter.slug, location: data.chapter.title, session: session
       ))
+      if let intro = data.chapter.intro, !intro.isEmpty {
+        Text(intro).font(.title3.weight(.medium)).foregroundStyle(sky)
+      }
       if let block = source {
         Prose(text: block.text)
           .accessibilityIdentifier("passage-" + block.key)

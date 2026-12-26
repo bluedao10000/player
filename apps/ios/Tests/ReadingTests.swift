@@ -224,6 +224,112 @@ final class ReadingTests: XCTestCase {
     }
 
     @MainActor
+    func testChatFromDiscoveryProtectsDraftAndRequestsNextLineOnDemand() async throws {
+        let site = try roleplayEntryFixture("entry-chat")
+        try await resetRoleplayEntryFixture(site)
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site.absoluteString
+        app.launch()
+        try await resetFixtureReader(app, site: site, signInAfterLogout: false)
+        app.tabBars.buttons["发现"].tap()
+        let cast = app.buttons["chat-cast-lighthouse-signal-keeper"]
+        XCTAssertTrue(cast.waitForExistence(timeout: 10))
+        XCTAssertTrue(cast.label.contains("第 2 集"))
+        capture("发现 · 找角色聊聊", app)
+        cast.tap()
+        let watch = app.buttons["roleplay-confirm"]
+        XCTAssertTrue(watch.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["chat-suggestion-你一直在等我吗？"].exists)
+        watch.tap()
+        let draft = app.descendants(matching: .any)["roleplay-question"].firstMatch
+        XCTAssertTrue(draft.waitForExistence(timeout: 12))
+        let first = app.buttons["chat-suggestion-你一直在等我吗？"]
+        let second = app.buttons["chat-suggestion-今晚换我守灯吧。"]
+        XCTAssertTrue(first.waitForExistence(timeout: 8))
+        let actor = app.buttons["companion-actor"]
+        let restore = app.buttons["companion-show"]
+        if restore.exists { restore.tap() }
+        guard actor.waitForExistence(timeout: 8) else { return XCTFail("未显示角色小人") }
+        let center = draft.frame.midX
+        let entered = NSPredicate { _, _ in actor.frame.midX >= center - 30 }
+        let walk = XCTNSPredicateExpectation(predicate: entered, object: nil)
+        await fulfillment(of: [walk], timeout: 6)
+        XCTAssertFalse(app.buttons["chat-suggestion-海上安静下来。"].exists)
+        capture("角色开场 · 两句可编辑建议", app)
+        let point = actor.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let original = actor.frame.midX
+        point.press(forDuration: 0.1, thenDragTo: point.withOffset(CGVector(dx: 82, dy: 0)))
+        XCTAssertGreaterThan(actor.frame.midX, original + 45)
+        app.buttons["companion-hide"].tap()
+        XCTAssertTrue(restore.waitForExistence(timeout: 3))
+        XCTAssertFalse(actor.exists)
+        restore.tap()
+        XCTAssertTrue(actor.waitForExistence(timeout: 6))
+        first.tap()
+        XCTAssertEqual(draft.value as? String, "你一直在等我吗？")
+        XCTAssertTrue(app.buttons["companion-compact"].waitForExistence(timeout: 3))
+        capture("输入时收起小人", app)
+        second.tap()
+        XCTAssertEqual(draft.value as? String, "今晚换我守灯吧。")
+        app.buttons["发送"].tap()
+        let next = app.buttons["roleplay-next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 8))
+        XCTAssertTrue(actor.waitForExistence(timeout: 3))
+        actor.tap()
+        let before = try await roleplayEntryState(site)
+        XCTAssertEqual(before.events, ["confirm", "open:signal-deck", "speak"])
+        next.tap()
+        let reply = app.buttons["chat-suggestion-我陪你一起等。"]
+        XCTAssertTrue(reply.waitForExistence(timeout: 10))
+        capture("怎么接 · 按需提供建议", app)
+        reply.tap()
+        XCTAssertEqual(draft.value as? String, "我陪你一起等。")
+        draft.typeText("!")
+        app.buttons["chat-suggestion-那你先歇一会儿。"].tap()
+        XCTAssertEqual(draft.value as? String, "我陪你一起等。!")
+        XCTAssertTrue(app.staticTexts["已保留你的输入，清空后可换一句。"].exists)
+        next.tap()
+        next.tap()
+        XCTAssertTrue(reply.waitForExistence(timeout: 5))
+        let after = try await roleplayEntryState(site)
+        XCTAssertEqual(after.events, before.events + ["suggestions"])
+    }
+
+    @MainActor
+    func testFeaturedWorkAndCharacterTopics() throws {
+        let site = try roleplayEntryFixture("entry-chat")
+        let app = XCUIApplication()
+        app.launchEnvironment["FOLIO_SITE_URL"] = site.absoluteString
+        app.launch()
+        let featured = app.buttons["discover-featured"]
+        XCTAssertTrue(featured.waitForExistence(timeout: 10))
+        featured.tap()
+        let work = app.buttons["world-lighthouse-signal"].firstMatch
+        XCTAssertTrue(work.waitForExistence(timeout: 5))
+        work.tap()
+        XCTAssertTrue(app.buttons["chat-cast-lighthouse-signal-keeper"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["exploration-entry"].exists)
+        capture("作品 · 分集、角色与剧情陪聊", app)
+        let first = app.buttons["entry-empty-beacon"]
+        let latest = app.buttons["entry-morning-signal"]
+        XCTAssertLessThan(latest.frame.minY, first.frame.minY)
+        app.buttons["work-episode-order"].tap()
+        XCTAssertLessThan(first.frame.minY, latest.frame.minY)
+        let profile = app.buttons["entry-keeper"]
+        reveal(profile, app)
+        profile.tap()
+        XCTAssertTrue(app.buttons["character-roleplay-entry"].waitForExistence(timeout: 10))
+        app.buttons["exploration-entry"].tap()
+        let topic = app.buttons["chat-suggestion-他在等谁的信号？"]
+        XCTAssertTrue(topic.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["companion-actor"].waitForExistence(timeout: 6))
+        capture("人物专属话题", app)
+        topic.tap()
+        let draft = app.descendants(matching: .any)["exploration-question"].firstMatch
+        XCTAssertEqual(draft.value as? String, "他在等谁的信号？")
+    }
+
+    @MainActor
     func testEditorialRoleplayOpeningPrompt() async throws {
         let env = ProcessInfo.processInfo.environment
         guard env["FOLIO_ACTIVITY_TEST"] == "1", let site = env["FOLIO_SITE_URL"],
@@ -521,6 +627,7 @@ final class ReadingTests: XCTestCase {
         XCTAssertTrue(composer.waitForExistence(timeout: 12))
         activity = try await roleplayEntryState(site)
         XCTAssertEqual(activity.events, ["confirm", "open:signal-deck"])
+        XCTAssertFalse(app.buttons["companion-actor"].exists)
 
         composer.tap()
         composer.typeText("stay")

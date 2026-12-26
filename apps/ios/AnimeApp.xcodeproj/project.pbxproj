@@ -19,9 +19,13 @@
 		359D7243E233849A52F62721 /* Membership.swift in Sources */ = {isa = PBXBuildFile; fileRef = E795F24191893772013783B7 /* Membership.swift */; };
 		3A51233CD633E89BF79106FA /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 342F5C7BCFEF7DBD66F033A2 /* libsqlite3.tbd */; };
 		52D9503D4E2D489CDAA2ADF1 /* Reading.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC30C9917CBF4145AEFC5BEE /* Reading.swift */; };
+		55B7113FE65ECC5EDED76723 /* CompanionMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07B2184E0FB5980582E40C3 /* CompanionMotion.swift */; };
 		5CAE4BE87A84FEB668EA24EC /* WebReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E18D092E0EA3C95DD0D4E7C4 /* WebReader.swift */; };
+		5CF2BB8CEEB1ED41CAD50373 /* CompanionAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A051EC11E5C928AE5181B181 /* CompanionAssets.swift */; };
+		5E44531813987AB494DFBE14 /* ChatCast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E8B815744B54FF8DF0384C6 /* ChatCast.swift */; };
 		63D2C76CF4D086E411590A52 /* Conversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0D66326B54F2F20E2F30E8 /* Conversation.swift */; };
 		6F3912EF15C64EC0D5BAE2D3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9D93BF5D61B038B2C6E14685 /* PrivacyInfo.xcprivacy */; };
+		906A1D9C9C3E2F73A75C8C29 /* ChatCompanion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8875C3E226168B9AFC5289C3 /* ChatCompanion.swift */; };
 		9632B70D79D87A8162CF020E /* ReaderAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18EBE3D26BE77D670B3A41C /* ReaderAccount.swift */; };
 		A6EBF5360BFD06BE853707BF /* MembershipTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0FBD77A55D49ADB8BA4F9B5 /* MembershipTests.swift */; };
 		AA8652E0D07F9E5A664242C5 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0CDB96325EF61173A93ACC /* libz.tbd */; };
@@ -63,8 +67,12 @@
 		671F5AB844D288182C93D3C2 /* ReadingUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ReadingUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7C335FCE0B6B9E97D525AB4C /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
 		7CA8722F8217159BE7723D1A /* Directory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Directory.swift; sourceTree = "<group>"; };
+		8875C3E226168B9AFC5289C3 /* ChatCompanion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatCompanion.swift; sourceTree = "<group>"; };
 		9642954F203D6F16046E1142 /* Discovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discovery.swift; sourceTree = "<group>"; };
 		9D93BF5D61B038B2C6E14685 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9E8B815744B54FF8DF0384C6 /* ChatCast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatCast.swift; sourceTree = "<group>"; };
+		A051EC11E5C928AE5181B181 /* CompanionAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionAssets.swift; sourceTree = "<group>"; };
+		A07B2184E0FB5980582E40C3 /* CompanionMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionMotion.swift; sourceTree = "<group>"; };
 		A5E1FD1E432B1E5B4A5DC982 /* EpisodeRoleplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeRoleplay.swift; sourceTree = "<group>"; };
 		AA0CDB96325EF61173A93ACC /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		B18EBE3D26BE77D670B3A41C /* ReaderAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderAccount.swift; sourceTree = "<group>"; };
@@ -163,6 +171,10 @@
 			isa = PBXGroup;
 			children = (
 				FF5A25401FB25E808D3F3ADC /* Assets.xcassets */,
+				9E8B815744B54FF8DF0384C6 /* ChatCast.swift */,
+				8875C3E226168B9AFC5289C3 /* ChatCompanion.swift */,
+				A051EC11E5C928AE5181B181 /* CompanionAssets.swift */,
+				A07B2184E0FB5980582E40C3 /* CompanionMotion.swift */,
 				5D378327B31A8324EE2B462B /* Components.swift */,
 				EC0D66326B54F2F20E2F30E8 /* Conversation.swift */,
 				7CA8722F8217159BE7723D1A /* Directory.swift */,
@@ -365,6 +377,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E44531813987AB494DFBE14 /* ChatCast.swift in Sources */,
+				906A1D9C9C3E2F73A75C8C29 /* ChatCompanion.swift in Sources */,
+				5CF2BB8CEEB1ED41CAD50373 /* CompanionAssets.swift in Sources */,
+				55B7113FE65ECC5EDED76723 /* CompanionMotion.swift in Sources */,
 				1CEEBA87D9B1FD74B9E99684 /* Components.swift in Sources */,
 				63D2C76CF4D086E411590A52 /* Conversation.swift in Sources */,
 				2B89B6E62977D7D2F623DF52 /* Directory.swift in Sources */,

@@ -55,7 +55,7 @@ App 从内容站读取下表的 GET 路径。正式站图像使用 `https://img.
 | --- | --- |
 | /discovery | 作品、角色与分集目录 |
 | /works/{work} | 作品简介、角色、分集与场景 |
-| /works/{work}/characters/{slug} | 人物介绍和出场章节 |
+| /works/{work}/characters/{slug} | 人物介绍、陪聊话题和出场章节 |
 | /works/{work}/chapters/{slug} | 章节正文、段落锚点、入选插画与下一章 |
 | /works/{work}/scenes/{slug} | 场景正文、在场人物与章节回跳 |
 
@@ -99,7 +99,9 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
 
 ### 跨作品回访验收
 
-「发现」只列最近两段对话，点「全部」或底栏「对话」可筛选和翻页。作品、角色、分集统一从「书库」检索。
+「发现」可搜作品和角色，提交关键词后在「书库」查看全部结果。「刚更新可聊」和「编辑精选」上方最多显示两段最近对话，点「全部」或底栏「对话」可筛选和翻页。
+
+首页头像、作品页和人物页用公开的 `status?characters=…` 核对最近 12 集。带集数的头像进入该角色对应分集，未确认可聊的头像打开人物资料。点头像不会确认观看。人物页的「和 Folio 聊聊」使用角色详情里的 `characterTopics`，与角色演绎分开。
 
 在本目录运行 `python3 -B Fixtures/activity_server.py --port 49047`。该服务只监听本机，使用测试作品和本地账户。在独立的未登录模拟器上沿用上面的 Dev 测试构建与临时钥匙串配置，运行以下命令。测试用例从该服务取得模拟验证码，全程无需真实邮件或线上服务。
 
@@ -110,6 +112,8 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
   -parallel-testing-enabled NO \
   -only-testing:ReadingUITests/ReadingTests/testFourTabNavigationOffline \
   -only-testing:ReadingUITests/ReadingTests/testUnifiedCatalogSearch \
+  -only-testing:ReadingUITests/ReadingTests/testFeaturedWorkAndCharacterTopics \
+  -only-testing:ReadingUITests/ReadingTests/testChatFromDiscoveryProtectsDraftAndRequestsNextLineOnDemand \
   -only-testing:ReadingUITests/ReadingTests/testEditorialRoleplayOpeningPrompt \
   -only-testing:ReadingUITests/ReadingTests/testRoleplayRerollRetriesWithoutReplacingUntilSuccess \
   -only-testing:ReadingUITests/ReadingTests/testRoleplayEpisodeCompanionKeepsRoomAndDraft \
@@ -127,8 +131,11 @@ xcodebuild -xctestrun "$folio_test_run" -destination "id=$FOLIO_SIMULATOR_ID" \
 
 - 确认看完后才能看到角色开场白。可换幕时点场景标题重新选择，单场景、精确邀请和历史恢复不显示换幕按钮。
 - 轻点开场建议应完整填入并聚焦，不自动发送。检查原文发送、修改后发送、空文案、超长禁发与第一次发言后收起选项。
+- 有 `readerStarters` 时最多显示三句去重后的开场建议，没有时使用场景原有台词。点「怎么接？」才请求 `POST /ios-account/roleplay/{work}/{chapter}/sessions/{id}/suggestions`。核对返回的轮次和换句 ID 后最多展示两句。切换建议不能覆盖手动编辑的文字，建议服务不可用时仍能发言。
+- 分集角色对话和人物页「和 Folio 聊聊」按作品与角色 slug 匹配 H5 的 `https://media.codeiy.com/published/v1/companions/manifest.json`。仅展示清单启用的角色包。图集加载失败时尝试静态图，两者都不可用时不占位。Dev 连到本机时从本机站点的相同路径读取，`Fixtures/activity_server.py` 的 `entry-chat` 模式复用仓库里的 H5 图集。
+- 验收时检查小人入场、待机、横向拖动、隐藏和恢复。轻点小人可提示「怎么接？」或展开已有建议。键盘弹出、横屏空间不足或开启「减弱动态效果」时显示静态小人。只有当前分集角色新发言和换句成功后才触发情绪动作，恢复会话不重播。
 - 结束演绎时先取消，确认草稿和会话保留。再确认结束，检查只提交一次并收起输入框。
-- 「换个说法」可从菜单和长按进入。取消保留原话。测试服务第一次返回相同回答错误，重试须复用请求 ID。成功后读者的原话和草稿不变，同一轮不能再次替换。
+- 最近一条可替换的回复下方有「换个回答」，也可在菜单或长按时点「换个说法」。取消保留原话。测试服务第一次返回相同回答错误，重试须复用请求 ID。成功后读者的原话和草稿不变，同一轮不能再次替换。
 - 从场景标题旁轻点「问 Folio」，应先核对观看记录，核对当前会话没有混入其他房间的问答。第一次发送才新建本集陪聊，返回时原房间和草稿仍在，再打开能接上本集的问答。
 
 ## 读者账户与购买

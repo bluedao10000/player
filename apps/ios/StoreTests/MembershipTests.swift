@@ -657,3 +657,107 @@ final class ConversationTests: XCTestCase {
         }
     }
 }
+
+final class ChatCompanionTests: XCTestCase {
+    func testMatchOnlyUnambiguousCastAliasesAndBoundLookups() throws {
+        func entry(_ slug: String, _ name: String) -> Entry {
+            Entry(slug: slug, title: name, subtitle: "", href: "", intro: nil, image: nil, companionTopics: nil)
+        }
+        let keeper = entry("keeper", "灯塔领航员")
+        let alias = "cast-012ff5686818"
+        XCTAssertEqual(ChatCast.identities([keeper])[alias], "keeper")
+        XCTAssertNil(ChatCast.identities([keeper, entry("twin", keeper.title)])[alias])
+        XCTAssertEqual(ChatCast.identities([keeper, entry(alias, "别人")])[alias], alias)
+        XCTAssertNil(ChatCast.identities([keeper, keeper])["keeper"])
+        let episodes = (1...50).map { entry("ep-\($0)", "") }
+        let cast = ChatCast(work: "demo", title: "灯塔", chapters: episodes + [episodes[49]],
+                            people: [keeper], showing: [keeper])
+        XCTAssertEqual(cast.chapters.count, 12)
+        XCTAssertEqual(cast.chapters.first?.slug, "ep-50")
+        XCTAssertEqual(cast.chapters.last?.slug, "ep-39")
+    }
+
+    func testStartersExcludeSpeakerAndKeepEditedDraft() {
+        var scene = RoleplayEpisode.Scene(id: "pier", characterName: "领航员", label: "码头", prompt: "等我！",
+            readerIdentity: nil, character: "keeper", readerStarters: ["  ", "你来了！", "一起走？", "一起走。", "好", "慢点", "再见"])
+        let options = scene.replies(opening: "你来了。")
+        XCTAssertEqual(options, ["一起走？", "好", "慢点"])
+        XCTAssertTrue(ChatSuggestions.canReplace(" / ", options: options))
+        XCTAssertTrue(ChatSuggestions.canReplace(" 好 ", options: options))
+        XCTAssertFalse(ChatSuggestions.canReplace("好，我等你", options: options))
+        scene.readerStarters = [" "]
+        XCTAssertEqual(scene.replies(opening: nil), ["等我！"])
+    }
+
+    func testNextSuggestionBelongsToCurrentReply() throws {
+        let room = try JSONDecoder().decode(RoleplaySession.self, from: Data("""
+            {"id":"room","revisionChanged":false,"state":{"mode":"acting","turns":[
+              {"id":"first","mode":"acting","text":"嗯","answer":"好","rerollId":"changed"}
+            ]}}
+            """.utf8))
+        let turn = try XCTUnwrap(room.suggestionTurn)
+        XCTAssertNil(NextReplies(turnId: turn.id, rerollId: nil, suggestions: ["旧"]).options(for: turn))
+        XCTAssertNil(NextReplies(turnId: "old", rerollId: "changed", suggestions: ["旧"]).options(for: turn))
+        XCTAssertEqual(NextReplies(turnId: turn.id, rerollId: "changed", suggestions: [" ", " 好 ", "走", "嗯"])
+            .options(for: turn), ["好", "走"])
+        let quiet = RoleplaySession.Turn(id: "second", text: "嗯", answer: "……", mode: "acting")
+        let next = RoleplaySession(id: room.id, state: .init(mode: "acting", turns: [turn, quiet]),
+            entry: nil, opening: nil, evidence: nil, predictions: nil, revisionChanged: false)
+        XCTAssertNil(next.suggestionTurn)
+    }
+}
+
+final class CompanionMotionTests: XCTestCase {
+    typealias Turn = RoleplaySession.Turn
+
+    func testOnlyMatchingLatestAnswerCanReact() {
+        let first = Turn(id: "a", text: "你好", answer: "你好")
+        let replacement = Turn(id: "b", text: "好久不见", answer: "你还记得我？", mood: "flustered", rerollId: "c")
+        let turns = [first, replacement, Turn(id: "d", text: "嗯", answer: nil)]
+        XCTAssertNil(CompanionReaction(turns: turns, request: "a"))
+        XCTAssertNil(CompanionReaction(turns: turns, request: "b"))
+        XCTAssertNil(CompanionReaction(turns: turns, request: "c", replacing: "a"))
+        XCTAssertEqual(CompanionReaction(turns: turns, request: "c", replacing: "b")?.intent, "bashful_react")
+    }
+
+    func testResponseAndRecentContextDetermineMovement() {
+        func react(_ text: String, _ answer: String, _ mood: String = "warm", prior: [Turn] = []) -> String? {
+            let turn = Turn(id: "new", text: text, answer: answer, mood: mood)
+            return CompanionReaction(turns: prior + [turn], request: "new")?.intent
+        }
+        XCTAssertEqual(react("来打个滚", "看好了"), "playful_tumble")
+        XCTAssertEqual(react("如果我想看打滚", "看好了"), "idle_rest")
+        XCTAssertEqual(react("来打个滚", "才不，就这一次也不行"), "idle_rest")
+        XCTAssertEqual(react("别打滚", "好吧", "flustered"), "quiet_companion")
+        XCTAssertEqual(react("我脸红了", "……", "flustered"), "quiet_companion")
+        XCTAssertEqual(react("我脸红了", "嗯"), "idle_rest")
+        XCTAssertEqual(react("这个呢", "让我看看"), "curious_step")
+        XCTAssertEqual(react("这个呢", "让我看看，我陪着你"), "idle_rest")
+        let sad = Turn(id: "a", text: "被嘲笑了", answer: "嗯")
+        XCTAssertEqual(react("这个呢", "让我看看", prior: [sad]), "quiet_companion")
+    }
+
+    func testPublishedManifestAndApprovedAssetOrigins() throws {
+        let digest = String(repeating: "a", count: 64)
+        let prefix = "/published/v1/companions/"
+        let raw = """
+        {"schemaVersion":1,"enabled":true,"packs":{"bad":{},"work/person":{
+            "workId":"work","characterId":"person","assetVersion":"v1","packSha256":"\(digest)",
+            "packUrl":"\(prefix)pack.json","atlasUrl":"\(prefix)atlas.png","fallbackUrl":"\(prefix)fallback.png",
+            "atlasSha256":"\(digest)","fallbackSha256":"\(digest)"}}}
+        """
+        func manifest(_ value: String) throws -> CompanionManifest {
+            try JSONDecoder().decode(CompanionManifest.self, from: Data(value.utf8))
+        }
+        XCTAssertNotNil(try manifest(raw).entry(for: "work/person"))
+        XCTAssertNil(try manifest(raw).entry(for: "other/person"))
+        XCTAssertNil(try manifest(raw.replacingOccurrences(of: "true", with: "false")).entry(for: "work/person"))
+        XCTAssertNil(try manifest(raw.replacingOccurrences(of: "work/person", with: "other/person")).entry(for: "other/person"))
+        XCTAssertNotNil(CompanionStore.url(prefix + "manifest.json"))
+        XCTAssertNotNil(CompanionStore.url("/i/" + digest))
+        for bad in ["https://outside.example" + prefix + "a.png", prefix + "../a", prefix + "%2e%2e/a",
+                    prefix + "a?x=y", "file:///a", "https://media.codeiy.com/i/" + digest] {
+            XCTAssertNil(CompanionStore.url(bad))
+        }
+    }
+}

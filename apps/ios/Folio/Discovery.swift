@@ -185,6 +185,7 @@ struct DiscoverHome: View {
   let retryCatalog: () -> Void
   let refreshCatalog: @MainActor () async -> Void
   let openDirectory: (DirectorySection) -> Void
+  let searchLibrary: (String) -> Void
   let openProfile: () -> Void
   let openActivity: () -> Void
   let openPage: (Page) -> Void
@@ -192,6 +193,8 @@ struct DiscoverHome: View {
   @Environment(\.openRoleplay) private var openRoleplay
   @Environment(\.dynamicTypeSize) private var textSize
   @Environment(\.scenePhase) private var phase
+  @State private var showFeatured = false
+  @State private var query = ""
   @State private var week: ContentLoad<WeeklyEpisodeRelease> = .loading
   @State private var weeklyRequest: Task<WeeklyEpisodeRelease, Error>?
   @State private var weeklyCheckedAt: Date?
@@ -205,23 +208,34 @@ struct DiscoverHome: View {
         LazyVStack(alignment: .leading, spacing: 18) {
           let featured = catalog.value?.featuredWorks ?? []
           let recent = Array(shelf.activityConversations.prefix(2))
-          let prioritizeAgent = recent.isEmpty && shelf.activityGuesses.isEmpty && shelf.weeklyFollows?.isEmpty != false
-          if !recent.isEmpty { resumeConversations(recent) }
-          if prioritizeAgent { agent }
-          if let guess = shelf.activityGuesses.first(where: { $0.revealChapter != nil && $0.watched != true }) {
-            revealHint(guess)
-          }
-          weekly {
-            if !prioritizeAgent { agent }
-            if let lead = featured.first { featuredSection(lead, companions: Array(featured.dropFirst())) }
-          }
-          if let latest = shelf.records.recent.first {
-            continueReading(latest, catalog: catalog.value)
-          }
+          let searching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          let segmented = !featured.isEmpty && latestUpdates.snapshot?.release.items.isEmpty == false
           if let catalog = catalog.value {
-            discoverCatalog(catalog, featured: featured)
-          } else if case .failed = catalog {
-            DirectoryFailure(action: retryCatalog)
+            community(catalog, searching: searching)
+          }
+          if !searching {
+            if !recent.isEmpty { resumeConversations(recent) }
+            if segmented {
+              ReaderSegments(options: [false, true], selection: $showFeatured, label: "发现内容",
+                title: { $0 ? "编辑精选" : "刚更新可聊" },
+                identifier: { $0 ? "discover-featured" : "discover-latest" })
+            }
+            if !segmented || !showFeatured { agent }
+            if (!segmented || showFeatured), let lead = featured.first {
+              featuredSection(lead, companions: Array(featured.dropFirst()))
+            }
+            if let guess = shelf.activityGuesses.first(where: { $0.revealChapter != nil && $0.watched != true }) {
+              revealHint(guess)
+            }
+            weekly
+            if let latest = shelf.records.recent.first {
+              continueReading(latest, catalog: catalog.value)
+            }
+            if let catalog = catalog.value {
+              discoverCatalog(catalog, featured: featured)
+            } else if case .failed = catalog {
+              DirectoryFailure(action: retryCatalog)
+            }
           }
         }
         .frame(maxWidth: 760)
@@ -231,6 +245,7 @@ struct DiscoverHome: View {
         .frame(maxWidth: .infinity)
       }
       .buttonStyle(.plain)
+      .scrollDismissesKeyboard(.interactively)
       .refreshable { await reload() }
     }
     .background(ink.ignoresSafeArea())
@@ -272,6 +287,59 @@ struct DiscoverHome: View {
     .padding(.vertical, 6)
     .frame(maxWidth: .infinity)
     .overlay(alignment: .bottom) { Rectangle().fill(hairline).frame(height: 1) }
+  }
+
+  @ViewBuilder private func community(_ catalog: Catalog, searching: Bool) -> some View {
+    let releases = latestUpdates.snapshot?.release.items ?? []
+    let groups = catalog.entryGroups(.character, query: query, work: nil)
+    let latest = releases.compactMap { item in groups.first { $0.work.slug == item.episode.work } }
+    let ordered = latest + groups.filter { group in !latest.contains { $0.id == group.id } }
+    VStack(alignment: .leading, spacing: 10) {
+      HStack {
+        Text("看完这一集，找谁聊聊？")
+          .font(editorialTitle(.title3, size: 21, dynamicTypeSize: textSize))
+          .accessibilityAddTraits(.isHeader)
+        Spacer(minLength: 4)
+        browseLink("全部角色", section: .cast)
+      }
+      HStack(spacing: 9) {
+        Image(systemName: "magnifyingglass").foregroundStyle(editorialMuted)
+        TextField("搜番剧或角色名", text: $query)
+          .autocorrectionDisabled().submitLabel(.search)
+          .onSubmit { searchLibrary(query) }
+          .accessibilityIdentifier("discover-search")
+        if !query.isEmpty {
+          Button { query = "" } label: {
+            Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44)
+          }.accessibilityLabel("清除搜索")
+        }
+      }
+      .padding(.leading, 14).frame(minHeight: 44).editorialCard(cornerRadius: 14)
+      if !ordered.isEmpty {
+        ScrollView(.horizontal) {
+          LazyHStack(alignment: .top, spacing: 8) {
+            ForEach(ordered.prefix(8)) { group in
+              ChatPortraits(work: group.work, people: group.work.characters ?? [],
+                chapters: group.work.chapters ?? [], latest: releases.first { $0.episode.work == group.id },
+                selection: group.entries)
+            }
+          }
+        }.scrollIndicators(.hidden)
+      }
+      if searching {
+        let works = catalog.matchingWorks(query)
+        if works.isEmpty && groups.isEmpty {
+          Text("没有匹配的作品或角色").font(.subheadline).foregroundStyle(editorialMuted)
+        }
+        ForEach(works.prefix(5)) { work in
+          NavigationLink(value: Page.world(work.slug)) {
+            EntryRow(title: work.title, subtitle: work.edition, image: work.image)
+          }
+        }
+        Button("在书库中搜索「" + query + "」") { searchLibrary(query) }
+          .foregroundStyle(sky).frame(minHeight: 44).accessibilityIdentifier("discover-search-all")
+      }
+    }
   }
 
   private func resumeConversations(_ recent: [ActivityConversation]) -> some View {
@@ -321,22 +389,16 @@ struct DiscoverHome: View {
           artwork: entry.recommendation?.artwork(in: catalog.value),
           episodeAction: scope.map { approved in
             (approved.confirmTitle, { if let item = entry.recommendation { confirm(item, scope: approved) } })
-          }) {
+          }, askFolio: entry.episodeCompanion.map { page in { openPage(page) } }) {
           if useDirectory { openDirectory(.works) }
           else if let item = entry.recommendation { openPage(item.readingPage) }
           else if let page = entry.page { openPage(page) }
           else { openDirectory(.works) }
         }
         if items.count > 1 { latestShelf(items.dropFirst()) }
-        if scope != nil, let companion = entry.episodeCompanion, let episode = entry.recommendation?.episode {
+        if scope != nil, let episode = entry.recommendation?.episode {
           let prior = RoleplayLaunch(work: episode.work, chapter: episode.chapter,
             title: episode.workName, episode: episode.episode).priorPage
-          Button { openPage(companion) } label: {
-            EditorialRow(title: "和 Folio 聊聊", icon: "bubble.left.and.bubble.right",
-              detail: "聊聊《" + episode.workName + "》的剧情和角色")
-          }
-          .editorialCard(cornerRadius: 15)
-          .accessibilityIdentifier("episode-companion")
           if let prior {
             Button("聊之前的剧情") { openPage(prior) }
               .font(.subheadline.weight(.semibold)).foregroundStyle(sky).frame(minHeight: 44)
@@ -398,20 +460,16 @@ struct DiscoverHome: View {
     }
   }
 
-  @ViewBuilder private func weekly<Recommendations: View>(
-    @ViewBuilder recommendations: @escaping () -> Recommendations
-  ) -> some View {
+  @ViewBuilder private var weekly: some View {
     switch week {
     case .ready(let release):
-      WeeklyEpisodes(episodes: release.items, recommendations: recommendations)
+      WeeklyEpisodes(episodes: release.items)
       if weeklyRefreshFailed { weeklyFailure }
     case .loading:
-      recommendations()
       ReaderSection(title: "本周更新") {
         ProgressView().accessibilityLabel("正在加载本周更新")
       }
     case .failed:
-      recommendations()
       ReaderSection(title: "本周更新") {
         weeklyFailure
       }
@@ -495,11 +553,6 @@ struct DiscoverHome: View {
     let ordered = catalog.orderedWorks
     let others = ordered.filter { !selection.contains($0.slug) }
     let covers = others.isEmpty ? ordered : others
-    let portraits = ordered.compactMap { work -> CatalogItem? in
-      let cast = work.orderedCharacters
-      guard let person = cast.first(where: { $0.image != nil }) ?? cast.first else { return nil }
-      return CatalogItem(work: work, entry: person)
-    }
     let episodes = (others + featured).compactMap { work -> CatalogItem? in
       work.chapters?.first.map { CatalogItem(work: work, entry: $0) }
     }
@@ -514,18 +567,6 @@ struct DiscoverHome: View {
         .scrollIndicators(.hidden)
       }
       browseLink(ordered.isEmpty ? "全部作品" : "全部 \(ordered.count) 部作品", section: .works)
-    }
-
-    if !portraits.isEmpty {
-      ReaderSection(title: "本剧角色") {
-        ScrollView(.horizontal) {
-          LazyHStack(alignment: .top, spacing: 12) {
-            ForEach(portraits.prefix(6)) { PortraitTile(item: $0).frame(width: 136) }
-          }
-        }
-        .scrollIndicators(.hidden)
-        browseLink("全部角色", section: .cast)
-      }
     }
 
     if !episodes.isEmpty {
@@ -579,7 +620,7 @@ private struct FeaturedWorkCard: View {
             .foregroundStyle(starlight.opacity(0.88))
         }
         HStack(spacing: 13) {
-          Text("看简介和目录")
+          Text("找角色聊聊")
           Image(systemName: "arrow.right").accessibilityHidden(true)
         }
         .font(.subheadline.weight(.semibold))

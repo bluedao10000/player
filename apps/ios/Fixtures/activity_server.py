@@ -1,9 +1,11 @@
 """Serve fictional iOS UI test data. Run with python3 activity_server.py --port 4310."""
 
 import argparse
+import hashlib
 import json
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from uuid import UUID
 
@@ -19,6 +21,7 @@ OTHER_GRANT = "3" * 64
 GUEST_ID = "17ef9383-5753-4e06-a79c-50cd72f39109"
 OTHER_READER = "17ef9383-5753-4e06-a79c-50cd72f39110"
 ROLE_WORK = "lighthouse-signal"
+KEEPER_ALIAS = "cast-012ff5686818"
 CHAT_WORK = "night-map"
 FIRST, NEXT = "empty-beacon", "morning-signal"
 ROLE_PATH = f"roleplay/{ROLE_WORK}/{FIRST}"
@@ -117,13 +120,37 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def reply(self, data, status=200):
-        body = json.dumps(data, ensure_ascii=False).encode()
+        self.send_bytes(json.dumps(data, ensure_ascii=False).encode(), "application/json", status)
+
+    def send_bytes(self, body, content_type, status=200):
         self.send_response(status)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
+
+    def companion(self, path):
+        # Exercise the real web atlas through the fictional cast, without bundling assets in the app.
+        folder = (Path(__file__).resolve().parents[2] / "web/src/features/worlds/companion/packs"
+                  / "apothecary-diaries-s3-2026/maomao")
+        prefix = "/published/v1/companions/"
+        if path in (prefix + "atlas.png", prefix + "fallback.png"):
+            return self.send_bytes((folder / Path(path).name).read_bytes(), "image/png")
+        config = {**json.loads((folder / "character.json").read_text()), "workId": ROLE_WORK,
+                  "characterId": "keeper", "displayName": "灯塔领航员"}
+        key = ROLE_WORK + "/keeper"
+        payload = {"schemaVersion": 1, "config": config, "atlas": json.loads((folder / "atlas.json").read_text()),
+                   "atlasSha256": hashlib.sha256((folder / "atlas.png").read_bytes()).hexdigest(),
+                   "fallbackSha256": hashlib.sha256((folder / "fallback.png").read_bytes()).hexdigest()}
+        digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode())
+        entry = {"packSha256": digest.hexdigest(), "assetVersion": config["assetVersion"],
+                 "atlasUrl": prefix + "atlas.png", "fallbackUrl": prefix + "fallback.png"}
+        if path == prefix + "pack.json":
+            return self.reply({**payload, **entry, "assetKey": key})
+        return self.reply({"schemaVersion": 1, "enabled": True, "packs": {key: {
+            **entry, "packUrl": prefix + "pack.json", "workId": ROLE_WORK, "characterId": "keeper",
+            "atlasSha256": payload["atlasSha256"], "fallbackSha256": payload["fallbackSha256"]}}})
 
     def do_GET(self):
         self.dispatch()
@@ -139,17 +166,24 @@ class Handler(BaseHTTPRequestHandler):
         reroll = url.path.startswith("/reroll/")
         segment = url.path.split("/")[1]
         mode = segment if segment in {"entry-recommendation", "entry-invite", "entry-guest", "entry-withdrawn",
-                                      "entry-oneshot", "entry-ordinary"} else ""
+                                      "entry-oneshot", "entry-ordinary", "entry-chat"} else ""
         if mode:
             path = url.path.removeprefix("/" + mode)
         else:
             path = url.path.removeprefix("/opening") if opening else url.path.removeprefix("/reroll") if reroll else url.path
+        if mode == "entry-chat" and path.startswith("/published/v1/companions/"):
+            return self.companion(path)
         if path == "/ios-data/v1/discovery":
             return self.reply(CATALOG)
+        if path == f"/ios-data/v1/works/{ROLE_WORK}":
+            work = CATALOG["items"][0]
+            return self.reply({"work": work, "premise": work["intro"], "characters": work["characters"],
+                               "stories": [{"title": "分集", "chapters": work["chapters"]}]})
         if path == f"/ios-data/v1/works/{ROLE_WORK}/characters/keeper":
             return self.reply({
                 "person": CATALOG["items"][0]["characters"][0], "worldTitle": "灯塔信号",
                 "chapters": [CATALOG["items"][0]["chapters"][1]], "scenes": [],
+                "characterTopics": ["领航员为什么一直守在灯塔？", "他在等谁的信号？"],
             })
         for work in CATALOG["items"]:
             for chapter in work["chapters"]:
@@ -191,6 +225,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply({"id": GUEST_ID, "token": GUEST_GRANT})
             if path == "activity" and self.headers.get("X-Guest-Token") == GUEST_GRANT:
                 return self.reply({"conversations": [], "guesses": []})
+            if mode == "entry-chat" and path == f"exploration/{ROLE_WORK}" and body is None:
+                return self.reply({"sessionId": CHAT_ID, "chapter": "", "scene": "", "contextKind": "work", "turns": []})
             if path == "fixture-state":
                 return self.reply({"events": state["events"], "claimed": state["claimed"],
                     "statusCalls": state["status_calls"]})
@@ -463,7 +499,15 @@ class Handler(BaseHTTPRequestHandler):
         return self.reply({"error": "Unknown opening fixture route"}, 404)
 
     def entry_roleplay(self, mode, state, path, query, body):
+        keeper = KEEPER_ALIAS if mode == "entry-chat" else "keeper"
         episode_path, number, revision = (ROLE_PATH, 1, 7) if mode == "entry-ordinary" else (TARGET_PATH, 2, 9)
+        # Public cast lookups are independent of the reader's watch/room actions.
+        if path.endswith("/status") and "characters" in query and body is None:
+            if path != episode_path + "/status" or mode == "entry-withdrawn":
+                return self.reply({"code": "not_available"}, 404)
+            ids = query["characters"][0].split(",")
+            return self.reply({"status": "aired", "episode": number, "revision": revision,
+                               "characters": [slug for slug in ids if slug == keeper]})
         if mode == "entry-oneshot" and path == f"roleplay/{CHAT_WORK}/first-voyage/status":
             return self.reply({"status": "scheduled", "episode": 1, "revision": 5})
         if not (path == episode_path or path.startswith(episode_path + "/")):
@@ -478,11 +522,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply({"code": "not_available"}, 404)
             if mode == "entry-recommendation" and state["status_calls"] == 1:
                 return self.reply({"error": "Connection interrupted"}, 503)
-            return self.reply({**public, **({"characterAvailable": query["character"] == ["keeper"]}
+            return self.reply({**public, **({"characterAvailable": query["character"] == [keeper]}
                 if "character" in query else {})})
         if not (guest or reader):
             return self.reply({"error": "Test reader required"}, 401)
         scenes = [ENTRY, {**ENTRY, "id": "shore", "character": "sailor", "characterName": "海岸水手", "label": "礁石"}]
+        if mode == "entry-chat":
+            scenes[0] = {**ENTRY, "character": keeper, "readerStarters": ["你一直在等我吗？", "今晚换我守灯吧。"]}
         if mode in {"entry-oneshot", "entry-ordinary"}:
             scenes = [ENTRY]
         if path == episode_path + "/confirm":
@@ -509,6 +555,13 @@ class Handler(BaseHTTPRequestHandler):
             })
             state["events"].append("open:" + room["entry"]["id"])
             return self.reply(room)
+        if mode == "entry-chat" and path.endswith("/suggestions"):
+            room = state["rooms"].get(path.split("/")[-2])
+            if not room or not room["state"]["turns"] or body != {
+                    "turnId": room["state"]["turns"][-1]["id"], "locale": "zh-CN"}:
+                return self.reply({"code": "invalid_turn"}, 409)
+            state["events"].append("suggestions")
+            return self.reply({"turnId": body["turnId"], "suggestions": ["那你先歇一会儿。", "我陪你一起等。"]})
         if path.startswith(sessions + "/"):
             room = state["rooms"].get(path.removeprefix(sessions + "/"))
             if room is None:
@@ -530,7 +583,7 @@ class Handler(BaseHTTPRequestHandler):
                     if state["send_id"] != body["id"]:
                         return self.reply({"error": "Retry changed the original message ID"}, 400)
                 room["state"]["turns"].append({
-                    "id": body["id"], "text": body["text"], "answer": "原会话收到消息。",
+                    "id": body["id"], "text": body["text"], "answer": "原会话收到消息。", "mode": "acting", "mood": "warm",
                 })
                 return self.reply(room)
         return self.reply({"error": "Unexpected roleplay entry fixture operation"}, 404)

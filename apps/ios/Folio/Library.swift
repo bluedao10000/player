@@ -6,6 +6,7 @@ struct Work: Decodable, Identifiable, Sendable {
     let image: String?
     let companionTopics: [String]?
     let characters, chapters: [Entry]?
+    var format: String? = nil
     var id: String { slug }
 
     var editionYear: Int {
@@ -31,6 +32,7 @@ struct Entry: Decodable, Identifiable, Sendable {
     let slug, title, subtitle, href: String
     let intro, image: String?
     let companionTopics: [String]?
+    var episode: Int? = nil
     var id: String { slug }
 }
 
@@ -126,6 +128,7 @@ struct World: Decodable {
     let work: Work
     let premise: String
     let stories: [Storyline]
+    var chapters: [Entry]? = nil
     let characters: [Entry]
 }
 struct Person: Decodable {
@@ -133,6 +136,7 @@ struct Person: Decodable {
     let worldTitle, edition: String?
     let intro: String?
     let chapters, scenes: [Entry]
+    var characterTopics: [String]? = nil
 }
 struct Scene: Decodable {
     let scene, chapter: Entry

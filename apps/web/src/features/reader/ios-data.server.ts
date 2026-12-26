@@ -26,6 +26,7 @@ const work = ({
   slug,
   title,
   edition_label,
+  format,
   intro,
   hero_asset_key,
   companion_topics,
@@ -34,6 +35,7 @@ const work = ({
   slug,
   title,
   edition: edition_label,
+  format,
   companionTopics: companion_topics,
   intro,
   image: displayImage(hero_asset_key, 800),
@@ -46,10 +48,11 @@ const person = ({ slug, name, role, portrait, href }: CharacterCard, width = 360
   image: displayImage(portrait, width),
   href,
 })
-const chapter = ({ slug, title, label, intro, image, href, companion_topics }: ChapterCard, width = 360) => ({
+const chapter = ({ slug, title, label, intro, image, href, companion_topics, episode }: ChapterCard, width = 360) => ({
   slug,
   title,
   subtitle: label,
+  episode,
   companionTopics: companion_topics,
   intro,
   image: displayImage(image, width),
@@ -89,6 +92,7 @@ async function read(path: string) {
     const w = await getWorld(world)
     return {
       work: work(w.work),
+      chapters: w.chapters?.map((item) => chapter(item)),
       premise: w.reader_intro?.premise ?? w.work.intro,
       setting: w.world_setting || w.reader_intro?.setting,
       stories: w.storylines.map((s) => ({
@@ -106,6 +110,7 @@ async function read(path: string) {
       worldTitle: p.work.title,
       edition: p.work.edition_label,
       intro: p.intro,
+      characterTopics: p.characterTopics,
       chapters: p.appearances.map((item) => chapter(item)),
       scenes: p.scene_previews.map((item) => scene(item)),
     }
@@ -160,7 +165,7 @@ export async function iosReaderResponse(path: string, request?: Request) {
   try {
     return Response.json(await read(path), {
       headers: {
-        'Cache-Control': 'public, max-age=60',
+        'Cache-Control': path.includes('/characters/') ? 'no-store' : 'public, max-age=60',
         'X-Robots-Tag': 'noindex',
       },
     })

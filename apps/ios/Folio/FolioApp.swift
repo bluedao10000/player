@@ -149,6 +149,7 @@ struct FolioApp: App {
       DiscoverHome(catalog: catalog, isVisible: tab == .discover && (tabPaths[.discover]?.isEmpty ?? true),
         latestUpdates: latestUpdates, retryCatalog: retryCatalog,
         refreshCatalog: { await loadCatalog(force: true) }, openDirectory: openDirectory,
+        searchLibrary: { query in openDirectory(.works); directoryQuery = query },
         openProfile: { openRoot(.me) }, openActivity: openActivity) { page in
         tabPaths[.discover, default: []].append(page)
       }
@@ -829,13 +830,12 @@ struct FeaturedReadingCard: View {
   }
 }
 
-struct WeeklyEpisodes<Recommendations: View>: View {
+struct WeeklyEpisodes: View {
   let episodes: [WeeklyEpisode]
-  @ViewBuilder let recommendations: () -> Recommendations
   @Environment(Shelf.self) private var shelf
 
   var body: some View {
-    WeeklyEpisodeList(episodes: episodes, recommendations: recommendations).id(shelf.readerGeneration)
+    WeeklyEpisodeList(episodes: episodes).id(shelf.readerGeneration)
   }
 }
 
@@ -845,6 +845,7 @@ struct WeeklyEpisode: Decodable, Identifiable, Sendable {
   let work, chapter, workName, status: String
   let episode: Int
   let airedAt: String?
+  var hook: String? = nil
   var id: String { work + "/" + chapter }
 
   var airingDate: Date? {
@@ -877,7 +878,7 @@ struct WeeklyEpisode: Decodable, Identifiable, Sendable {
   }
 }
 
-private struct WeeklyEpisodeList<Recommendations: View>: View {
+private struct WeeklyEpisodeList: View {
   struct Request: Equatable {
     let episodes: [String]
     let retry: Int
@@ -889,7 +890,6 @@ private struct WeeklyEpisodeList<Recommendations: View>: View {
   }
 
   let episodes: [WeeklyEpisode]
-  @ViewBuilder let recommendations: () -> Recommendations
   @Environment(Shelf.self) private var shelf
   @Environment(\.openRoleplay) private var openRoleplay
   @State private var watched = Set<String>()
@@ -910,7 +910,6 @@ private struct WeeklyEpisodeList<Recommendations: View>: View {
           rows(updates)
         }.accessibilityIdentifier("weekly-followed")
       }
-      recommendations()
       if !remaining.isEmpty || followsFailed || watchesFailed {
         ReaderSection(title: "本周更新") {
           rows(remaining)

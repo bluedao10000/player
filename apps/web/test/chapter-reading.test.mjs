@@ -34,6 +34,17 @@ test('chapter selection keeps the native blocks contract', async (t) => {
     return { native: await response.json() }
   }
 
+  const characterTopics = ['他为什么要等到天亮？']
+  fetch.mock.mockImplementation(() => Response.json({
+    work: { title: '灯塔', edition_label: '剧集' }, character: { slug: 'keeper', name: '守灯人' },
+    characterTopics, appearances: [{ slug: 'evening', episode: 2 }], scene_previews: [],
+  }))
+  const profile = await iosReaderResponse('v1/works/example-tv/characters/keeper')
+  assert.equal(profile.headers.get('cache-control'), 'no-store')
+  const nativeProfile = await profile.json()
+  assert.deepEqual(nativeProfile.characterTopics, characterTopics)
+  assert.equal(nativeProfile.chapters[0].episode, 2)
+
   const original = await read({ reader_passages: [frozen], research }, 'one')
   assert.deepEqual(original.native.blocks, [frozen])
 

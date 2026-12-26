@@ -125,8 +125,66 @@ struct ConversationRetry: View {
   }
 }
 
-struct ConversationChips: View {
+enum ChatSuggestions {
+  static func unique(_ lines: [String], limit: Int, excluding: String = "") -> [String] {
+    func key(_ text: String) -> String {
+      text.precomposedStringWithCompatibilityMapping.lowercased()
+        .filter { $0.isLetter || $0.isNumber }
+    }
+    var seen: Set<String> = ["", key(excluding)]
+    var result = [String]()
+    for raw in lines {
+      let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+      guard seen.insert(key(value)).inserted else { continue }
+      result.append(value)
+      if result.count == limit { break }
+    }
+    return result
+  }
+
+  static func canReplace(_ draft: String, options: [String]) -> Bool {
+    let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+    return text.isEmpty || text == "/" || options.contains(text)
+  }
+}
+
+struct DraftSuggestions: View {
   let questions: [String]
+  @Binding var draft: String
+  @FocusState.Binding var focused: Bool
+  var limit = 1500
+  @State private var kept = false
+
+  private func choose(_ option: String) {
+    kept = !ChatSuggestions.canReplace(draft, options: questions)
+    if !kept { draft = option }
+    focused = true
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 5) {
+      if kept && !draft.isEmpty {
+        Text("已保留你的输入，清空后可换一句。").font(.caption).foregroundStyle(sky)
+      }
+      let short = questions.filter { $0.unicodeScalars.count <= limit }
+      if !short.isEmpty {
+        ConversationChips(questions: short, selected: draft, edit: choose)
+      }
+      if let long = questions.first(where: { $0.unicodeScalars.count > limit }) {
+        Button { choose(long) } label: {
+          Label("编辑建议", systemImage: "pencil")
+        }
+        .buttonStyle(EditorialButtonStyle(fullWidth: false))
+        .accessibilityIdentifier("roleplay-edit-opening-suggestion")
+      }
+    }
+    .onChange(of: draft) { kept = false }
+  }
+}
+
+private struct ConversationChips: View {
+  let questions: [String]
+  let selected: String
   let edit: (String) -> Void
   @Environment(\.dynamicTypeSize) private var textSize
   var body: some View {
@@ -144,13 +202,15 @@ struct ConversationChips: View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
           Text(question).font(.subheadline.weight(.medium)).foregroundStyle(starlight)
             .multilineTextAlignment(.leading)
-          Image(systemName: "pencil").font(.footnote).foregroundStyle(sky).accessibilityHidden(true)
+          Image(systemName: selected == question ? "checkmark" : "pencil").font(.footnote).foregroundStyle(sky).accessibilityHidden(true)
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
         .frame(minWidth: 44, minHeight: 44)
         .background(surfaceElevated, in: .rect(cornerRadius: 17))
+        .overlay { if selected == question { RoundedRectangle(cornerRadius: 17).strokeBorder(sky) } }
         .contentShape(Rectangle())
       }.buttonStyle(.plain)
+        .accessibilityAddTraits(selected == question ? .isSelected : [])
         .accessibilityLabel(question)
         .accessibilityHint("填入输入框，可修改后发送")
         .accessibilityIdentifier("chat-suggestion-" + question)
@@ -261,6 +321,7 @@ enum ConversationScroll {
 struct ConversationThread<Content: View, Composer: View>: View {
   let latest: String?
   let sent: Int
+  var companion: CompanionContext? = nil
   @ViewBuilder let content: Content
   @ViewBuilder let composer: Composer
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -329,6 +390,10 @@ struct ConversationThread<Content: View, Composer: View>: View {
             }
           }
         }
+      }
+      if let companion {
+        ChatCompanion(context: companion, readingHistory: away && !follow)
+          .id(companion.key)
       }
       VStack(alignment: .leading, spacing: 6) { composer }
         .frame(maxWidth: 680).padding(.horizontal, 12).padding(.vertical, 6)

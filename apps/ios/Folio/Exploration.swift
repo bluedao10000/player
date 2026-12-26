@@ -13,6 +13,9 @@ struct ExplorationContext: Hashable {
   var earlierOnly = false
   var strictSession = false
   var episodeCompanionOnly = false
+  var characterTopics: [String]?
+  var portrait: String?
+  var personSlug: String?
 
   static func episodeCompanion(work: String, title: String, edition: String, chapter: String, episode: Int) -> Self {
     Self(work: work, title: title, edition: edition, chapter: chapter,
@@ -372,15 +375,15 @@ struct ExplorationEntry: View {
 
   private var label: String {
     if let person = context.person { return "和 Folio 聊聊" + person }
-    if !context.scene.isEmpty { return "聊聊这一幕" }
-    return context.chapter.isEmpty ? "聊聊这部作品" : "聊聊这一章"
+    if !context.scene.isEmpty { return "和 Folio 聊聊这一幕" }
+    return context.chapter.isEmpty ? "和 Folio 聊剧情" : "和 Folio 聊聊这一集"
   }
 
   var body: some View {
     NavigationLink(value: Page.exploration(context)) {
       Label(label, systemImage: "bubble.left.and.bubble.right")
     }
-    .buttonStyle(EditorialButtonStyle(prominent: true, fullWidth: false))
+    .buttonStyle(EditorialButtonStyle())
     .accessibilityIdentifier("exploration-entry")
   }
 }
@@ -496,8 +499,15 @@ private struct ExplorationConversation: View {
     shelf.chatDraftStoragePrefix + context.path + "/episode-companion/" + context.chapter
   }
 
+  private var companion: CompanionContext? {
+    guard !gated, let name = context.person, let slug = context.personSlug,
+          let people = work?.characters, ChatCast.identities(people)[slug] == slug else { return nil }
+    return CompanionContext(key: context.work + "/" + slug, name: name,
+      session: sessionID ?? context.draftKey, focused: composerFocused)
+  }
+
   var body: some View {
-    ConversationThread(latest: attempt?.id ?? last?.id, sent: sent) {
+    ConversationThread(latest: attempt?.id ?? last?.id, sent: sent, companion: companion) {
       messages
     } composer: {
       composer
@@ -591,8 +601,8 @@ private struct ExplorationConversation: View {
       && attempt == nil {
       VStack(alignment: .leading, spacing: 14) {
         HStack(spacing: 12) {
-          Artwork(path: work?.image).frame(width: 44, height: 56).clipShape(.rect(cornerRadius: 8))
-          Text(context.person.map { "聊聊\($0)？" } ?? "哪一幕让你惦记到现在？")
+          Artwork(path: context.portrait ?? work?.image, monogram: context.person).frame(width: 52, height: 64).clipShape(.rect(cornerRadius: 8))
+          Text(context.person.map { "跟 Folio 聊\($0)" } ?? "哪一幕让你惦记到现在？")
             .font(editorialTitle(.headline, size: 18, dynamicTypeSize: textSize))
         }
         if shelf.isGuest {
@@ -645,21 +655,20 @@ private struct ExplorationConversation: View {
 
   private var openingQuestions: [String] {
     if gated && focusChapter.isEmpty { return ["这部作品讲了什么？", "有哪些角色值得留意？"] }
-    if let person = context.person { return ["哪件事最能看出\(person)的脾气？", "用\(person)的口吻打个招呼吧"] }
+    if context.person != nil {
+      return ChatSuggestions.unique(context.characterTopics ?? [], limit: 4)
+    }
     if !focusScene.isEmpty { return ["这一幕里，谁最言不由衷？", "这一幕哪个细节最像伏笔？"] }
     let topics = focusChapter.isEmpty ? work?.companionTopics :
       work?.chapters?.first { $0.slug == focusChapter }?.companionTopics
-    if let topics, !topics.isEmpty { return Array(topics.prefix(2)) }
+    if let topics, !topics.isEmpty { return ChatSuggestions.unique(topics, limit: 4) }
     return focusChapter.isEmpty ? ["谁最让你意外？", "这部作品哪个细节最像伏笔？"] :
       ["这段里谁最让人心疼？", "这一集哪个细节最像伏笔？"]
   }
 
   @ViewBuilder private func suggestions(_ questions: [String]) -> some View {
-    if draft.isEmpty && !composerFocused && !blocked && running == nil && !questions.isEmpty {
-      ConversationChips(questions: questions) {
-        guard draft.isEmpty, !blocked, running == nil else { return }
-        draft = $0; composerFocused = true
-      }
+    if !blocked && running == nil && !questions.isEmpty {
+      DraftSuggestions(questions: questions, draft: $draft, focused: $composerFocused, limit: 600)
     }
   }
 
@@ -709,7 +718,7 @@ private struct ExplorationConversation: View {
                 .padding(.horizontal, 10).padding(.vertical, 5).background(surface, in: Capsule()).frame(minHeight: 44)
             }.accessibilityIdentifier("exploration-sources")
           }
-          if !answer.isEmpty { suggestions(Array(turn.followUps.prefix(1))) }
+          if !answer.isEmpty { suggestions(ChatSuggestions.unique(turn.followUps, limit: 3)) }
         }
       }
     }.frame(maxWidth: .infinity, alignment: .leading)
@@ -755,7 +764,7 @@ private struct ExplorationConversation: View {
       Text("已在本机标记 · " + feedback).font(.footnote).foregroundStyle(editorialMuted)
     }
     if !context.strictSession || history != nil {
-      ConversationComposer(draft: $draft, placeholder: context.person.map { "想问\($0)什么？" } ??
+      ConversationComposer(draft: $draft, placeholder: context.person.map { "关于\($0)，你想问 Folio 什么？" } ??
         (focusScene.isEmpty ? "想聊哪段剧情？" : "这一幕，哪里没看懂？"),
         identifier: "exploration-question", limit: 600, blocked: blocked, awaitingReceipt: attempt != nil,
         stop: running.map { turn in { perform("/interrupt", ["id": turn.id]) } },
