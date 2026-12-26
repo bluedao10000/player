@@ -28,6 +28,7 @@ import concurrent.futures
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -55,21 +56,33 @@ def load_dotenv_into_env(dotenv_path: Path) -> None:
             os.environ[key] = val
 
 
-def build_reference_prompt(spec: dict[str, Any]) -> str:
+def build_reference_prompt(spec: dict[str, Any], has_style_anchor: bool = False) -> str:
     name = spec.get("displayName") or spec["characterId"]
     work = spec.get("workTitle") or spec["workId"]
     role = spec.get("role") or ""
     notes = spec.get("visualNotes") or ""
     extra = f" Character personality/role: {role}." if role else ""
     extra += f" Extra visual details: {notes}." if notes else ""
+    if has_style_anchor:
+        anchor_clause = (
+            "Image 1 is the target character's official portrait (copy ONLY Image 1's identity, species/body type, "
+            "face, hair/fur, eyes, accessories, and outfit — do NOT copy any clothing, hairstyle, or character "
+            "features from Image 2!). Image 2 is strictly a house art-style & layout template: match Image 2's "
+            "EXACT 2.5-head-tall anime chibi proportions, crisp dark-charcoal ink outline weight, soft flat cel-shading, "
+            "and 3-view horizontal turnaround layout (Front view left, 3/4 view facing RIGHT center, pure Side Profile "
+            "facing RIGHT right)."
+        )
+    else:
+        anchor_clause = (
+            "Show 3 full-body views side-by-side: Front view (left), 3/4 view facing RIGHT (center), pure Side Profile "
+            "facing RIGHT (right). Crisp dark-charcoal anime ink outlines, clean flat cel-shading."
+        )
     return (
-        f"Create a clean 2D anime chibi 3-view turnaround character reference sheet of {name} from {work} in cute "
-        f"2.5-head-tall chibi proportions, faithfully matching the hairstyle, hair color, eye color, facial features, "
-        f"and iconic outfit from the provided portrait.{extra} "
-        f"Show 3 full-body views side-by-side: Front view (left), 3/4 view facing RIGHT (center), pure Side Profile "
-        f"facing RIGHT (right). Crisp dark-charcoal anime ink outlines, clean flat cel-shading, feet aligned on a "
-        f"horizontal baseline, solid flat off-white paper background (#F4F3EE), NO cast shadow, NO text, NO labels, "
-        f"NO borders."
+        f"Create a clean 2D anime chibi 3-view turnaround character reference sheet of {name} from {work}.{extra} "
+        f"{anchor_clause} "
+        f"Keep hands empty (no oversized weapons or props), feet/paws aligned cleanly on a horizontal baseline, "
+        f"generous margin around head/ears/hat and feet, solid flat off-white paper background (#F4F3EE), "
+        f"NO cast shadow on ground, NO text, NO labels, NO borders."
     )
 
 
@@ -293,26 +306,39 @@ def call_openai_compatible(
         req_body = json.dumps(json_payload).encode("utf-8")
         ctype = "application/json"
 
-    req = urllib.request.Request(
-        endpoint,
-        data=req_body,
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": ctype},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=240) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as err:
-        detail = err.read().decode("utf-8", errors="ignore")[:500]
-        raise RuntimeError(f"HTTP {err.code}: {detail}") from err
-
-    data = (body.get("data") or [{}])[0]
-    if isinstance(data.get("b64_json"), str):
-        return base64.b64decode(data["b64_json"])
-    if isinstance(data.get("url"), str):
-        with urllib.request.urlopen(data["url"], timeout=60) as img_resp:
-            return img_resp.read()
-    raise RuntimeError("OpenAI-compatible endpoint did not return image bytes")
+    last_err: Exception | None = None
+    for attempt in range(3):
+        req = urllib.request.Request(
+            endpoint,
+            data=req_body,
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": ctype},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=240) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            data = (body.get("data") or [{}])[0]
+            if isinstance(data.get("b64_json"), str):
+                return base64.b64decode(data["b64_json"])
+            if isinstance(data.get("url"), str):
+                with urllib.request.urlopen(data["url"], timeout=60) as img_resp:
+                    return img_resp.read()
+            raise RuntimeError("OpenAI-compatible endpoint did not return image bytes")
+        except urllib.error.HTTPError as err:
+            detail = err.read().decode("utf-8", errors="ignore")[:500]
+            last_err = RuntimeError(f"HTTP {err.code}: {detail}")
+            if err.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise last_err from err
+        except Exception as exc:
+            last_err = exc
+            if attempt < 2:
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise
+    assert last_err is not None
+    raise last_err
 
 
 def aspect_and_size(cols: int, rows: int) -> tuple[str, str]:
@@ -331,7 +357,10 @@ def main() -> int:
     parser.add_argument("--background", choices=["chroma", "transparent"], default="chroma", help="Background mode for action sheets")
     parser.add_argument("--input-fidelity", choices=["high", "low", ""], default="", help="Optional OpenAI edits input_fidelity (gpt-image-1 only)")
     parser.add_argument("--character", action="append", default=[], help="Restrict to <work>/<char>")
+    parser.add_argument("--character-file", default="", help="Optional newline-delimited list of <work>/<char> keys")
     parser.add_argument("--work", action="append", default=[], help="Restrict to <work>")
+    parser.add_argument("--step", choices=["all", "reference", "sheets"], default="all", help="Generate references only, sheets only, or both")
+    parser.add_argument("--style-anchor", default="", help="Optional house chibi turnaround template image passed alongside portrait for references")
     parser.add_argument("--preset", choices=["full", "lite", "idle-only"], default="", help="Override action subset")
     parser.add_argument("--max-images", type=int, default=12, help="Hard spend cap on generated images per run")
     parser.add_argument("--workers", type=int, default=3, help="Concurrent generation workers")
@@ -345,8 +374,15 @@ def main() -> int:
         print(f"[generate_batch] Missing workspace characters dir: {chars_root}", file=sys.stderr)
         return 2
 
-    only_chars = set(args.character) if args.character else None
+    only_chars: set[str] | None = set(args.character) if args.character else None
+    if args.character_file:
+        from_file = {line.strip() for line in Path(args.character_file).read_text(encoding="utf-8").splitlines() if line.strip()}
+        only_chars = (only_chars | from_file) if only_chars else from_file
     only_works = set(args.work) if args.work else None
+    style_anchor = Path(args.style_anchor).resolve() if args.style_anchor else None
+    if style_anchor and not style_anchor.exists():
+        print(f"[generate_batch] Missing --style-anchor: {style_anchor}", file=sys.stderr)
+        return 2
     preset_tags = {
         "idle-only": {"idle"},
         "lite": {"idle", "walk"},
@@ -367,40 +403,46 @@ def main() -> int:
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
         portrait = next(iter(sorted(cdir.glob("source-portrait.*"))), None)
         ref_path = cdir / "reference.png"
-        if args.force or not ref_path.exists():
+        if args.step in ("all", "reference") and (args.force or not ref_path.exists()):
+            ref_inputs = []
+            if portrait:
+                ref_inputs.append(str(portrait))
+            if style_anchor:
+                ref_inputs.append(str(style_anchor))
             tasks.append({
                 "assetKey": key,
                 "step": "reference",
                 "outputPath": str(ref_path),
                 "receiptPath": str(cdir / ".reference.receipt.json"),
-                "referenceInputs": [str(portrait)] if portrait else [],
+                "referenceInputs": ref_inputs,
                 "aspect": "16:9",
                 "size": "1536x1024",
                 "background": "chroma",
-                "prompt": build_reference_prompt(spec),
+                "prompt": build_reference_prompt(spec, has_style_anchor=bool(style_anchor)),
             })
 
-        for action in spec.get("actions") or []:
-            tag = action["tag"]
-            if preset_tags and tag not in preset_tags:
-                continue
-            out_path = cdir / "raw_chroma" / f"{tag}_chroma.png"
-            existing = any((cdir / "raw_chroma" / f"{tag}_chroma.{ext}").exists() for ext in ("png", "jpg", "jpeg"))
-            if args.force or not existing:
-                aspect, size = aspect_and_size(int(action["cols"]), int(action["rows"]))
-                # Anchor action sheets STRICTLY to the verified 3-view chibi reference.png so chibi proportions stay locked!
-                refs = [str(ref_path)]
-                tasks.append({
-                    "assetKey": key,
-                    "step": f"sheet:{tag}",
-                    "outputPath": str(out_path),
-                    "receiptPath": str(cdir / "raw_chroma" / f".{tag}.receipt.json"),
-                    "referenceInputs": refs,
-                    "aspect": aspect,
-                    "size": size,
-                    "background": bg_mode,
-                    "prompt": build_sheet_prompt(spec, action, bg_mode),
-                })
+        if args.step in ("all", "sheets"):
+            for action in spec.get("actions") or []:
+                tag = action["tag"]
+                if preset_tags and tag not in preset_tags:
+                    continue
+                out_path = cdir / "raw_chroma" / f"{tag}_chroma.png"
+                existing = any((cdir / "raw_chroma" / f"{tag}_chroma.{ext}").exists() for ext in ("png", "jpg", "jpeg"))
+                if args.force or not existing:
+                    aspect, size = aspect_and_size(int(action["cols"]), int(action["rows"]))
+                    # Anchor action sheets STRICTLY to the verified 3-view chibi reference.png so chibi proportions stay locked!
+                    refs = [str(ref_path)]
+                    tasks.append({
+                        "assetKey": key,
+                        "step": f"sheet:{tag}",
+                        "outputPath": str(out_path),
+                        "receiptPath": str(cdir / "raw_chroma" / f".{tag}.receipt.json"),
+                        "referenceInputs": refs,
+                        "aspect": aspect,
+                        "size": size,
+                        "background": bg_mode,
+                        "prompt": build_sheet_prompt(spec, action, bg_mode),
+                    })
 
     capped = tasks[: max(0, args.max_images)] if args.provider != "prompt-pack" else tasks
     print(

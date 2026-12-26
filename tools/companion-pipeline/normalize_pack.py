@@ -261,6 +261,90 @@ def core_torso_center_x(rgba: np.ndarray) -> float:
     return float(np.median(all_xs)) if len(all_xs) else w / 2.0
 
 
+def _find_valley_split(counts: np.ndarray, nominal: int, search_radius: int) -> int:
+    n = len(counts)
+    lo = max(4, nominal - search_radius)
+    hi = min(n - 5, nominal + search_radius)
+    if lo >= hi:
+        return nominal
+    window = counts[lo:hi + 1]
+    min_val = int(window.min())
+    # Prefer the widest contiguous run at min_val (especially pure-background min_val == 0),
+    # breaking ties by proximity to nominal so cuts stay centered in the empty gutter.
+    best_cut = nominal
+    best_score = -1e9
+    idx = 0
+    wlen = len(window)
+    while idx < wlen:
+        if int(window[idx]) == min_val:
+            start = idx
+            while idx < wlen and int(window[idx]) == min_val:
+                idx += 1
+            run_len = idx - start
+            mid = lo + start + (run_len - 1) // 2
+            score = float(run_len) - 0.12 * abs(mid - nominal)
+            if score > best_score:
+                best_score = score
+                best_cut = mid
+        else:
+            idx += 1
+    return best_cut
+
+
+def compute_adaptive_grid(
+    arr: np.ndarray,
+    rows: int,
+    cols: int,
+    has_real_alpha: bool,
+) -> tuple[list[int], list[list[int]]]:
+    """Find clean background-valley row/col split seams near nominal grid boundaries."""
+    h, w, _ = arr.shape
+    if has_real_alpha:
+        fg = arr[:, :, 3] >= ALPHA_THRESHOLD
+    else:
+        rgb = arr[:, :, :3]
+        bg_rgb = estimate_cell_bg_color(rgb)
+        rgb_f = rgb.astype(np.float32)
+        r_ch, g_ch, b_ch = rgb_f[:, :, 0], rgb_f[:, :, 1], rgb_f[:, :, 2]
+        dist = np.linalg.norm(rgb_f - bg_rgb.reshape(1, 1, 3), axis=2)
+        kind = detect_chroma_kind(bg_rgb)
+        if kind == "magenta":
+            bg_cand = (dist < 72.0) | (((np.minimum(r_ch, b_ch) - g_ch) > 75.0) & (dist < 135.0))
+        elif kind == "green":
+            bg_cand = (dist < 72.0) | (((g_ch - np.maximum(r_ch, b_ch)) > 75.0) & (dist < 135.0))
+        else:
+            bg_cand = dist < 28.0
+        fg = ~bg_cand
+
+    row_ys = [0]
+    row_search = max(12, int(round((h / max(1, rows)) * 0.22)))
+    row_counts = fg.sum(axis=1)
+    for r in range(1, rows):
+        nom_y = round(r * h / rows)
+        cut_y = _find_valley_split(row_counts, nom_y, row_search)
+        if cut_y <= row_ys[-1] + 16:
+            cut_y = nom_y
+        row_ys.append(cut_y)
+    row_ys.append(h)
+
+    col_xs_per_row: list[list[int]] = []
+    col_search = max(12, int(round((w / max(1, cols)) * 0.18)))
+    for r in range(rows):
+        y0, y1 = row_ys[r], row_ys[r + 1]
+        col_counts = fg[y0:y1, :].sum(axis=0)
+        xs = [0]
+        for c in range(1, cols):
+            nom_x = round(c * w / cols)
+            cut_x = _find_valley_split(col_counts, nom_x, col_search)
+            if cut_x <= xs[-1] + 16:
+                cut_x = nom_x
+            xs.append(cut_x)
+        xs.append(w)
+        col_xs_per_row.append(xs)
+
+    return row_ys, col_xs_per_row
+
+
 def extract_sheet(char_dir: Path, action: dict[str, Any], cal: dict[str, Any]) -> list[CellExtract]:
     tag = action["tag"]
     cols = int(action["cols"])
@@ -283,17 +367,16 @@ def extract_sheet(char_dir: Path, action: dict[str, Any], cal: dict[str, Any]) -
     arr = np.array(img)
     h, w, _ = arr.shape
     has_real_alpha = int(arr[:, :, 3].min()) == 0 and int(arr[:, :, 3].max()) == 255
+    row_ys, col_xs_per_row = compute_adaptive_grid(arr, rows, cols, has_real_alpha)
 
     clean_sheet = np.zeros((h, w, 4), dtype=np.uint8)
     spill_by_cell: dict[int, float] = {}
 
     for r in range(rows):
-        y0 = round(r * h / rows)
-        y1 = round((r + 1) * h / rows)
+        y0, y1 = row_ys[r], row_ys[r + 1]
         for c in range(cols):
             idx = r * cols + c
-            x0 = round(c * w / cols)
-            x1 = round((c + 1) * w / cols)
+            x0, x1 = col_xs_per_row[r][c], col_xs_per_row[r][c + 1]
             if has_real_alpha:
                 clean_sheet[y0:y1, x0:x1] = arr[y0:y1, x0:x1]
                 spill_by_cell[idx] = 0.0
@@ -310,12 +393,10 @@ def extract_sheet(char_dir: Path, action: dict[str, Any], cal: dict[str, Any]) -
     stand_overrides = cal.get("standFrameOverrides", {})
 
     for r in range(rows):
-        y0 = round(r * h / rows)
-        y1 = round((r + 1) * h / rows)
+        y0, y1 = row_ys[r], row_ys[r + 1]
         for c in range(cols):
             idx = r * cols + c
-            x0 = round(c * w / cols)
-            x1 = round((c + 1) * w / cols)
+            x0, x1 = col_xs_per_row[r][c], col_xs_per_row[r][c + 1]
             key = f"{tag}:{idx}"
             if key not in source_overrides:
                 continue
@@ -341,8 +422,8 @@ def extract_sheet(char_dir: Path, action: dict[str, Any], cal: dict[str, Any]) -
                 if si == idx:
                     continue
                 rr, cc = si // cols, si % cols
-                ry0, ry1 = round(rr * h / rows), round((rr + 1) * h / rows)
-                rx0, rx1 = round(cc * w / cols), round((cc + 1) * w / cols)
+                ry0, ry1 = row_ys[rr], row_ys[rr + 1]
+                rx0, rx1 = col_xs_per_row[rr][cc], col_xs_per_row[rr][cc + 1]
                 rys, _ = np.where(clean_sheet[ry0:ry1, rx0:rx1, 3] >= ALPHA_THRESHOLD)
                 if len(rys):
                     ref_heights.append(int(rys.max()) - int(rys.min()) + 1)
@@ -362,12 +443,11 @@ def extract_sheet(char_dir: Path, action: dict[str, Any], cal: dict[str, Any]) -
 
     extracts: list[CellExtract] = []
     for r in range(rows):
-        y0 = round(r * h / rows)
-        y1 = round((r + 1) * h / rows)
+        y0_base, y1_base = row_ys[r], row_ys[r + 1]
         for c in range(cols):
             idx = r * cols + c
-            x0 = round(c * w / cols)
-            x1 = round((c + 1) * w / cols)
+            x0, x1 = col_xs_per_row[r][c], col_xs_per_row[r][c + 1]
+            y0, y1 = y0_base, y1_base
             key = f"{tag}:{idx}"
             if key in crop_overrides:
                 ov = crop_overrides[key]
@@ -773,6 +853,7 @@ def main() -> int:
     parser.add_argument("--qa-dir", default="", help="Output QA dir for --char-dir")
     parser.add_argument("--workspace", default=".local/companion-batch", help="Batch workspace root (used when --char-dir is omitted)")
     parser.add_argument("--character", action="append", default=[], help="Restrict batch normalization to <work>/<char>")
+    parser.add_argument("--character-file", default="", help="Optional newline-delimited list of <work>/<char> keys")
     parser.add_argument("--skip-validator", action="store_true", help="Skip calling Node validate-companion-packs.mjs")
     args = parser.parse_args()
 
@@ -794,7 +875,10 @@ def main() -> int:
         print(f"[normalize_pack] No characters directory found at {chars_root}", file=sys.stderr)
         return 2
 
-    only = set(args.character) if args.character else None
+    only: set[str] | None = set(args.character) if args.character else None
+    if args.character_file:
+        from_file = {l.strip() for l in Path(args.character_file).read_text(encoding="utf-8").splitlines() if l.strip()}
+        only = (only | from_file) if only else from_file
     passed = 0
     failed = 0
     skipped = 0
