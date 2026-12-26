@@ -225,10 +225,14 @@ export function isExplorationSequence(value: unknown): value is string {
   return digits.length < 19 || (digits.length === 19 && digits <= '9223372036854775807')
 }
 
-export function roleplayRequest(path: string, post: boolean): 'status' | 'turn' | 'reader' | 'account' | undefined {
-  const route = /^roleplay\/([a-z0-9][a-z0-9_-]{0,159})\/([a-z0-9][a-z0-9_-]{0,159})(?:\/(status|confirm|sessions|guess|reveal)(?:\/([0-9a-f-]+))?)?$/.exec(path)
+export function roleplayRequest(path: string, post: boolean): 'status' | 'turn' | 'reader' | 'account' | 'suggestions' | undefined {
+  const route = /^roleplay\/([a-z0-9][a-z0-9_-]{0,159})\/([a-z0-9][a-z0-9_-]{0,159})(?:\/(status|confirm|sessions|guess|reveal)(?:\/([0-9a-f-]+)(?:\/(suggestions))?)?)?$/.exec(path)
   if (!route) return
-  const [, , , action, session] = route
+  const [, , , action, session, subAction] = route
+  if (subAction) {
+    if (action === 'sessions' && subAction === 'suggestions' && explorationSessionId(session)) return post ? 'suggestions' : undefined
+    return
+  }
   if (session) {
     if (action === 'sessions' && explorationSessionId(session)) return post ? 'turn' : 'reader'
     return

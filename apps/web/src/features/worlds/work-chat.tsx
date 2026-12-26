@@ -12,6 +12,7 @@ import { Icon } from '../post/icons'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerControls } from './chat-composer'
 import { CharacterAvatar } from './character-avatar'
 import { chatCast, topicGroups, openingTopics, companionChapterLabel, readableChapters, scopeOf, storyOpening, prefixMention, mentionedCharacters } from './work-chat-data'
+import { focusComposerTextarea, keptDraftNotice, selectSuggestionDraft } from './suggestion-draft'
 import { AnswerContent, LocalCitations, OutcomeAction, ResearchPanel } from './answer-research'
 import { AnswerProcess } from './answer-process'
 import { AnswerGallery } from './answer-gallery'
@@ -69,6 +70,7 @@ export function WorkChat({
   const workOnly = !hasChapters && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(work.work_id) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)
   const [topicsOpen, setTopicsOpen] = useState(false)
+  const [keptDraft, setKeptDraft] = useState(false)
   const [rightOpen, setRightOpen] = useState(true)
   const scopeKey = JSON.stringify([work.slug, sessionId, initialKind, readerPosition.chapter, readerPosition.scene])
   const [selection, setSelection] = useState<{ key: string; kind: typeof initialKind }>()
@@ -197,8 +199,25 @@ export function WorkChat({
   function ask(input: string, effectiveTarget = target) {
     const question = input.trim()
     if (!question || locked || question.length > questionLimit) return
+    setKeptDraft(false)
     send(question, effectiveTarget)
   }
+
+  function pickSuggestion(candidate: string, siblings: readonly string[]) {
+    const result = selectSuggestionDraft(controls.draft, candidate, siblings)
+    if (result.keptExisting) {
+      setKeptDraft(true)
+      requestAnimationFrame(() => focusComposerTextarea(form.current))
+      return
+    }
+    setKeptDraft(false)
+    flushSync(() => setDraft(result.nextDraft.slice(0, questionLimit)))
+    focusComposerTextarea(form.current)
+  }
+
+  useEffect(() => {
+    if (!controls.draft.trim()) setKeptDraft(false)
+  }, [controls.draft])
 
   function toStory() {
     dialog.current?.close()
@@ -361,7 +380,7 @@ export function WorkChat({
                             data-menu-row
                             disabled={locked}
                             style={{ animationDelay: `${index * 80}ms` }}
-                            onClick={() => ask(q)}
+                            onClick={() => pickSuggestion(q, followUps)}
                           >
                             <svg className="wc-follow-return" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M9 10l-5 5 5 5" />
@@ -412,11 +431,14 @@ export function WorkChat({
         {suggestions.length > 0 && <nav className="wc-shortcuts" aria-label="快捷提问">
           <h3>从这里聊起</h3>
           <div className="wc-starter-grid">
-            {suggestions.map(({ category, icon, question }) => <button type="button" key={question} disabled={locked} onClick={() => ask(question)}>
+            {suggestions.map(({ category, icon, question }) => <button type="button" key={question} disabled={locked}
+              aria-pressed={controls.draft.trim() === question}
+              onClick={() => pickSuggestion(question, suggestions.map(item => item.question))}>
               <small><Icon name={icon} size={14}/>{category}</small>
               <span>{question}</span>
             </button>)}
           </div>
+          {keptDraft && controls.draft.trim() && <p className="wc-draft-kept" role="status">{keptDraftNotice}</p>}
         </nav>}
       </div>}
 
@@ -439,10 +461,16 @@ export function WorkChat({
             open={topicsOpen}
             showStrip={followUps.length === 0}
             onOpenChange={setTopicsOpen}
-            onSelect={item => ask(item.payload)}
+            onSelect={item => {
+              setTopicsOpen(false)
+              pickSuggestion(item.payload, topicDockGroups.flatMap(g => g.items.map(entry => entry.payload)))
+            }}
             disabled={locked}
             resetKey={scopeKey + kind}
           />
+        )}
+        {hasMessages && keptDraft && controls.draft.trim() && (
+          <p className="wc-draft-kept" role="status">{keptDraftNotice}</p>
         )}
 
         {(turns.length > 0 || hasChapters || workOnly) && <ChatComposer ref={form} controls={controls} send={ask} rightControls={!fan && switcher}

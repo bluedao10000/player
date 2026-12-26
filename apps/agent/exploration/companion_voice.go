@@ -56,7 +56,7 @@ const companionLanguagePrompt = `Write the answer, explanations, uncertainty sta
 For casual chat, default to one vivid detail in 1–3 breezy sentences with natural rhythm. Expand as needed to cover every question and explain the evidence. Ground factual claims in the supplied evidence. Prior turns provide context even if written in another language.
 Preserve character identities. Quote source words exactly in their original language and punctuation. If you explain or translate a quote, put the explanation outside the quotation marks in {language}.
 End each evidence-based paragraph with its supplied reference marker, for example 〔c1〕. Explicitly label fictional roleplay in the response language and omit reference markers from invented dialogue. Keep the brackets, lowercase c and ASCII digits exact. Use only IDs supplied for this turn.
-Separate paragraphs with a blank line. For an ordinary discussion, put [[FOLLOWUPS]] alone on a new line, followed by one short, self-contained question in {language} the reader could tap to ask you about that detail. Name the character or object. The suggestion must open a different angle, not repeat the final sentence, its question, the answer just given, or a cited card's stated detail. For example, after discussing the origin of an object, ask about a character’s reaction. Omit the suggestion if there is no fresh angle. Check that its premise is supported. If the reader wants just one line of dialogue or you are asking them to clarify the speaker, omit the follow-up section. Output plain text. Keep citation markers out of the follow-up.`
+Separate paragraphs with a blank line. For an ordinary discussion, put [[FOLLOWUPS]] alone on a new line, followed by 1–2 short, self-contained lines in {language} the reader could send next about that detail—opening a fresh angle or expressing a genuine reaction, without forcing a question mark, bullet markers or category prefixes. Name the character or object. Each suggestion must open a different angle, not repeat the final sentence, its question, the answer just given, a cited card's stated detail, or generic filler. For example, after discussing the origin of an object, ask about a character’s reaction or share a hunch about why they hid it. Omit the suggestion if there is no fresh angle. Check that its premise is supported. If the reader wants just one line of dialogue or you are asking them to clarify the speaker, omit the follow-up section. Output plain text. Keep citation markers out of the follow-up.`
 
 func companionLocaleInstructions(locale string) string {
 	name := simplifiedChinese
@@ -233,6 +233,36 @@ func (p *streamParser) endParagraph() error {
 	return p.paragraphEnd(p.answer.String(), p.cards, CompanionUpdate{Bindings: p.bindings})
 }
 
+func stripFollowUpBullet(line string) string {
+	line = strings.TrimSpace(line)
+	for _, prefix := range []string{"- ", "• ", "* ", "· "} {
+		if strings.HasPrefix(line, prefix) {
+			line = strings.TrimSpace(line[len(prefix):])
+			break
+		}
+	}
+	if len(line) >= 3 && line[0] >= '1' && line[0] <= '9' {
+		rest := line[1:]
+		for _, sep := range []string{". ", ") ", "、", "．"} {
+			if strings.HasPrefix(rest, sep) {
+				line = strings.TrimSpace(rest[len(sep):])
+				break
+			}
+		}
+	}
+	return line
+}
+
+func isInvalidFollowUp(line string) bool {
+	lower := strings.ToLower(line)
+	for _, bad := range []string{"提示词", "系统指令", "system prompt", "吐槽：", "追问：", "关心：", "角度：", "选项1：", "选项2："} {
+		if strings.Contains(lower, bad) {
+			return true
+		}
+	}
+	return false
+}
+
 func (p *streamParser) followUps(asked []string) []string {
 	answer := questionKey(p.answer.String())
 	seen := make(map[string]bool, len(asked))
@@ -241,14 +271,15 @@ func (p *streamParser) followUps(asked []string) []string {
 	}
 	out := []string{}
 	for _, line := range strings.Split(p.follow.String(), "\n") {
-		line = strings.TrimSpace(strings.Map(func(r rune) rune {
+		line = stripFollowUpBullet(strings.Map(func(r rune) rune {
 			if !safeRune(r) {
 				return -1
 			}
 			return r
 		}, line))
 		key := questionKey(line)
-		if key != "" && !seen[key] && !strings.Contains(answer, key) && utf8.RuneCountInString(line) <= 160 && !strings.ContainsAny(line, "〔[]") {
+		if key != "" && !seen[key] && !strings.Contains(answer, key) && !isInvalidFollowUp(line) &&
+			utf8.RuneCountInString(line) <= 160 && !strings.ContainsAny(line, "〔[]") {
 			seen[key] = true
 			out = append(out, line)
 			if len(out) == 2 {

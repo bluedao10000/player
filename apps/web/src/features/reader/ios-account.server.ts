@@ -10,7 +10,8 @@ export async function iosAccountRequest(request: Request, path: string, clientIP
   const headers = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex', 'Content-Type': 'application/json'}
   const post = request.method === 'POST'
   if (!post && request.method !== 'GET') return new Response(null, {status: 405, headers})
-  const roleplay = roleplayRequest(path, post)
+  const rawRoleplay = roleplayRequest(path, post)
+  const roleplay = rawRoleplay === 'suggestions' ? undefined : rawRoleplay
   const authorization = request.headers.get('authorization')
   if ((path === 'weekly-follows' || roleplay === 'account') && !/^Bearer [a-f0-9]{64}$/i.test(authorization ?? '')) return new Response(null, {status: 401, headers})
   const exploration = explorationRequestAllowed(path, post)

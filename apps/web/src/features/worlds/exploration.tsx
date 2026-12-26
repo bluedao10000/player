@@ -21,6 +21,7 @@ import type { ChapterCard, CharacterCard, SceneCard, WorldCard, WorldOverview } 
 import { cachedGuestId, ensureGuestSession, isGuestTrialError, isCreditError, ReaderRequestError, refresh, request, useAccount } from '../reader/account'
 import { AnswerContent, CitedWebPages, OutcomeAction, ResearchPanel } from './answer-research'
 import { companionChapterLabel, companionTopics, formatSessionEntries, normalizeSessionTitle } from './work-chat-data'
+import { focusComposerTextarea, keptDraftNotice, selectSuggestionDraft } from './suggestion-draft'
 import { AnswerProcess } from './answer-process'
 import { openExplorationTurnStream } from './exploration-stream'
 import './exploration.css'
@@ -117,6 +118,7 @@ function ExplorationPanel({
   const thread = useRef<HTMLDivElement>(null)
   const [attempt, setAttempt] = useState<ExplorationQuestion>()
   const [draft, setDraft] = useState('')
+  const [keptDraft, setKeptDraft] = useState(false)
   const [guestChat, setGuestChat] = useState(0)
   const [error, setError] = useState('')
   const [creditsExhausted, setCreditsExhausted] = useState(false)
@@ -181,10 +183,23 @@ function ExplorationPanel({
 
   function updateDraft(value: string) {
     setDraft(value)
+    if (!value.trim()) setKeptDraft(false)
     try {
       if (value) sessionStorage.setItem(draftKey, value)
       else sessionStorage.removeItem(draftKey)
     } catch {}
+  }
+
+  function pickSuggestion(candidate: string, siblings: readonly string[]) {
+    const result = selectSuggestionDraft(draft, candidate, siblings)
+    if (result.keptExisting) {
+      setKeptDraft(true)
+      requestAnimationFrame(() => focusComposerTextarea(dock.current))
+      return
+    }
+    setKeptDraft(false)
+    updateDraft(result.nextDraft.slice(0, questionLimit))
+    requestAnimationFrame(() => focusComposerTextarea(dock.current))
   }
 
   const pinDraft = useEffectEvent((id: string) => {
@@ -741,7 +756,7 @@ function ExplorationPanel({
                     <small>接着聊</small>
                     <div className="wc-follow-list">
                       {turn.followUps?.map(question => <button type="button" key={question}
-                        disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}>{question}</button>)}
+                        disabled={busy || Boolean(running || attempt)} onClick={() => pickSuggestion(question, turn.followUps ?? [])}>{question}</button>)}
                     </div>
                   </nav>}
                 {turn.status === 'interrupted' && !running && !attempt && (
@@ -792,13 +807,17 @@ function ExplorationPanel({
                     type="button"
                     className="exploration-starter-btn"
                     disabled={controls.mode !== 'ready' || busy}
-                    onClick={() => submit(item.prompt)}
+                    aria-pressed={draft.trim() === item.prompt}
+                    onClick={() => pickSuggestion(item.prompt, firstScreenStarters.map(s => s.prompt))}
                   >
                     <span>{item.label}</span>
                     <Icon name="arrow" size={14} />
                   </button>
                 ))}
               </div>
+            )}
+            {keptDraft && draft.trim() && (
+              <p className="exploration-draft-kept" role="status">{keptDraftNotice}</p>
             )}
           </div>
         )}

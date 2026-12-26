@@ -66,7 +66,7 @@ export async function authRequest(request: Request, path: string, clientIP?: str
   const token = credential(request, 'folio_reader')
   if (token === null) return reply(400)
   const provision = path === 'guest/session'
-  const guestChat = roleplay === 'reader' || roleplay === 'turn' || explorationRequestAllowed(path, post)
+  const guestChat = roleplay === 'reader' || roleplay === 'turn' || roleplay === 'suggestions' || explorationRequestAllowed(path, post)
   const guest = (guestChat || path === 'activity' || provision || callback || path === 'verify' || path === 'logout')
     ? credential(request, 'folio_guest') : undefined
   if (
@@ -148,6 +148,7 @@ export async function authRequest(request: Request, path: string, clientIP?: str
         cache: 'no-store',
         signal: headerController ? AbortSignal.any([request.signal, headerController.signal])
           : roleplay === 'turn' ? AbortSignal.any([request.signal, AbortSignal.timeout(40000)])
+          : roleplay === 'suggestions' ? AbortSignal.any([request.signal, AbortSignal.timeout(12000)])
           : AbortSignal.timeout(20000),
       },
     )

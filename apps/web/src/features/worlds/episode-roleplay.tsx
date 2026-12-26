@@ -1,5 +1,7 @@
 import { pendingEpisode, clearOpening } from './episode-watch-entry'
 import { SceneStage, scenePortrait, savedScene, saveScene, usePendingReply } from './scene-stage'
+import { sceneCopy } from './scene-copy'
+import { focusComposerTextarea, keptDraftNotice, selectSuggestionDraft } from './suggestion-draft'
 import { siteOrigin } from '../../site'
 import { AnswerShare, priorQuotes, shareExcerpt } from './answer-share'
 import { CommunityLink } from '../post/community'
@@ -356,10 +358,44 @@ type SceneChatCompanionProps = {
   fallbackCast?: WorldOverview['characters']
 }
 
-export function SceneChat({ work, chapter, reply, storage, card, current, scene, invitationPrompt, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous, companion }: {
+function latestSpeechTurn(turns: readonly Turn[]) {
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const item = turns[i]
+    if (item.mode === 'acting' && item.text?.trim() && item.answer?.trim()) return item
+  }
+  return undefined
+}
+
+function isSilenceReply(answer?: string) {
+  return !answer || !answer.replace(/[\s….。—-]/g, '')
+}
+
+type SuggestionsResponse = {
+  turnId: string
+  rerollId?: string
+  suggestions: string[]
+}
+
+function suggestionsResponse(value: unknown): value is SuggestionsResponse {
+  return record(value) && typeof value.turnId === 'string' &&
+    (value.rerollId === undefined || typeof value.rerollId === 'string') &&
+    Array.isArray(value.suggestions) && value.suggestions.every(item => typeof item === 'string')
+}
+
+function dynamicNextSuggestionsEnabled() {
+  const envFlag = (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_DYNAMIC_SUGGESTIONS_ENABLED
+  if (envFlag === 'false' || envFlag === '0') return false
+  if (typeof window !== 'undefined' && (window as { __FOLIO_DISABLE_NEXT_SUGGESTIONS__?: boolean }).__FOLIO_DISABLE_NEXT_SUGGESTIONS__) {
+    return false
+  }
+  return true
+}
+
+export function SceneChat({ work, chapter, reply, storage, card, current, scene, invitationPrompt, readerId, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous, companion }: {
   work: string; chapter: string; reply: ReturnType<typeof usePendingReply>; storage: string
   draftText?: string
   invitationPrompt?: string
+  readerId?: string
   onDraftChange: (text: string) => void
   notice?: ReactNode
   card?: { work: string; chapter: string }
@@ -385,14 +421,155 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
   const name = scene.characterName
   const speakTo = copy.speakTo.replace('{name}', name)
   const canSpeak = currentMode !== 'ended' && !current?.revisionChanged
+  const formRef = useRef<HTMLFormElement>(null)
+  const nextTurn = latestSpeechTurn(turns)
+  const nextKey = current?.id && nextTurn
+    ? `${current.id}|${current.revision ?? ''}|${scene.id}|${nextTurn.id}|${nextTurn.rerollId ?? ''}`
+    : ''
+  const nextTurnQuiet = isSilenceReply(nextTurn?.answer)
+  const canShowNextTrigger = dynamicNextSuggestionsEnabled() && canSpeak && Boolean(nextKey) && !nextTurnQuiet && !reply.message
+  const suggestCacheRef = useRef(new Map<string, string[]>())
+  const suggestAbortRef = useRef<AbortController | null>(null)
+  const activeKeyRef = useRef(nextKey)
+  activeKeyRef.current = nextKey
+  const [nextPanel, setNextPanel] = useState<{
+    key: string
+    items: string[]
+    visibleCount: number
+    loading: boolean
+    highlight: boolean
+    keptDraft: boolean
+  }>({ key: '', items: [], visibleCount: 0, loading: false, highlight: false, keptDraft: false })
+
+  useEffect(() => {
+    suggestAbortRef.current?.abort()
+    suggestAbortRef.current = null
+    setNextPanel({ key: nextKey, items: [], visibleCount: 0, loading: false, highlight: false, keptDraft: false })
+  }, [nextKey, canSpeak, current?.revisionChanged])
+
+  useEffect(() => () => { suggestAbortRef.current?.abort() }, [])
+
+  useEffect(() => {
+    if (!text.trim()) {
+      setNextPanel(prev => prev.keptDraft ? { ...prev, keptDraft: false } : prev)
+    }
+  }, [text])
+
+  async function requestNextSuggestions() {
+    if (!canShowNextTrigger || !current?.id || !nextTurn || busy) return
+    const key = nextKey
+    const cached = suggestCacheRef.current.get(key)
+    if (cached !== undefined) {
+      setNextPanel(prev => ({
+        key,
+        items: cached,
+        visibleCount: prev.key === key && prev.visibleCount >= cached.length ? 0 : cached.length,
+        loading: false,
+        highlight: false,
+        keptDraft: false,
+      }))
+      return
+    }
+    if (nextPanel.loading && nextPanel.key === key) return
+    suggestAbortRef.current?.abort()
+    const controller = new AbortController()
+    suggestAbortRef.current = controller
+    const capturedTurnId = nextTurn.id
+    const capturedRerollId = nextTurn.rerollId ?? ''
+    setNextPanel({ key, items: [], visibleCount: 0, loading: true, highlight: false, keptDraft: false })
+    try {
+      const suggestionsPath = 'roleplay/' + encodeURIComponent(work) + '/' + encodeURIComponent(chapter) +
+        '/sessions/' + encodeURIComponent(current.id) + '/suggestions'
+      const result = await read(suggestionsPath, suggestionsResponse, {
+        reader: readerId,
+        signal: controller.signal,
+        body: {
+          turnId: capturedTurnId,
+          ...(capturedRerollId ? { rerollId: capturedRerollId } : {}),
+          locale: 'zh-CN',
+        },
+      })
+      if (controller.signal.aborted || activeKeyRef.current !== key) return
+      if (result.turnId !== capturedTurnId || (result.rerollId ?? '') !== capturedRerollId) return
+      const clean = result.suggestions.map(item => item.trim()).filter(Boolean).slice(0, 2)
+      suggestCacheRef.current.set(key, clean)
+      setNextPanel({ key, items: clean, visibleCount: clean.length, loading: false, highlight: false, keptDraft: false })
+    } catch {
+      if (controller.signal.aborted || activeKeyRef.current !== key) return
+      setNextPanel({ key, items: [], visibleCount: 0, loading: false, highlight: false, keptDraft: false })
+    } finally {
+      if (suggestAbortRef.current === controller) suggestAbortRef.current = null
+    }
+  }
+
+  function handleCompanionTap() {
+    if (!canShowNextTrigger) return
+    const cached = suggestCacheRef.current.get(nextKey)
+    if (cached !== undefined) {
+      if (cached.length === 0) return
+      setNextPanel(prev => ({
+        key: nextKey,
+        items: cached,
+        visibleCount: prev.key === nextKey && prev.visibleCount > 0 ? Math.min(cached.length, prev.visibleCount) : 1,
+        loading: false,
+        highlight: false,
+        keptDraft: false,
+      }))
+      return
+    }
+    // Never trigger network inference on a plain companion tap: only gently reveal/highlight the trigger.
+    setNextPanel(prev => ({
+      ...prev,
+      key: nextKey,
+      highlight: true,
+    }))
+  }
+
+  function applyNextChip(option: string) {
+    const visible = nextPanel.key === nextKey ? nextPanel.items.slice(0, nextPanel.visibleCount) : []
+    const result = selectSuggestionDraft(text, option, visible)
+    if (result.keptExisting) {
+      setNextPanel(prev => ({ ...prev, keptDraft: true }))
+      requestAnimationFrame(() => focusComposerTextarea(formRef.current))
+      return
+    }
+    setNextPanel(prev => ({ ...prev, keptDraft: false }))
+    onDraftChange(result.nextDraft.slice(0, 1500))
+    requestAnimationFrame(() => focusComposerTextarea(formRef.current))
+  }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!text.trim() || busy) return
+    suggestAbortRef.current?.abort()
     void onTurn('speak', text.trim())
   }
-  const renderComposer = (companionNode: ReactNode) => <form className="scene-compose" onSubmit={submit}>
+  const activeNextItems = nextPanel.key === nextKey ? nextPanel.items.slice(0, nextPanel.visibleCount) : []
+  const renderComposer = (companionNode: ReactNode) => <form ref={formRef} className="scene-compose" onSubmit={submit}>
     {notice}
     {companionNode}
+    {canShowNextTrigger && activeNextItems.length > 0 && (
+      <div className="scene-next-tray" role="group" aria-label={sceneCopy.nextLabel}>
+        <small className="scene-next-label">{sceneCopy.nextLabel}</small>
+        <div className="scene-next-chips">
+          {activeNextItems.map(option => (
+            <button
+              key={option}
+              type="button"
+              className="scene-next-chip"
+              disabled={busy}
+              aria-pressed={text.trim() === option}
+              onClick={() => applyNextChip(option)}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+        {nextPanel.keptDraft && text.trim() && (
+          <small className="scene-next-kept" role="status">{keptDraftNotice}</small>
+        )}
+      </div>
+    )}
     <div className={placement ? 'wc-fan-input' : 'conversation-input'}>
       <label>
         <textarea rows={2} aria-label={speakTo} placeholder={speakTo}
@@ -400,6 +577,18 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
           onChange={event => onDraftChange(event.target.value)} disabled={busy}/>
       </label>
       <div className="episode-roleplay-actions">
+        {canShowNextTrigger && (
+          <button
+            type="button"
+            className="scene-next-trigger"
+            data-highlight={nextPanel.key === nextKey && nextPanel.highlight ? '1' : undefined}
+            aria-expanded={activeNextItems.length > 0}
+            disabled={busy || (nextPanel.loading && nextPanel.key === nextKey)}
+            onClick={() => void requestNextSuggestions()}
+          >
+            {nextPanel.loading && nextPanel.key === nextKey ? sceneCopy.nextLoading : sceneCopy.nextTrigger}
+          </button>
+        )}
         {placement?.switcher}
         <button className="ui-btn episode-roleplay-enter" aria-label={copy.send} disabled={busy || !text.trim()}>↑</button>
       </div>
@@ -432,6 +621,7 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
             tracker={companion.tracker}
             eventTick={companion.eventTick}
             onStageActiveChange={setCompanionActive}
+            onTap={handleCompanionTap}
           />
         : null
       const composer = renderComposer(companionNode)
@@ -1020,6 +1210,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       {!scene && notice}
       {scene && composerKey ? <SceneChat work={work} chapter={chapter} reply={reply} storage={storage} onBack={back} key={storage} current={current} scene={scene}
         invitationPrompt={invited && scene.id === invited.id ? invitation?.prompt : undefined}
+        readerId={accountId ?? guestId}
         draftText={draft?.id === composerKey ? draft?.text : undefined}
         card={{ work: publicTitle || scene.label, chapter: '第 ' + available.episode + ' 集' }}
         shareHref={shareHref} notice={notice} backHref={directBack}

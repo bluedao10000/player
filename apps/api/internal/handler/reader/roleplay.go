@@ -84,6 +84,7 @@ func (s service) roleplayRoutes(g *gin.RouterGroup) {
 	group.POST("/sessions", s.createRoleplaySession)
 	group.GET("/sessions/:session", s.readRoleplaySession)
 	group.POST("/sessions/:session", s.writeRoleplayTurn)
+	group.POST("/sessions/:session/suggestions", s.roleplaySuggestions)
 }
 
 type roleplayScope struct {

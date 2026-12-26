@@ -459,3 +459,12 @@
     right: auto;
   }
 }
+
+.exploration-draft-kept,
+.chat-draft-notice,
+.wc-draft-kept {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}

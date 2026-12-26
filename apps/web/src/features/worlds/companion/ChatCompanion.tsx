@@ -99,6 +99,7 @@ export interface ChatCompanionProps {
   tracker: CompanionConversationTracker
   eventTick: number
   onStageActiveChange?: (active: boolean) => void
+  onTap?: () => void
 }
 
 function computeDisplayHeight(stageWidth: number, pkgMin: number, pkgTarget: number, pkgMax: number): number {
@@ -134,6 +135,7 @@ export function ChatCompanion({
   tracker,
   eventTick,
   onStageActiveChange,
+  onTap,
 }: ChatCompanionProps) {
   const [hydrated, setHydrated] = useState(false)
   const [hiddenByUser, setHiddenByUser] = useState(false)
@@ -742,24 +744,28 @@ export function ChatCompanion({
     }
 
     // Light tap on character hitbox -> polite tap_react (unless quietMode or reducedMotion)
-    if (!current.quietMode && !reducedMotion && !activeAssets.atlasFailed) {
-      const liveWidth = stageRef.current?.getBoundingClientRect().width || stageWidth || 340
-      const bounds = computeBounds(liveWidth, widthPx, displayHeightPx)
-      const overrides = getCompanionTestOverrides()
-      const disabledActions = overrides?.disabledActions ? new Set(overrides.disabledActions) : undefined
-      const next = dispatchCompanionIntent({
-        state: current,
-        pkg,
-        atlas: activeAssets.pack.atlas,
-        bounds,
-        intent: 'tap_react',
-        eventKey: null,
-        seenEventKeys: tracker.getSeenEventKeys(),
-        triggerReason: '轻点小人互动',
-        disabledActions,
-      })
-      runtimeRef.current = next
-      drawFrame(next, activeAssets, displayHeightPx)
+    // and optional host callback (never triggered on drag, scroll, cancel, or redraw).
+    if (!current.quietMode) {
+      if (!reducedMotion && !activeAssets.atlasFailed) {
+        const liveWidth = stageRef.current?.getBoundingClientRect().width || stageWidth || 340
+        const bounds = computeBounds(liveWidth, widthPx, displayHeightPx)
+        const overrides = getCompanionTestOverrides()
+        const disabledActions = overrides?.disabledActions ? new Set(overrides.disabledActions) : undefined
+        const next = dispatchCompanionIntent({
+          state: current,
+          pkg,
+          atlas: activeAssets.pack.atlas,
+          bounds,
+          intent: 'tap_react',
+          eventKey: null,
+          seenEventKeys: tracker.getSeenEventKeys(),
+          triggerReason: '轻点小人互动',
+          disabledActions,
+        })
+        runtimeRef.current = next
+        drawFrame(next, activeAssets, displayHeightPx)
+      }
+      onTap?.()
     }
   }
 

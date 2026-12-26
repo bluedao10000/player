@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type R
 import type { CharacterCard } from '@anime/shared/knowledge'
 import { CharacterAvatar } from './character-avatar'
 import { mentionCandidates } from './work-chat-data'
+import { keptDraftNotice, selectSuggestionDraft } from './suggestion-draft'
 import { Icon, type IconName } from '../post/icons'
 import { GlideMenu, PixelLoader, ShimmerText, useElapsedSeconds } from '../../components'
 import './chat-composer.css'
@@ -90,6 +91,7 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
   const shell = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [keptDraft, setKeptDraft] = useState(false)
   const [mention, setMention] = useState<{ start: number; end: number; query: string }>()
   const composing = useRef(false)
   const choices = mention ? mentionCandidates(people ?? [], mention.query).flatMap(person => [
@@ -128,15 +130,28 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
     return () => document.removeEventListener('pointerdown', onPointerDown)
   }, [menuOpen])
 
+  useEffect(() => {
+    if (!draft.trim()) setKeptDraft(false)
+  }, [draft])
+
   function chooseStarter(item: ComposerStarter) {
     setMenuOpen(false)
-    if (draft.trim() === '/') setDraft('')
-    if (mode === 'ready' && !busy) {
-      send(item.prompt)
+    const siblings = (starters ?? []).map(s => s.prompt)
+    const result = selectSuggestionDraft(draft, item.prompt, siblings)
+    if (result.keptExisting) {
+      setKeptDraft(true)
+      requestAnimationFrame(() => input.current?.focus())
       return
     }
-    setDraft(item.prompt)
-    requestAnimationFrame(() => input.current?.focus())
+    setKeptDraft(false)
+    const next = result.nextDraft.slice(0, questionLimit)
+    setDraft(next)
+    requestAnimationFrame(() => {
+      const el = input.current
+      if (!el) return
+      el.focus()
+      try { el.setSelectionRange(next.length, next.length) } catch {}
+    })
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -256,7 +271,7 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
             )}
             <div className="chat-tray-foot">
               <span>{context ? `${context.scope} · ${context.title}` : '快捷问题'}</span>
-              <small>↑↓ 选择 · Enter 发送 · Esc 关闭</small>
+              <small>↑↓ 选择 · Enter 填入 · Esc 关闭</small>
             </div>
           </div>
         )}
@@ -432,6 +447,9 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
             </div>
           </div>
         </div>
+        {keptDraft && draft.trim() && (
+          <div className="chat-draft-notice" role="status">{keptDraftNotice}</div>
+        )}
       </div>
     </form>
   )
