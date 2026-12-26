@@ -113,7 +113,36 @@ jobs:
           compose() {
             docker compose -f deploy/content/compose.yaml -f deploy/content/compose.ops-local.yaml --profile ops "$@"
           }
-          trap 'compose down -v' EXIT
+          cleanup_knowledge() {
+            if [ "$?" -ne 0 ]; then
+              compose ps -a || true
+              compose logs --no-color --tail=60 content ops migrate 2>&1 |
+                sed -E 's#postgres(ql)?://[^ ]+#<redacted>#g; s/[A-Fa-f0-9]{64}/<redacted>/g' || true
+            fi
+            compose down -v
+          }
+          trap cleanup_knowledge EXIT
+          wait_for_knowledge() {
+            local endpoint="$1" status deadline=$((SECONDS + 30))
+            while (( SECONDS < deadline )); do
+              if status=$(curl -sS --max-time 2 -o /dev/null -w '%{http_code}' "$endpoint"); then
+                case "$status" in
+                  200) return 0 ;;
+                  503) echo "$endpoint is starting (503)" ;;
+                  *) echo "$endpoint returned unexpected HTTP $status"; return 1 ;;
+                esac
+              else
+                # A published Docker port may accept then reset before Go listens.
+                case "$?" in
+                  7|28|52|56) echo "Waiting for $endpoint" ;;
+                  *) return 1 ;;
+                esac
+              fi
+              sleep 1
+            done
+            echo "Timed out waiting for $endpoint"
+            return 1
+          }
           compose config --quiet
           compose build migrate content ops
           compose up -d --wait postgres
@@ -128,8 +157,8 @@ jobs:
             "KNOWLEDGE_DISCOVERY_TOKEN=$(openssl rand -hex 32)" \
             "KNOWLEDGE_EDITOR_TOKEN=$(openssl rand -hex 32)" > deploy/content/.ops.env
           compose up -d content ops
-          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:4324/healthz
-          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:4325/healthz
+          wait_for_knowledge http://127.0.0.1:4324/healthz
+          wait_for_knowledge http://127.0.0.1:4325/healthz
           curl --fail http://127.0.0.1:4324/api/v1/knowledge/latest-updates?region=cn
           code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:4325/internal/ops/inventory)
           test "$code" = 401 -o "$code" = 403

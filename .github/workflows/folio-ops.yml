@@ -39,6 +39,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   workbench:
     runs-on: ubuntu-latest
@@ -77,7 +81,16 @@ jobs:
       - name: Test discovery, preview, publication and withdrawal through both API modes
         run: |
           npm run build:reader-api --workspace @anime/web
-          npm run test:ops-handoff
+          npm run test:journey:ops
+      - name: Keep publication journey evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: folio-ops-journey-evidence
+          path: apps/ops/.local/journeys/
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 7
 
   image:
     runs-on: ubuntu-latest

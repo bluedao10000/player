@@ -37,7 +37,7 @@ func run() error {
 	maxTokens := flag.Int("max-tokens", 0, "optional token budget override (bounded by manifest)")
 	timeoutSec := flag.Int("timeout-seconds", 0, "optional timeout override in seconds (bounded by manifest)")
 	evalHoldout := flag.Bool("eval-holdout", false, "run post-selection EvaluateSelectedAB over training and holdout")
-	qualityGate := flag.Bool("quality-gate", false, "emit an automated release gate after holdout evaluation")
+	qualityGate := flag.Bool("quality-gate", false, "emit an offline fixture gate after holdout evaluation (not release evidence)")
 	flag.Parse()
 
 	if strings.TrimSpace(*manifestPath) == "" || strings.TrimSpace(*fixturesPath) == "" {

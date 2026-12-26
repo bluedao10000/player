@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "node generate-images.mjs --check && vite build --config vite.static.config.ts",
     "check": "tsc --noEmit && node scripts/validate-companion-packs.mjs && node --test test/*.test.mjs",
-    "build:reader-api": "node generate-images.mjs --check && vite build --config vite.reader-api.config.ts"
+    "build:reader-api": "node generate-images.mjs --check && vite build --config vite.reader-api.config.ts",
+    "test:contracts": "node --test test/guest-trial.test.mjs test/ios-guest.test.mjs test/analytics-privacy.test.mjs test/exploration-stream.test.mjs test/exploration.test.mjs test/episode-roleplay.test.mjs test/image-release.test.mjs test/mobile-public.test.mjs test/qr.test.mjs"
   },
   "dependencies": {
     "@anime/shared": "*",

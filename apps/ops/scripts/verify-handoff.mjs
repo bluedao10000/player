@@ -4,21 +4,42 @@
  */
 import assert from "node:assert/strict";
 import { promisify } from "node:util";
-import { execFile, execFileSync, spawn } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
-import { cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { setTimeout as pause } from "node:timers/promises";
 import pg from "pg";
 import { freePort, startPostgres } from "./postgres.ts";
 import { launchBrowser } from "../src/server/browser.ts";
+import { startLocalService } from "./journey-service.mjs";
 
 const ops = process.cwd();
 const player = resolve(ops, "../..");
 const knowledge = join(player, "apps/api/content");
 const embedded = process.argv.includes("--embedded");
+const artifacts = join(ops, ".local/journeys", "ops-handoff-" + (embedded ? "embedded" : "http"));
+await rm(artifacts, { recursive: true, force: true });
+await mkdir(artifacts, { recursive: true });
+const report = {
+  schemaVersion: 1,
+  journey: "discovery-to-publication-and-withdrawal",
+  mode: embedded ? "embedded" : "http",
+  status: "running",
+  startedAt: new Date().toISOString(),
+  boundary: {
+    real: ["Ops production Next build", "Ops browser", "PostgreSQL", "Go reader/content APIs", "reader BFF"],
+    fixtures: ["external schedule sources", "Access recipient directory", "email delivery"],
+    notCovered: ["real model quality", "H5 browser rendering", "native iOS UI", "deployed infrastructure"],
+  },
+  checks: [],
+};
+async function checkpoint(name) {
+  report.checks.push({ name, status: "passed" });
+  await writeFile(join(artifacts, "report.json"), JSON.stringify(report, null, 2) + "\n");
+}
+await writeFile(join(artifacts, "report.json"), JSON.stringify(report, null, 2) + "\n");
 const root = await mkdtemp(join(tmpdir(), "folio-handoff-"));
 const tools = { PATH: process.env.PATH, HOME: root, TMPDIR: root, LANG: "C.UTF-8", NEXT_TELEMETRY_DISABLED: "1" };
 const secret = () => randomBytes(32).toString("hex");
@@ -32,7 +53,13 @@ const email = "operator@example.test",
   cron = secret();
 const auth = "Basic " + Buffer.from("ops:" + pass).toString("base64");
 const services = [];
-let db, client, browser;
+const serviceLogs = [];
+let db, client, browser, context, page;
+function safeDiagnostic(value) {
+  let text = String(value).replace(/postgres(ql)?:\/\/[^\s"']+/gi, "[dsn]");
+  for (const secret of [auth, pass, cron, ...Object.values(creds)]) text = text.replaceAll(secret, "[redacted]");
+  return text;
+}
 const local = (port) => "http://127.0.0.1:" + port;
 const work = "harbor-letter",
   chapter = "episode-12",
@@ -137,32 +164,18 @@ const fixture = createServer(async (req, res) => {
   send({ error: "no fixture" });
 });
 
-async function start(command, args, env, probe) {
-  const child = spawn(command, args, { cwd: root, env: { ...tools, ...env }, stdio: ["ignore", "pipe", "pipe"] });
-  const closed = new Promise((resolve) => child.once("close", resolve));
-  services.push(async () => {
-    if (child.exitCode === null) {
-      child.kill("SIGTERM");
-      const force = setTimeout(() => child.kill("SIGKILL"), 5000);
-      try {
-        await closed;
-      } finally {
-        clearTimeout(force);
-      }
-    }
-  });
-  let log = "";
-  child.stdout.on("data", (data) => (log = (log + data).slice(-1200)));
-  child.stderr.on("data", (data) => (log = (log + data).slice(-1200)));
-  for (let i = 0; i < 250 && child.exitCode === null; i++) {
-    const response = await fetch(probe, { signal: AbortSignal.timeout(2000) }).catch(() => undefined);
-    if (response) {
-      await response.body?.cancel();
-      return;
-    }
-    await pause(100);
+async function start(command, args, env, probe, expectedStatus = 200) {
+  const log = { service: basename(command), probe: new URL(probe).pathname, output: "" };
+  serviceLogs.push(log);
+  try {
+    const service = await startLocalService({
+      command, args, cwd: root, env: { ...tools, ...env }, probe, expectedStatus,
+      onOutput: data => { log.output = (log.output + data).slice(-16_384); },
+    });
+    services.push(service.stop);
+  } catch (error) {
+    throw new Error(safeDiagnostic(error.message + ". " + log.output), { cause: error });
   }
-  throw new Error(command + " startup failed: " + log.replace(/postgres(ql)?:\/\/[^\s]+/gi, "[dsn]"));
 }
 function build(project, command) {
   const binary = join(root, command);
@@ -171,6 +184,7 @@ function build(project, command) {
 }
 async function request(url, headers = {}, body, expected = 200) {
   const r = await fetch(url, {
+    redirect: "manual",
     method: body ? "POST" : "GET",
     headers: { "content-type": "application/json", ...headers },
     body: body ? JSON.stringify(body) : undefined,
@@ -369,6 +383,7 @@ try {
   prior.regions = { cn: olderTime };
   await edit("save", { ...old, draftRevision: 0, body: prior });
   await edit("publish", { ...old, draftRevision: 1, releaseRevision: 0 });
+  await checkpoint("private-source-import-and-prior-release");
   console.info("PASS · private source import, editorial binding and prior release");
   const baseline = async () => (await client.query("SELECT count(*) FROM anime_follow_changes")).rows[0].count;
   const before = await baseline();
@@ -425,10 +440,11 @@ try {
   assert.deepEqual(audit.works.find((row) => row.work === work).missing, [12]);
   assert.equal(await baseline(), before);
   assert.equal(sent.length, 0);
+  await checkpoint("shadow-discovery-leaves-source-and-mail-unchanged");
   console.info("PASS · simulated week in shadow, three bound works + new hot candidate, no source writes or mail");
   // A typical schedule provides a season, not individual CN air times.
   schedule = "missing";
-  await start(process.execPath, [next], env, site + "/api/discovery");
+  await start(process.execPath, [next], env, site + "/api/discovery", 401);
   const headers = { authorization: auth, origin: site };
   const tick = () => request(site + "/api/internal/discovery/run", { authorization: "Bearer " + cron }, {});
   const board = () => request(site + "/api/discovery", headers);
@@ -463,15 +479,20 @@ try {
     assert.deepEqual(delivery.to, [email]);
     assert(delivery.key);
   }
+  await checkpoint("discovery-deduplicates-private-tasks-and-recipient-mail");
   console.info("PASS · cron with metrics disabled, deduplicated missing episode, unlisted chapter remains private");
   const landing = new URL(sent[0].text.match(/https:\/\/ops\.example\.test\/\?task=\S+/u)?.[0]);
   assert.equal(landing.searchParams.get("task"), initial.id);
   assert.deepEqual([...landing.searchParams.keys()], ["task"]);
   browser = await launchBrowser();
-  const page = await browser.newPage({
+  context = await browser.newContext({
     viewport: { width: 1440, height: 930 },
     httpCredentials: { username: "ops", password: pass, origin: site },
   });
+  await context.tracing.start({ screenshots: true, snapshots: true, sources: false });
+  page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
   await page.route("**/*", (route) =>
     new URL(route.request().url()).origin === site ? route.continue() : route.abort(),
   );
@@ -523,11 +544,22 @@ try {
   await click("preview");
   await control("opening").waitFor();
   assert.equal(await control("opening").innerText(), opening);
+  const publicBeforeRejection = await latest();
+  const taskBeforeRejection = await task();
+  await request(site + "/api/discovery", { origin: site }, {
+    action: "publish", id: initial.id, version: taskBeforeRejection.version,
+    draftRevision: saved.state.draftRevision, releaseRevision: 0, confirmed: true,
+  }, 401);
+  assert.deepEqual(await latest(), publicBeforeRejection, "Unauthenticated publication changed the public feed");
+  assert.deepEqual(await task(), taskBeforeRejection, "Unauthenticated publication changed the editorial task");
+  await checkpoint("unauthenticated-publication-is-rejected-without-writes");
   await control("publish").click();
   await control("publish-confirm").waitFor();
   assert.equal((await latest()).items[0].episode, 11);
   const published = await click("publish-confirm", "publish");
   assert.equal(published.state.releaseRevision, 1);
+  await page.screenshot({ path: join(artifacts, "published.png"), fullPage: true });
+  await checkpoint("editor-claims-previews-and-explicitly-publishes");
   console.info("PASS · authenticated email deep link, manual editing, private preview, explicit publication");
   async function verifyFronts(episode, revision) {
     const items = (await latest()).items;
@@ -560,6 +592,7 @@ try {
     await request(cn + "/internal/ops/today-releases", {}, {}, 404);
     console.info("PASS · private release dates and roleplay use the unified API without legacy read credentials");
   }
+  await checkpoint("published-revision-reaches-h5-html-and-ios-data-without-private-fields");
   // A second tab saved a new draft. Compare it, keep the local changes, and save again explicitly.
   const remote = structuredClone(saved.state.body);
   remote.scenes[0].opening = "要不要一起去旧码头？";
@@ -584,6 +617,7 @@ try {
   assert.equal(await control("scene-opening").inputValue(), localOpening);
   const correction = await click("save");
   assert.equal(correction.state.draftRevision, 3);
+  await checkpoint("conflicting-edits-require-a-decision-and-preserve-local-text");
   console.info("PASS · conflicting edits require an explicit decision before the next revision");
   await click("preview");
   await control("publish").click();
@@ -595,15 +629,45 @@ try {
   await runJobs("active", [nextMorning + 3600000]);
   assert.equal((await task()).status, "withdrawn");
   assert.equal(sent.filter((x) => x.text.includes(encodeURIComponent(initial.id))).length, 1);
+  assert.deepEqual(pageErrors, [], "Ops browser reported uncaught errors");
+  await page.screenshot({ path: join(artifacts, "withdrawn.png"), fullPage: true });
+  await checkpoint("correction-preserves-order-and-withdrawal-restores-prior-release");
+  report.status = "passed";
   console.info(
     "PASS · H5 and iOS delivery, cross-week promotion, correction preserves order, withdrawal restores previous episode",
   );
+} catch (error) {
+  report.status = "failed";
+  report.error = safeDiagnostic(error?.stack ?? error);
+  if (page && !page.isClosed()) {
+    await page.screenshot({ path: join(artifacts, "failure.png"), fullPage: true }).catch(() => {});
+  }
+  throw error;
 } finally {
-  await browser?.close();
-  for (const stop of services.reverse()) await stop();
-  fixture.closeAllConnections();
-  fixture.close();
-  await client?.end();
-  await db?.stop();
-  await rm(root, { recursive: true, force: true });
+  if (context) {
+    await context.tracing.stop({ path: join(artifacts, "trace.zip") }).catch((error) => {
+      report.artifactWarning = safeDiagnostic(error);
+    });
+  }
+  const cleanupErrors = [];
+  for (const cleanup of [
+    () => browser?.close(),
+    ...services.reverse(),
+    () => { fixture.closeAllConnections(); fixture.close(); },
+    () => client?.end(),
+    () => db?.stop(),
+    () => rm(root, { recursive: true, force: true }),
+  ]) {
+    try { await cleanup(); }
+    catch (error) { cleanupErrors.push(safeDiagnostic(error)); }
+  }
+  if (cleanupErrors.length) {
+    report.status = "failed";
+    report.cleanupErrors = cleanupErrors;
+  }
+  report.finishedAt = new Date().toISOString();
+  await writeFile(join(artifacts, "services.log"), serviceLogs.map(log =>
+    "[" + log.service + " " + log.probe + "]\n" + safeDiagnostic(log.output)).join("\n"));
+  await writeFile(join(artifacts, "report.json"), JSON.stringify(report, null, 2) + "\n");
+  if (cleanupErrors.length && !report.error) throw new Error("Journey cleanup failed: " + cleanupErrors.join("; "));
 }
