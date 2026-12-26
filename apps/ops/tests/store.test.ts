@@ -282,21 +282,29 @@ test("authenticates cumulative metrics, rejects stale/invalid batches, and polls
   const post = (rows: object[], bearer: string = token) => POST(request("/api/metrics", { rows }, bearer));
   const current: MetricsUpdate = {
     utmContent: pack.id, syncedAt: "2026-01-01T00:01:00.000Z",
-    clicks: 10, guestTurn1Users: 5, guestTurn2Users: 3, registeredUsers: 1,
+    clicks: 10, guestTurn1Users: 5, guestTurn2Users: 3, guestTurn3Users: 2, claimedUsers: 4, registeredUsers: 1,
   };
   const upcoming = { ...current, syncedAt: "2026-01-01T00:02:00.000Z", clicks: 20 };
   const otherUpdate = { ...current, utmContent: other.id };
 
   assert.equal((await post([current], "wrong")).status, 401);
   assert.equal((await post([{ ...current, personalId: "invalid" }])).status, 400);
+  assert.equal((await post([{ ...current, guestTurn3Users: 4 }])).status, 400);
+  assert.equal((await post([{ ...current, claimedUsers: 6 }])).status, 400);
   assert.equal((await post([{ ...current, guestTurn2Users: 15 }])).status, 400);
   assert.equal((await post([current, current])).status, 400);
   assert.equal((await post([current])).status, 200);
   assert.equal((await post([current])).status, 200);
   assert.equal((await post([upcoming, { ...current, utmContent: randomUUID() }])).status, 404);
   assert.equal((await db.store.get(pack.id))?.link.clicks, 10);
+  assert.equal((await db.store.get(pack.id))?.link.guestTurn3Users, 2);
+  assert.equal((await db.store.get(pack.id))?.link.claimedUsers, 4);
   assert.equal((await post([otherUpdate, { ...current, clicks: 12 }])).status, 409);
   assert.equal((await db.store.get(other.id))?.link.clicks, 0);
+  const legacy = { ...upcoming, guestTurn2Users: 5, registeredUsers: 5, claimedUsers: undefined };
+  assert.equal((await post([legacy])).status, 409);
+  await db.store.metrics([legacy], true);
+  assert.equal((await db.store.get(pack.id))?.link.clicks, 10);
   assert.equal((await post([upcoming])).status, 200);
   assert.equal((await post([current])).status, 409);
   assert.equal((await post([{ ...upcoming, clicks: 18, syncedAt: "2026-01-01T00:03:00.000Z" }])).status, 409);

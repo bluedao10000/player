@@ -29,9 +29,11 @@ test('Baidu only counts public path changes on the main site', t => {
   assert.equal(values.has('folio.analytics.anonymous'),false)
   assert.equal(values.has('folio.analytics.session'),false)
   assert.equal(values.get('folio.baidu.enabled'),'0')
+  assert.match(doc.cookie, /^folio_pack_off=1; .*Max-Age=31536000/)
   assert.equal(scripts.length,0)
   location.pathname = "/login"
   assert.equal(chooseBaidu(true), true)
+  assert.match(doc.cookie, /Max-Age=0$/)
   for (const path of ['/login','/me','/shelf','/','/','/work/abc/chapter/episode-11']) {
     location.pathname = path
     sync()
@@ -39,6 +41,12 @@ test('Baidu only counts public path changes on the main site', t => {
   assert.equal(scripts.length,1)
   assert.equal(scripts[0].src,'https://hm.baidu.com/hm.js?8582b305618ceffc5e58f340e97c4e91')
   assert.deepEqual(window._hmt,[['_setAutoPageview',false],['_trackPageview','/'],['_trackPageview','/work/abc/chapter/episode-11']])
+  location.search = '?utm_source=weibo&utm_medium=share&utm_campaign=show-12&prompt=private&session=secret&utm_content=hidden'
+  sync()
+  assert.deepEqual(window._hmt.at(-1), ['_trackPageview','/work/abc/chapter/episode-11?utm_source=weibo&utm_medium=share&utm_campaign=show-12'])
+  location.search = '?utm_source=a&utm_source=b&utm_medium=private%20text&utm_campaign=60000000-0000-4000-a000-000000000001'
+  sync()
+  assert.deepEqual(window._hmt.at(-1), ['_trackPageview','/work/abc/chapter/episode-11'])
   assert.equal(chooseBaidu(false),true)
   assert.equal(reloads,1)
 })

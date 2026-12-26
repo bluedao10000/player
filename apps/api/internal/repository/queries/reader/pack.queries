@@ -1,11 +1,42 @@
+-- name: PackVisit
+INSERT INTO reader_pack_visits(pack,visitor) VALUES($1,$2) ON CONFLICT DO NOTHING
+
+-- name: PackTurn
+-- The chat can arrive before the asynchronous landing beacon.
+WITH landing AS (
+ INSERT INTO reader_pack_visits(pack,visitor) VALUES($1,$2) ON CONFLICT DO NOTHING
+)
+INSERT INTO reader_pack_turns(pack,visitor,guest_id,run_id,completed)
+VALUES($1,$2,$3,$4,false)
+ON CONFLICT(run_id) DO NOTHING
+
+-- name: ClaimPackTurns
+UPDATE reader_pack_turns SET claimed=true,updated_at=clock_timestamp() WHERE guest_id=$1
+
 -- name: PackMetrics
 WITH snapshots AS (
  SELECT pack,count(*) AS clicks,count(*) FILTER (WHERE started) AS started,
         count(*) FILTER (WHERE finished) AS finished,count(*) FILTER (WHERE registered) AS registered,
-        max(changed) AS changed
+        count(*) FILTER (WHERE third) AS third,count(*) FILTER (WHERE claimed) AS claimed,max(changed) AS changed
  FROM reader_pack_funnel GROUP BY pack
  UNION ALL
- SELECT pack,clicks,started,finished,registered,changed FROM reader_pack_totals
+ SELECT pack,clicks,started,finished,registered,third,claimed,changed FROM reader_pack_totals
 )
-SELECT pack::text,sum(clicks)::bigint,sum(started)::bigint,sum(finished)::bigint,sum(registered)::bigint
+SELECT pack::text,sum(clicks)::bigint,sum(started)::bigint,sum(finished)::bigint,sum(registered)::bigint,
+       sum(third)::bigint,sum(claimed)::bigint
 FROM snapshots GROUP BY pack ORDER BY max(changed) DESC,pack LIMIT 500
+
+-- name: ExpirePackVisits
+WITH expired AS (
+ DELETE FROM reader_pack_visits v USING reader_pack_funnel f
+ WHERE v.pack=f.pack AND v.visitor=f.visitor AND f.changed<now()-interval '90 days'
+ RETURNING f.pack,f.started,f.finished,f.registered,f.third,f.claimed,f.changed
+)
+INSERT INTO reader_pack_totals AS totals(pack,clicks,started,finished,registered,third,claimed,changed)
+SELECT pack,count(*),count(*) FILTER (WHERE started),count(*) FILTER (WHERE finished),
+       count(*) FILTER (WHERE registered),count(*) FILTER (WHERE third),count(*) FILTER (WHERE claimed),max(changed)
+FROM expired GROUP BY pack ORDER BY pack
+ON CONFLICT(pack) DO UPDATE SET clicks=totals.clicks+excluded.clicks,
+ started=totals.started+excluded.started,finished=totals.finished+excluded.finished,
+ registered=totals.registered+excluded.registered,third=totals.third+excluded.third,
+ claimed=totals.claimed+excluded.claimed,changed=greatest(totals.changed,excluded.changed)

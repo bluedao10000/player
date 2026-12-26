@@ -106,11 +106,17 @@ type packRow struct {
 	Clicks   int64     `json:"clicks"`
 	First    int64     `json:"guestTurn1Users"`
 	Second   int64     `json:"guestTurn2Users"`
+	Third    int64     `json:"guestTurn3Users"`
+	Logins   int64     `json:"claimedUsers"`
 	Claimed  int64     `json:"registeredUsers"`
 	SyncedAt time.Time `json:"syncedAt"`
 }
 
 func (s service) packMetrics(c *gin.Context) {
+	if _, err := s.db.Exec(c.Request.Context(), q.ExpirePackVisits); err != nil {
+		unavailable(c)
+		return
+	}
 	synced := time.Now().UTC()
 	rows, err := s.db.Query(c.Request.Context(), q.PackMetrics)
 	if err != nil {
@@ -121,7 +127,7 @@ func (s service) packMetrics(c *gin.Context) {
 	result := []packRow{}
 	for rows.Next() {
 		row := packRow{SyncedAt: synced}
-		if rows.Scan(&row.Pack, &row.Clicks, &row.First, &row.Second, &row.Claimed) != nil {
+		if rows.Scan(&row.Pack, &row.Clicks, &row.First, &row.Second, &row.Claimed, &row.Third, &row.Logins) != nil {
 			unavailable(c)
 			return
 		}

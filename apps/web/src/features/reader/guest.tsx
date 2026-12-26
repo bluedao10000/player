@@ -1,5 +1,6 @@
 import { ViewportImage } from '../../lib/viewport-image'
 import { imageUrl } from '../../lib/images'
+import { RecentChats } from './recent-chats'
 import { Membership } from './membership'
 import { LinkEmail, WechatButton, WechatIcon } from './wechat'
 import { useState } from 'react'
@@ -139,7 +140,7 @@ export function GuestLibrary({
               <div className="me-guest-banner">
                 <div>
                   <h1>我的</h1>
-                  <p>还没登录，书架只保存在这个浏览器里。</p>
+                  <p>登录保存试聊和收藏，换台设备也能接着聊。</p>
                 </div>
                 <a
                   className="me-sync-cta"
@@ -188,6 +189,8 @@ export function GuestLibrary({
 
         <div className={!full && signedIn ? 'me-grid' : 'me-single'}>
           <div className="me-main">
+            {!full && (signedIn || reader === null) &&
+              <RecentChats key={reader?.id ?? 'guest'} reader={reader?.id} catalog={catalog} />}
             <section className="me-shelf-section" aria-label="我的书架">
               {!full && (
                 <SectionHeader href="/shelf" link="查看全部">

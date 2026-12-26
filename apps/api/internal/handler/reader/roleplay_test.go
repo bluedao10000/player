@@ -74,6 +74,14 @@ func TestRoleplayWatchAndPrivateSession(t *testing.T) {
 		bytes.Contains(status, []byte("character")) || bytes.Contains(status, []byte("opening")) {
 		t.Fatalf("unsafe status: %s", status)
 	}
+	preview := request(readerIdentity{}, "GET", "/status?preview=1&scene="+scene.ID+"&character="+scene.Character, nil, 200)
+	if !bytes.Contains(preview, []byte(scene.Opening)) || bytes.Contains(preview, []byte(scene.Goal)) || bytes.Contains(preview, []byte("knowledge")) || bytes.Contains(preview, []byte("editorial")) {
+		t.Fatalf("unsafe preview: %s", preview)
+	}
+	if raw := request(readerIdentity{}, "GET", "/status?preview=1&scene=other", nil, 200); bytes.Contains(raw, []byte("preview")) {
+		t.Fatal(string(raw))
+	}
+	request(readerIdentity{}, "GET", "/status?preview=1&scene=a&scene=b", nil, 400)
 	for _, character := range []string{scene.Character, "someone-else"} {
 		var public map[string]any
 		raw := request(readerIdentity{}, "GET", "/status?character="+character, nil, 200)

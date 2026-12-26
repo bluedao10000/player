@@ -16,8 +16,8 @@ import (
 )
 
 type trialClient struct {
-	api           explorationTestAPI
-	id, token, ip string
+	api                 explorationTestAPI
+	id, token, ip, pack string
 }
 
 func (g trialClient) call(t *testing.T, method, path string, body any, want int) []byte {
@@ -29,6 +29,9 @@ func (g trialClient) call(t *testing.T, method, path string, body any, want int)
 	req := httptest.NewRequest(method, "/api/v1/reader/"+path, bytes.NewReader(raw))
 	req.Header.Set("X-Guest-Token", g.token)
 	req.Header.Set("X-Guest-IP", g.ip)
+	if g.pack != "" {
+		req.Header.Set("X-Pack-Visit", g.pack)
+	}
 	req.Header.Set("X-Reader-ID", g.id)
 	req.Header.Set("Content-Type", "application/json")
 	res := httptest.NewRecorder()
@@ -222,4 +225,81 @@ func TestGuestTrialLimits(t *testing.T) {
 	g.call(t, "POST", chat, in, 200)
 	g.call(t, "POST", chat, exploreInput{ID: eventID(), Question: "还有谁？"}, 401)
 	guestCounts(t, a, 4)
+}
+
+func TestPackTurnBeforeVisit(t *testing.T) {
+	t.Setenv("FOLIO_GUEST_AI_TRIAL_TURNS", "3")
+	a := newExplorationTestAPI(t, true)
+	g := trialClient{api: a, pack: eventID() + "/" + eventID()}.issue(t)
+	g.call(t, "POST", "exploration/tidepost", exploreInput{ID: eventID(), Question: "渡口在哪里？"}, 200)
+	g.call(t, "POST", "pack/visit", nil, 204)
+	completeExploration(t, a, NewExplorationRuntime(a.db, 1, exploreTestExecutor(func(ctx context.Context, turn *TurnExecution) (TurnResult, error) {
+		return TurnResult{Outcome: "local_answer", AnswerStatus: "full"}, turn.Publish("邮差。", nil, nil)
+	})))
+	var row packRow
+	if err := a.db.QueryRow(a.ctx, q.PackMetrics).Scan(&row.Pack, &row.Clicks, &row.First, &row.Second, &row.Claimed, &row.Third, &row.Logins); err != nil || row.Clicks != 1 || row.First != 1 {
+		t.Fatal(row, err)
+	}
+}
+
+func TestPackVisitAndClaim(t *testing.T) {
+	t.Setenv("FOLIO_GUEST_AI_TRIAL_TURNS", "3")
+	t.Setenv("PLAYER_METRICS_TOKEN", "local-metrics")
+	a := newExplorationTestAPI(t, true)
+	work, chapter, scene, _, _ := roleplayFixture(t)
+	role := "roleplay/" + work + "/" + chapter
+	g := trialClient{api: a}
+	g.call(t, "POST", "pack/visit", nil, 400)
+	pack := eventID()
+	g.pack = pack + "/" + eventID()
+	g.call(t, "POST", "pack/visit", nil, 204)
+	g.call(t, "POST", "pack/visit", nil, 204)
+	check := func(first, second, third, claimed int64) {
+		t.Helper()
+		raw := opsCall(t, a.router, "GET", "pack-metrics", "Bearer local-metrics", "", 200)
+		var result struct{ Rows []packRow }
+		if err := json.Unmarshal([]byte(raw), &result); err != nil || len(result.Rows) != 1 {
+			t.Fatal(raw, err)
+		}
+		row := result.Rows[0]
+		if row.Pack != pack || row.Clicks != 1 || row.First != first || row.Second != second || row.Third != third || row.Logins != claimed || row.Claimed != min(claimed, second) {
+			t.Fatal(raw)
+		}
+	}
+	check(0, 0, 0, 0)
+	g = g.issue(t)
+	g.call(t, "POST", "exploration/tidepost", exploreInput{ID: eventID(), Question: "渡口在哪里？"}, 200)
+	check(0, 0, 0, 0)
+	completeExploration(t, a, NewExplorationRuntime(a.db, 1, exploreTestExecutor(func(ctx context.Context, turn *TurnExecution) (TurnResult, error) {
+		return TurnResult{Outcome: "local_answer", AnswerStatus: "full"}, turn.Publish("邮差。", nil, nil)
+	})))
+	check(1, 0, 0, 0)
+	g.call(t, "POST", role+"/confirm", map[string]bool{"watched": true}, 200)
+	id := eventID()
+	g.call(t, "POST", role+"/sessions", map[string]string{"id": id, "scene": scene.ID, "readerIdentity": scene.ReaderIdentity}, 200)
+	room := role + "/sessions/" + id
+	input := roleplay.Input{ID: eventID(), Action: roleplay.Speak, Text: scene.Prompt}
+	g.call(t, "POST", room, input, 200)
+	g.call(t, "POST", room, input, 200)
+	check(1, 1, 0, 0)
+	if raw := g.call(t, "GET", "guest/allowance", nil, 200); !bytes.Contains(raw, []byte(`"remaining":1`)) || !bytes.Contains(raw, []byte(`"freeCredits":100`)) {
+		t.Fatal(string(raw))
+	}
+	input.ID = eventID()
+	g.call(t, "POST", room, input, 200)
+	check(1, 1, 1, 0)
+	code, hash, err := generateCode()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const email = "runtime-fixture@example.invalid"
+	a.exec(t, q.IssueCode, email, hash)
+	g.call(t, "POST", "verify", map[string]string{"email": email, "code": code}, 200)
+	check(1, 1, 1, 1)
+	a.exec(t, fixture.AgePackEvents)
+	check(1, 1, 1, 1)
+	var count int
+	if err := a.db.QueryRow(a.ctx, fixture.PackDetails).Scan(&count); err != nil || count != 0 {
+		t.Fatal(count, err)
+	}
 }

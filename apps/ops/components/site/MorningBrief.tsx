@@ -38,6 +38,7 @@ export function MorningBrief({ brief, packs, modelLabel, onEpisode, onGallery, o
       {batch}
       <Newsroom/>
       <HarnessDesk compact />
+      <p><a href="/companions">核对伴随角色与最近三集的对话入口 →</a></p>
       <div className="ops-brief-grid">
         <div className="ops-kpi"><span>昨日发布 · 首轮试聊</span><strong>{reported ? formatNumber(totals.guestTurn1Users) : "—"}{reported > 0 && <small> 人</small>}</strong>
           <p>{reported ? `开聊率 ${formatRate(totals.guestTurn1Users, totals.clicks)}` : brief ? "暂无归因回执" : "正在读取简报"}</p></div>
@@ -49,7 +50,7 @@ export function MorningBrief({ brief, packs, modelLabel, onEpisode, onGallery, o
       {reported > 0 && (
         <div className="ops-brief-funnel" aria-label="昨日发布图文累计转化">
           <span>昨日发布 · {reported}/{published.length} 包已回流</span>
-          <div>{[["点击", totals.clicks], ["开聊", totals.guestTurn1Users], ["两轮", totals.guestTurn2Users], ["注册", totals.registeredUsers]].map(([stage, value], i) =>
+          <div>{[["点击", totals.clicks], ["开聊", totals.guestTurn1Users], ["两轮", totals.guestTurn2Users], ["两轮后认领", totals.registeredUsers]].map(([stage, value], i) =>
             <span key={stage}>{i > 0 && <ArrowRight width={12} height={12} aria-hidden="true" />}{stage} <b>{formatNumber(Number(value))}</b></span>
           )}</div>
         </div>

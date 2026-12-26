@@ -43,6 +43,8 @@ type PackRow = {
   clicks: number;
   guest_turn1_users: number;
   guest_turn2_users: number;
+  guest_turn3_users: number | null;
+  claimed_users: number | null;
   registered_users: number;
   synced_at: Date | null;
 };
@@ -89,6 +91,8 @@ function packFromRow(row: PackRow): Pack {
       clicks: row.clicks,
       guestTurn1Users: row.guest_turn1_users,
       guestTurn2Users: row.guest_turn2_users,
+      guestTurn3Users: row.guest_turn3_users ?? undefined,
+      claimedUsers: row.claimed_users ?? undefined,
       registeredUsers: row.registered_users,
       syncedAt: row.synced_at?.toISOString(),
     },
@@ -115,7 +119,7 @@ export async function listPacks(filters: PackFilters = {}, database: Database = 
   }
   const result = await database.query<PackRow>(`
     SELECT p.*, l.channel, l.utm_campaign, l.utm_content, l.target_url, l.external_post_url,
-      l.clicks, l.guest_turn1_users, l.guest_turn2_users, l.registered_users, l.synced_at,
+      l.clicks, l.guest_turn1_users, l.guest_turn2_users, l.guest_turn3_users, l.claimed_users, l.registered_users, l.synced_at,
       COALESCE((
         SELECT jsonb_agg(to_jsonb(a) ORDER BY a.slot)
         FROM growth.assets AS a WHERE a.pack_id = p.id

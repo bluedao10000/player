@@ -1428,3 +1428,30 @@
     padding: 24px 18px 14px;
   }
 }
+
+.me-recent { min-width: 0; }
+.me-recent > p { color: var(--muted); font-size: 14px; }
+.me-resume {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-top: 10px;
+  background: var(--surface);
+}
+.me-resume:is(:hover, :focus-visible) { border-color: var(--sky); }
+.me-resume > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--raised);
+  font-weight: 700;
+}
+.me-resume div { flex: 1; min-width: 0; }
+.me-resume :is(strong, small) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.me-resume small { margin-top: 4px; color: var(--muted); }
+.me-resume b { display: flex; align-items: center; gap: 4px; color: var(--sky); font-size: 14px; }

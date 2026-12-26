@@ -1,3 +1,4 @@
+import { sceneForDraft } from "../../src/contracts/companion-scenes";
 import { Plus, Trash } from "iconoir-react";
 import type { Task } from "@/src/contracts/discovery";
 import type { DraftBody, DraftScene, DraftSuggestion, EditorialCommentary, Evidence } from "@/src/server/editor/schema";
@@ -222,10 +223,12 @@ function CommentaryForm({ item, chapter, scenes, onChange }: {
   );
 }
 
-export function EpisodeDraftEditor({ body, chapter, onChange, needsReading }: {
+export function EpisodeDraftEditor({ body, work, chapter, onChange, needsReading }: {
+  work?: string;
   body: DraftBody; chapter: string; onChange(body: DraftBody): void; needsReading: boolean;
 }) {
   const scenes = body.scenes ?? [];
+  const suggestion = sceneForDraft(work, chapter, body);
   const facts = body.editorial.facts ?? [];
   const notes = body.editorial.commentary ?? [];
   return (
@@ -245,6 +248,11 @@ export function EpisodeDraftEditor({ body, chapter, onChange, needsReading }: {
       </section>
       <section>
         <h3>角色试聊</h3>
+        {suggestion && <div className="ops-discovery-subsection">
+          <strong>补充角色 · {suggestion.characterName}</strong>
+          <p>{suggestion.label} · {suggestion.opening}</p>
+          <ActionLink label="加入草稿并核对本集出处" onClick={() => onChange({ ...body, scenes: [...scenes, suggestion] })} />
+        </div>}
         {scenes.map((scene, index) => (
           <details key={index} className="ops-discovery-scene" open={index === 0 ? true : undefined}>
             <summary><strong>{scene.label || `场景 ${index + 1}`}</strong>{scene.characterName && <span>{scene.characterName}</span>}</summary>

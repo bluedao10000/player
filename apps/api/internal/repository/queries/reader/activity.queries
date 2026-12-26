@@ -24,7 +24,7 @@ WITH activity AS MATERIALIZED (
         WHERE (reader_id,work,session_id)=(s.reader_id,s.work,s.session_id) AND btrim(question)<>''
         ORDER BY created_at DESC,run_id DESC LIMIT 1
     ) t ON true
-    WHERE s.reader_id=$1
+    WHERE s.reader_id=$1 AND NOT $7::boolean
       AND (s.chapter='' OR member.slug IS NOT NULL OR t.guide_episode IS NOT NULL)
       AND (s.scene='' OR EXISTS (
           SELECT FROM site_knowledge_heads h WHERE h.work=s.work
@@ -45,7 +45,7 @@ WITH activity AS MATERIALIZED (
         'guess/'||g.work||'/'||g.chapter||'/'||g.publication_revision::text,0
     FROM reader_episode_guesses g
     JOIN reader_episode_watches watch USING(reader_id,work,chapter)
-    WHERE g.reader_id=$1 AND NOT $2::boolean
+    WHERE g.reader_id=$1 AND NOT $2::boolean AND NOT $7::boolean
 ), timeline AS (
     SELECT * FROM activity
     WHERE $3::timestamptz IS NULL OR (updated_at,key COLLATE "C")<($3,$4::text COLLATE "C")

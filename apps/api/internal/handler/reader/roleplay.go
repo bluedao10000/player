@@ -249,6 +249,34 @@ func (s service) roleplayStatus(c *gin.Context) {
 	}
 	airing := publicStatus(publication)
 	status := gin.H{"episode": publication.Episode, "status": airing, "revision": publication.Revision}
+	// Only an explicit deep link gets a single public opener. Never serialize the
+	// full scene, identity, evidence, internal goals or editorial notes here.
+	if previews, requested := c.GetQueryArray("preview"); requested {
+		scenes, targeted := c.GetQueryArray("scene")
+		if len(previews) != 1 || previews[0] != "1" || batch || (targeted && (len(scenes) != 1 || !roleplay.ValidSlug(scenes[0]))) {
+			roleplayFailure(c, roleplay.ErrInvalidTurn)
+			return
+		}
+		if airing == "aired" {
+			var matches []roleplay.Scene
+			for _, scene := range publication.Scenes {
+				if (!targeted || scene.ID == scenes[0]) && (!scoped || scene.Character == characters[0]) {
+					matches = append(matches, scene)
+				}
+			}
+			if len(matches) == 1 {
+				publication.Scenes = matches
+				s.attachRoleplayStarters(c.Request.Context(), &publication)
+				scene := publication.Scenes[0]
+				preview := gin.H{"id": scene.ID, "character": scene.Character, "characterName": scene.CharacterName,
+					"label": scene.Label, "prompt": scene.Prompt, "opening": scene.Opening}
+				if len(scene.ReaderStarters) > 0 {
+					preview["readerStarters"] = scene.ReaderStarters
+				}
+				status["preview"] = preview
+			}
+		}
+	}
 	// Only report availability for characters the caller already knows.
 	if scoped || batch {
 		available := make(map[string]bool)

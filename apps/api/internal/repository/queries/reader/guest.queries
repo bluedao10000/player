@@ -47,3 +47,7 @@ WITH free AS MATERIALIZED (
  SELECT $1,$2,n,$4 FROM candidate ON CONFLICT DO NOTHING RETURNING slot
 )
 SELECT EXISTS(SELECT FROM candidate),EXISTS(SELECT FROM reserved)
+
+-- name: GuestAllowance
+SELECT count(*) FILTER (WHERE slot IS NOT NULL), (SELECT credits FROM reader_plans WHERE id='free')
+FROM reader_guest_activity WHERE guest_id=$1

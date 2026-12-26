@@ -11,6 +11,7 @@ export async function middleware(request: NextRequest) {
     OPS_DEMO: process.env.OPS_DEMO,
     METRICS_TOKEN: process.env.METRICS_TOKEN,
     CRON_SECRET: process.env.CRON_SECRET,
+    OPS_METRICS_CRON_SECRET: process.env.OPS_METRICS_CRON_SECRET,
   }, true);
   if (access instanceof Response) return access;
 

@@ -22,7 +22,7 @@ export function resolveCompanionIdentity(params: {
   if (!sceneCharacter || !roleplaySlug(sceneCharacter)) return null
   if (!Array.isArray(cast) || cast.length === 0) return null
 
-  const castMap = buildCastIdMap(cast)
+  const castMap = buildCastIdMap(cast, workSlug)
   const canonicalSlug = castMap.get(sceneCharacter)
   if (!canonicalSlug || !roleplaySlug(canonicalSlug)) return null
 

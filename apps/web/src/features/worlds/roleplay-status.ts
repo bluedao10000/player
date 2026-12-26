@@ -56,8 +56,8 @@ type CharacterLinks = Map<string, { href: string; episode: number }>
 
 // Published Ops scenes use cast- plus the first six SHA-256 bytes of the name.
 // Only match names already visible and unambiguous in the work's public cast.
-async function castIds(people: Pick<CharacterCard, 'slug' | 'name'>[]) {
-  return buildCastIdMap(people)
+async function castIds(work: string, people: Pick<CharacterCard, 'slug' | 'name'>[]) {
+  return buildCastIdMap(people, work)
 }
 
 // Focus on recent releases. Show each batch of matches as it arrives,
@@ -72,7 +72,7 @@ export async function workRoleplayLinks(
 ) {
   const links: CharacterLinks = new Map()
   if (!roleplaySlug(work)) return links
-  const ids = await castIds(characters)
+  const ids = await castIds(work, characters)
   const scoped = targetSlugs ? new Set(targetSlugs) : undefined
   const remaining = new Set([...ids.values()].filter(slug => !scoped || scoped.has(slug)))
   const newest = chapters.filter(chapter => roleplaySlug(chapter.slug)).slice(-12).reverse()
@@ -107,14 +107,15 @@ export async function resolveCharacterRoleplay(
   signal?: AbortSignal,
 ): Promise<{ href: string; episode?: number } | undefined> {
   if (!roleplaySlug(work) || !roleplaySlug(character.slug)) return undefined
-  const ids = buildCastIdMap([character])
-  const cast = [...ids.keys()]
-  if (!cast.length) return undefined
+  let ids = buildCastIdMap([character])
 
   const ordered = new Map<string, Pick<ChapterCard, 'slug' | 'episode'>>()
   try {
     const world = await getWorld(work)
     if (signal?.aborted) return undefined
+    if (world.work.slug !== work) return undefined
+    if (world.characters?.some(item => item.slug === character.slug))
+      ids = buildCastIdMap(world.characters, work)
     for (const chapter of readableChapters(world)) {
       if (roleplaySlug(chapter.slug)) ordered.set(chapter.slug, chapter)
     }
@@ -125,6 +126,8 @@ export async function resolveCharacterRoleplay(
     if (roleplaySlug(chapter.slug) && !ordered.has(chapter.slug)) ordered.set(chapter.slug, chapter)
   }
 
+  const cast = [...ids.keys()].filter(id => ids.get(id) === character.slug)
+  if (!cast.length) return undefined
   const recent = [...ordered.values()].slice(-12).reverse()
   for (let i = 0; i < recent.length && !signal?.aborted; i += 4) {
     const batch = recent.slice(i, i + 4)
@@ -135,7 +138,7 @@ export async function resolveCharacterRoleplay(
       const status = statuses[idx]
       const chapter = batch[idx]
       if (status?.status !== 'aired' || status.revision === undefined) continue
-      const matched = status.characters?.find(id => ids.has(id))
+      const matched = status.characters?.find(id => cast.includes(id))
       if (!matched) continue
       return {
         href: episodeRoleplayHref(roleplayChapterHref(work, chapter.slug), {

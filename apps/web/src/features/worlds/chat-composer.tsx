@@ -19,6 +19,7 @@ export type ComposerControls = {
   creditsExhausted?: boolean
   loginHref?: string
   trialExhausted?: boolean
+  trialNotice?: ReactNode
   recoveryHref?: string
   retrySend: () => void
   edit: () => void
@@ -277,6 +278,7 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
           </div>
         )}
 
+        {!error && controls.trialNotice}
         {error && (
           <div className="chat-notice" role="status">
             <span>{error}</span>

@@ -28,6 +28,10 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
       assert.equal(headers['X-Guest-Token'], undefined)
       return Response.json({ episode: 4, status: 'aired', revision: 2, characterAvailable: true })
     }
+    if (url.pathname.endsWith('/activity') && url.search) {
+      assert.equal(url.search, '?kind=roleplay')
+      return Response.json({ conversations: [] })
+    }
     if (url.pathname.endsWith('/guest/session')) return Response.json({ id, token })
     if (url.pathname.endsWith('/events')) {
       assert.equal(url.searchParams.get('session'), id)
@@ -63,7 +67,21 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
     method: 'POST', body: '{}', headers: { origin, cookie: cookies, 'Content-Type': 'application/json', 'X-Pack-Visit': visit },
   }), 'exploration/example')
   await chat(cookie)
+  assert.equal(calls.at(-1)['X-Pack-Visit'], visit)
+  await chat(cookie + '; folio_pack_off=1')
   assert.equal(calls.at(-1)['X-Pack-Visit'], undefined)
+  await chat(cookie + '; folio_reader=' + login)
+  assert.equal(calls.at(-1)['X-Pack-Visit'], undefined)
+  await send('verify', true, cookie + '; folio_pack_off=1')
+  assert.equal(calls.at(-1)['X-Pack-Opt-Out'], '1')
+  assert.equal(calls.at(-1)['X-Guest-Token'], token)
+  const track = value => authRequest(new Request(origin + '/reader-auth/pack/visit', {
+    method: 'POST', body: '{}', headers: { origin, 'Content-Type': 'application/json', 'X-Pack-Visit': value },
+  }), 'pack/visit')
+  assert.equal((await track('bad')).status, 400)
+  await track(visit)
+  assert.equal(calls.at(-1)['X-Pack-Visit'], visit)
+  assert.equal(calls.at(-1)['X-Guest-Token'], undefined)
   await chat('folio_reader=' + login)
   assert.equal(calls.at(-1)['X-Pack-Visit'], undefined)
   const stream = await send('exploration/example/turns/' + id + '/events', false, cookie, '?session=' + id)
@@ -74,6 +92,7 @@ test('guest credentials stay in the domestic chat proxy, including streaming and
   assert.equal((await send('activity')).status, 200)
   assert.equal(calls.at(-1)['X-Guest-Token'], token)
   assert.equal((await send('activity', false, '')).status, 401)
+  assert.deepEqual(await (await send('activity', false, cookie, '?kind=roleplay&extra=omit')).json(), { conversations: [] })
   const cast = await send('roleplay/serial/four/status', false, cookie, '?characters=sister,father&unrelated=discarded')
   assert.deepEqual((await cast.json()).characters, ['sister'])
   const status = await send('roleplay/serial/four/status', false, cookie, '?character=sister&unrelated=discarded')

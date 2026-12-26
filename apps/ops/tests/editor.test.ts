@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import type { Task } from "../src/contracts/discovery";
+import { companionScenes, sceneForDraft } from "../src/contracts/companion-scenes";
 import { actionRequest, draftBody, suggestionSchema, taskId } from "../src/server/editor/schema";
 import { applySuggestion, blankDraft, draftDifferences, emptyScene } from "../components/site/EpisodeDraftEditor";
 
@@ -157,4 +158,20 @@ test("editor requests pin work scope to the owned task and sanitize content serv
   assert.equal(failed.status, 422);
   assert.ok(!(await failed.text()).includes("private upstream credentials"));
   assert.deepEqual(operations, ["save", "state"]);
+});
+
+test("companion scenes are additive, chapter-bound and valid editor drafts", () => {
+  for (const source of companionScenes) {
+    const chapter = "episode-" + source.episode;
+    const body = { ...blankDraft(task, false), episode: source.episode };
+    const scene = sceneForDraft(source.work, chapter, body)!;
+    assert.equal(scene.character, source.character);
+    assert.equal(scene.evidence?.[0].chapter, chapter);
+    assert.equal(sceneForDraft("other", chapter, body), undefined);
+    assert.equal(sceneForDraft(source.work, "other", body), undefined);
+    const draft = { ...body, scenes: [...body.scenes!, scene] };
+    assert.ok(draftBody.safeParse(draft).success);
+    assert.equal(sceneForDraft(source.work, chapter, draft), undefined);
+    assert.equal(body.scenes!.length, 1);
+  }
 });

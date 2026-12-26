@@ -380,7 +380,7 @@ export function DiscoveryTask({ task, mode, actor, models, onTask, onBack, onPro
           {conflict && <DraftConflict local={body} latest={conflict.body} revision={conflict.state.draftRevision}
             onAdopt={() => resolveConflict(true)} onRetain={() => resolveConflict(false)} />}
           <fieldset disabled={blocked}>
-            <EpisodeDraftEditor body={body} chapter={task.chapter} onChange={changeBody} needsReading={needsReading} />
+            <EpisodeDraftEditor work={task.work} body={body} chapter={task.chapter} onChange={changeBody} needsReading={needsReading} />
           </fieldset>
           <div className="ops-discovery-actions">
             <BoardAction id="save" disabled={blocked || (!dirty && editor.draftRevision > 0)} onClick={() => void save()}>保存草稿</BoardAction>

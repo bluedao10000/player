@@ -36,9 +36,15 @@ export async function authRequest(request: Request, path: string, clientIP?: str
   const events = !post && explorationTurnEventsPath(path)
   const companionArt = !post && /^companion-art\/[a-f0-9]{64}\/(phone|desktop|thumbnail)$/.test(path)
   const callback = !post && path === 'callback/wechat'
+  const visit = post && path === 'pack/visit'
+  const pack = request.headers.get('x-pack-visit') ?? ''
+  const optOut = /(?:^|;\s*)folio_pack_off=1(?:;|$)/.test(request.headers.get('cookie') ?? '')
+  const allowPack = !optOut && !/bot|spider|crawler|preview|headless/i.test(request.headers.get('user-agent') ?? '')
+  const packVisit = /^[0-9a-f-]{36}\/[0-9a-f-]{36}$/.test(pack) && pack.split('/').every(explorationSessionId)
+  if (visit && !packVisit) return reply(400)
   const start = post && ['wechat/start', 'wechat/link'].includes(path)
   if (
-    !explorationRequestAllowed(path, post) && !roleplay &&
+    !visit && !explorationRequestAllowed(path, post) && !roleplay &&
     (post
       ? ![
           'guest/session',
@@ -54,7 +60,7 @@ export async function authRequest(request: Request, path: string, clientIP?: str
           'wechat/start',
           'wechat/link',
         ].includes(path)
-      : !callback && !companionArt && !['state', 'methods', 'activity', 'membership', 'weekly-watches', 'weekly-follows'].includes(path))
+      : !callback && !companionArt && !['guest/allowance', 'state', 'methods', 'activity', 'membership', 'weekly-watches', 'weekly-follows'].includes(path))
   )
     return reply(404)
   if (
@@ -67,10 +73,10 @@ export async function authRequest(request: Request, path: string, clientIP?: str
   if (token === null) return reply(400)
   const provision = path === 'guest/session'
   const guestChat = roleplay === 'reader' || roleplay === 'turn' || roleplay === 'suggestions' || explorationRequestAllowed(path, post)
-  const guest = (guestChat || path === 'activity' || provision || callback || path === 'verify' || path === 'logout')
+  const guest = (guestChat || path === 'guest/allowance' || path === 'activity' || provision || callback || path === 'verify' || path === 'logout')
     ? credential(request, 'folio_guest') : undefined
   if (
-    !token && !guest && !provision && roleplay !== 'status' &&
+    !token && !guest && !visit && !provision && roleplay !== 'status' &&
     !callback && !companionArt &&
     !['methods', 'wechat/start', 'code', 'verify'].includes(path)
   )
@@ -129,7 +135,15 @@ export async function authRequest(request: Request, path: string, clientIP?: str
   const headerTimer = headerController && setTimeout(() => headerController.abort(), 15000)
   try {
     const upstreamURL = explorationUpstream(callback ? 'wechat/finish' : path, request.url, serverKnowledgeApiUrl())
+    if (!post && roleplay === 'reader' && url.searchParams.get('history') === '1')
+      upstreamURL.searchParams.set('history', '1')
+    if (path === 'activity' && url.searchParams.get('kind') === 'roleplay')
+      upstreamURL.searchParams.set('kind', 'roleplay')
     if (path === 'weekly-watches') upstreamURL.search = url.search
+    if (visit) {
+      if (token || !allowPack) return reply(204)
+      body = '{}'
+    }
     const upstream = await fetch(
       upstreamURL,
       {
@@ -140,9 +154,12 @@ export async function authRequest(request: Request, path: string, clientIP?: str
           Authorization: token ? 'Bearer ' + token : '',
           ...(guest && path !== 'logout' ? { 'X-Guest-Token': guest } : {}),
           ...(clientIP && (provision || (guest && guestChat && post)) ? { 'X-Guest-IP': clientIP } : {}),
+          ...(optOut && (path === 'verify' || callback) ? { 'X-Pack-Opt-Out': '1' } : {}),
+          ...(!token && allowPack && packVisit && (visit || (guest && post && (roleplay === 'turn' || explorationRequestAllowed(path, true))))
+            ? { 'X-Pack-Visit': pack } : {}),
           ...(events ? { Accept: 'text/event-stream' } : {}),
           ...(cursor !== null ? { 'Last-Event-ID': cursor } : {}),
-          'X-Reader-ID': request.headers.get('x-reader-id') ?? '',
+          ...(!visit ? { 'X-Reader-ID': request.headers.get('x-reader-id') ?? '' } : {}),
         },
         redirect: 'error',
         cache: 'no-store',

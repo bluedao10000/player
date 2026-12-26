@@ -22,7 +22,7 @@ export interface Asset {
   promptUsed?: string;
 }
 export interface Funnel {
-  clicks: number; guestTurn1Users: number; guestTurn2Users: number; registeredUsers: number;
+  clicks: number; guestTurn1Users: number; guestTurn2Users: number; guestTurn3Users?: number; claimedUsers?: number; registeredUsers: number;
 }
 export interface PackLink extends Funnel {
   channel: Channel; utmCampaign: string; utmContent: string; targetUrl: string;

@@ -165,6 +165,7 @@ func (r *roleplayRun) admit(ctx context.Context, tx pgx.Tx, c *gin.Context, pub 
 		return err
 	}
 	if guest {
+		c.Set("reroll", reroll)
 		return reserveGuestTurn(ctx, tx, c, &r.id)
 	}
 	return nil

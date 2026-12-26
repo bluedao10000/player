@@ -67,3 +67,9 @@ agent=(docker compose --env-file /etc/player-origin/settings.before-ops -f deplo
 ```
 
 按原服务的部署手册恢复独立内容写入口、工作台和反向代理。核对发布幂等键、已扣费用和媒体引用后，最后恢复唯一一套定时任务。保留数据卷和迁移历史。若需回退到进程内 Magpie 方案或更早镜像，按[业务节点回退步骤](../deploy/origin/README.md#广州独立推理进程)执行。
+
+## 仅同步推广指标和核对线上角色
+
+在 Ops 专用环境文件中配置独立随机值 OPS_METRICS_CRON_SECRET。每五分钟从工作台容器向回环地址的 POST /api/internal/cron 发送该值作为 Bearer 凭据。配置后该路由只接受专用凭据。CRON_SECRET 保持为空，批处理和追更保持原设置。首次拉取前确认读者迁移 105 和工作台迁移 009 已应用。回退前暂停该定时任务。
+
+当 H5 角色包由外部流程维护时，设置 COMPANION_COVERAGE_MANIFEST_URL 为媒体站 HTTPS 源下的 /published/v1/companions/manifest.json。工作台仅用公开清单中的角色身份核对入口，本库发布指针不随之修改。工作台还需要迁移 008 创建本地角色表。

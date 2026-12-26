@@ -159,6 +159,11 @@ test("Editor mutations enforce origin and JSON; machine paths require separate c
   assert.ok(!((await authorize(machineRequest("/api/metrics", "metrics-secret"), machine)) instanceof Response));
   rejection(await authorize(machineRequest(cronPath, "metrics-secret"), machine), 401);
   rejection(await authorize(machineRequest("/api/metrics", "cron-secret"), machine), 401);
+  const metricsOnly = { ...machine, CRON_SECRET: "", OPS_METRICS_CRON_SECRET: "metrics-only" };
+  assert.deepEqual(await authorize(machineRequest(cronPath, "metrics-only"), metricsOnly), {});
+  rejection(await authorize(machineRequest(cronPath, "cron-secret"), metricsOnly), 401);
+  for (const path of [discoveryCronPath, "/api/internal/batches"])
+    rejection(await authorize(machineRequest(path, "metrics-only"), metricsOnly), 503);
   rejection(await authorize(request(cronPath), machine), 405);
   assert.deepEqual(await authorize(machineRequest(discoveryCronPath, "cron-secret"), machine), {});
   rejection(await authorize(machineRequest(discoveryCronPath, "metrics-secret"), machine), 401);

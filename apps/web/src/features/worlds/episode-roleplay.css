@@ -499,3 +499,11 @@
   font-weight: 500;
   letter-spacing: 0.08em;
 }
+
+.scene-watch-hint {
+  display: block;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.scene-watch-hint a { color: var(--accent); }

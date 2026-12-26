@@ -277,7 +277,7 @@ export function explorationUpstream(path: string, requestUrl: string, origin: st
   const url = new URL('/api/v1/reader/' + path, origin)
   if (roleplayRequest(path, false) === 'status') {
     const params = new URL(requestUrl).searchParams
-    for (const key of ['character', 'characters']) {
+    for (const key of ['character', 'characters', 'preview', 'scene']) {
       for (const value of params.getAll(key)) url.searchParams.append(key, value)
     }
   }

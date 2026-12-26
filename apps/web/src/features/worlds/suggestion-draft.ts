@@ -31,9 +31,11 @@ export function selectSuggestionDraft(
 export function focusComposerTextarea(root: ParentNode | null | undefined, selector = 'textarea', expectedValue?: string) {
   if (!root) return
   const el = root.querySelector<HTMLTextAreaElement>(selector)
-  if (!el) return
-  el.focus()
+  // A reader may already have focused the input and selected text before
+  // the pending animation frame. Preserve that selection and any fresh edits.
+  if (!el || el.ownerDocument.activeElement === el) return
   if (expectedValue !== undefined && el.value !== expectedValue) return
+  el.focus()
   try {
     const end = el.value.length
     el.setSelectionRange(end, end)

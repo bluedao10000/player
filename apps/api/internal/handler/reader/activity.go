@@ -116,7 +116,7 @@ func (s service) activity(c *gin.Context) {
 		return
 	}
 	ctx, reader := c.Request.Context(), c.GetString("reader")
-	rows, err := s.db.Query(ctx, q.ReaderActivity, reader, c.GetBool("guest"), updatedAt, key, activityScanSize+1, activityPreviewScan)
+	rows, err := s.db.Query(ctx, q.ReaderActivity, reader, c.GetBool("guest"), updatedAt, key, activityScanSize+1, activityPreviewScan, c.Query("kind") == "roleplay")
 	if err != nil {
 		unavailable(c)
 		return

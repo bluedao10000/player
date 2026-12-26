@@ -1,3 +1,5 @@
+import { recordLanding } from '../analytics/pack'
+import { TrialNotice } from '../reader/trial'
 import { Speaker } from './conversation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
@@ -105,6 +107,7 @@ function ExplorationPanel({
   const [trialMessage, setTrialMessage] = useState('')
   const path = 'exploration/' + work.slug
   const chapterSlug = chapter?.slug ?? ''
+  useEffect(() => { if (chapterSlug && !requestedSession && !stageKey) recordLanding() }, [chapterSlug, requestedSession, stageKey])
   const sceneSlug = scene?.slug ?? ''
   const guestStageKey = stageKey && 'folio.guest-question.' + work.slug + '.' + chapterSlug
   const [selected, setSelected] = useState(requestedSession)
@@ -591,6 +594,8 @@ function ExplorationPanel({
     creditsExhausted: Boolean(error) && creditsExhausted,
     mode: missingSession ? 'unavailable' : running ? 'running' : attempt ? (error && !busy ? 'retry' : 'sending') : loading || busy ? 'unavailable' : 'ready',
     loginHref: !accountId && (missingSession || trialMessage) ? loginHref() : undefined,
+    trialNotice: !accountId && guestId && !trialMessage && !missingSession && !busy && !running
+      ? <TrialNotice guest={guestId} turn={lastCompleted?.id} /> : undefined,
     trialExhausted: exhausted && !accountId && !missingSession && Boolean(trialMessage),
     recoveryHref: missingSession ? freshHref() : undefined,
     error: missingSession ? '这段对话暂时打不开。' : trialMessage || error || connectionIssue || (accountError ? '账户暂时没连上。' : ''),

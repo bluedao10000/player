@@ -112,6 +112,7 @@ export async function migrate(): Promise<void> {
     await client.query(await readFile(path.join(migrations, "006_pack_delete_grants.sql"), "utf8"));
     await client.query(await readFile(path.join(migrations, "007_harness.sql"), "utf8"));
     await client.query(await readFile(path.join(migrations, "008_companion_packs.sql"), "utf8"));
+    await client.query(await readFile(path.join(migrations, "009_pack_conversions.sql"), "utf8"));
   } catch (error) {
     await client.query("ROLLBACK");
     throw error;

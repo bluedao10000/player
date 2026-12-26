@@ -69,9 +69,13 @@ export const metricsUpdate = z.strictObject({
   clicks: counter,
   guestTurn1Users: counter,
   guestTurn2Users: counter,
+  guestTurn3Users: counter.optional(),
+  claimedUsers: counter.optional(),
   registeredUsers: counter,
 }).refine((row) => row.clicks >= row.guestTurn1Users
   && row.guestTurn1Users >= row.guestTurn2Users
+  && (row.guestTurn3Users === undefined || row.guestTurn2Users >= row.guestTurn3Users)
+  && (row.claimedUsers === undefined || (row.claimedUsers >= row.registeredUsers && row.claimedUsers <= row.guestTurn1Users))
   && row.guestTurn2Users >= row.registeredUsers);
 
 export const metricsRequest = z.strictObject({ rows: z.array(metricsUpdate).max(500) })

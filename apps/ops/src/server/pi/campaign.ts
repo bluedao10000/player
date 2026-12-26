@@ -28,7 +28,7 @@ interface TurnOptions {
   signal: AbortSignal;
 }
 
-function makeLink(pack: Pick<Pack, "id" | "workSlug" | "chapterSlug" | "hookPrompt">, channel: Channel, scene?: string): PackLink {
+function makeLink(pack: Pick<Pack, "id" | "workSlug" | "chapterSlug" | "characterSlug" | "hookPrompt">, channel: Channel, scene?: string): PackLink {
   const destination = new URL(`/work/${pack.workSlug}`, configuredUrl(process.env.PLAYER_ORIGIN, "PLAYER_ORIGIN"));
   const utmCampaign = `${pack.workSlug}-${pack.chapterSlug}`;
   destination.search = new URLSearchParams({
@@ -36,6 +36,7 @@ function makeLink(pack: Pick<Pack, "id" | "workSlug" | "chapterSlug" | "hookProm
     utm_source: channel, utm_campaign: utmCampaign, utm_content: pack.id,
   }).toString();
   if (scene) destination.searchParams.set("roleScene", scene);
+  if (pack.characterSlug) destination.searchParams.set("roleCharacter", pack.characterSlug);
   return {
     channel, utmCampaign, utmContent: pack.id, targetUrl: destination.href,
     clicks: 0, guestTurn1Users: 0, guestTurn2Users: 0, registeredUsers: 0,

@@ -1,3 +1,6 @@
+import { TrialNotice } from '../reader/trial'
+import { recordLanding } from '../analytics/pack'
+import { landingPack } from './landing-pack'
 import { pendingEpisode, clearOpening } from './episode-watch-entry'
 import { SceneStage, scenePortrait, savedScene, saveScene, usePendingReply } from './scene-stage'
 import { sceneCopy } from './scene-copy'
@@ -45,7 +48,7 @@ type Reveal = {
 }
 type Followup = { chapter: string; revision: number; predictionIndex: number; outcome: Outcome; reason: string; prediction?: Prediction }
 type Editorial = { commentary?: Commentary[]; predictions?: Prediction[]; followups?: Followup[] }
-type Status = { title?: string; workTitle?: string; episode: number; status: 'scheduled' | 'aired'; revision?: number }
+type Status = { preview?: Entry; title?: string; workTitle?: string; episode: number; status: 'scheduled' | 'aired'; revision?: number }
 type Summary = { id: string; scene: string; resumable?: boolean }
 type Episode = Status & { watched: boolean; entries?: Entry[]; editorial?: Editorial; sessions?: Summary[] }
 type TrustStage = 'guarded' | 'wavering' | 'open'
@@ -137,7 +140,8 @@ function status(value: unknown): value is Status {
   return record(value) && typeof value.episode === 'number' && Number.isSafeInteger(value.episode) && value.episode > 0 &&
     (value.status === 'scheduled' || value.status === 'aired') && (value.revision === undefined || validRevision(value.revision)) &&
     (value.title === undefined || typeof value.title === 'string') &&
-    (value.workTitle === undefined || typeof value.workTitle === 'string')
+    (value.workTitle === undefined || typeof value.workTitle === 'string') &&
+    (value.preview === undefined || entry(value.preview))
 }
 function episode(value: unknown): value is Episode {
   if (!record(value)) return false
@@ -391,9 +395,10 @@ function dynamicNextSuggestionsEnabled() {
   return true
 }
 
-export function SceneChat({ work, chapter, reply, storage, card, current, scene, invitationPrompt, readerId, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous, companion }: {
+export function SceneChat({ work, chapter, reply, storage, card, current, scene, preview, invitationPrompt, readerId, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous, companion }: {
   work: string; chapter: string; reply: ReturnType<typeof usePendingReply>; storage: string
   draftText?: string
+  preview?: boolean
   invitationPrompt?: string
   readerId?: string
   onDraftChange: (text: string) => void
@@ -416,7 +421,7 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
   const currentMode = current?.state.mode ?? 'acting'
   const [saved] = useState(() => savedScene(storage).slice(0, 1500))
   const [companionActive, setCompanionActive] = useState(false)
-  const text = draftText ?? saved
+  const text = draftText ?? (saved || (!current ? invitationPrompt : '') || '')
   const opening = current?.opening ?? scene.opening
   const name = scene.characterName
   const speakTo = copy.speakTo.replace('{name}', name)
@@ -595,7 +600,7 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
       </div>
     </div>
   </form>
-  return <SceneStage work={work} chapter={chapter} storage={storage} embedded={placement?.world}
+  return <SceneStage preview={preview} work={work} chapter={chapter} storage={storage} embedded={placement?.world}
     character={scene.character} label={scene.label} name={name} opening={opening || ''} prompt={scene.prompt}
     readerStarters={scene.readerStarters} invitationPrompt={turns.length === 0 ? invitationPrompt : undefined}
     share={current?.revisionChanged ? undefined : shareHref}
@@ -662,9 +667,9 @@ function failure(error: unknown) {
   return copy.error
 }
 
-type Invitation = { scene: string; prompt: string; cast: WorldOverview['characters'] }
-type Draft = { id: string; text: string; requestId?: string }
-type Problem = 'invalid' | 'stale' | 'unavailable' | 'network' | 'restore'
+type Invitation = { title: string; scene: string; character?: string; prompt: string; cast: WorldOverview['characters'] }
+type Draft = { id: string; text: string; requestId?: string; optionalLogin?: boolean }
+type Problem = 'resume' | 'invalid' | 'stale' | 'unavailable' | 'network' | 'restore'
 const wholeEpisode: EpisodeRoleplayTarget = { kind: 'episode' }
 
 function entriesForTarget(entries: Entry[], target: EpisodeRoleplayTarget) {
@@ -681,7 +686,7 @@ function savedRoleplayDraft(key: string, scope: string): Draft | undefined {
     const value: unknown = JSON.parse(sessionStorage.getItem(key) ?? 'null')
     if (record(value) && (value.scope ?? '') === scope && typeof value.id === 'string' &&
         explorationSessionId(value.id) && typeof value.text === 'string') {
-      return { id: value.id, text: value.text.slice(0, 1500),
+      return { id: value.id, text: value.text.slice(0, 1500), optionalLogin: value.optionalLogin === true,
         requestId: typeof value.requestId === 'string' ? explorationSessionId(value.requestId) : undefined }
     }
   } catch {}
@@ -703,7 +708,7 @@ export function EpisodeRoleplay({ work, chapter, invitation, fallback, isolated 
   const reader = account && account !== 'error' ? account.id : undefined
   const [expired, setExpired] = useState<{ path: string; reader?: string }>()
   const path = 'roleplay/' + encodeURIComponent(work) + '/' + encodeURIComponent(chapter)
-  return <EpisodeRoleplayPanel key={JSON.stringify([path, reader, target, invitation?.scene, invitation?.prompt, placement?.character])}
+  return <EpisodeRoleplayPanel key={JSON.stringify([path, reader, target, invitation?.scene, invitation?.character, invitation?.prompt, placement?.character])}
     work={work} chapter={chapter} fallback={fallback} invitation={invitation} path={path} accountReady={account === null || Boolean(reader)}
     accountError={account === 'error'} reader={reader}
     isolated={isolated} placement={placement} target={target}
@@ -721,7 +726,9 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
   const catalogHref = episodeRoleplayHref(chapterHref)
   const draftKey = 'folio.' + path
   const scoped = target.kind === 'character' || target.kind === 'scene'
-  const scope = scoped ? JSON.stringify(target) : invitation ? JSON.stringify(invitation, ['scene', 'prompt']) : placement?.character ?? ''
+  const scope = scoped ? JSON.stringify(target) : invitation
+    ? JSON.stringify([invitation.scene, invitation.character, typeof location !== 'undefined' && landingPack(location.search)])
+    : placement?.character ?? ''
   const guest = useRef<string>(undefined)
   const expected = useRef(target.kind === 'invalid' ? undefined : target.revision)
   const aligned = useRef(false)
@@ -757,11 +764,21 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
   const [companionEventTick, setCompanionEventTick] = useState(0)
 
   async function loadStatus(signal?: AbortSignal) {
-    const current = await read(path + '/status', status, { signal })
+    const params = new URLSearchParams()
+    if (isolated && (invitation || scoped)) {
+      params.set('preview', '1')
+      const scene = target.kind === 'scene' ? target.scene : invitation?.scene
+      const character = scoped ? target.character : invitation?.character
+      if (scene) params.set('scene', scene)
+      if (character) params.set('character', character)
+    }
+    const current = await read(path + '/status' + (params.size ? '?' + params : ''), status, { signal })
     signal?.throwIfAborted()
     setAvailable(current)
     if (current.status === 'aired' && expected.current !== undefined && current.revision !== expected.current) {
-      if (scoped || aligned.current || current.revision === undefined) throw changedRevision()
+      const sameScene = target.kind === 'scene' && current.preview?.id === target.scene &&
+        current.preview.character === target.character && current.revision !== undefined && current.revision > target.revision
+      if ((scoped && !sameScene) || aligned.current || current.revision === undefined) throw changedRevision()
       aligned.current = true
     }
     if (current.status === 'aired') expected.current = current.revision
@@ -774,14 +791,16 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         (next.watched && expected.current !== undefined && next.revision !== expected.current)) throw changedRevision()
   }
 
-  function eligibleEntries(next?: Episode) {
-    if (!next?.watched) return []
-    const entries = entriesForTarget(roleplayEntries(next.entries, placement?.character), target)
+  function matchingEntries(items?: Entry[]) {
+    const entries = entriesForTarget(roleplayEntries(items, placement?.character), target)
     if (!invitation) return entries
-    const matches = entries.filter(entry => invitation.scene
-      ? entry.id === invitation.scene
-      : entry.characterName === invitation.prompt.split(/[，,]/, 1)[0])
-    return matches.length === 1 ? matches : []
+    const matches = entries.filter(entry => (!invitation.scene || entry.id === invitation.scene) &&
+      (!invitation.character || entry.character === invitation.character))
+    return matches
+  }
+
+  function eligibleEntries(next?: Episode) {
+    return next?.watched ? matchingEntries(next.entries) : []
   }
 
   function checkSession(result: Session, entries: Entry[], scene?: Entry) {
@@ -798,19 +817,26 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
     const { signal } = controller
     setReading(true)
     async function load() {
+      const resume = !choosing && isolated && target.kind === 'episode' && !invitation &&
+        new URLSearchParams(location.search).get('continue') === '1' && location.hash.startsWith('#resume-')
+      const resumeId = resume ? explorationSessionId(location.hash.slice(8)) : undefined
+      const resumeError = () => new ReaderRequestError('', 409, 'resume_unavailable')
+      if (resume && !resumeId) throw resumeError()
       const prepared = loadAttempt === 0 ? initial : undefined
       if (prepared) clearOpening(prepared.ready)
       let current = prepared?.ready.status ?? await loadStatus(signal)
       if (signal.aborted) return
       const saved = restoreDraft.current ? savedRoleplayDraft(draftKey, scope) : undefined
+      if (resumeId && (target.kind !== 'episode' || current.status !== 'aired' || current.revision !== target.revision)) throw resumeError()
       if (!accountReady || current.status !== 'aired') return
-      if (!accountId && saved && !guest.current) onSignIn()
+      if (!accountId && saved && !saved.optionalLogin && !guest.current) onSignIn()
       let next: Episode
       try {
         // A visitor may already have an authenticated guest cookie in another tab.
-        next = prepared?.data ?? await read(path, episode, { reader: accountId, signal })
+        next = prepared?.data ?? await read(path + (resumeId ? '?history=1' : ''), episode, { reader: accountId, signal })
       } catch (error) {
         if (!accountId && error instanceof ReaderRequestError && error.status === 401) {
+          if (resumeId) throw resumeError()
           if (!signal.aborted) setData(undefined)
           return
         }
@@ -825,20 +851,22 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       if (signal.aborted) return
       setAvailable(current)
       setData(next)
-      const original = accountId ? saved : undefined
+      const original = accountId || (saved?.optionalLogin && next.sessions?.some(item => item.id === saved.id)) ? saved : undefined
       if (original && !next.watched) throw new ReaderRequestError('', 409, 'draft_not_claimed')
       const entries = eligibleEntries(next)
       const previous = original ? next.sessions?.find(item => item.id === original.id) :
         !choosing && (isolated || placement?.character) && entries.length === 1
           ? next.sessions?.find(item => item.resumable !== false && item.scene === entries[0].id) : undefined
       if (original && previous && (previous.resumable === false || !entries.some(scene => scene.id === previous.scene))) throw changedRevision()
-      const id = original?.id ?? previous?.id
+      if (resumeId && !next.watched) throw resumeError()
+      const id = resumeId ?? original?.id ?? previous?.id
       if (!id) return
       let restored: Session
       try {
-        restored = await read(path + '/sessions/' + id, roleplaySession, { reader: accountId, signal })
+        restored = await read(path + '/sessions/' + id + (resumeId ? '?history=1' : ''), roleplaySession, { reader: accountId, signal })
       } catch (error) {
         if (error instanceof ReaderRequestError && error.status === 404) {
+          if (resumeId) throw resumeError()
           if (original) throw new ReaderRequestError('', 409, 'draft_not_claimed')
           if (!signal.aborted) setData({ ...next, sessions: next.sessions?.filter(item => item.id !== id) })
           return
@@ -848,8 +876,12 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       if (signal.aborted) return
       checkSession(restored, entries)
       if (restored.id !== id) throw changedRevision()
+      if (resumeId && restored.state.mode === 'ended') throw resumeError()
       if (saved?.id === id) {
-        storedDraft.current = true
+        storedDraft.current = !saved.optionalLogin
+        if (saved.optionalLogin) {
+          try { sessionStorage.removeItem(draftKey) } catch {}
+        }
         setDraft(saved)
         if (saved.requestId) retries.current = { key: turnKey(restored.id, 'speak', saved.text.trim()), id: saved.requestId }
       }
@@ -864,6 +896,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         onSignIn()
         setProblem(undefined)
       } else if (revisionError(error)) setProblem('stale')
+      else if (error instanceof ReaderRequestError && error.code === 'resume_unavailable') setProblem('resume')
       else if (error instanceof ReaderRequestError && error.code === 'draft_not_claimed') setProblem('restore')
       else setProblem(error instanceof ReaderRequestError && error.status === 404 ? 'unavailable' : 'network')
     }).finally(() => {
@@ -894,6 +927,9 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
 
   function loginHref() {
     const query = new URLSearchParams(location.search)
+    // The invitation is already represented by its target and the saved draft.
+    // Avoid leaking text into login URLs or exceeding the return-path limit.
+    if (invitation) query.delete('prompt')
     if (placement && !query.has('session')) query.set('chapter', placement.chapter)
     const returnTo = location.pathname + (query.size ? '?' + query : '') + '#episode-roleplay'
     return '/login?returnTo=' + encodeURIComponent(returnTo)
@@ -982,12 +1018,20 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
     }, setData, confirm)
   }
 
-  const currentEntries = eligibleEntries(data)
+  const preview = !data?.watched && !choosing && !reading && accountReady && isolated && (invitation || scoped) &&
+    available?.status === 'aired' && available.revision && available.preview && roleplaySlug(available.preview.id) &&
+    roleplaySlug(available.preview.character) ? matchingEntries([available.preview])[0] : undefined
+  const currentEntries = preview ? [preview] : eligibleEntries(data)
+  // Only attribute a usable, aired destination. A bad or withdrawn link must
+  // not invent a visit or attach the pack to another scene.
+  const validLanding = !accountId && accountReady && !reading && !problem && isolated && available?.status === 'aired' &&
+    (invitation || scoped ? currentEntries.length > 0 : target.kind === 'episode')
+  useEffect(() => { if (validLanding) recordLanding() }, [validLanding, path, scope])
   const sessions = data?.sessions?.filter(item => item.resumable !== false) ?? []
-  const invited = invitation ? currentEntries[0] : undefined
+  const invited = invitation && currentEntries.length === 1 ? currentEntries[0] : undefined
   const defaultScene = !choosing && (isolated || placement?.character) && currentEntries.length === 1 ? currentEntries[0] : undefined
   const staged = currentEntries.find(item => item.id === selectedScene) ?? defaultScene
-  const standaloneEntries = scoped ? currentEntries : currentEntries.filter(entry => !data?.editorial?.commentary?.some(comment => comment.sceneId === entry.id))
+  const standaloneEntries = scoped || invitation ? currentEntries : currentEntries.filter(entry => !data?.editorial?.commentary?.some(comment => comment.sceneId === entry.id))
   const history = data?.watched && !invitation && new URLSearchParams(location.search).get('continue') === '1'
     ? sessions.filter(item => currentEntries.some(entry => entry.id === item.scene)) : undefined
 
@@ -1017,9 +1061,23 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       const reader = await readerForWrite()
       signal.throwIfAborted()
       if (!current) {
+        let confirmedScene = scene
+        if (preview && available) {
+          const confirmed = await read(path + '/confirm', episode, { reader, signal, body: {
+            watched: true, expectedRevision: available.revision, expectedEpisode: available.episode,
+          } })
+          signal.throwIfAborted()
+          checkEpisode(confirmed, available)
+          const matches = eligibleEntries(confirmed)
+          if (matches.length !== 1 || matches[0].id !== preview.id || matches[0].character !== preview.character ||
+              matches[0].characterName !== preview.characterName) throw changedRevision()
+          confirmedScene = matches[0]
+          setData(confirmed)
+          setDraft({ id: 'scene/' + scene.id, text })
+        }
         const id = requestID('scene/' + scene.id)
         const result = await read(path + '/sessions', roleplaySession, { reader, signal, body: {
-          id, scene: scene.id, readerIdentity: scene.readerIdentity ?? '',
+          id, scene: scene.id, readerIdentity: confirmedScene.readerIdentity ?? '',
           expectedRevision: expected.current, expectedCharacter: scene.character,
         } })
         signal.throwIfAborted()
@@ -1114,20 +1172,20 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
 
   const Heading = isolated ? 'h1' : 'h2'
   const episodeLabel = available && copy.episode.replace('{n}', String(available.episode))
-  const publicTitle = workContext?.title || available?.workTitle
+  const publicTitle = invitation?.title || workContext?.title || available?.workTitle
   const chatTitle = publicTitle || (data?.watched ? available?.title : undefined)
   const context = episodeLabel && (chatTitle ? chatTitle + ' · ' + episodeLabel : episodeLabel)
   if (problem === 'unavailable' && !scoped && !invitation && fallback) return fallback
   if (problem || !available) {
     if (!isolated && (!problem || problem === 'unavailable')) return null
-    const message = problem === 'invalid' ? '这条角色链接不完整。' : problem === 'stale' ? copy.revised :
+    const message = problem === 'resume' ? '这段对话已过期或已更新，请回到本集重新选择。' : problem === 'invalid' ? '这条角色链接不完整。' : problem === 'stale' ? copy.revised :
       problem === 'unavailable' ? copy.unavailable : problem === 'restore' ? '暂时无法接上原对话，草稿仍保存在此浏览器。' :
       '暂时无法加载这集的角色对话。'
     return <section className={'episode-roleplay' + (isolated && !invitation ? ' episode-roleplay-context-page' : ' episode-roleplay-gate')}
       id="episode-roleplay" aria-labelledby="episode-roleplay-heading">
       <Heading id="episode-roleplay-heading">{context || copy.heading}</Heading>
       <p role="status">{reading && !problem ? copy.busy : message}</p>
-      {problem && recovery({ retry: problem !== 'invalid', choose: scoped && problem === 'stale', workLink: true })}
+      {problem && recovery({ retry: problem !== 'invalid', choose: problem === 'resume' || (scoped && problem === 'stale'), workLink: true })}
       {!problem && signIn && <a href={loginHref()}>{copy.login}</a>}
     </section>
   }
@@ -1143,28 +1201,28 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
     guestId,
     work,
     chapter,
-    revision: current?.revision ?? data?.revision,
+    revision: current?.revision ?? data?.revision ?? available?.revision,
     sceneId: scene?.id,
     rawSceneCharacter: scene?.character,
     sessionId: current?.id,
     initialTurnCount: current?.state.turns.length ?? 0,
   })
-  const storage = JSON.stringify(['folio.scene', path, accountId ?? guest.current ?? cachedGuestId() ?? 'guest', 'zh', data?.revision, scene?.id, scope])
-  const shareHref = scene && sharedRoleplayHref(work, chapter, current?.revision ?? data?.revision, scene.id, scene.character)
+  const storage = JSON.stringify(['folio.scene', path, accountId ?? guest.current ?? cachedGuestId() ?? 'guest', 'zh', data?.revision ?? available?.revision, scene?.id, scope])
+  const shareHref = scene && sharedRoleplayHref(work, chapter, current?.revision ?? data?.revision ?? available?.revision, scene.id, scene.character)
   const notice = (trialMessage || signIn) && <div className="chat-notice" role="status">
     {trialMessage && <span>{trialMessage}</span>}
     <span className="chat-notice-actions"><a href={loginHref()}>{scene || trialMessage ? copy.loginContinue : copy.login}</a>
       {exhausted && trialMessage && !accountId && <CommunityLink trial/>}</span>
   </div>
   const disabled = busy || reading || signIn
-  const canConfirm = available.status === 'aired' && !watched && !reading && accountReady && !signIn && !trialMessage
+  const canConfirm = !preview && available.status === 'aired' && !watched && !reading && accountReady && !signIn && !trialMessage
   const hasOtherScenes = scoped && data?.entries?.some(item => !currentEntries.includes(item))
   const hasEditorial = !scoped && !invitation && Boolean(data?.editorial?.predictions?.length ||
     data?.editorial?.commentary?.length || data?.editorial?.followups?.length)
   const unavailableScene = watched && !currentEntries.length && !hasEditorial
   if (watched && !currentEntries.length && !scoped && !invitation && fallback) return fallback
   const directBack = isolated && currentEntries.length === 1 && !hasEditorial ? (hasOtherScenes ? catalogHref : workHref) : undefined
-  const showPublicContext = isolated && !invitation && !watched
+  const showPublicContext = isolated && !invitation && !watched && !preview
   function goBack() {
     if (window.history.length > 1 && document.referrer) {
       try {
@@ -1178,7 +1236,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
   }
 
   return (
-    <section className={'episode-roleplay' + (showPublicContext ? ' episode-roleplay-context-page' : !watched ? ' episode-roleplay-gate' : '')}
+    <section className={'episode-roleplay' + (showPublicContext ? ' episode-roleplay-context-page' : !watched && !preview ? ' episode-roleplay-gate' : '')}
       id="episode-roleplay" aria-labelledby="episode-roleplay-heading">
       {showPublicContext ? <>
         <a className="episode-roleplay-work-link" href={workHref} aria-label={publicTitle ? copy.workPage + ' · ' + publicTitle : copy.workPage}>
@@ -1209,12 +1267,19 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       {accountError && !accountReady && <p role="status">暂时无法读取登录状态。 <button type="button" className="ui-btn"
         onClick={() => void refresh()}>{copy.retry}</button></p>}
       {!scene && notice}
-      {scene && composerKey ? <SceneChat work={work} chapter={chapter} reply={reply} storage={storage} onBack={back} key={storage} current={current} scene={scene}
-        invitationPrompt={invited && scene.id === invited.id ? invitation?.prompt : undefined}
+      {scene && composerKey ? <SceneChat preview={!!preview} work={work} chapter={chapter} reply={reply} storage={storage} onBack={back} key={storage} current={current} scene={scene}
+        invitationPrompt={(invited && scene.id === invited.id && invitation?.prompt) ||
+          (preview ? preview.readerStarters?.[0] || preview.prompt : undefined)}
         readerId={accountId ?? guestId}
         draftText={draft?.id === composerKey ? draft?.text : undefined}
         card={{ work: publicTitle || scene.label, chapter: '第 ' + available.episode + ' 集' }}
-        shareHref={shareHref} notice={notice} backHref={directBack}
+        shareHref={shareHref} notice={notice || (preview
+          ? <small className="scene-watch-hint">发送即确认已看完第 {available.episode} 集 · <a href={workHref}>切换集数</a></small>
+          : null) || (!accountId && !busy && (current || guestId) &&
+          <TrialNotice guest={guestId} turn={current?.state.turns.at(-1)?.rerollId ?? current?.state.turns.at(-1)?.id}
+            href={loginHref()} onLogin={() => {
+              if (current) writeDraft({ id: current.id, optionalLogin: true, text: draft?.id === current.id ? draft.text : savedScene(storage) })
+            }} />)} backHref={directBack}
         backLabel={directBack ? (hasOtherScenes ? copy.episodeScenes : copy.workPage) :
           currentEntries.length === 1 ? copy.backEpisode : undefined}
         previous={current && directBack ? <button className="ui-btn episode-roleplay-tool" type="button" disabled={disabled}
@@ -1238,7 +1303,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         }} />
       : watched && data && <>
         {!invitation && unavailableScene && <p role="status">{scoped ? '这个角色场景暂不可用。' : copy.unavailable}</p>}
-        {invitation && !invited && <p>这个角色场景暂不可用。{alternate()}</p>}
+        {invitation && !currentEntries.length && <p>这个角色场景暂不可用。{alternate()}</p>}
         {invited && <div className="conversation-invite">
           <Speaker mode={copy.roleMode} character={{ name: invited.characterName,
             portrait: scenePortrait(invitation?.cast, invited.character, invited.characterName) }}/>

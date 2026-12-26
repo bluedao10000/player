@@ -22,6 +22,8 @@ const password = randomBytes(24).toString("hex");
 process.env.OPS_ACCESS_TOKEN = password;
 process.env.METRICS_TOKEN = randomBytes(24).toString("hex");
 process.env.CRON_SECRET = randomBytes(24).toString("hex");
+process.env.OPS_METRICS_CRON_SECRET = randomBytes(24).toString("hex");
+delete process.env.COMPANION_COVERAGE_MANIFEST_URL;
 const { migrate, pool } = await import("../src/server/db/postgres");
 const artifacts = ".local/browser";
 await mkdir(artifacts, { recursive: true });
@@ -90,7 +92,11 @@ async function exercise(page: Page) {
     method: "POST", headers: { Authorization: "Bearer " + token },
   });
   assert.equal((await cron(process.env.METRICS_TOKEN!)).status, 401);
-  assert((await cron(process.env.CRON_SECRET!)).ok);
+  assert.equal((await cron(process.env.CRON_SECRET!)).status, 401);
+  assert((await cron(process.env.OPS_METRICS_CRON_SECRET!)).ok);
+  await page.getByRole("link", { name: /核对伴随角色/ }).click();
+  await page.getByText(/核对清单共 0 个角色/).waitFor();
+  await page.getByRole("link", { name: /返回 Folio Ops 工作台/ }).click();
   await get("brief-episode").waitFor();
   const before = await readBrief();
   assert(before.demo && before.episodes.length > 0);

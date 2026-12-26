@@ -6,7 +6,7 @@ import { useState } from "react";
 import type { Pack } from "@/src/contracts/ops-types";
 import { channelLabels, formatDate, formatNumber, formatRate, summarize } from "../site/ops-data";
 
-const stageLabels = ["点击进站", "首轮开聊", "聊满两轮", "注册认领"];
+const stageLabels = ["推广访问", "首轮开聊", "聊满两轮", "两轮后认领"];
 
 export function InsightCards({ packs, filtered, demo, dark, recommendation, onOpen, onClear, onUse }: {
   packs: Pack[]; filtered: boolean; demo: boolean; dark: boolean; recommendation?: string;
@@ -16,7 +16,7 @@ export function InsightCards({ packs, filtered, demo, dark, recommendation, onOp
   const [stage, setStage] = useState<number | null>(null);
   const { totals, reported } = summarize(packs);
   const counts = [totals.clicks, totals.guestTurn1Users, totals.guestTurn2Users, totals.registeredUsers];
-  const rates = ["进站点击次数", `开聊率 ${formatRate(counts[1], counts[0])}`, `两轮留存 ${formatRate(counts[2], counts[1])}`, `进站注册率 ${formatRate(counts[3], counts[0])}`];
+  const rates = ["按推广包和访问会话去重", `开聊率 ${formatRate(counts[1], counts[0])}`, `两轮留存 ${formatRate(counts[2], counts[1])}`, `两轮后认领率 ${formatRate(counts[3], counts[0])}`];
   const tracked = packs.filter(({ link }) => link.syncedAt);
   const top = tracked.filter(({ link }) => link.clicks > 0 && link.guestTurn1Users > 0).sort((a, b) =>
     b.link.guestTurn1Users / b.link.clicks - a.link.guestTurn1Users / a.link.clicks)[0];
@@ -39,7 +39,11 @@ export function InsightCards({ packs, filtered, demo, dark, recommendation, onOp
           </div>
         ))}
       </div>
-      <section className="ops-chart-card" aria-label="进站到注册各环节人数">
+      {reported > 0 && <p className="ops-stage-summary">
+        聊满三轮 {totals.guestTurn3Users === undefined ? "—" : formatNumber(totals.guestTurn3Users) + " 人 · " + formatRate(totals.guestTurn3Users, totals.guestTurn1Users)}
+        {"　"}开聊后登录保存 {totals.claimedUsers === undefined ? "—" : formatNumber(totals.claimedUsers) + " 人 · " + formatRate(totals.claimedUsers, totals.guestTurn1Users)}
+      </p>}
+      <section className="ops-chart-card" aria-label="进站到认领各环节人数">
         <div className="ops-chart-head"><div><h2>分阶段转化</h2><p>{reported ? `${reported} 个追踪包 · 更新于 ${formatDate(last)}` : "等待归因回执"}</p></div>
           {reported > 0 && <span className="ops-chart-legend"><i />累计转化</span>}</div>
         {reported ? (

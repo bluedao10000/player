@@ -115,7 +115,7 @@ export function CompanionDesk() {
           <button type="button" onClick={() => void load()} disabled={loading || busyKey !== null} style={{ padding: "6px 12px" }}>
             刷新
           </button>
-          {summary && (
+          {summary && summary.cdn.mode === "r2" && (
             <button
               type="button"
               disabled={busyKey !== null}
@@ -162,13 +162,13 @@ export function CompanionDesk() {
         <>
           <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 12 }}>
             <div style={{ border: "1px solid rgba(128,128,128,0.25)", borderRadius: 10, padding: 14 }}>
-              <div style={{ fontSize: 12, opacity: 0.7 }}>全站 CDN 总开关</div>
+              <div style={{ fontSize: 12, opacity: 0.7 }}>{summary.cdn.mode === "local" ? "本地清单开关" : "全站 CDN 总开关"}</div>
               <div style={{ fontSize: 18, fontWeight: 700, marginTop: 4 }}>
                 {summary.manifestState.globalEnabled ? "已开启 (LIVE)" : "已关闭 (OFF)"}
               </div>
             </div>
             <div style={{ border: "1px solid rgba(128,128,128,0.25)", borderRadius: 10, padding: 14 }}>
-              <div style={{ fontSize: 12, opacity: 0.7 }}>线上生效角色数</div>
+              <div style={{ fontSize: 12, opacity: 0.7 }}>本库生效角色数</div>
               <div style={{ fontSize: 18, fontWeight: 700, marginTop: 4 }}>{activePackCount} 个角色</div>
             </div>
             <div style={{ border: "1px solid rgba(128,128,128,0.25)", borderRadius: 10, padding: 14 }}>
@@ -188,8 +188,10 @@ export function CompanionDesk() {
             </div>
           </section>
 
+          <Coverage key={summary.manifestState.manifestVersion} />
+
           <section style={{ border: "1px solid rgba(128,128,128,0.25)", borderRadius: 10, padding: 16 }}>
-            <h2 style={{ margin: "0 0 12px", fontSize: 16 }}>线上发布指针 ({summary.pointers.length})</h2>
+            <h2 style={{ margin: "0 0 12px", fontSize: 16 }}>本库发布指针 ({summary.pointers.length})</h2>
             {summary.pointers.length === 0 ? (
               <p style={{ margin: 0, fontSize: 13, opacity: 0.7 }}>暂无已发布角色指针。</p>
             ) : (
@@ -372,4 +374,46 @@ export function CompanionDesk() {
       )}
     </div>
   );
+}
+
+type CoverageRow = { displayName: string; inCast: boolean; episode?: number; href?: string };
+
+function Coverage() {
+  const [catalog, setCatalog] = useState<{ works: string[]; count: number; enabled: boolean }>();
+  const [attempt, retry] = useState(0);
+  const [work, setWork] = useState("");
+  const [rows, setRows] = useState<CoverageRow[]>();
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch("/api/companion/packs?coverage=" + encodeURIComponent(work), {
+      signal: controller.signal, cache: "no-store",
+    }).then(async response => {
+      if (!response.ok) throw Error();
+      const value = await response.json();
+      if (!controller.signal.aborted) {
+        if (work) setRows(value);
+        else setCatalog(value);
+      }
+    }).catch(() => { if (!controller.signal.aborted) setError(true); });
+    return () => controller.abort();
+  }, [work, attempt]);
+  return <section className="ops-discovery-subsection">
+    <h2>角色包与最近三集的对话入口</h2>
+    {catalog && <p>核对清单共 {catalog.count} 个角色 · {catalog.enabled ? "已开启" : "已暂停"}</p>}
+    <select aria-label="选择作品核对入口" value={work} onChange={event => {
+      setRows(undefined); setError(false); setWork(event.target.value);
+    }}>
+      <option value="">选择作品核对入口</option>
+      {catalog?.works.map(id => <option key={id} value={id}>{id}</option>)}
+    </select>
+    {error ? <p role="alert">暂时无法核对。<button type="button" onClick={() => {
+      setError(false); retry(n => n + 1);
+    }}>重试</button></p> :
+      !catalog || (work && !rows) ? <p role="status">正在核对已播场景…</p> :
+      rows && <ul>{rows.map(row => <li key={row.displayName}>
+        <strong>{row.displayName}</strong> · {!row.inCast && "缺少目录角色 · "}
+        {row.href ? <a href={row.href} target="_blank" rel="noreferrer">试聊第 {row.episode} 集 ↗</a> : "近三集未匹配，去分集编辑补充场景"}
+      </li>)}</ul>}
+  </section>;
 }

@@ -155,6 +155,7 @@ test("the Pi SDK persists conversations and prepares editable two-image drafts f
     assert.equal(link.searchParams.get("prompt"), pack.hookPrompt);
     assert.equal(link.searchParams.get("chapter"), pack.chapterSlug);
     assert.equal(link.searchParams.get("roleScene"), "west-capital-banquet-maomao");
+    assert.equal(link.searchParams.get("roleCharacter"), pack.characterSlug);
     assert.equal(link.searchParams.get("utm_source"), pack.link.channel);
     assert.equal(link.searchParams.get("utm_content"), pack.id);
     assert.equal(link.searchParams.get("explore"), "1");

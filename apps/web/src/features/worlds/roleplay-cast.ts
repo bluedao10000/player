@@ -85,7 +85,7 @@ export function castAliasForName(name: string): string {
  * Shared cast ID resolver used by both roleplay entry routing and chat companion identity.
  * Maps unambiguous canonical slugs and Ops `cast-<sha256[:12]>` aliases back to canonical slugs.
  */
-export function buildCastIdMap(people: Pick<CharacterCard, 'slug' | 'name'>[]): Map<string, string> {
+export function buildCastIdMap(people: Pick<CharacterCard, 'slug' | 'name'>[], work?: string): Map<string, string> {
   const slugCounts = new Map<string, number>()
   const nameCounts = new Map<string, number>()
   for (const person of people) {
@@ -116,5 +116,12 @@ export function buildCastIdMap(people: Pick<CharacterCard, 'slug' | 'name'>[]): 
     if (slug) ids.set(alias, slug)
   }
 
+  // The released episodes credit 良牙 by his given name. Scope the alias to
+  // this exact work and cast member, and keep ambiguous catalogs unmapped.
+  if (work === 'ranma-half-s3-2026' && ids.has('ryoga') && !nameCounts.has('良牙') &&
+      people.some(person => person.slug === 'ryoga' && person.name === '响良牙')) {
+    const key = castAliasForName('良牙')
+    if (!ids.has(key)) ids.set(key, 'ryoga')
+  }
   return ids
 }

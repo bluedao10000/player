@@ -1,3 +1,4 @@
+import { coverage, publicCatalog } from "@/src/server/companion/coverage";
 import { editorEmailHeader } from "@/src/server/access";
 import { getCompanionCatalogSummary, stageCompanionPack } from "@/src/server/companion";
 import { errorResponse, readJson } from "@/src/server/db/http";
@@ -18,8 +19,14 @@ export async function GET(request: Request): Promise<Response> {
       }
       limit = parsed;
     }
-    const summary = await getCompanionCatalogSummary(limit);
-    return Response.json(summary);
+    if (url.searchParams.has("coverage")) {
+      const manifest = await publicCatalog() ?? (await getCompanionCatalogSummary(1)).manifest;
+      const work = url.searchParams.get("coverage");
+      if (work) return Response.json(await coverage(manifest, work));
+      return Response.json({ enabled: manifest.enabled, count: Object.keys(manifest.packs).length,
+        works: [...new Set(Object.values(manifest.packs).map(pack => pack.workId))].sort() });
+    }
+    return Response.json(await getCompanionCatalogSummary(limit));
   } catch (error) {
     return errorResponse(error);
   }

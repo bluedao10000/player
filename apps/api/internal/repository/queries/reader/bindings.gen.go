@@ -118,6 +118,7 @@ var (
 	GuestTurnsUsed     = guestQueries["GuestTurnsUsed"]
 	GuestIPTurnsUsed   = guestQueries["GuestIPTurnsUsed"]
 	ReserveGuestTurn   = guestQueries["ReserveGuestTurn"]
+	GuestAllowance     = guestQueries["GuestAllowance"]
 )
 
 //go:embed library.queries
@@ -157,7 +158,11 @@ var packSource string
 var packQueries = resources.Statements(packSource)
 
 var (
-	PackMetrics = packQueries["PackMetrics"]
+	PackVisit        = packQueries["PackVisit"]
+	PackTurn         = packQueries["PackTurn"]
+	ClaimPackTurns   = packQueries["ClaimPackTurns"]
+	PackMetrics      = packQueries["PackMetrics"]
+	ExpirePackVisits = packQueries["ExpirePackVisits"]
 )
 
 //go:embed plans.queries

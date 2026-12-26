@@ -29,7 +29,11 @@
   let loaded = false
   let previous = ''
   function sync() {
-    if (!allowed()) {
+    const active = allowed()
+    // The WeChat callback has no access to localStorage. Mirror only refusal, never an identifier.
+    if (!active || /(?:^|;\s*)folio_pack_off=1(?:;|$)/.test(document.cookie))
+      document.cookie = 'folio_pack_off=1; Path=/; SameSite=Lax; Secure; Max-Age=' + (active ? 0 : 31536000)
+    if (!active) {
       // Removing a script element alone does not unload its event listeners.
       if (loaded) window.location.reload()
       return
@@ -39,7 +43,15 @@
       previous = ''
       return
     }
-    if (path === previous) return
+    const params = new URLSearchParams(window.location.search)
+    const campaign = new URLSearchParams()
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
+      const values = params.getAll(key)
+      if (values.length === 1 && /^[a-z0-9_-]{1,128}$/i.test(values[0]) &&
+          !/[a-f0-9]{8}-[a-f0-9]{4}-|[a-f0-9]{24}/i.test(values[0])) campaign.set(key, values[0])
+    }
+    const page = campaign.size ? path + '?' + campaign : path
+    if (page === previous) return
     if (!loaded) {
       loaded = true
       window._hmt = window._hmt || []
@@ -53,8 +65,8 @@
         delete window._hmt
       }
     }
-    window._hmt.push(['_trackPageview', path])
-    previous = path
+    window._hmt.push(['_trackPageview', page])
+    previous = page
   }
   window.addEventListener('folio-baidu-choice', sync)
   window.addEventListener('storage', sync)

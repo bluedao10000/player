@@ -30,7 +30,7 @@ const pack = episodeRef.extend({
   status: z.enum(packStatuses), version: count, createdAt: string, publishedAt: optionalString,
   assets: z.array(asset),
   link: z.object({
-    clicks: count, guestTurn1Users: count, guestTurn2Users: count, registeredUsers: count,
+    clicks: count, guestTurn1Users: count, guestTurn2Users: count, guestTurn3Users: count.optional(), claimedUsers: count.optional(), registeredUsers: count,
     channel: z.enum(channelIds), utmCampaign: string, utmContent: string, targetUrl: string,
     externalPostUrl: optionalString, syncedAt: optionalString,
   }),
@@ -122,6 +122,10 @@ export function summarize(packs: Pack[]) {
     clicks: acc.clicks + link.clicks, guestTurn1Users: acc.guestTurn1Users + link.guestTurn1Users,
     guestTurn2Users: acc.guestTurn2Users + link.guestTurn2Users, registeredUsers: acc.registeredUsers + link.registeredUsers,
   }), { clicks: 0, guestTurn1Users: 0, guestTurn2Users: 0, registeredUsers: 0 });
+  for (const key of ["guestTurn3Users", "claimedUsers"] as const) {
+    if (reported.length && reported.every(({ link }) => link[key] !== undefined))
+      totals[key] = reported.reduce((sum, { link }) => sum + (link[key] ?? 0), 0);
+  }
   return { totals, reported: reported.length };
 }
 

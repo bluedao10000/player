@@ -29,7 +29,7 @@ function modelResult(output: ToolOutputs[ToolName]) {
       packs: packs.slice(0, 20).map(({ id, title, workSlug, status, visualStyle, link }) => ({
         id, title, workSlug, status, visualStyle, channel: link.channel,
         clicks: link.clicks, guestTurn1Users: link.guestTurn1Users, guestTurn2Users: link.guestTurn2Users,
-        registeredUsers: link.registeredUsers, syncedAt: link.syncedAt,
+        guestTurn3Users: link.guestTurn3Users, claimedUsers: link.claimedUsers, registeredUsers: link.registeredUsers, syncedAt: link.syncedAt,
       })),
     };
   }

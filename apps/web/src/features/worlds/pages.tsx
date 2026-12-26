@@ -20,7 +20,7 @@ import { explorationSessionId } from '@anime/shared/exploration'
 import { WorkChat } from './work-chat'
 import { WorkOverview } from './work-overview'
 import { workSelection } from './work-selection'
-import type { EpisodeRoleplayTarget } from './episode-roleplay-links'
+import { roleplaySlug, type EpisodeRoleplayTarget } from './episode-roleplay-links'
 import { resolveCharacterRoleplay } from './roleplay-status'
 
 function WorldTrail({ work }: { work: WorldCard }) {
@@ -93,14 +93,16 @@ export function WorkPage({ search = '', ...world }: WorldOverview & { search?: s
   const selected = workSelection(world, params)
   const roleScene = params.get('roleScene')?.trim()
   const prompt = (params.get('prompt') ?? '').trim().slice(0, 600)
-  const packInvitation = !roleScene && !params.has('mode') && landingPack(search) && /^[^，,]{1,16}[，,]/.test(prompt)
-  if (!session && selected.chapter && ((roleScene && roleScene.length <= 200) || packInvitation)) {
+  const character = params.get('roleCharacter') ?? undefined
+  const packInvitation = !params.has('mode') && landingPack(search)
+  const validTarget = ['chapter', 'roleScene', 'roleCharacter', 'prompt'].every(key => params.getAll(key).length <= 1)
+    && (!params.has('roleScene') || roleplaySlug(roleScene)) && (character === undefined || roleplaySlug(character))
+  if (!session && selected.chapter && validTarget && (roleScene || character || packInvitation)) {
     return <>
       <SiteHeader active="works" />
-      <main id="main" className="column conversation-landing">
-        <a href={world.work.href}>{world.work.title}</a>
+      <main id="main" className="episode-roleplay-page conversation-landing">
         <EpisodeRoleplay work={world.work.slug} chapter={selected.chapter.slug} isolated
-          invitation={{ scene: roleScene || '', prompt, cast: world.characters }}/>
+          invitation={{ title: world.work.title, scene: roleScene || '', character, prompt, cast: world.characters }}/>
       </main>
     </>
   }

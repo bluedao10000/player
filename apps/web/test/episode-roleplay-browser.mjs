@@ -15,6 +15,9 @@ const overview = {
   })),
 }
 const upstream = createHTTPServer((request, response) => {
+  if (request.url === '/api/v1/knowledge/discovery') return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({
+    items: [{ ...overview.work, chapters: overview.chapters, edition_label: '动画' }],
+  }))
   if (request.url !== '/api/v1/knowledge/worlds/test-serial') return response.writeHead(404).end()
   response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(overview))
 })
@@ -40,7 +43,7 @@ try {
   browser = await chromium.launch(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
 
   async function mock(override = {}) {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 Chrome/144.0' })
     const state = { actor: null, guestKnown: false, watched: false, revision: 7, episode: 4, airing: 'aired',
       statusCode: 200, turnCode: 200, resumeFailures: 0, ...override }
     const writes = [], reads = []
@@ -59,9 +62,28 @@ try {
       const method = request.method()
       const input = method === 'POST' ? request.postDataJSON() : undefined
       const json = (value, code = 200) => route.fulfill({ status: code, json: value })
+      if (path === 'pack/visit') {
+        state.visits ??= []
+        state.visits.push(request.headers()['x-pack-visit'])
+        assert.equal(request.headers().referer, undefined)
+        return json({})
+      }
+      if (input?.action === 'speak') state.pack = request.headers()['x-pack-visit']
       if (input && !path.startsWith('exploration/')) writes.push({ path, input })
       else reads.push(path)
       if (path === 'state') return json(state.actor)
+      if (path === 'membership') return json({ enabled: false, plan: 'free', periodStart: '2026-01-01', periodEnd: '2026-02-01',
+        credits: 100, usedMicro: 0, plans: [], orders: [] })
+      if (path === 'code') return json({})
+      if (path === 'verify') {
+        state.actor = { ...actor, bookmarks: [], plan: 'free', email: input.email }
+        return json({})
+      }
+      if (path === 'methods') return json({ wechat: true })
+      if (path === 'guest/allowance') return json({ remaining: 2, used: 8, freeCredits: 100 })
+      if (path === 'activity' && state.history) return json({ conversations: [...saved.values()].map(item => ({
+        kind: 'roleplay', work: 'test-serial', chapter: 'four', characterName: '小雪', sessionId: item.id, revision: 7, episode: 4,
+      })) })
       if (path === 'activity') return json({ conversations: [
         { kind: 'roleplay', work: 'test-serial', chapter: 'four' },
         { kind: 'roleplay', work: 'other-work', chapter: 'two' },
@@ -83,6 +105,8 @@ try {
         return json({ sessionId: state.askId, work: 'test-serial', contextKind: 'chapter', chapter: 'four', turns: state.failedTurn ? [state.failedTurn] : [] })
       }
       if (!path.startsWith('roleplay/')) return json({})
+      if (path.endsWith('/status') && state.preview && new URL(request.url()).searchParams.has('preview'))
+        return json({ ...status, preview: correct })
       if (path.endsWith('/status')) return state.statusCode === 200 ? json({ ...status, characters: ['yuki'] }) : json({}, state.statusCode)
       if (!state.actor && !state.guestKnown) return json({}, 401)
       if (path.endsWith('/confirm')) {
@@ -145,6 +169,97 @@ try {
   const choose = page => page.getByRole('button', { name: '找小雪聊聊' })
   const composer = page => page.getByRole('textbox', { name: '想对小雪说什么？' })
   const send = page => page.getByRole('button', { name: '发送' })
+
+  const linked = await mock({ preview: true, history: true })
+  const promotion = workHref + '?explore=1&chapter=four&roleScene=station&roleCharacter=yuki&utm_content=391f0012-e71d-49e8-a751-e3d2aa1af56e&prompt=为什么还不走'
+  await linked.go(promotion)
+  await composer(linked.page).waitFor()
+  assert.equal(await composer(linked.page).inputValue(), '为什么还不走')
+  assert.equal(await watch(linked.page).count(), 0)
+  assert.equal(linked.writes.length, 0)
+  await linked.page.getByText(/发送即确认已看完/).waitFor()
+  const button = await send(linked.page).boundingBox()
+  assert.ok(button.y >= 0 && button.y + button.height <= 844, JSON.stringify(button))
+  assert.equal(await linked.page.getByText('不应显示的剧情预告').count(), 0)
+  if (process.env.FOLIO_TEST_SHOTS) await linked.page.screenshot({ path: process.env.FOLIO_TEST_SHOTS + '/landing.png' })
+  await composer(linked.page).fill('我改过的草稿')
+  await linked.page.reload()
+  await composer(linked.page).waitFor()
+  assert.equal(await composer(linked.page).inputValue(), '我改过的草稿')
+  await send(linked.page).click()
+  await linked.page.getByText('我来等一位朋友。').waitFor()
+  assert.deepEqual(linked.writes.map(row => row.path.split('/').at(-1)).slice(0, 3), ['session', 'confirm', 'sessions'])
+  assert.equal(linked.writes.length, 4)
+  assert.ok(linked.state.visits.length >= 2)
+  assert.equal(new Set(linked.state.visits).size, 1)
+  assert.equal(linked.state.pack, linked.state.visits[0])
+  assert.equal(linked.writes[3].input.text, '我改过的草稿')
+  await linked.page.getByText(/免登录还剩 2 轮/).waitFor()
+  await composer(linked.page).fill('回来以后想问的事')
+  await linked.page.locator('.trial-reminder a').click()
+  await linked.page.locator('input[type=email]').waitFor()
+  assert.equal(await linked.page.getByText(/使用微信扫码登录/).count(), 0)
+  await linked.page.getByText(/免费账户每月有 100 积分/).waitFor()
+  if (process.env.FOLIO_TEST_SHOTS) await linked.page.screenshot({ path: process.env.FOLIO_TEST_SHOTS + '/login.png' })
+  assert.ok(!new URL(linked.page.url()).searchParams.get('returnTo').includes('prompt='))
+  await linked.page.locator('.login-back').click()
+  await linked.page.getByText('我来等一位朋友。').waitFor()
+  assert.equal(await composer(linked.page).inputValue(), '回来以后想问的事')
+  assert.ok(await composer(linked.page).isEditable())
+  assert.ok(await send(linked.page).isEnabled())
+  await linked.page.locator('.trial-reminder a').click()
+  await linked.page.locator('input[type=email]').fill('reader@example.invalid')
+  await linked.page.locator('.login-email-form button.reader-primary').click()
+  await linked.page.locator('.login-otp-input').fill('012345')
+  await linked.page.locator('.login-email-form button.reader-primary').click()
+  await linked.page.getByText('我来等一位朋友。').waitFor()
+  assert.equal(await composer(linked.page).inputValue(), '回来以后想问的事')
+  await linked.go('/me')
+  const direct = linked.page.locator('.me-resume')
+  await direct.waitFor()
+  assert.match(await direct.getAttribute('href'), /#resume-[a-f0-9-]+$/)
+  if (process.env.FOLIO_TEST_SHOTS) await linked.page.screenshot({ path: process.env.FOLIO_TEST_SHOTS + '/recent.png' })
+  await direct.click()
+  await linked.page.getByText('我来等一位朋友。').waitFor()
+  await composer(linked.page).waitFor()
+  assert.equal(linked.writes.filter(row => row.path.startsWith('roleplay/')).length, 3)
+  linked.state.revision++
+  await linked.page.reload()
+  await linked.page.getByText(/这段对话已过期或已更新/).waitFor()
+  assert.equal(await composer(linked.page).count(), 0)
+  assert.equal(linked.writes.filter(row => row.path.startsWith('roleplay/')).length, 3)
+  linked.state.actor = null
+  await linked.page.setViewportSize({ width: 1280, height: 800 })
+  await linked.go('/login')
+  await linked.page.getByText('使用邮箱验证码登录').waitFor()
+  await linked.page.close()
+
+  const withdrawn = await mock({ statusCode: 404 })
+  await withdrawn.go(promotion)
+  await withdrawn.page.getByText('这集角色场景暂未开放。').waitFor()
+  assert.equal(withdrawn.state.visits, undefined)
+  await withdrawn.page.close()
+
+  const optedOut = await mock({ preview: true })
+  await optedOut.page.addInitScript(() => localStorage.setItem('folio.baidu.enabled', '0'))
+  await optedOut.go(promotion)
+  await composer(optedOut.page).waitFor()
+  await send(optedOut.page).click()
+  await optedOut.page.getByText('我来等一位朋友。').waitFor()
+  assert.equal(optedOut.state.visits, undefined)
+  assert.equal(optedOut.state.pack, undefined)
+  await optedOut.page.close()
+
+  const updatedShare = await mock({ preview: true, revision: 8 })
+  await updatedShare.go(episode + query)
+  await composer(updatedShare.page).waitFor()
+  assert.equal(updatedShare.writes.length, 0)
+  assert.equal(await composer(updatedShare.page).inputValue(), correct.readerStarters[0])
+  await composer(updatedShare.page).fill('新版本')
+  await send(updatedShare.page).click()
+  await updatedShare.page.getByText('我来等一位朋友。').waitFor()
+  assert.equal(updatedShare.writes[1].input.expectedRevision, 8)
+  await updatedShare.page.close()
 
   const overviewPage = await mock({ guestKnown: true, watched: true })
   await overviewPage.go(workHref)

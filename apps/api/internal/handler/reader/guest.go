@@ -163,16 +163,45 @@ func reserveGuestTurn(ctx context.Context, tx pgx.Tx, c *gin.Context, run *strin
 		return err
 	}
 	reader := c.GetString("reader")
-	return readerquota.ReserveGuestTurn(ctx, tx, reader, ip, run)
+	if err := readerquota.ReserveGuestTurn(ctx, tx, reader, ip, run); err != nil {
+		return err
+	}
+	if pack, visitor := packIdentity(c); pack != "" && run != nil && !c.GetBool("reroll") {
+		recordPackEvent(ctx, tx, q.PackTurn, pack, visitor, reader, *run)
+	}
+	return nil
 }
 
 func loginSession(c *gin.Context, tx pgx.Tx, id string) (string, error) {
 	ctx := c.Request.Context()
 	if digest := guestDigest(c); digest != nil {
+		var guest string
+		if err := tx.QueryRow(ctx, q.AuthenticateGuest, digest).Scan(&guest); err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			return "", err
+		}
 		var claimed bool
 		if err := tx.QueryRow(ctx, q.ClaimGuestTrial, digest, id).Scan(&claimed); err != nil {
 			return "", err
 		}
+		if claimed && guest != "" && c.GetHeader("X-Pack-Opt-Out") != "1" {
+			recordPackEvent(ctx, tx, q.ClaimPackTurns, guest)
+		}
 	}
 	return newSession(ctx, tx, id)
+}
+
+func (s service) guestAllowance(c *gin.Context) {
+	if !privateProgressReader(c) {
+		return
+	}
+	if !c.GetBool("guest") {
+		c.AbortWithStatus(401)
+		return
+	}
+	var used, credits int
+	if err := s.db.QueryRow(c.Request.Context(), q.GuestAllowance, c.GetString("reader")).Scan(&used, &credits); err != nil {
+		unavailable(c)
+		return
+	}
+	c.JSON(200, gin.H{"remaining": max(0, readerquota.GuestTrialTurns()-used), "freeCredits": credits, "used": used})
 }

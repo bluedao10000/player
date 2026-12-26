@@ -47,6 +47,16 @@ const apothecaryCast = [
   { slug: 'chou-u', name: '赵迂' },
 ]
 
+test('given-name credits resolve only for the exact work and a unique cast member', () => {
+  const workSlug = 'ranma-half-s3-2026'
+  const sceneCharacter = castAliasForName('良牙')
+  const cast = [{ slug: 'ryoga', name: '响良牙' }]
+  assert.equal(resolveCompanionIdentity({ workSlug, sceneCharacter, cast })?.canonicalSlug, 'ryoga')
+  assert.equal(resolveCompanionIdentity({ workSlug: 'other', sceneCharacter, cast }), null)
+  assert.equal(buildCastIdMap([...cast, { slug: 'other', name: '良牙' }], workSlug).get(sceneCharacter), 'other')
+  assert.equal(buildCastIdMap([...cast, ...cast], workSlug).has(sceneCharacter), false)
+})
+
 test('shared SHA-256 cast alias matches Node crypto and resolves cross-episode Maomao cleanly', () => {
   for (const name of ['猫猫', '壬氏', '赵迂', '小雪', '']) {
     const expected = createHash('sha256').update(name, 'utf8').digest('hex')

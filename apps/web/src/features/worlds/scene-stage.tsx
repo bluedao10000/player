@@ -53,10 +53,11 @@ type StageProps = {
   readerStarters?: string[]; invitationPrompt?: string; share?: string
   draft: string; busy: boolean; pending: ReturnType<typeof usePendingReply>; onDraft: (value: string) => void
   started: boolean; children: (portrait?: string, context?: SceneStageContext) => ReactNode; header: ReactNode; canSpeak: boolean
+  preview?: boolean
   companionActive?: boolean
 }
 
-export function SceneStage({ work, chapter, storage, embedded, character, name, label, identity, opening, prompt, readerStarters, invitationPrompt, share,
+export function SceneStage({ preview, work, chapter, storage, embedded, character, name, label, identity, opening, prompt, readerStarters, invitationPrompt, share,
   draft, busy, pending, onDraft, started, children, header, canSpeak, companionActive }: StageProps) {
   const [world, setWorld] = useState(embedded)
   const [failed, setFailed] = useState(false)
@@ -148,7 +149,7 @@ export function SceneStage({ work, chapter, storage, embedded, character, name, 
   }
   const episode = (world?.chapters ?? world?.storylines?.flatMap(row => row.chapters))?.find(item => item.slug === chapter)
   const portrait = scenePortrait(world?.characters, character, name)
-  const art = episode?.image || world?.work.hero_asset_key
+  const art = (!preview && episode?.image) || world?.work.hero_asset_key
   const scene = label || episode?.title || name
   const options = sceneReplies(opening, prompt, readerStarters, invitationPrompt)
   const compact = (started || !!pending.message) && !expanded
@@ -170,11 +171,11 @@ export function SceneStage({ work, chapter, storage, embedded, character, name, 
       if (!(error instanceof DOMException && error.name === 'AbortError')) await copyLink()
     }
   }
-  return <div className="scene-stage" data-compact={compact || undefined} data-embedded={!!embedded || undefined} ref={panel}>
+  return <div className="scene-stage" data-preview={preview || undefined} data-compact={compact || undefined} data-embedded={!!embedded || undefined} ref={panel}>
     <aside className="scene-cover">
       {art && !artFailed && imageUrl(art) && <ResponsiveArtwork reference={art} alt="" width={720} height={420} loading="eager"
         sizes="(max-width: 760px) 94vw, 440px" onError={() => setArtFailed(true)}/>}
-      <div>{art && !artFailed && imageUrl(art) && <small>{copy.art}</small>}<h3>{scene}</h3><p>{episode?.intro}</p></div>
+      <div>{art && !artFailed && imageUrl(art) && <small>{copy.art}</small>}<h3>{scene}</h3>{!preview && <p>{episode?.intro}</p>}</div>
     </aside>
     <div className="scene-chat">
       <div className="scene-toolbar">{header}

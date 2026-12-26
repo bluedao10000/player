@@ -184,6 +184,10 @@ func TestReaderActivityScopesAndContent(t *testing.T) {
 	for range activityScanSize + 1 {
 		seedActivityExploration(t, api, api.reader, "", "work", true)
 	}
+	roles := activityTestResponse(t, read("activity?kind=roleplay", api.token, "", api.reader, 200))
+	if len(roles.Conversations) != 1 || roles.Conversations[0].SessionID != wantedRole || len(roles.Guesses) != 0 {
+		t.Fatalf("recent questions displaced the roleplay conversation: %+v", roles)
+	}
 	beforePreview := batchCalls.Load()
 	preview := activityTestResponse(t, read("activity", api.token, "", api.reader, 200))
 	if len(preview.Conversations) != activityPageSize || len(preview.Guesses) != 2 || preview.NextCursor == "" || batchCalls.Load() != beforePreview+1 {

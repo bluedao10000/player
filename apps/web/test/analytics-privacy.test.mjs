@@ -22,5 +22,6 @@ test('shared invitations still recognize one valid pack without a visitor ID', (
   const id = '60000000-0000-4000-a000-000000000001'
   assert.equal(landingPack('?utm_content=' + id), id)
   assert.equal(landingPack('?utm_content=bad'), undefined)
+  assert.equal(landingPack('?utm_content=' + id.replace('-4000-', '-1000-')), undefined)
   assert.equal(landingPack('?utm_content=' + id + '&utm_content=' + id), undefined)
 })

@@ -295,7 +295,7 @@ try {
     assert.equal(await starters.count(), 3)
     assert.equal(await starters.nth(0).textContent(), '先别急，雾这么大。')
     assert.equal(await starters.nth(1).textContent(), '我坐这儿。你慢慢看。')
-    assert.equal(await composer.inputValue(), '')
+    assert.equal(await composer.inputValue(), '先别急，雾这么大。')
     assert.equal(speakPayloads.length, 0)
     // Turn 0: no "怎么接？" trigger yet.
     assert.equal(await page.getByRole('button', { name: '怎么接？' }).count(), 0)

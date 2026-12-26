@@ -3,6 +3,7 @@ import { imageUrl } from '../../lib/images'
 import { brandMark } from '../../lib/brand'
 import { siteName } from '../../site'
 import { useEffect, useState } from 'react'
+import { useGuestAllowance } from './trial'
 import { useWechatAvailability, WechatButton } from './wechat'
 import { Layout } from '../post/design'
 import { Icon } from '../post/icons'
@@ -29,6 +30,15 @@ export function ReaderLogin({
   chapters: { href: string; work: string; title: string; image: string }[]
 }) {
   const reader = useAccount()
+  const [mobile, setMobile] = useState(false)
+  useEffect(() => {
+    const screen = matchMedia('(max-width: 700px), (pointer: coarse)')
+    const sync = () => setMobile(screen.matches || /Android|iPhone|iPad|Mobile|MicroMessenger/i.test(navigator.userAgent))
+    sync()
+    screen.addEventListener('change', sync)
+    return () => screen.removeEventListener('change', sync)
+  }, [])
+  const allowance = useGuestAllowance(reader === null && returnTo.startsWith('/work/'))
   const { availability: wechatAvailability, retry: retryWechat } =
     useWechatAvailability(true)
   const [emailMode, setEmailMode] = useState(false)
@@ -115,9 +125,9 @@ export function ReaderLogin({
     ? Math.max(0, Math.ceil((challenge.resend - time) / 1000))
     : 0
   const expired = !!challenge && time >= challenge.expires
-  const wechatAvailable = wechatAvailability !== 'disabled'
+  const wechatAvailable = !mobile && wechatAvailability !== 'disabled'
   const showEmailForm =
-    emailMode || !!challenge || wechatAvailability === 'disabled'
+    mobile || emailMode || !!challenge || wechatAvailability === 'disabled'
 
   return (
     <Layout active="me">
@@ -145,7 +155,9 @@ export function ReaderLogin({
 
           {!pending && (
             <p className="login-lead">
-              登录后，换台设备也能接着聊。
+              {allowance && allowance.used > 0
+                ? '登录后自动保存刚才的对话，换台设备也能接着聊。免费账户每月有 ' + allowance.freeCredits + ' 积分。'
+                : '登录后，换台设备也能接着聊。'}
             </p>
           )}
 

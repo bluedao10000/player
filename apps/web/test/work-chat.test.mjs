@@ -65,6 +65,33 @@ test('SSR uses the same workspace for curated series and film editions without l
   assert.equal(globalThis.fetch.mock.callCount(), 0)
 })
 
+test('recent chats keep the latest valid conversation per work and character, up to five', async () => {
+  const { recentChats } = await vite.ssrLoadModule('/src/features/reader/recent-chats.tsx')
+  const first = { kind: 'roleplay', work: 'serial', chapter: 'four', characterName: '小雪',
+    sessionId: '60000000-0000-4000-a000-000000000001', revision: 1, episode: 4 }
+  const next = { ...first, sessionId: '60000000-0000-4000-a000-000000000002' }
+  assert.deepEqual(recentChats([null, { ...first, kind: 'exploration' }, { ...first, sessionId: 'bad' },
+    { ...first, revision: 0 }, { ...first, chapter: '../other' }]), [])
+  const other = { ...next, work: 'other' }
+  assert.deepEqual(recentChats([first, next, other]), [first, other])
+  assert.equal(recentChats(Array.from({ length: 7 }, (_, i) => ({ ...first, work: 'work-' + i }))).length, 5)
+})
+
+test('delayed suggestion focus respects selection and edits made before the next frame', async () => {
+  const { focusComposerTextarea } = await vite.ssrLoadModule('/src/features/worlds/suggestion-draft.ts')
+  const events = []
+  const el = { value: '手写内容', ownerDocument: {}, focus: () => events.push('focus'),
+    setSelectionRange: (a, b) => events.push([a, b]) }
+  const root = { querySelector: () => el }
+  focusComposerTextarea(root, 'textarea', '原来的一句')
+  el.ownerDocument.activeElement = el
+  focusComposerTextarea(root)
+  assert.deepEqual(events, [])
+  el.ownerDocument.activeElement = null
+  focusComposerTextarea(root, 'textarea', el.value)
+  assert.deepEqual(events, ['focus', [4, 4]])
+})
+
 test('composer submits plain Enter once, leaving line breaks and IME confirmation to the browser', async () => {
   const { submitOnEnter } = await vite.ssrLoadModule('/src/features/worlds/chat-composer.tsx')
   for (const [key, prevented, submitted] of [
@@ -523,6 +550,9 @@ test('role invitations keep the watched gate and only accept chapters in the cur
   assert.doesNotMatch(landing, /private-question|<textarea/)
   assert.doesNotMatch(render(query + '&prompt=hello'), /conversation-landing/)
   assert.doesNotMatch(render('?explore=1&chapter=unknown&roleScene=scene-a'), /conversation-landing/)
+  assert.match(render(query + '&utm_content=391f0012-e71d-49e8-a751-e3d2aa1af56e&prompt=真的吗'), /conversation-landing/)
+  assert.match(render(query + '&roleCharacter=spike'), /conversation-landing/)
+  assert.doesNotMatch(render(query + '&roleCharacter=spike&roleCharacter=faye'), /conversation-landing/)
   assert.match(render(query + '&utm_content=391f0012-e71d-49e8-a751-e3d2aa1af56e&prompt=猫猫，怎么了'), /conversation-landing/)
 })
 

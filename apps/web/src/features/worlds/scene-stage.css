@@ -636,7 +636,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    height: max(18rem, calc(var(--scene-height, 100dvh) - 7.5rem));
+    height: max(18rem, calc(var(--scene-height, 100dvh) - 9rem));
   }
 
   .scene-stage:not([data-embedded]) .scene-chat {
@@ -669,6 +669,7 @@
     text-overflow: ellipsis;
   }
 
+  .scene-stage[data-preview] .scene-cover,
   .scene-stage[data-compact] .scene-cover {
     display: none;
   }

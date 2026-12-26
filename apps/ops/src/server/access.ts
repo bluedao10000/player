@@ -7,6 +7,7 @@ export interface AccessEnvironment {
   OPS_DEMO?: string;
   METRICS_TOKEN?: string;
   CRON_SECRET?: string;
+  OPS_METRICS_CRON_SECRET?: string;
 }
 
 export interface EditorIdentity {
@@ -152,7 +153,8 @@ export async function authorize(
   const cron = url.pathname === "/api/internal/batches" || url.pathname === cronPath || url.pathname === discoveryCronPath;
   if (url.pathname === "/api/metrics" || cron) {
     if (request.method !== "POST") return reject(405, "需要 POST");
-    const secret = cron ? env.CRON_SECRET : env.METRICS_TOKEN;
+    const secret = url.pathname === cronPath ? env.OPS_METRICS_CRON_SECRET || env.CRON_SECRET
+      : cron ? env.CRON_SECRET : env.METRICS_TOKEN;
     if (!secret) return reject(503, "接口暂不可用");
     const bearer = /^Bearer +([^\s]+)$/i.exec(authorization)?.[1] ?? "";
     return await equalSecret(bearer, secret) ? {} : reject(401, "身份验证失败");

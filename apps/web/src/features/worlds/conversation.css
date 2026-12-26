@@ -1,25 +1,5 @@
 /* Unified Conversation Primitives shared across PersonPage/Exploration, WorkChat, and EpisodeRoleplay */
 
-.conversation-landing {
-  max-width: 780px;
-  margin: auto;
-  padding: 20px 16px calc(64px + env(safe-area-inset-bottom));
-}
-
-.conversation-landing > a:first-child {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  color: var(--muted);
-  font-size: 13.5px;
-  margin-bottom: 8px;
-  transition: color 140ms ease;
-}
-
-.conversation-landing > a:first-child:hover {
-  color: var(--sky);
-}
-
 .conversation-invite {
   display: grid;
   gap: 14px;

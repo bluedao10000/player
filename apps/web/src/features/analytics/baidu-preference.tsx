@@ -17,7 +17,7 @@ export function BaiduPreference() {
     <details className="foot-stats">
       <summary>百度统计</summary>
       <div className="foot-stats-panel">
-        <p>主站默认加载百度统计脚本，用于分析公开页面的访问量。百度可能通过 Cookie 收集浏览器信息、IP 地址和访问来源。关闭后会刷新本页。</p>
+        <p>主站默认加载百度统计脚本，用于分析公开页面的访问量。百度可能通过 Cookie 收集浏览器信息、IP 地址和访问来源。推广链接另用临时随机标识统计开聊和登录保存人数。关闭后停止后续访问及对话统计，并刷新本页。</p>
         <label className="foot-stats-toggle">
           <input type="checkbox" checked={active} onChange={event => {
             setError(!chooseBaidu(event.target.checked))

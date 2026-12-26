@@ -20,8 +20,8 @@ function mergePacks(packs: Pack[], updates: Pack[]) {
     const current = byId.get(pack.id);
     if (current && current.version > pack.version) continue;
     if (current?.link.syncedAt && Date.parse(current.link.syncedAt) > (pack.link.syncedAt ? Date.parse(pack.link.syncedAt) : 0)) {
-      const { clicks, guestTurn1Users, guestTurn2Users, registeredUsers, syncedAt } = current.link;
-      byId.set(pack.id, { ...pack, link: { ...pack.link, clicks, guestTurn1Users, guestTurn2Users, registeredUsers, syncedAt } });
+      const { clicks, guestTurn1Users, guestTurn2Users, guestTurn3Users, claimedUsers, registeredUsers, syncedAt } = current.link;
+      byId.set(pack.id, { ...pack, link: { ...pack.link, clicks, guestTurn1Users, guestTurn2Users, guestTurn3Users, claimedUsers, registeredUsers, syncedAt } });
     } else byId.set(pack.id, pack);
   }
   return [...byId.values()].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));

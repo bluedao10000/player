@@ -33,9 +33,9 @@
 
 ## 单包试聊归因
 
-将 PLAYER_ORIGIN 设为读者站 HTTPS 源站。生成的深链进入 /work/{workSlug}，预填 chapter、prompt 和渠道参数。现有读者站的 explore 页会预填问题，读者自主发送第一条消息。该入口和单独的角色试演页相互独立。
+将 `PLAYER_ORIGIN` 设为读者站 HTTPS 源站。推广链接带上分集、角色、场景、可编辑的首句和渠道参数。已播出且能唯一匹配的场景可直接展示开场，用户首次发送时才确认观看进度。无法唯一匹配时保留分集选择流程。
 
-[读者站基线](https://github.com/bluedao10000/player/blob/4adf2cdb339bb349810efb2919d0055c92898a69/folio-player/apps/web/src/features/analytics/events.ts) 尚未保留 utm_content，单凭旧站内统计不能恢复每个包的历史数据。工作台提供以下两种汇总对接方式，任选其一。
+国内 H5 在主站按推广包和标签页会话去重。读者关闭统计后停止后续归因。百度页面统计只附带经校验的 `utm_source`、`utm_medium` 和 `utm_campaign`。读者 API 单独处理 `utm_content` 中的推广包 UUID。旧站未采集的数据无法补回。工作台支持以下两种汇总方式。
 
 - 由站点汇总任务 POST /api/metrics，带 `Authorization: Bearer <METRICS_TOKEN>`。
 - 工作台每五分钟 GET PLAYER_METRICS_URL，带 `Authorization: Bearer <PLAYER_METRICS_TOKEN>`。上游返回相同的 JSON 结构。拉取时跳过本库不存在或过时的包。
@@ -48,12 +48,16 @@
     "clicks": 200,
     "guestTurn1Users": 118,
     "guestTurn2Users": 71,
+    "guestTurn3Users": 46,
+    "claimedUsers": 24,
     "registeredUsers": 19
   }]
 }
 ```
 
-在读者站采集获准的落地事件时保留合法包 ID，按入口会话关联游客首轮、第二轮和随后注册认领成功事件，过滤排练与机器人。只传递该包截至 syncedAt 的累计值。每批最多 500 条。相同时间相同数据重复投递无副作用，推送倒退或冲突的快照会整批拒绝。开聊率为首轮人数除以落地点击数。零分母和未接入数据应保留为未知。不要上报读者身份、聊天原文或游客凭据。
+首轮、两轮、三轮按同一游客会话中已完成的回答计数。重试同一请求和换个回答不增加轮数。开聊率等于首轮人数除以落地访问数。注册和已有账户登录都可能认领对话。`claimedUsers` 表示至少一轮后成功认领，兼容字段 `registeredUsers` 表示至少两轮后成功认领，均不能用于统计新增账户。旧快照可以省略 `guestTurn3Users` 和 `claimedUsers`，缺值和零分母在看板上显示为未知。
+
+读者 API 拉取指标时把超过 90 天未活动的明细合入累计值。每批最多 500 条。相同时间相同数据重复投递无副作用，推送倒退或冲突的快照会整批拒绝。不要上报读者身份、聊天原文或游客凭据。
 
 ## 私网 Agent
 
