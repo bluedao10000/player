@@ -121,7 +121,7 @@ jobs:
         run: |
           CHROME_BIN=$(command -v google-chrome)
           export CHROME_BIN
-          for suite in home-watch home-community episode-roleplay; do
+          for suite in home-watch home-community episode-roleplay chat-companion; do
             node "apps/web/test/$suite-browser.mjs"
           done
       - name: Test episode publication over HTTP and embedded content

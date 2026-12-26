@@ -40,15 +40,23 @@ export function scenePortrait(cast: WorldOverview['characters'] | undefined, cha
   return person?.portrait
 }
 
+export type SceneStageContext = {
+  cast: WorldOverview['characters'] | undefined
+  readingHistory: boolean
+  roleVisible: boolean
+  keyboardOpen: boolean
+}
+
 type StageProps = {
   work: string; chapter: string; storage: string; embedded?: WorldOverview
   character?: string; name: string; label: string; identity: string; opening: string; prompt: string; share?: string
   draft: string; busy: boolean; pending: ReturnType<typeof usePendingReply>; onDraft: (value: string) => void
-  started: boolean; children: (portrait?: string) => ReactNode; header: ReactNode; canSpeak: boolean
+  started: boolean; children: (portrait?: string, context?: SceneStageContext) => ReactNode; header: ReactNode; canSpeak: boolean
+  companionActive?: boolean
 }
 
 export function SceneStage({ work, chapter, storage, embedded, character, name, label, identity, opening, prompt, share,
-  draft, busy, pending, onDraft, started, children, header, canSpeak }: StageProps) {
+  draft, busy, pending, onDraft, started, children, header, canSpeak, companionActive }: StageProps) {
   const [world, setWorld] = useState(embedded)
   const [failed, setFailed] = useState(false)
   const [attempt, reload] = useState(0)
@@ -70,6 +78,7 @@ export function SceneStage({ work, chapter, storage, embedded, character, name, 
   const role = useRef<HTMLDivElement>(null)
   const following = useRef(true)
   const [below, setBelow] = useState(false)
+  const [keyboardOpen, setKeyboardOpen] = useState(false)
   const [expanded, expand] = useState(false)
   const [slow, setSlow] = useState(false)
   useEffect(() => {
@@ -95,7 +104,9 @@ export function SceneStage({ work, chapter, storage, embedded, character, name, 
     function sync() {
       if (viewport && viewport.scale === 1 && root) {
         root.style.setProperty('--scene-height', viewport.height + 'px')
-        root.toggleAttribute('data-keyboard', viewport.height < window.innerHeight * .76)
+        const kb = viewport.height < window.innerHeight * .76
+        root.toggleAttribute('data-keyboard', kb)
+        setKeyboardOpen(kb)
       }
     }
     sync()
@@ -179,7 +190,7 @@ export function SceneStage({ work, chapter, storage, embedded, character, name, 
         <button type="button" aria-pressed={!ask} onClick={() => switchMode(false)}>{roleName}</button>
         <button type="button" aria-pressed={ask} onClick={() => switchMode(true)}>{copy.ask}</button>
       </div>}
-      <div hidden={ask} className="scene-role" ref={role}>
+      <div hidden={ask} className="scene-role" data-companion-active={companionActive ? '1' : undefined} ref={role}>
         <div className="scene-start">
           <div className="scene-speaker"><CharacterAvatar name={name} portrait={portrait} size={46}/>
             <div><strong>{name}</strong><small>{copy.ai} · {identity}</small></div></div>
@@ -195,7 +206,7 @@ export function SceneStage({ work, chapter, storage, embedded, character, name, 
               }}>{option}</button>)}
           </div>}
         </div>
-        {children(portrait)}
+        {children(portrait, { cast: world?.characters, readingHistory: below, roleVisible: !ask, keyboardOpen })}
         {pending.message && <div className="scene-pending" role="status">
           <p className="conversation-reader">{pending.message}</p>{copy.waiting}
           <button type="button" data-slow={slow || undefined} onClick={pending.stop}>{copy.stop}</button></div>}

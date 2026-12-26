@@ -13,6 +13,9 @@ import { submitOnEnter } from './chat-composer'
 import { readRoleplayWorkContext, type RoleplayWorkContext } from './episode-roleplay-context'
 import { episodeRoleplayHref, roleplayChapterHref, roleplaySlug, sharedRoleplayHref, type EpisodeRoleplayTarget } from './episode-roleplay-links'
 import { cachedGuestId, ensureGuestSession, isGuestTrialError, isCreditError, ReaderRequestError, refresh, request, useAccount } from '../reader/account'
+import { ChatCompanion } from './companion/ChatCompanion'
+import { CompanionConversationTracker } from './companion/controller'
+import { matchCompanionTurn } from './companion/turn-adapter'
 import './episode-roleplay.css'
 
 type Action = 'speak' | 'reroll'
@@ -43,7 +46,7 @@ type Status = { title?: string; workTitle?: string; episode: number; status: 'sc
 type Summary = { id: string; scene: string; resumable?: boolean }
 type Episode = Status & { watched: boolean; entries?: Entry[]; editorial?: Editorial; sessions?: Summary[] }
 type TrustStage = 'guarded' | 'wavering' | 'open'
-type Turn = { id: string; text?: string; answer?: string; mode: string; mood?: Mood; cue?: string; stage?: TrustStage }
+type Turn = { id: string; text?: string; answer?: string; mode: string; mood?: Mood; cue?: string; stage?: TrustStage; rerollId?: string }
 type Session = { id: string; scene?: string; revision?: number; state: { mode: string; turns: Turn[] }; entry?: Entry; opening?: string; rerollAvailable?: boolean; revisionChanged: boolean }
 
 const copy = {
@@ -146,7 +149,8 @@ function turn(value: unknown): value is Turn {
     (value.answer === undefined || typeof value.answer === 'string') &&
     (value.mood === undefined || isMood(value.mood)) &&
     (value.cue === undefined || typeof value.cue === 'string') &&
-    (value.stage === undefined || value.stage === 'guarded' || value.stage === 'wavering' || value.stage === 'open')
+    (value.stage === undefined || value.stage === 'guarded' || value.stage === 'wavering' || value.stage === 'open') &&
+    (value.rerollId === undefined || typeof value.rerollId === 'string')
 }
 export function roleplaySession(value: unknown): value is Session {
   return record(value) && typeof value.id === 'string' && typeof value.revisionChanged === 'boolean' &&
@@ -319,6 +323,7 @@ type ChatPlacement = {
   world: WorldOverview
   switcher: ReactNode
   dock: HTMLDivElement | null
+  active?: boolean
   character?: string
   onCatalog: (catalog: RoleplayCatalog) => void
   chapter: string
@@ -340,7 +345,16 @@ function milestones(turns: Turn[]) {
   return labels
 }
 
-export function SceneChat({ work, chapter, reply, storage, card, current, scene, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous }: {
+type SceneChatCompanionProps = {
+  tracker: CompanionConversationTracker
+  conversationId: string
+  skipEntrance: boolean
+  eventTick: number
+  ready: boolean
+  fallbackCast?: WorldOverview['characters']
+}
+
+export function SceneChat({ work, chapter, reply, storage, card, current, scene, busy, onBack, onTurn, placement, draftText, notice, onDraftChange, shareHref, backLabel, backHref, previous, companion }: {
   work: string; chapter: string; reply: ReturnType<typeof usePendingReply>; storage: string
   draftText?: string
   onDraftChange: (text: string) => void
@@ -356,11 +370,13 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
   busy: boolean
   onBack: () => void
   onTurn: (action: Action, text?: string) => Promise<boolean>
+  companion?: SceneChatCompanionProps
 }) {
   const turns = current?.state.turns ?? []
   const promotions = milestones(turns)
   const currentMode = current?.state.mode ?? 'acting'
   const [saved] = useState(() => savedScene(storage).slice(0, 1500))
+  const [companionActive, setCompanionActive] = useState(false)
   const text = draftText ?? saved
   const opening = current?.opening ?? scene.opening
   const name = scene.characterName
@@ -371,8 +387,9 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
     if (!text.trim() || busy) return
     void onTurn('speak', text.trim())
   }
-  const composer = <form className="scene-compose" onSubmit={submit}>
+  const renderComposer = (companionNode: ReactNode) => <form className="scene-compose" onSubmit={submit}>
     {notice}
+    {companionNode}
     <div className={placement ? 'wc-fan-input' : 'conversation-input'}>
       <label>
         <textarea rows={2} aria-label={speakTo} placeholder={speakTo}
@@ -389,9 +406,31 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
     character={scene.character} label={scene.label} name={name} opening={opening || ''} prompt={scene.prompt} share={current?.revisionChanged ? undefined : shareHref}
     identity={scene.readerIdentity ? copy.identity.replace('{name}', scene.readerIdentity) : copy.self}
     draft={text} busy={busy} pending={reply} onDraft={onDraftChange} canSpeak={canSpeak} started={turns.length > 0}
+    companionActive={companionActive}
     header={<>{backHref ? <a href={backHref}>{backLabel}</a> :
       <button type="button" disabled={busy} onClick={onBack}>{backLabel ?? copy.chooseScene}</button>}{previous}</>}>
-    {portrait => <>
+    {(portrait, stage) => {
+      const companionVisible = Boolean(companion?.ready) && (placement
+        ? Boolean(placement.active ?? placement.dock)
+        : Boolean(stage?.roleVisible ?? true))
+      const companionCast = placement?.world.characters ?? stage?.cast ?? companion?.fallbackCast
+      const companionNode = companion && canSpeak && !current?.revisionChanged
+        ? <ChatCompanion
+            work={work}
+            sceneCharacter={scene.character}
+            cast={companionCast}
+            visible={companionVisible}
+            readingHistory={Boolean(stage?.readingHistory)}
+            keyboardOpen={Boolean(stage?.keyboardOpen)}
+            conversationId={companion.conversationId}
+            skipEntrance={companion.skipEntrance}
+            tracker={companion.tracker}
+            eventTick={companion.eventTick}
+            onStageActiveChange={setCompanionActive}
+          />
+        : null
+      const composer = renderComposer(companionNode)
+      return <>
       <div className="episode-roleplay-turns" role="log" aria-live="polite">
         {turns.filter(item => item.text || item.answer).map(item => <div key={item.id}>
           {item.text && <p className="conversation-reader" aria-label={copy.reader}>{item.text}</p>}
@@ -411,7 +450,8 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
       {current?.revisionChanged ? <p role="status">{copy.revised}</p> : <>
         {canSpeak ? (placement?.dock ? createPortal(composer, placement.dock) : composer) : <p role="status">{copy.ended}</p>}
       </>}
-    </>}
+    </>
+    }}
   </SceneStage>
 }
 
@@ -515,6 +555,10 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
   const [error, setError] = useState('')
   const [retryAction, setRetryAction] = useState<() => void>()
   const [creditsExhausted, setCreditsExhausted] = useState(false)
+  const companionTrackerRef = useRef<CompanionConversationTracker | null>(null)
+  if (!companionTrackerRef.current) companionTrackerRef.current = new CompanionConversationTracker()
+  const companionTracker = companionTrackerRef.current
+  const [companionEventTick, setCompanionEventTick] = useState(0)
 
   async function loadStatus(signal?: AbortSignal) {
     const current = await read(path + '/status', status, { signal })
@@ -613,6 +657,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         setDraft(saved)
         if (saved.requestId) retries.current = { key: turnKey(restored.id, 'speak', saved.text.trim()), id: saved.requestId }
       }
+      companionTracker.prepareResume(restored.id)
       setActive(restored)
     }
     void load().then(() => {
@@ -751,6 +796,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
     ? sessions.filter(item => currentEntries.some(entry => entry.id === item.scene)) : undefined
 
   function start(scene: Entry) {
+    companionTracker.restartScene()
     setActive(undefined)
     setSelectedScene(scene.id)
     setDraft({ id: 'scene/' + scene.id, text: '' })
@@ -783,6 +829,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         signal.throwIfAborted()
         if (result.id !== id) throw changedRevision()
         checkSession(result, currentEntries, scene)
+        companionTracker.bindCreatedSessionInPlace(result.id, accountId ? undefined : reader)
         current = result
         setActive(result)
         setDraft({ id, text })
@@ -795,7 +842,7 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         signal.throwIfAborted()
         if (result.id !== sessionID) throw changedRevision()
         checkSession(result, currentEntries, scene)
-        return result
+        return { result, action, requestId: id, targetId, userText: text, reader }
       } catch (err) {
         if (isGuestTrialError(err) || (err instanceof ReaderRequestError && err.status === 401)) {
           const unsent = action === 'speak' ? text : draft?.id === sessionID ? draft.text : ''
@@ -803,8 +850,8 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
         }
         throw err
       }
-    }, result => {
-      if (action === 'speak') {
+    }, ({ result, action: doneAction, requestId, targetId, userText, reader }) => {
+      if (doneAction === 'speak') {
         saveScene(storage, '')
         setDraft({ id: result.id, text: '' })
         setTrialMessage('')
@@ -813,11 +860,37 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
           if (savedRoleplayDraft(draftKey, scope)?.id === result.id) sessionStorage.removeItem(draftKey)
         } catch {}
       }
+      companionTracker.bindCreatedSessionInPlace(result.id, accountId ? undefined : reader)
+      const snap = companionTracker.snapshot()
+      const matched = matchCompanionTurn({
+        action: doneAction,
+        requestId,
+        targetId,
+        userText,
+        turns: result.state.turns,
+        scopeKey: snap.scopeKey,
+        sessionId: result.id,
+      })
+      if (matched) {
+        const accepted = companionTracker.enqueueCandidate({
+          action: doneAction,
+          sessionId: result.id,
+          requestId,
+          targetId,
+          userText: matched.userText,
+          turn: matched.turn,
+          priorTurns: matched.priorTurns,
+          dedupKey: matched.dedupKey,
+          createdAt: Date.now(),
+        })
+        if (accepted) setCompanionEventTick(tick => tick + 1)
+      }
       setActive(result)
     }, () => void send(action, text, current))
   }
 
   function back() {
+    companionTracker.leaveScene()
     restoreDraft.current = false
     setChoosing(true)
     setSelectedScene(undefined)
@@ -837,7 +910,10 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
       if (result.id !== id) throw changedRevision()
       checkSession(result, currentEntries, scene)
       return result
-    }, setActive, () => resumeSession(id))
+    }, result => {
+      companionTracker.prepareResume(result.id)
+      setActive(result)
+    }, () => resumeSession(id))
   }
 
   const Heading = isolated ? 'h1' : 'h2'
@@ -865,6 +941,18 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
     item.character === active.entry.character) && (expected.current === undefined || active.revision === expected.current) ? active : undefined
   const scene = current?.entry ?? staged
   const composerKey = current?.id ?? (scene && 'scene/' + scene.id)
+  const guestId = accountId ? undefined : (guest.current ?? cachedGuestId())
+  const companionSnap = companionTracker.sync({
+    accountId,
+    guestId,
+    work,
+    chapter,
+    revision: current?.revision ?? data?.revision,
+    sceneId: scene?.id,
+    rawSceneCharacter: scene?.character,
+    sessionId: current?.id,
+    initialTurnCount: current?.state.turns.length ?? 0,
+  })
   const storage = JSON.stringify(['folio.scene', path, accountId ?? guest.current ?? cachedGuestId() ?? 'guest', 'zh', data?.revision, scene?.id, scope])
   const shareHref = scene && sharedRoleplayHref(work, chapter, current?.revision ?? data?.revision, scene.id, scene.character)
   const notice = (trialMessage || signIn) && <div className="chat-notice" role="status">
@@ -941,7 +1029,15 @@ function EpisodeRoleplayPanel({ work, chapter, fallback, invitation, path, reade
           setDraft({ id: composerKey, text })
           setRetryAction(undefined)
           if (current && (storedDraft.current || notice)) writeDraft({ id: current.id, text })
-        }} busy={disabled} onTurn={send} placement={placement} />
+        }} busy={disabled} onTurn={send} placement={placement}
+        companion={{
+          tracker: companionTracker,
+          conversationId: companionSnap.localConversationId,
+          skipEntrance: companionSnap.skipEntrance,
+          eventTick: companionEventTick,
+          ready: !reading,
+          fallbackCast: invitation?.cast,
+        }} />
       : watched && data && <>
         {!invitation && unavailableScene && <p role="status">{scoped ? '这个角色场景暂不可用。' : copy.unavailable}</p>}
         {invitation && !invited && <p>这个角色场景暂不可用。{alternate()}</p>}

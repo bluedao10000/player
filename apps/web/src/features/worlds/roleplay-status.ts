@@ -1,6 +1,7 @@
 import { serverKnowledgeApiUrl, type CharacterCard, type ChapterCard } from '@anime/shared/knowledge'
 import { episodeRoleplayHref, roleplayChapterHref, roleplaySlug } from './episode-roleplay-links'
 import { latestRevision } from './latest-updates'
+import { buildCastIdMap } from './roleplay-cast'
 
 type Status = { title?: string; workTitle?: string; episode: number; status: 'aired' | 'scheduled'; revision?: number; characterAvailable?: boolean; characters?: string[] }
 
@@ -55,17 +56,7 @@ type CharacterLinks = Map<string, { href: string; episode: number }>
 // Published Ops scenes use cast- plus the first six SHA-256 bytes of the name.
 // Only match names already visible and unambiguous in the work's public cast.
 async function castIds(people: Pick<CharacterCard, 'slug' | 'name'>[]) {
-  const ids = new Map<string, string>()
-  for (const { slug } of people) if (roleplaySlug(slug)) ids.set(slug, slug)
-  if (!globalThis.crypto?.subtle) return ids
-  const encoder = new TextEncoder()
-  await Promise.all(people.map(async ({ slug, name }) => {
-    if (!roleplaySlug(slug) || !name || people.some(p => p.slug !== slug && p.name === name)) return
-    const digest = await crypto.subtle.digest('SHA-256', encoder.encode(name))
-    const id = 'cast-' + Array.from(new Uint8Array(digest, 0, 6), b => b.toString(16).padStart(2, '0')).join('')
-    if (!ids.has(id)) ids.set(id, slug)
-  }))
-  return ids
+  return buildCastIdMap(people)
 }
 
 // Focus on recent releases. Show each batch of matches as it arrives,

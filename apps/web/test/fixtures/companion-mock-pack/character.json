@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "workId": "apothecary-diaries-s3-2026",
+  "workTitle": "药屋少女的呢喃",
+  "characterId": "jinshi",
+  "displayName": "壬氏（测试模拟包）",
+  "subtitle": "仅本地测试验证通用播放器与多角色隔离，禁止在正式注册表启用",
+  "assetVersion": "test-fixture-v1",
+  "baseFacing": "left",
+  "defaultAction": "stand",
+  "display": {
+    "targetHeightPx": 84,
+    "minHeightPx": 72,
+    "maxHeightPx": 96,
+    "narrowCompactAvatarPx": 36,
+    "footPadPx": 6,
+    "frameHeightPx": 128,
+    "frameWidthPx": 128,
+    "standingHeightPx": 96
+  },
+  "actions": {
+    "stand": {
+      "tag": "stand",
+      "loop": true,
+      "frameDurationsMs": [
+        800,
+        800
+      ],
+      "travelBodyWidths": 0,
+      "anchorOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "stride": {
+      "tag": "stride",
+      "loop": true,
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "travelBodyWidths": 0.85,
+      "stridePhaseWeights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "anchorOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    "bow": {
+      "tag": "bow",
+      "loop": false,
+      "then": "stand",
+      "holdLastMs": 180,
+      "frameDurationsMs": [
+        160,
+        180,
+        240,
+        180
+      ],
+      "travelBodyWidths": 0,
+      "anchorOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "intentMap": {
+    "enter_stage": {
+      "action": "stride",
+      "fallbackAction": "stand",
+      "description": "从一侧踱步入场"
+    },
+    "idle_rest": {
+      "action": "stand",
+      "fallbackAction": "stand",
+      "description": "自然站姿待机（无眨眼帧）"
+    },
+    "quiet_companion": {
+      "action": "stand",
+      "fallbackAction": "stand",
+      "suppressRandomIdle": true,
+      "description": "安静站立陪伴"
+    },
+    "curious_step": {
+      "action": "stride",
+      "fallbackAction": "stand",
+      "stepDistanceBodyWidths": 0.6,
+      "description": "上前一小步"
+    },
+    "bashful_react": {
+      "action": "bow",
+      "fallbackAction": "stand",
+      "description": "持扇轻颔首掩饰微慌"
+    },
+    "playful_tumble": {
+      "action": "stand",
+      "fallbackAction": "stand",
+      "description": "角色不支持翻滚，保持克制站姿"
+    },
+    "tap_react": {
+      "action": "bow",
+      "fallbackAction": "stand",
+      "description": "轻点颔首致意"
+    }
+  },
+  "moodMap": {
+    "calm": {
+      "label": "",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": true
+    },
+    "warm": {
+      "label": "柔和",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": false
+    },
+    "flustered": {
+      "label": "微慌",
+      "defaultIntent": "bashful_react",
+      "hasDedicatedFrames": true
+    },
+    "sharp": {
+      "label": "锋利",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": false
+    },
+    "guarded": {
+      "label": "戒备",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": false
+    },
+    "wavering": {
+      "label": "动摇",
+      "defaultIntent": "idle_rest",
+      "hasDedicatedFrames": false
+    }
+  },
+  "fallback": {
+    "unknownAction": "stand",
+    "missingAssetMode": "static_or_hide"
+  }
+}
