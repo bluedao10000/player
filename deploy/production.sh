@@ -9,6 +9,8 @@ git merge --ff-only FETCH_HEAD
 export FOLIO_SITE_DOMAIN="$(cat .local/site-domain)"
 export VITE_IMAGE_PUBLIC_ORIGIN="https://img.$FOLIO_SITE_DOMAIN"
 export VITE_MEDIA_PUBLIC_ORIGIN="https://media.$FOLIO_SITE_DOMAIN"
+export VITE_CHAT_COMPANION_ENABLED="true"
+export VITE_CHAT_COMPANION_ALLOWLIST="manifest"
 edge=$(cat .local/edge-host)
 site=$(cat .local/edge-site)
 [[ $edge =~ ^[a-zA-Z0-9][a-zA-Z0-9.@_-]*$ && $site =~ ^/[a-zA-Z0-9_/-]+/site$ ]]
