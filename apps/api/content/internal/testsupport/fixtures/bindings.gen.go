@@ -147,3 +147,13 @@ var (
 	TitleIssueStatus           = snapshotQueries["TitleIssueStatus"]
 	SnapshotByVersion          = snapshotQueries["SnapshotByVersion"]
 )
+
+//go:embed suggestions.queries
+var suggestionsSource string
+
+var suggestionsQueries = resources.Statements(suggestionsSource)
+
+var (
+	SeedSuggestionContentMatrix    = suggestionsQueries["SeedSuggestionContentMatrix"]
+	ReadContentPublicationRevision = suggestionsQueries["ReadContentPublicationRevision"]
+)

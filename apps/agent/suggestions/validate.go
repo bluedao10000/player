@@ -221,8 +221,21 @@ func parseJSONArray(raw string) ([]Candidate, bool) {
 			s = strings.TrimSpace(s[4:])
 		}
 	}
-	if !strings.HasPrefix(s, "[") || !strings.HasSuffix(s, "]") {
+	if strings.HasPrefix(s, "{") && strings.HasSuffix(s, "}") {
+		var single Candidate
+		if err := json.Unmarshal([]byte(s), &single); err == nil && strings.TrimSpace(single.Text) != "" {
+			return []Candidate{single}, true
+		}
 		return nil, false
+	}
+	if !strings.HasPrefix(s, "[") || !strings.HasSuffix(s, "]") {
+		// Some chat-completions models wrap a fenced JSON array with stray whitespace or backticks.
+		start := strings.IndexByte(s, '[')
+		end := strings.LastIndexByte(s, ']')
+		if start < 0 || end <= start {
+			return nil, false
+		}
+		s = strings.TrimSpace(s[start : end+1])
 	}
 	var out []Candidate
 	if err := json.Unmarshal([]byte(s), &out); err != nil {

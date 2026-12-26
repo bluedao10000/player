@@ -28,11 +28,12 @@ export function selectSuggestionDraft(
   return { nextDraft: value, applied: true, keptExisting: false }
 }
 
-export function focusComposerTextarea(root: ParentNode | null | undefined, selector = 'textarea') {
+export function focusComposerTextarea(root: ParentNode | null | undefined, selector = 'textarea', expectedValue?: string) {
   if (!root) return
   const el = root.querySelector<HTMLTextAreaElement>(selector)
   if (!el) return
   el.focus()
+  if (expectedValue !== undefined && el.value !== expectedValue) return
   try {
     const end = el.value.length
     el.setSelectionRange(end, end)

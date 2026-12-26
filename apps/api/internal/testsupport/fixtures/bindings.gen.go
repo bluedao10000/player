@@ -361,6 +361,19 @@ var (
 	PaidPeriodCoverage        = storekitQueries["PaidPeriodCoverage"]
 )
 
+//go:embed suggestions.queries
+var suggestionsSource string
+
+var suggestionsQueries = resources.Statements(suggestionsSource)
+
+var (
+	CountReaderDailyTurns       = suggestionsQueries["CountReaderDailyTurns"]
+	CountGuestActivity          = suggestionsQueries["CountGuestActivity"]
+	ReadRoleplaySessionSnapshot = suggestionsQueries["ReadRoleplaySessionSnapshot"]
+	CountSuggestionModelUsage   = suggestionsQueries["CountSuggestionModelUsage"]
+	SeedSubscribedCharacterHead = suggestionsQueries["SeedSubscribedCharacterHead"]
+)
+
 //go:embed world.queries
 var worldSource string
 

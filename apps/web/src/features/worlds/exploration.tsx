@@ -198,8 +198,9 @@ function ExplorationPanel({
       return
     }
     setKeptDraft(false)
-    updateDraft(result.nextDraft.slice(0, questionLimit))
-    requestAnimationFrame(() => focusComposerTextarea(dock.current))
+    const next = result.nextDraft.slice(0, questionLimit)
+    updateDraft(next)
+    requestAnimationFrame(() => focusComposerTextarea(dock.current, 'textarea', next))
   }
 
   const pinDraft = useEffectEvent((id: string) => {

@@ -534,8 +534,9 @@ export function SceneChat({ work, chapter, reply, storage, card, current, scene,
       return
     }
     setNextPanel(prev => ({ ...prev, keptDraft: false }))
-    onDraftChange(result.nextDraft.slice(0, 1500))
-    requestAnimationFrame(() => focusComposerTextarea(formRef.current))
+    const next = result.nextDraft.slice(0, 1500)
+    onDraftChange(next)
+    requestAnimationFrame(() => focusComposerTextarea(formRef.current, 'textarea', next))
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {

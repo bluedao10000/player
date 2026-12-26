@@ -150,6 +150,7 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
       const el = input.current
       if (!el) return
       el.focus()
+      if (el.value !== next) return
       try { el.setSelectionRange(next.length, next.length) } catch {}
     })
   }

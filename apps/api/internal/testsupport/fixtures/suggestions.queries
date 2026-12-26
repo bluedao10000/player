@@ -1,0 +1,18 @@
+-- name: CountReaderDailyTurns
+SELECT coalesce(sum(used), 0)::int FROM reader_ai_daily_turns WHERE reader_id = $1
+
+-- name: CountGuestActivity
+SELECT count(*)::int FROM reader_guest_activity WHERE guest_id = $1
+
+-- name: ReadRoleplaySessionSnapshot
+SELECT state::text, updated_at FROM reader_roleplay_sessions
+WHERE reader_id = $1 AND work = $2 AND chapter = $3 AND id = $4
+
+-- name: CountSuggestionModelUsage
+SELECT count(*)::int FROM model_calls WHERE subject LIKE 'roleplay-suggestions/%'
+
+-- name: SeedSubscribedCharacterHead
+INSERT INTO site_knowledge_heads(work, market, revision, digest, pages)
+VALUES($1, 'cn', $2, $3, $4)
+ON CONFLICT (work) DO UPDATE
+SET revision = EXCLUDED.revision, digest = EXCLUDED.digest, pages = EXCLUDED.pages

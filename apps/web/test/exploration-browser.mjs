@@ -93,7 +93,7 @@ try {
   const line = role.getByRole('textbox', { name: /^想对.+说什么？$/ })
   await role.locator('.scene-speaker').waitFor()
   assert.equal(await line.inputValue(), '')
-  assert.equal(await role.locator('.scene-options button').count(), 3)
+  assert.equal(await role.locator('.scene-options button').count(), 1)
   assert.equal(await role.getByRole('log').textContent(), '')
   assert.deepEqual(roleWrites.map(write => write.path.split('/').at(-1)), ['confirm'])
   for (const text of ['你好', '你要去哪里？', ...Array.from({ length: 8 }, (_, i) => `再问一次 ${i + 3}？`), '我可以一起去吗？']) {
@@ -152,8 +152,11 @@ try {
   const composer = page.getByRole('textbox', { name: /关于.+的问题/ })
   await page.getByRole('button', { name: /末班渡船从哪儿开走？/ }).waitFor()
   assert.equal(await page.getByRole('button', { name: '白帆港为什么让人想留下？' }).count(), 0)
-  const firstPost = page.waitForResponse(r => new URL(r.url()).pathname === endpoint && r.request().method() === 'POST', { timeout: 8000 })
   await page.getByRole('button', { name: /末班渡船从哪儿开走？/ }).click()
+  assert.equal(await composer.inputValue(), '末班渡船从哪儿开走？')
+  assert.equal(submitted.length, 0, 'clicking a topic suggestion must fill draft instead of auto-sending')
+  const firstPost = page.waitForResponse(r => new URL(r.url()).pathname === endpoint && r.request().method() === 'POST', { timeout: 8000 })
+  await page.getByRole('button', { name: '发送' }).click()
   const first = await firstPost
   assert.equal(first.status(), 200, await first.text())
   await page.getByText('这个细节还没法确认。', { exact: true }).waitFor()

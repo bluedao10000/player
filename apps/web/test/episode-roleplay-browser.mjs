@@ -24,7 +24,11 @@ const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.
 const episode = '/work/test-serial/chapter/four'
 const query = '?roleplay=1&latestRevision=7&roleScene=station&roleCharacter=yuki#episode-roleplay'
 const current = { title: '末班站台', episode: 4, status: 'aired', revision: 7 }
-const correct = { id: 'station', character: 'yuki', characterName: '小雪', label: '等末班车', prompt: '你在这里等谁？', opening: '小雪把时刻表翻回第一页。' }
+const correct = {
+  id: 'station', character: 'yuki', characterName: '小雪', label: '等末班车',
+  prompt: '你在这里等谁？', opening: '小雪把时刻表翻回第一页。',
+  readerStarters: ['你在这里等谁？', '末班车还有多久？', '先喝口热茶吧。'],
+}
 const other = { id: 'hall', character: 'kaito', characterName: '海斗', label: '隔壁候车厅', prompt: '另一幕的私密提示' }
 const actor = { id: 'b9da87c0-cf15-4b86-814f-ef08a16a0c49', pending: false }
 const guest = { id: '530b47f6-275d-4db6-9fc4-d62ef2669685' }

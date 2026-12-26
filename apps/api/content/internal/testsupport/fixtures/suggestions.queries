@@ -1,0 +1,38 @@
+-- name: SeedSuggestionContentMatrix
+WITH pubs AS (
+    INSERT INTO knowledge_content_publications(work, revision, digest, published, sitemap)
+    VALUES
+        ('apotheca-herb', 1, 'dig-apotheca', true, '{"items":[]}'),
+        ('lantern-ferry', 1, 'dig-lantern', true, '{"items":[]}')
+    RETURNING work
+)
+INSERT INTO knowledge_content_pages(work, page, body)
+VALUES
+    ('apotheca-herb', 'world', '{"work":{"slug":"apotheca-herb","title":"药铺手记"}}'::jsonb),
+    ('lantern-ferry', 'world', '{"work":{"slug":"lantern-ferry","title":"灯船记"}}'::jsonb),
+    ('apotheca-herb', 'character/qingdai', '{"work":{"slug":"apotheca-herb","title":"药铺手记"},"character":{"slug":"qingdai","name":"青黛","role":"嘴硬护短的年轻药师"},"intro":"青黛总爱盯着别人袖口上的药渍，嘴上嫌麻烦却早把解毒散备好了。","appearances":[],"scene_previews":[]}'::jsonb),
+    ('apotheca-herb', 'character/aqing', '{"work":{"slug":"apotheca-herb","title":"药铺手记"},"character":{"slug":"aqing","name":"阿青","role":"嘴硬的药铺门房"},"intro":"阿青嘴上说没等人，却一晚上三次掀帘往门口瞧。","appearances":[],"scene_previews":[]}'::jsonb),
+    ('apotheca-herb', 'character/blank-npc', '{"work":{"slug":"apotheca-herb","title":"药铺手记"},"character":{"slug":"blank-npc","name":"路人","role":""},"intro":"","appearances":[],"scene_previews":[]}'::jsonb),
+    ('lantern-ferry', 'character/chenzhou', '{"work":{"slug":"lantern-ferry","title":"灯船记"},"character":{"slug":"chenzhou","name":"沉舟","role":"寡言的夜渡送信人"},"intro":"沉舟把还没拆开的信攥到发皱，却从不追问收件人的秘密。","appearances":[],"scene_previews":[]}'::jsonb),
+    ('lantern-ferry', 'character/baiyu', '{"work":{"slug":"lantern-ferry","title":"灯船记"},"character":{"slug":"baiyu","name":"白羽","role":"爱卖关子的摇扇公子"},"intro":"白羽每次要透风声前都会先合上折扇，偏要吊足胃口。","appearances":[],"scene_previews":[]}'::jsonb),
+    ('lantern-ferry', 'character/aqing', '{"work":{"slug":"lantern-ferry","title":"灯船记"},"character":{"slug":"aqing","name":"阿青","role":"记性极好的渡口账房"},"intro":"渡口的阿青和药铺毫无关系，只盯着每一笔船票差价。","appearances":[],"scene_previews":[]}'::jsonb),
+    ('apotheca-herb', 'roleplay/ep-1', jsonb_build_object(
+        'work', 'apotheca-herb', 'chapter', 'ep-1', 'episode', 1, 'revision', 1,
+        'regions', jsonb_build_object('cn', now() - interval '1 hour', 'global', now() - interval '1 hour'),
+        'scenes', jsonb_build_array(
+            jsonb_build_object('id', 'herb-table', 'character', 'qingdai', 'characterName', '青黛', 'label', '药案旁', 'prompt', '原提示', 'opening', '她正仔细擦袖口，指尖却还沾着药粉。', 'disposition', '嘴硬护短', 'situation', '刚配完药', 'goal', '隐藏目标绝不能泄露', 'hesitation', '私密顾虑绝不能泄露'),
+            jsonb_build_object('id', 'night-corridor', 'character', 'qingdai', 'characterName', '青黛', 'label', '夜廊下', 'prompt', '原提示二', 'opening', '廊下灯影晃了一下，她先把药篮往身后藏。', 'disposition', '警觉细心', 'situation', '宵禁前'),
+            jsonb_build_object('id', 'empty-scene', 'character', 'blank-npc', 'characterName', '路人', 'label', '缺开场', 'prompt', '', 'opening', '')
+        )
+    )),
+    ('lantern-ferry', 'roleplay/ep-1', jsonb_build_object(
+        'work', 'lantern-ferry', 'chapter', 'ep-1', 'episode', 1, 'revision', 1,
+        'regions', jsonb_build_object('cn', now() - interval '1 hour', 'global', now() - interval '1 hour'),
+        'scenes', jsonb_build_array(
+            jsonb_build_object('id', 'dock-letter', 'character', 'chenzhou', 'characterName', '沉舟', 'label', '夜渡口', 'prompt', '', 'opening', '他把信攥得起皱，低声说：“我还没敢拆。”', 'disposition', '寡言温和', 'situation', '雾起前的渡口'),
+            jsonb_build_object('id', 'teahouse-fan', 'character', 'baiyu', 'characterName', '白羽', 'label', '茶楼雅座', 'prompt', '', 'opening', '他合起折扇，笑道：“你猜我刚才听见什么了？”', 'disposition', '爱卖关子', 'situation', '刚从码头回来')
+        )
+    ))
+
+-- name: ReadContentPublicationRevision
+SELECT revision FROM knowledge_content_publications WHERE work = $1
