@@ -1,7 +1,7 @@
 /* Full-viewport 3-column chat workspace (desktop removes top masthead & bottom footer chrome) */
 .work-chat-shell {
-  --wc-line: #20283f;
-  --wc-line-2: #2b3452;
+  --wc-line: var(--line);
+  --wc-line-2: rgba(164, 196, 255, 0.21);
   height: 100vh;
   height: 100dvh;
   display: flex;
@@ -376,10 +376,12 @@
   min-height: 0;
   position: relative;
   border: 1px solid var(--wc-line);
-  border-radius: var(--r-window);
-  background: var(--wc-canvas);
+  border-radius: 20px;
+  background:
+    radial-gradient(72% 38% at 50% 0%, rgba(124, 200, 255, 0.06), transparent 64%),
+    var(--wc-canvas);
   overflow: hidden;
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow-color) 32%, transparent);
+  box-shadow: var(--shadow-card);
 }
 
 .wc-center-bar {
@@ -387,10 +389,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 44px;
-  padding: 6px 12px;
+  min-height: 48px;
+  padding: 6px 14px;
   border-bottom: 1px solid var(--wc-line);
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  background: color-mix(in srgb, var(--surface) 84%, var(--page));
 }
 
 .wc-center-tabs {
@@ -480,10 +482,11 @@
 .wc-welcome {
   overflow: hidden;
   margin-bottom: 22px;
-  padding-bottom: 16px;
+  padding-bottom: 18px;
   border: 1px solid var(--wc-line);
-  border-radius: var(--r-window);
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .wc-welcome-copy h2 {
@@ -519,12 +522,13 @@
   white-space: pre-wrap;
   width: fit-content;
   margin: 0 0 18px auto;
-  max-width: 86%;
-  padding: 10px 16px;
-  font-size: 14.5px;
-  background: var(--raised);
-  border: 1px solid var(--wc-line);
-  border-radius: var(--r-window) var(--r-window) var(--r-chip) var(--r-window);
+  max-width: min(86%, 36rem);
+  padding: 11px 16px;
+  font-size: 15.5px;
+  line-height: 1.58;
+  background: color-mix(in srgb, var(--sky) 13%, var(--raised));
+  border: 1px solid color-mix(in srgb, var(--sky-line) 75%, transparent);
+  border-radius: 18px 18px 5px 18px;
 }
 
 .wc-answer {
@@ -750,17 +754,24 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  min-height: 96px;
-  padding: 12px;
+  min-height: 92px;
+  padding: 14px;
   border: 1px solid var(--wc-line);
-  border-radius: var(--r-small);
+  border-radius: 14px;
   background: var(--surface);
   color: var(--text);
-  font: 500 14px/1.45 var(--font);
+  font: 500 14px/1.48 var(--font);
   text-align: start;
   overflow-wrap: anywhere;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out-strong);
 }
-.wc-starter-grid button:hover { background: var(--raised); }
+.wc-starter-grid button:hover {
+  background: var(--raised);
+  border-color: var(--sky-line);
+}
+.wc-starter-grid button:active {
+  transform: scale(0.985);
+}
 .wc-starter-grid small { color: var(--dim); }
 .wc-entry .chat-foot-left { flex-wrap: nowrap; }
 
@@ -770,7 +781,7 @@
   flex-direction: column;
   min-height: 0;
   border: 1px solid var(--wc-line);
-  border-radius: var(--r-window);
+  border-radius: 20px;
   background: var(--surface);
   color: var(--text);
   overflow: hidden;
@@ -783,10 +794,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 6px 12px 6px 16px;
   border-bottom: 1px solid var(--wc-line);
-  background: color-mix(in srgb, var(--raised) 72%, transparent);
+  background: color-mix(in srgb, var(--raised) 62%, var(--surface));
 }
 
 .wc-right-head strong {
@@ -1472,7 +1483,23 @@
 .wc-cast-start { max-width: 740px; margin: 0 auto 22px; }
 .wc-cast-start h3 { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
 .wc-cast-start > div { display: flex; gap: 6px; overflow-x: auto; }
-.wc-cast-start button { flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; min-width: 0; gap: 6px; padding: 4px; color: var(--muted); font-size: 12px; }
+.wc-cast-start button {
+  flex: 0 0 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.wc-cast-start button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
 .wc-avatar { overflow: hidden; flex: none; vertical-align: middle; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--sky); background: var(--sky-tint); font: 600 18px var(--display); }
 .wc-entity { display: inline; padding: 0; vertical-align: baseline; }
 .wc-answer .wc-entity { font: inherit; color: inherit; text-decoration: underline dotted var(--dim); text-underline-offset: 4px; }
@@ -1487,11 +1514,19 @@
 .wc-share-actions button, .wc-citation-preview a + button { background: var(--raised); color: var(--text); border-radius: var(--r-control); padding: 8px 12px; }
 .wc-fan-thread[hidden], .wc-fan-dock[hidden] { display: none; }
 .work-chat-shell[data-fan] :is(.wc-opening,.wc-thread), .work-chat-shell[data-fan] .wc-entry > :not(.wc-fan-dock) { display: none; }
-.wc-fan-thread { overflow: auto; min-height: 0; padding: 16px; }
-.wc-fan-thread .episode-roleplay { max-width: 740px; margin: 0 auto; border: 1px solid var(--wc-line); background: var(--surface); }
-.wc-fan-dock { max-width: 764px; margin: auto; padding: 8px 12px max(10px, env(safe-area-inset-bottom)); text-align: right; }
-.wc-fan-input { padding: 10px; border: 1px solid var(--accent-line); background: var(--surface); border-radius: var(--r-window); text-align: left; }
-.wc-fan-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+.wc-fan-thread { overflow: auto; min-height: 0; padding: 18px clamp(14px, 3vw, 42px); }
+.wc-fan-thread .episode-roleplay { max-width: 740px; margin: 0 auto; border: 1px solid var(--wc-line); border-radius: 20px; background: var(--surface); }
+.wc-fan-dock { max-width: 764px; margin: auto; padding: 8px 12px max(12px, env(safe-area-inset-bottom)); text-align: right; }
+.wc-fan-input {
+  padding: 10px 12px 10px 15px;
+  border: 1px solid var(--accent-line);
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow-raised);
+  text-align: left;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.wc-fan-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint), var(--shadow-raised); }
 .wc-fan-dock:has(form) > .wc-mode-switch { display: none; }
 .wc-fan-input .episode-roleplay-actions { justify-content: flex-end; margin: 4px 0 0; }
 .wc-fan-input .ui-btn { min-width: 34px; min-height: 34px; background: var(--accent); color: var(--on-accent); }

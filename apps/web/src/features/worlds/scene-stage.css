@@ -1,168 +1,854 @@
+/* Full-Height Split Roleplay & Plot Discussion Stage */
+
 .episode-roleplay-page:has(.scene-stage) {
-  width: min(74rem, calc(100% - 2rem)); max-width: none; margin: auto; padding: 0;
+  width: min(76rem, calc(100% - 2rem));
+  max-width: none;
+  margin: auto;
+  padding: 0 0 14px;
 }
+
 .episode-roleplay:has(.scene-stage) {
-  --scene-edge: var(--line, #303955);
-  --scene-pink: var(--accent, #ff90b8);
-  border: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important;
-  overflow-wrap: anywhere; min-width: 0;
+  --scene-edge: var(--line);
+  --scene-pink: var(--accent);
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
-.episode-roleplay:has(.scene-stage) > :is(h1,h2) {
-  font: 600 1rem/1.5 var(--font, sans-serif); margin: 0; padding: 14px 0;
+
+.episode-roleplay:has(.scene-stage) > :is(h1, h2) {
+  font: 600 15px / 1.45 var(--font);
+  color: var(--muted);
+  margin: 0;
+  padding: 12px 0;
 }
+
 .episode-roleplay-heading-bar {
-  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 0 12px;
 }
-.episode-roleplay-heading-bar > :is(h1,h2) {
-  font: 600 1rem/1.4 var(--font, sans-serif); margin: 0; min-width: 0;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+
+.episode-roleplay-heading-bar > :is(h1, h2) {
+  font: 600 15.5px / 1.4 var(--font);
+  color: var(--text);
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+
 .episode-roleplay-back {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none;
-  min-height: 44px; min-width: 44px; padding: 0 12px 0 8px;
-  border: 1px solid var(--scene-edge, var(--line, #303955)); border-radius: 999px;
-  background: var(--surface, #151b30); color: var(--text, #f5f6ff);
-  font: 500 .86rem/1 var(--font, sans-serif); cursor: pointer; touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--surface);
+  color: var(--text);
+  font: 500 13.5px / 1 var(--font);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
-.episode-roleplay-back span { font-size: 1.2rem; line-height: 1; }
-.episode-roleplay-back:focus-visible { outline: 2px solid var(--scene-pink, var(--accent, #ff90b8)); outline-offset: 2px; }
-@media (hover:hover) {
-  .episode-roleplay-back:hover { background: var(--raised, #252e48); }
+
+.episode-roleplay-back span {
+  font-size: 1.2rem;
+  line-height: 1;
 }
+
+.episode-roleplay-back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .episode-roleplay-back:hover {
+    background: var(--raised);
+    border-color: var(--sky-line);
+  }
+}
+
+/* Main Desktop Split Stage */
 .scene-stage {
-  display: grid; grid-template-columns: minmax(0, 39%) minmax(0, 1fr); gap: clamp(16px, 4vw, 60px);
-  height: clamp(24rem, calc(var(--scene-height, 100dvh) - 8.25rem), 54rem); min-width: 0;
-  color: var(--text, #f5f6ff);
+  display: grid;
+  grid-template-columns: minmax(270px, 34%) minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 28px);
+  height: clamp(26rem, calc(var(--scene-height, 100dvh) - 8.25rem), 56rem);
+  min-width: 0;
+  color: var(--text);
 }
-.scene-stage [hidden] { display: none !important }
-.scene-stage :is(button,a), .wc-fan-dock .wc-fan-input button.ui-btn {
-  min-height: 44px; min-width: 44px; touch-action: manipulation; white-space: normal;
+
+.scene-stage [hidden] {
+  display: none !important;
 }
-.scene-stage button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 6px 10px; border-radius: 12px }
-.scene-stage button:disabled { opacity: .55; cursor: default }
-.scene-stage :focus-visible { outline: 2px solid var(--scene-pink); outline-offset: 2px }
-.scene-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: .86rem; color: var(--muted, #b1bed9) }
-.scene-toolbar a { display: inline-flex; align-items: center }
-.scene-toolbar > :last-child:not(dialog), .scene-toolbar > button:has(+ dialog) { margin-inline-start: auto }
-.scene-toolbar dialog { color: inherit; background: var(--surface, #151b30); padding: 20px; border: 1px solid var(--scene-edge); border-radius: 18px }
-.scene-toolbar dialog::backdrop { background: #050816ac }
-.scene-toolbar input { max-width: 100% }
+
+.scene-stage :is(button, a),
+.wc-fan-dock .wc-fan-input button.ui-btn {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  white-space: normal;
+}
+
+.scene-stage button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+
+.scene-stage button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+
+.scene-stage :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Left Story Cover Panel */
 .scene-cover {
-  background: linear-gradient(130deg,#303a63,#12172c); position: relative; isolation: isolate;
-  border-radius: 24px; overflow: hidden; display: flex; align-items: end; color: #fff;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #242d52, #101528);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 16px 40px rgba(5, 7, 18, 0.42);
+  color: #fff;
 }
-.scene-cover img, .scene-cover::before {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; z-index: -2;
+
+.scene-cover img,
+.scene-cover::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  z-index: -2;
 }
-.scene-cover::before { content: ''; z-index: -1; background: linear-gradient(0deg,#0d1021 0%,#0d1021e6 20%,#0d102120 70%) }
-.scene-cover > div { padding: clamp(14px, 2.4vw, 32px); max-height: 100%; overflow: auto }
-.scene-cover small { color: #ffe0c2; text-shadow: 0 1px 3px #000; letter-spacing: .08em }
-.scene-cover h3 { color: white; font-family: var(--serif, serif); font-size: clamp(1.6rem, 3vw, 2.8rem); line-height: 1.3; margin: 6px 0; text-wrap: balance }
-.scene-cover p { color: #e0e5fb; margin: 0; line-height: 1.7 }
-.scene-chat, .scene-role { display: flex; min-width: 0; min-height: 0; flex-direction: column }
-.scene-switch { flex: none; display: flex; padding: 3px; border: 1px solid var(--scene-edge); border-radius: 26px; gap: 4px; font-size: .94rem }
-.scene-switch button { flex: 1; border-radius: 22px }
-.scene-switch button[aria-pressed=true] { background: color-mix(in srgb, var(--scene-pink) 15%, var(--surface, #151b30)); font-weight: 650; color: var(--scene-pink) }
-.scene-role, .scene-ask { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; position: relative; padding-inline: 4px; scrollbar-width: thin }
-.scene-role > * { flex-shrink: 0 }
-.scene-start { padding: clamp(14px, 3vh, 32px) 0 12px }
-.scene-speaker { display: flex; align-items: center; gap: 12px }
-.scene-speaker .wc-avatar { flex: none; display: grid; place-items: center; background: #303955; overflow: hidden; border-radius: 50% }
-.scene-speaker img { object-fit: cover; width: 100%; height: 100% }
-.scene-start small { display: block; font-size: .83rem; line-height: 1.5; color: var(--muted, #b1bed9) }
-.scene-line { margin: 1rem 0; font-size: clamp(1.04rem, 1.5vw, 1.22rem); line-height: 1.75 }
-.scene-options { display: grid; gap: 8px; justify-items: start; font-size: .95rem }
-.scene-options button { border: 1px solid var(--scene-edge); background: var(--surface, #151b30); text-align: start; padding: 8px 13px }
-.scene-options button::after { content: ' ↘'; color: var(--scene-pink); margin-inline-start: 8px }
-.scene-options button[aria-pressed=true] { border-color: var(--scene-pink) }
-.scene-role .episode-roleplay-turns { line-height: 1.75 }
-.scene-role .conversation-reader { padding: 10px 16px; background: var(--surface, #151b30); border-radius: 18px 18px 4px 18px; max-width: 90%; width: fit-content; margin-inline-start: auto; white-space: pre-wrap }
-.scene-pending { order: 1; color: var(--muted); padding: 10px 0 }
-.scene-pending button[data-slow] { color: var(--scene-pink); border: 1px solid currentColor }
-.scene-role .scene-compose, .scene-ask .exploration-dock {
-  position: sticky; order: 3; z-index: 2; inset: auto 0 0; margin-top: auto; width: 100%; transform: none;
-  background: var(--bg, #0b0e1b); padding: 8px 0 max(8px,env(safe-area-inset-bottom));
+
+.scene-cover::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 14, 26, 0.06) 0%,
+    rgba(11, 14, 26, 0.34) 44%,
+    rgba(11, 14, 26, 0.88) 76%,
+    rgba(11, 14, 26, 0.98) 100%
+  );
 }
+
+.scene-cover > div {
+  width: 100%;
+  padding: clamp(18px, 2.2vw, 28px);
+  max-height: 100%;
+  overflow: auto;
+}
+
+.scene-cover small {
+  display: inline-block;
+  color: rgba(255, 224, 194, 0.92);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.scene-cover h3 {
+  color: #fff;
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 6px 0 8px;
+  text-wrap: balance;
+}
+
+.scene-cover p {
+  color: rgba(226, 232, 252, 0.88);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.68;
+}
+
+/* Right Elevated Chat Studio Column */
+.scene-chat,
+.scene-role {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.scene-stage:not([data-embedded]) .scene-chat {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(75% 42% at 50% 0%, rgba(124, 200, 255, 0.06), transparent 65%),
+    color-mix(in srgb, var(--surface) 44%, var(--page));
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Integrated Top Toolbar + Segmented Mode Switch */
+.scene-toolbar {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.scene-toolbar a,
+.scene-toolbar > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--hover);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.scene-toolbar a:hover,
+.scene-toolbar > button:enabled:hover {
+  background: var(--hover-2);
+  border-color: var(--sky-line);
+  color: var(--text);
+}
+
+.scene-toolbar > :last-child:not(dialog),
+.scene-toolbar > button:has(+ dialog) {
+  margin-inline-start: auto;
+}
+
+/* Refined Share Modal Dialog */
+.scene-toolbar dialog {
+  color: var(--text);
+  margin: auto;
+  width: min(28rem, 90vw);
+  max-height: 78dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-overlay);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.scene-toolbar dialog::backdrop {
+  background: rgba(5, 8, 22, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.scene-toolbar dialog p {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.scene-toolbar dialog input {
+  display: block;
+  width: 100%;
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page);
+  color: var(--text);
+  font: 13.5px / 1.4 var(--font);
+}
+
+.scene-toolbar dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  margin-bottom: 4px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.scene-toolbar dialog button:first-of-type {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.scene-toolbar dialog span[role="status"] {
+  display: inline-block;
+  margin-right: 10px;
+  color: var(--green);
+  font-size: 13px;
+}
+
+/* Segmented Role / Plot Switch */
+.scene-switch {
+  flex: none;
+  display: flex;
+  margin: 0 16px 10px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--page) 70%, var(--surface));
+  gap: 4px;
+  font-size: 13.5px;
+}
+
+.scene-switch button {
+  flex: 1;
+  min-height: 36px;
+  border-radius: var(--pill);
+  color: var(--muted);
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.scene-switch button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 18%, var(--raised));
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  font-weight: 650;
+  color: var(--accent);
+}
+
+/* Scrollable Conversation Pane */
+.scene-role,
+.scene-ask {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  position: relative;
+  padding-inline: clamp(16px, 2.4vw, 28px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--raised) transparent;
+}
+
+.scene-role > * {
+  flex-shrink: 0;
+}
+
+/* Opening Character Card & Reply Starters */
+.scene-start {
+  padding: clamp(16px, 2.6vh, 26px) 0 14px;
+}
+
+.scene-speaker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scene-speaker strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.scene-speaker .wc-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--accent-line);
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.scene-speaker img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.scene-start small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.scene-line {
+  margin: 16px 0 18px;
+  padding: 14px 18px;
+  border-inline-start: 2.5px solid var(--accent-line);
+  border-radius: 0 14px 14px 0;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  font-size: clamp(15.5px, 1.35vw, 17px);
+  line-height: 1.78;
+  color: var(--text);
+}
+
+.scene-options {
+  display: grid;
+  gap: 8px;
+  justify-items: stretch;
+  max-width: 34rem;
+  font-size: 14px;
+}
+
+.scene-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+  padding: 10px 14px;
+  line-height: 1.48;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out-strong);
+}
+
+.scene-options button::after {
+  content: '›';
+  flex: none;
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+  margin-inline-start: 6px;
+}
+
+.scene-options button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.scene-role .episode-roleplay-turns {
+  line-height: 1.78;
+  padding-bottom: 12px;
+}
+
+.scene-pending {
+  order: 1;
+  color: var(--muted);
+  font-size: 13.5px;
+  padding: 10px 0;
+}
+
+.scene-pending button[data-slow] {
+  margin-left: 8px;
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--pill);
+}
+
+/* Sticky Composer Footer with Soft Scrim */
+.scene-role .scene-compose {
+  position: sticky;
+  order: 3;
+  z-index: 2;
+  inset: auto 0 0;
+  margin-top: auto;
+  width: 100%;
+  transform: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--surface) 44%, var(--page)) 80%,
+    transparent
+  );
+  padding: 8px 0 max(14px, env(safe-area-inset-bottom));
+}
+
 .scene-role .scene-compose .conversation-input {
-  display: flex; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--scene-edge); border-radius: 22px; background: var(--surface, #151b30);
+  padding: 9px 10px 9px 14px;
+  border: 1px solid rgba(164, 196, 255, 0.2);
+  border-radius: 20px;
+  background: var(--surface);
 }
-.scene-role .conversation-input:focus-within { border-color: var(--scene-pink) }
-.scene-role .conversation-input label { flex: 1; min-width: 0 }
-.scene-role .conversation-input textarea { outline: none; background: transparent; resize: none; height: auto; min-height: 44px; max-height: 20dvh; font-size: 1rem; line-height: 1.5; border: 0; field-sizing: content }
-.scene-role .conversation-input .episode-roleplay-actions { margin: 0 }
-.scene-role .conversation-input .episode-roleplay-enter { background: var(--scene-pink); color: var(--on-accent, #17142a); border-radius: 50%; font-size: 1.4rem; line-height: 1; font-weight: bold }
-.scene-role .scene-latest { order: 2; position: sticky; bottom: 90px; background: var(--surface, #151b30); color: var(--scene-pink); align-self: center }
-.scene-ask .exploration { padding: 0; margin: 0; min-height: 100%; display: flex; flex-direction: column; border: 0; background: transparent }
-.scene-ask .exploration > header { padding-block: 12px }
-.scene-ask .exploration h2 { font-size: 1rem }
-.scene-expand { display: none }
-.scene-stage[data-embedded] { display: flex; flex-direction: column; gap: 0; height: auto }
-.scene-stage[data-embedded] .scene-role { overflow: visible }
-.scene-stage[data-embedded] .scene-cover { height: 160px }
-.scene-stage[data-embedded][data-compact] .scene-cover { display: none }
-.scene-stage[data-embedded] .scene-expand { display: block }
-.scene-stage[data-embedded] .scene-cover p { display: none }
+
+.scene-role .conversation-input:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.scene-role .conversation-input textarea {
+  min-height: 44px;
+  max-height: 20dvh;
+  font-size: 15.5px;
+  line-height: 1.52;
+  padding: 8px 2px;
+}
+
+.scene-role .conversation-input .episode-roleplay-enter {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.scene-role .conversation-input .episode-roleplay-enter:disabled {
+  background: var(--raised);
+  color: var(--dim);
+  opacity: 0.72;
+}
+
+.scene-role .scene-latest {
+  order: 2;
+  position: sticky;
+  bottom: 92px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--surface) 94%, var(--page));
+  box-shadow: var(--shadow-raised);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  align-self: center;
+  padding: 0 14px;
+}
+
+/* Embedded Plot Q&A Tab inside SceneStage */
+.scene-ask {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 0;
+}
+
+.scene-ask .exploration {
+  flex: 1;
+  min-height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.scene-ask .exploration-head {
+  padding: 12px clamp(16px, 2.4vw, 28px);
+}
+
+.scene-ask .exploration h2 {
+  font-size: 16px;
+}
+
+.scene-ask .exploration-body {
+  flex: 1;
+  max-height: none;
+  padding: 16px clamp(16px, 2.4vw, 28px) 8px;
+}
+
+.scene-ask .exploration-dock {
+  position: sticky;
+  bottom: 0;
+  padding: 8px clamp(16px, 2.4vw, 28px) max(14px, env(safe-area-inset-bottom));
+  border-radius: 0;
+  border-top: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--surface) 44%, var(--page)) 80%,
+    transparent
+  );
+}
+
+/* Embedded WorkChat Fan Mode */
+.scene-expand {
+  display: none;
+}
+
+.scene-stage[data-embedded] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: auto;
+}
+
+.scene-stage[data-embedded] .scene-role {
+  overflow: visible;
+  padding-inline: 4px;
+}
+
+.scene-stage[data-embedded] .scene-toolbar {
+  padding: 6px 4px 10px;
+}
+
+.scene-stage[data-embedded] .scene-cover {
+  height: 156px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+.scene-stage[data-embedded][data-compact] .scene-cover {
+  display: none;
+}
+
+.scene-stage[data-embedded] .scene-expand {
+  display: inline-flex;
+}
+
+.scene-stage[data-embedded] .scene-cover p {
+  display: none;
+}
+
+.scene-stage[data-embedded] .scene-latest {
+  bottom: 8px;
+}
+
+/* Mobile Layout (<= 760px) */
 @media (max-width: 760px) {
-  .scene-stage { display: flex; flex-direction: column; gap: 0; height: max(18rem, calc(var(--scene-height, 100dvh) - 7.5rem)) }
-  .scene-chat { flex: 1 }
-  .scene-cover { height: clamp(94px, 18dvh, 168px); flex-shrink: 0; border-radius: 17px }
-  .scene-cover::before { background: linear-gradient(0deg, #080c1ff5, #080c2110 90%) }
-  .scene-cover p { font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  .scene-cover > div { width: 100%; box-sizing: border-box; padding: 10px 14px }
-  .scene-cover h3 { margin: 2px 0 }
-  .scene-stage[data-compact] .scene-cover { display: none }
-  .scene-expand { display: none }
-  .scene-toolbar { font-size: .8rem; gap: 0; justify-content: space-between }
-  .scene-toolbar > button { padding-inline: 6px }
-  .scene-start { padding-block: 12px }
-  .scene-line { margin: .6rem 0 1rem }
-  .scene-options { font-size: .9rem }
+  .scene-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: max(18rem, calc(var(--scene-height, 100dvh) - 7.5rem));
+  }
+
+  .scene-stage:not([data-embedded]) .scene-chat {
+    flex: 1;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .scene-cover {
+    height: clamp(92px, 16dvh, 152px);
+    flex-shrink: 0;
+    border-radius: 16px;
+  }
+
+  .scene-cover > div {
+    padding: 10px 14px;
+  }
+
+  .scene-cover h3 {
+    font-size: 1.25rem;
+    margin: 2px 0;
+  }
+
+  .scene-cover p {
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .scene-stage[data-compact] .scene-cover {
+    display: none;
+  }
+
+  .scene-expand {
+    display: none;
+  }
+
+  .scene-toolbar {
+    padding: 2px 0 6px;
+    font-size: 12.5px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .scene-toolbar a,
+  .scene-toolbar > button {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  .scene-switch {
+    margin: 0 0 6px;
+  }
+
+  .scene-role {
+    padding-inline: 2px;
+  }
+
+  .scene-role .scene-compose {
+    background: linear-gradient(to top, var(--page) 84%, transparent);
+    padding: 6px 0 max(8px, env(safe-area-inset-bottom));
+  }
+
+  .scene-ask .exploration-head,
+  .scene-ask .exploration-body,
+  .scene-ask .exploration-dock {
+    padding-inline: 2px;
+  }
+
+  .scene-ask .exploration-dock {
+    background: linear-gradient(to top, var(--page) 84%, transparent);
+  }
+
+  .scene-start {
+    padding-block: 10px;
+  }
+
+  .scene-line {
+    margin: 10px 0 14px;
+    padding: 11px 14px;
+    font-size: 15px;
+  }
+
+  .scene-options {
+    font-size: 13.5px;
+  }
+
+  .scene-role .conversation-input textarea {
+    font-size: 16px;
+  }
 }
+
+/* Short Viewport & Soft Keyboard Protection */
 @media (max-height: 560px) {
-  .scene-stage .scene-cover { display: none }
-  .scene-stage { display: block; height: auto }
-  .scene-chat { min-height: 280px; height: calc(var(--scene-height, 100dvh) - 3.5rem) }
-  .scene-stage .scene-expand { display: none }
-}
-@media (hover:hover) {
-  .scene-stage button:enabled:hover { background-color: var(--raised, #252e48) }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .scene-options button, .scene-switch button { transition: background-color .18s, border-color .18s }
-  .scene-stage button:enabled:active { transform: scale(.985) }
+  .scene-stage .scene-cover {
+    display: none;
+  }
+
+  .scene-stage {
+    display: block;
+    height: auto;
+  }
+
+  .scene-chat {
+    min-height: 260px;
+    height: calc(var(--scene-height, 100dvh) - 3.5rem);
+  }
+
+  .scene-stage .scene-expand {
+    display: none;
+  }
 }
 
-.scene-stage dialog { width: min(28rem, 88vw); max-height: 75dvh; overflow: auto; overscroll-behavior: contain }
-.scene-toolbar dialog { color: var(--text, #f5f6ff); margin: auto; font-size: 1rem; line-height: 1.75 }
-.scene-toolbar dialog button { color: var(--link, #94d6ff) }
-.scene-toolbar dialog input { display: block; width: 100%; margin: .8rem 0; padding: .5rem }
-.scene-stage .scene-toolbar { flex-shrink: 0 }
-.episode-roleplay:has(.scene-stage) > [role=alert] { position: sticky; bottom: 5.5rem; padding: .65rem; z-index: 4; background: var(--surface, #151b30); border-radius: 12px }
-.wc-fan-thread .episode-roleplay:has(.scene-stage) { margin: 0 auto !important }
-.wc-fan-dock .wc-mode-switch button { min-height: 44px; min-width: 44px }
+.scene-stage[data-keyboard] .scene-cover {
+  display: none;
+}
+
+.scene-stage[data-keyboard] {
+  grid-template-columns: 1fr;
+}
+
+@media (hover: hover) {
+  .scene-options button:enabled:hover {
+    background-color: var(--raised);
+    border-color: var(--accent-line);
+  }
+
+  .scene-switch button:enabled:hover:not([aria-pressed="true"]) {
+    color: var(--text);
+    background-color: var(--hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-stage button:enabled:active {
+    transform: scale(0.985);
+  }
+
+  .scene-stage .scene-cover img {
+    animation: scene-enter 220ms ease-out;
+  }
+
+  @keyframes scene-enter {
+    from {
+      opacity: 0;
+      transform: scale(1.02);
+    }
+  }
+}
+
+.episode-roleplay:has(.scene-stage) > [role="alert"] {
+  position: sticky;
+  bottom: 5.5rem;
+  padding: 10px 14px;
+  z-index: 4;
+  border: 1px solid rgba(255, 117, 143, 0.35);
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  border-radius: 14px;
+}
+
+.wc-fan-thread .episode-roleplay:has(.scene-stage) {
+  margin: 0 auto !important;
+}
+
+.wc-fan-dock .wc-mode-switch button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
 @media (max-width: 480px) {
-  .wc-fan-dock .episode-roleplay-actions { flex-wrap: wrap }
-  .wc-fan-dock .wc-mode-switch { max-width: 100%; white-space: normal; font-size: .8rem }
-}
+  .wc-fan-dock .episode-roleplay-actions {
+    flex-wrap: wrap;
+  }
 
-.scene-stage[data-keyboard] .scene-cover { display: none }
-.scene-stage[data-keyboard] { grid-template-columns: 1fr }
-.scene-stage .scene-options button { display: flex; align-items: center; justify-content: space-between }
-.scene-stage .scene-options button::after { flex: none }
-.scene-stage .scene-toolbar a, .scene-stage .scene-toolbar button { line-height: 1.35 }
-@media (prefers-reduced-motion:no-preference) {
-  .scene-stage .scene-cover img { animation: scene-enter .2s ease-out }
-  @keyframes scene-enter { from { opacity: 0; transform: scale(1.02) } }
+  .wc-fan-dock .wc-mode-switch {
+    max-width: 100%;
+    white-space: normal;
+    font-size: 12.5px;
+  }
 }
 
 @media (max-width: 940px) {
-  .work-chat-shell[data-fan]:has(.scene-stage) > .bottom-nav { display: none }
-  .wc-fan-thread:has(.scene-stage) { overscroll-behavior: contain; padding-block-start: 10px }
-  .wc-fan-thread .episode-roleplay:has(.scene-stage) > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0 }
+  .work-chat-shell[data-fan]:has(.scene-stage) > .bottom-nav {
+    display: none;
+  }
+
+  .wc-fan-thread:has(.scene-stage) {
+    overscroll-behavior: contain;
+    padding-block-start: 10px;
+  }
+
+  .wc-fan-thread .episode-roleplay:has(.scene-stage) > h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    padding: 0;
+  }
 }
-.scene-stage[data-embedded] .scene-latest { bottom: 6px }
-.scene-stage .scene-speaker .wc-avatar img { border-radius: 50% }
+
 @media (max-width: 360px) {
-  .scene-stage .scene-toolbar { gap: 0; font-size: .78rem }
-  .scene-stage .scene-toolbar button { padding-inline: 4px }
+  .scene-stage .scene-toolbar {
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .scene-stage .scene-toolbar a,
+  .scene-stage .scene-toolbar > button {
+    padding: 0 8px;
+  }
 }

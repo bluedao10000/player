@@ -1,7 +1,8 @@
-import { serverKnowledgeApiUrl, type CharacterCard, type ChapterCard } from '@anime/shared/knowledge'
+import { getWorld, serverKnowledgeApiUrl, type CharacterCard, type ChapterCard } from '@anime/shared/knowledge'
 import { episodeRoleplayHref, roleplayChapterHref, roleplaySlug } from './episode-roleplay-links'
 import { latestRevision } from './latest-updates'
 import { buildCastIdMap } from './roleplay-cast'
+import { readableChapters } from './work-chat-data'
 
 type Status = { title?: string; workTitle?: string; episode: number; status: 'aired' | 'scheduled'; revision?: number; characterAvailable?: boolean; characters?: string[] }
 
@@ -97,4 +98,54 @@ export async function workRoleplayLinks(
     if (links.size > previous && !signal.aborted) onMatch?.(new Map(links))
   }
   return links
+}
+
+export async function resolveCharacterRoleplay(
+  work: string,
+  character: Pick<CharacterCard, 'slug' | 'name'>,
+  appearances: ChapterCard[],
+  signal?: AbortSignal,
+): Promise<{ href: string; episode?: number } | undefined> {
+  if (!roleplaySlug(work) || !roleplaySlug(character.slug)) return undefined
+  const ids = buildCastIdMap([character])
+  const cast = [...ids.keys()]
+  if (!cast.length) return undefined
+
+  const ordered = new Map<string, Pick<ChapterCard, 'slug' | 'episode'>>()
+  try {
+    const world = await getWorld(work)
+    if (signal?.aborted) return undefined
+    for (const chapter of readableChapters(world)) {
+      if (roleplaySlug(chapter.slug)) ordered.set(chapter.slug, chapter)
+    }
+  } catch {
+    // Fall back to character appearances if work overview fetch fails.
+  }
+  for (const chapter of appearances) {
+    if (roleplaySlug(chapter.slug) && !ordered.has(chapter.slug)) ordered.set(chapter.slug, chapter)
+  }
+
+  const recent = [...ordered.values()].slice(-12).reverse()
+  for (let i = 0; i < recent.length && !signal?.aborted; i += 4) {
+    const batch = recent.slice(i, i + 4)
+    const statuses = await Promise.all(
+      batch.map(chapter => publicRoleplayStatus(work, chapter.slug, 2500, signal, cast)),
+    )
+    for (let idx = 0; idx < statuses.length; idx++) {
+      const status = statuses[idx]
+      const chapter = batch[idx]
+      if (status?.status !== 'aired' || status.revision === undefined) continue
+      const matched = status.characters?.find(id => ids.has(id))
+      if (!matched) continue
+      return {
+        href: episodeRoleplayHref(roleplayChapterHref(work, chapter.slug), {
+          kind: 'character',
+          revision: status.revision,
+          character: matched,
+        }),
+        episode: status.episode,
+      }
+    }
+  }
+  return undefined
 }

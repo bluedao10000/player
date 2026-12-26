@@ -125,6 +125,42 @@ test('character SSR only links aired episodes with a public availability match',
   assert.deepEqual(lookedUp.sort(), ['has-role', 'other-cast', 'unreleased'])
 })
 
+test('resolveCharacterRoleplay finds Ops cast-* scenes across recent work chapters', async t => {
+  const { resolveCharacterRoleplay } = await vite.ssrLoadModule('/src/features/worlds/roleplay-status.ts')
+  const { castAliasForName } = await vite.ssrLoadModule('/src/features/worlds/roleplay-cast.ts')
+  const maomao = { slug: 'maomao', name: '猫猫' }
+  const alias = castAliasForName(maomao.name)
+  const seen = []
+  t.mock.method(globalThis, 'fetch', async target => {
+    const url = new URL(target)
+    seen.push(url.pathname + url.search)
+    if (url.pathname === '/api/v1/knowledge/worlds/apothecary') {
+      return Response.json({
+        work: { slug: 'apothecary', href: '/work/apothecary', title: '药屋' },
+        chapters: [
+          { slug: 'ep-9', episode: 9, href: '/work/apothecary/chapter/ep-9', title: '第9集' },
+          { slug: 'ep-12', episode: 12, href: '/work/apothecary/chapter/ep-12', title: '第12集' },
+        ],
+        characters: [maomao],
+        storylines: [],
+        scenes: [],
+      })
+    }
+    if (url.pathname.endsWith('/ep-12/status')) {
+      return Response.json({ episode: 12, status: 'aired', revision: 3, characters: [alias] })
+    }
+    return Response.json({ episode: 9, status: 'aired', revision: 2, characters: ['maomao'] })
+  })
+  const result = await resolveCharacterRoleplay('apothecary', maomao, [
+    { slug: 'ep-9', episode: 9, href: '/work/apothecary/chapter/ep-9', title: '第9集' },
+  ])
+  assert.deepEqual(result, {
+    href: `/work/apothecary/chapter/ep-12?roleplay=1&latestRevision=3&roleCharacter=${alias}#episode-roleplay`,
+    episode: 12,
+  })
+  assert.ok(seen.some(item => item.includes(`characters=maomao%2C${alias}`)))
+})
+
 const portrait = '/i/' + 'c'.repeat(64)
 const variant = '/i/' + 'd'.repeat(64)
 const scene = { id: 'station', character: 'yuki', characterName: '小雪', label: '末班车', prompt: '你在等谁？',

@@ -60,7 +60,7 @@ export function ChatProgress({ children }: { children: ReactNode }) {
   )
 }
 
-export function ChatComposer({ controls, send, label, placeholder, compactPlaceholder, context, starters, people, fanNames, onFan, rightControls, children, ref }: {
+export function ChatComposer({ controls, send, label, placeholder, compactPlaceholder, context, starters, people, fanNames, onFan, rightControls, topSlot, children, ref }: {
   controls: ComposerControls
   send: (value: string) => void
   label: string
@@ -71,6 +71,7 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
   fanNames?: string[]
   onFan?: (name: string) => void
   rightControls?: ReactNode
+  topSlot?: ReactNode
   starters?: ComposerStarter[]
   children?: ReactNode
   ref?: Ref<HTMLFormElement>
@@ -285,6 +286,8 @@ export function ChatComposer({ controls, send, label, placeholder, compactPlaceh
             </span>
           </div>
         )}
+
+        {topSlot}
 
         <div className="chat-inputbox" data-has-context={context ? 'true' : undefined}>
           <textarea

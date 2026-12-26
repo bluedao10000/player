@@ -1,78 +1,168 @@
+/* Unified Conversation Primitives shared across PersonPage/Exploration, WorkChat, and EpisodeRoleplay */
+
 .conversation-landing {
-  max-width: 740px;
+  max-width: 780px;
   margin: auto;
-  padding: 20px 16px calc(88px + env(safe-area-inset-bottom));
+  padding: 20px 16px calc(64px + env(safe-area-inset-bottom));
+}
+
+.conversation-landing > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 8px;
+  transition: color 140ms ease;
+}
+
+.conversation-landing > a:first-child:hover {
+  color: var(--sky);
 }
 
 .conversation-invite {
-  padding-block: 16px;
-  border-block: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
   overflow-wrap: anywhere;
 }
 
+.conversation-invite p {
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+/* Speaker Header (Avatar + Name + Mode + Mood) */
 .conversation-speaker {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-block: 16px 8px;
+  gap: 9px;
+  margin-block: 14px 8px;
   color: var(--text);
-  font: 600 15px/1.5 var(--font);
+  font: 600 14.5px / 1.4 var(--font);
 }
 
-.conversation-speaker small { color: var(--accent); font-size: 13px; }
-.wc-answer .conversation-speaker small,
-.exploration-turns .conversation-speaker small { color: var(--sky); }
+.conversation-speaker small {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+}
 
+.wc-answer .conversation-speaker small,
+.exploration-turns .conversation-speaker small {
+  color: var(--sky);
+}
+
+/* Unified Right-Aligned User Bubble */
 .wc-turn .wc-user,
 .episode-roleplay .conversation-reader,
 .exploration-turns .conversation-reader {
   width: fit-content;
-  max-width: 87%;
-  margin: 0 0 20px auto;
-  padding: 10px 15px;
-  border: 0;
-  border-radius: 18px 18px 4px 18px;
-  background: color-mix(in srgb, var(--sky) 15%, var(--surface));
+  max-width: min(86%, 36rem);
+  margin: 0 0 18px auto;
+  padding: 11px 16px;
+  border: 1px solid color-mix(in srgb, var(--sky-line) 75%, transparent);
+  border-radius: 18px 18px 5px 18px;
+  background: color-mix(in srgb, var(--sky) 13%, var(--raised));
   color: var(--text);
-  font: 400 1rem/1.55 var(--font);
+  font: 400 15.5px / 1.58 var(--font);
   text-align: start;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+/* Unified Assistant / Roleplay Prose */
 .episode-roleplay-turns .wc-roleplay-text,
 .exploration-turns .exploration-answer {
-  margin-block: 8px;
-  line-height: 1.75;
-  font-size: 1rem;
+  max-width: 65ch;
+  margin-block: 6px 10px;
+  line-height: 1.78;
+  font-size: 15.5px;
   color: var(--text);
 }
 
-.exploration-turns article, .episode-roleplay-turns > div { scroll-margin-top: 72px; }
-.exploration-turns button.wc-cite { min-width: 24px; min-height: 24px; padding: 0; vertical-align: middle; }
-.conversation-sources summary { cursor: pointer; padding-block: 11px; color: var(--sky); font-size: 14px; }
-:is(.exploration-turns,.wc-turn) .wc-trace:not(.wc-trace-running) { background: transparent; border: 0; }
-:is(.exploration-turns,.wc-turn) .wc-trace:not(.wc-trace-running) .ui-trace-trigger {
+.exploration-turns article,
+.episode-roleplay-turns > div {
+  scroll-margin-top: 72px;
+}
+
+.exploration-turns button.wc-cite {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.conversation-sources {
+  margin-top: 10px;
+}
+
+.conversation-sources summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--hover);
+  color: var(--sky);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.conversation-sources summary:hover {
+  background: var(--hover-2);
+  border-color: var(--sky-line);
+}
+
+:is(.exploration-turns, .wc-turn) .wc-trace:not(.wc-trace-running) {
+  background: transparent;
+  border: 0;
+}
+
+:is(.exploration-turns, .wc-turn) .wc-trace:not(.wc-trace-running) .ui-trace-trigger {
   width: fit-content;
-  padding: 8px 0;
+  padding: 6px 0;
   color: var(--muted);
   background: transparent;
   border: 0;
   font-size: 13px;
 }
 
+/* Unified Roleplay Input Card (aligned visually with .chat-inputbox) */
 .conversation-input {
   display: flex;
-  align-items: end;
-  gap: 8px;
-  padding: 7px;
-  border: 1px solid var(--line);
-  border-radius: 26px;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border: 1px solid rgba(164, 196, 255, 0.2);
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: var(--shadow-raised);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
-.conversation-input:focus-within { border-color: var(--sky); }
-.conversation-input label { flex: 1; min-width: 0; }
-.conversation-input .episode-roleplay-actions { margin: 0; }
+
+.conversation-input:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint), var(--shadow-raised);
+}
+
+.conversation-input label {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversation-input .episode-roleplay-actions {
+  margin: 0;
+  flex-wrap: nowrap;
+}
+
 .episode-roleplay .conversation-input textarea {
   display: block;
   width: 100%;
@@ -81,30 +171,35 @@
   max-height: 22dvh;
   field-sizing: content;
   resize: none;
-  padding: 10px;
+  padding: 9px 2px;
   background: transparent;
-  border: none;
-  font: 400 16px/1.5 var(--font);
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font: 400 15.5px / 1.55 var(--font);
 }
-:is(.conversation-input,.wc-fan-input) .episode-roleplay-actions .episode-roleplay-enter {
+
+.episode-roleplay .conversation-input textarea::placeholder {
+  color: var(--dim);
+}
+
+:is(.conversation-input, .wc-fan-input) .episode-roleplay-actions .episode-roleplay-enter {
   min-width: 44px;
   min-height: 44px;
   padding: 0;
   border-radius: 50%;
-  font-size: 22px;
-}
-@media (max-width: 679px) {
-  .exploration:has(.exploration-turns) { padding: 14px; border: 0; background: transparent; }
-  .exploration > header h2 { font: 600 18px/1.45 var(--font); }
-  .exploration > header a { font-size: 14px; }
-  .exploration-dock .chat-inputbox textarea { font-size: 16px; min-height: 32px; }
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
 }
 
+/* Speaker Mood Rings & Badges */
 .conversation-speaker[data-mood="guarded"] { --mood: var(--sky); }
 .conversation-speaker[data-mood="wavering"] { --mood: color-mix(in srgb, var(--sky), var(--accent)); }
 .conversation-speaker[data-mood="flustered"] { --mood: var(--accent); }
 .conversation-speaker[data-mood="warm"] { --mood: var(--amber); }
 .conversation-speaker[data-mood="sharp"] { --mood: var(--danger); }
+
 .conversation-speaker .wc-avatar {
   flex: none;
   display: grid;
@@ -114,16 +209,36 @@
   background: var(--sky-tint);
   color: var(--mood, var(--sky));
   font-size: 1rem;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--mood, var(--muted)) 60%, transparent),
-    0 0 10px color-mix(in srgb, var(--mood, transparent) 26%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mood, var(--muted)) 58%, transparent),
+    0 0 10px color-mix(in srgb, var(--mood, transparent) 24%, transparent);
 }
-.conversation-speaker .wc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.conversation-speaker .wc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .conversation-speaker .conversation-mood {
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: var(--pill);
-  background: color-mix(in srgb, var(--mood) 11%, transparent);
+  background: color-mix(in srgb, var(--mood) 13%, transparent);
   color: var(--mood);
-  font-size: .75rem;
+  font-size: 11.5px;
   font-weight: 500;
   white-space: nowrap;
+}
+
+@media (max-width: 679px) {
+  .wc-turn .wc-user,
+  .episode-roleplay .conversation-reader,
+  .exploration-turns .conversation-reader {
+    max-width: 90%;
+    font-size: 15px;
+  }
+
+  .episode-roleplay .conversation-input textarea {
+    font-size: 16px;
+  }
 }

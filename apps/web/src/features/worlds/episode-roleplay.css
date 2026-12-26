@@ -1,207 +1,501 @@
+/* Episode Roleplay Pre-Chat Gate, Scene Picker, Editorial Commentary & Predictions */
+
 .episode-roleplay {
-  padding: 1.2rem;
-  border: 1px solid currentColor;
-  border-radius: 1rem;
-  margin-block: 1.25rem;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  margin-block: 20px;
 }
-.episode-roleplay h2 { margin-top: 0; }
+
+.episode-roleplay h2 {
+  margin-top: 0;
+  font-family: var(--display);
+}
+
 .episode-roleplay-actions,
 .episode-roleplay-entry {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
+  gap: 10px;
   align-items: center;
-  margin-block: .7rem;
+  margin-block: 12px;
 }
-.episode-roleplay-entry > p { flex-basis: 100%; }
-.episode-roleplay button { white-space: normal; }
+
+.episode-roleplay-entry > p {
+  flex-basis: 100%;
+}
+
+.episode-roleplay button {
+  white-space: normal;
+}
+
 .episode-roleplay textarea {
   display: block;
   width: 100%;
-  border: 1px solid currentColor;
-  border-radius: .5rem;
-  color: inherit;
-  background: transparent;
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--page);
   font: inherit;
-  padding: .5rem;
+  padding: 10px 12px;
 }
-.episode-roleplay-turns > div { margin-block: 24px; }
-.episode-roleplay-notes section { margin-block: 1.25rem; }
 
-.episode-roleplay-meta { display: flex; flex-wrap: wrap; gap: .65rem; }
-.episode-roleplay-entry { padding-block: .55rem; }
-.episode-roleplay-entry > div { flex-basis: 100%; }
-.episode-roleplay-entry :is(h3, p) { margin: .15rem 0; }
+.episode-roleplay-turns > div {
+  margin-block: 22px;
+}
+
+.episode-roleplay-notes section {
+  margin-block: 24px;
+}
+
+.episode-roleplay-notes h3 {
+  font: 600 18px / 1.35 var(--display);
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.episode-roleplay-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* Scene Picker & Editorial Commentary Cards */
+.episode-roleplay-entry,
 .episode-roleplay-comment {
-  border-inline-start: 2px solid var(--accent, currentColor);
-  padding-inline-start: .8rem;
-  margin-block: .8rem 1.2rem;
+  background: color-mix(in srgb, var(--raised) 66%, var(--surface));
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+  border-radius: 16px;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
-.episode-roleplay-comment h4 { margin: .25rem 0; }
-.episode-roleplay-question { font-weight: 600; }
-.episode-roleplay-guess fieldset { display: grid; gap: .5rem; }
-.episode-roleplay-guess .ui-btn { justify-self: start; }
-.episode-roleplay-turns .wc-roleplay-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 
+.episode-roleplay-entry:hover,
+.episode-roleplay-comment:hover {
+  border-color: var(--sky-line);
+  background: color-mix(in srgb, var(--raised) 88%, var(--surface));
+}
+
+.episode-roleplay-entry > div {
+  flex-basis: 100%;
+  display: grid;
+  gap: 3px;
+}
+
+.episode-roleplay-entry h3 {
+  margin: 0;
+  font: 600 18px / 1.35 var(--display);
+  color: var(--text);
+}
+
+.episode-roleplay-entry p {
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.episode-roleplay-comment {
+  border-inline-start: 3px solid var(--accent);
+  margin-block: 14px 18px;
+}
+
+.episode-roleplay-comment small {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.episode-roleplay-comment h4 {
+  margin: 4px 0 8px;
+  font: 600 clamp(1.15rem, 2.8vw, 1.45rem) / 1.32 var(--display);
+  color: var(--text);
+}
+
+.episode-roleplay-comment p {
+  margin: 6px 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.episode-roleplay-question {
+  font-weight: 600;
+  color: var(--text) !important;
+}
+
+.episode-roleplay-entry button,
+.episode-roleplay-comment button {
+  margin-top: 6px;
+}
+
+.episode-roleplay-turns .wc-roleplay-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Unified Roleplay Action Buttons */
 .episode-roleplay .ui-btn {
   min-height: 44px;
-  padding: .5rem .85rem;
-  border: 1px solid var(--line, #5d5681);
-  border-radius: .55rem;
-  color: inherit;
-  background: transparent;
-  font: inherit;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  color: var(--text);
+  background: var(--hover);
+  font: 500 14px / 1 var(--font);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 140ms var(--ease-out-strong);
 }
+
+.episode-roleplay .ui-btn:hover:not(:disabled) {
+  background: var(--hover-2);
+  border-color: var(--sky-line);
+}
+
 .episode-roleplay .episode-roleplay-enter {
-  background: var(--accent, #d5c5ff);
-  color: var(--on-accent, #211735);
+  background: var(--accent);
+  color: var(--on-accent);
   border-color: transparent;
-  font-weight: 600;
+  font-weight: 650;
+  box-shadow: 0 4px 14px var(--accent-tint);
 }
-.episode-roleplay .ui-btn:disabled { opacity: .65; }
-.episode-roleplay-comment h4 { font-size: clamp(1.3rem, 4vw, 1.75rem); line-height: 1.25; }
-.episode-roleplay-guess { margin-block: .75rem; }
-.episode-roleplay-guess fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
-.episode-roleplay-guess-option { background: var(--raised); border-radius: .65rem; padding: .4rem .75rem; }
-.episode-roleplay-guess-option label { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; cursor: pointer; }
-.episode-roleplay-guess-option input[type=radio] { margin: 0; display: inline-block; }
-.episode-roleplay textarea { box-sizing: border-box; min-height: 44px; }
-.episode-roleplay-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.episode-roleplay .episode-roleplay-enter:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: transparent;
+}
+
+.episode-roleplay .ui-btn:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
 
 .episode-roleplay .episode-roleplay-tool {
   background: transparent;
   color: var(--muted);
-  font-size: .875rem;
+  font-size: 13.5px;
 }
-.episode-roleplay-guess-option:has(:checked) { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-tint); }
-.episode-roleplay-guess-option input { accent-color: var(--accent); }
-.episode-roleplay-note { display: grid; gap: .4rem; margin-block: .6rem; color: var(--muted); }
-.episode-roleplay-note input { border: 1px solid var(--line); padding: .75rem; border-radius: .6rem; color: var(--text); background: var(--page); font: inherit; min-width: 0; }
-.scene-stage .scene-reroll { font-size: .875rem; color: var(--muted); }
-.episode-roleplay-entry, .episode-roleplay-comment { background: var(--raised); padding: 1rem; border-radius: var(--r-card); }
-.episode-roleplay-entry button, .episode-roleplay-comment button { margin-top: .5rem; }
 
-.episode-roleplay-page {
-  width: min(44rem, calc(100% - 2rem));
-  margin-inline: auto;
-  padding-block: clamp(1.75rem, 6vw, 3.5rem);
+.episode-roleplay-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.episode-roleplay-page .episode-roleplay {
+
+/* Prediction Voting */
+.episode-roleplay-guess {
+  margin-block: 12px;
+}
+
+.episode-roleplay-guess fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
   margin: 0;
-  padding: clamp(1.15rem, 4vw, 2rem);
-  border-color: var(--line, #35374c);
-  background: var(--surface, #161829);
+}
+
+.episode-roleplay-guess .ui-btn {
+  justify-self: start;
+}
+
+.episode-roleplay-guess-option {
+  background: color-mix(in srgb, var(--raised) 76%, var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 14px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.episode-roleplay-guess-option:hover {
+  border-color: var(--sky-line);
+}
+
+.episode-roleplay-guess-option label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.episode-roleplay-guess-option input[type="radio"] {
+  margin: 0;
+  display: inline-block;
+  accent-color: var(--accent);
+}
+
+.episode-roleplay-guess-option:has(:checked) {
+  border-color: var(--accent-line);
+  background: var(--accent-tint);
+}
+
+.episode-roleplay-note {
+  display: grid;
+  gap: 6px;
+  margin-block: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.episode-roleplay-note input {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--page);
+  font: inherit;
   min-width: 0;
 }
-.episode-roleplay-page h1 {
-  margin: 0 0 .75rem;
-  font-size: clamp(1.4rem, 5vw, 1.85rem);
-  line-height: 1.35;
+
+.episode-roleplay-note input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
 }
+
+.scene-stage .scene-reroll {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 4px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  font-size: 12.5px;
+  color: var(--muted);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.scene-stage .scene-reroll:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--sky-line);
+  color: var(--text);
+}
+
+/* Standalone Page Wrapper & Unwatched Gate */
+.episode-roleplay-page {
+  width: min(48rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.episode-roleplay-page .episode-roleplay {
+  margin: 0;
+  padding: clamp(20px, 3.6vw, 32px);
+  border-color: var(--line);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.episode-roleplay-page h1 {
+  margin: 0 0 10px;
+  font: 650 clamp(1.4rem, 3.6vw, 2rem) / 1.28 var(--display);
+}
+
 .episode-roleplay-page .episode-roleplay-gate {
-  max-width: 33rem;
+  max-width: 34rem;
   margin-inline: auto;
 }
+
+/* Public unwatched context keeps border-top: 0px (required by E2E contract) */
 .episode-roleplay-page .episode-roleplay-context-page {
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
 }
+
 .episode-roleplay-gate > .episode-roleplay-actions {
   margin-bottom: 0;
 }
+
 .episode-roleplay-work-link {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
+  gap: 6px;
   min-height: 44px;
   max-width: 100%;
-  color: var(--muted, #bcb8d5);
+  color: var(--muted);
+  font-size: 14px;
   overflow-wrap: anywhere;
   text-decoration: none;
+  transition: color 140ms ease;
 }
-.episode-roleplay-work-link span { font-size: 1.4rem; }
+
+.episode-roleplay-work-link:hover {
+  color: var(--sky);
+}
+
+.episode-roleplay-work-link span {
+  font-size: 1.35rem;
+}
+
 .episode-roleplay-entry-context {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-block: .45rem 1rem;
+  gap: 18px;
+  margin-block: 8px 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
 }
+
 .episode-roleplay-entry-context img {
-  width: clamp(3.5rem, 18vw, 5rem);
+  width: clamp(3.75rem, 16vw, 5.25rem);
   height: auto;
   aspect-ratio: 5 / 7;
   object-fit: cover;
-  border-radius: .5rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(5, 7, 18, 0.42);
 }
+
 .episode-roleplay-entry-context p {
-  margin: 0 0 .35rem;
-  font-size: .875rem;
-  color: var(--muted, #bcb8d5);
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--muted);
 }
-.episode-roleplay-page .episode-roleplay-entry-context h1 { margin-block: 0 .35rem; }
-.episode-roleplay-context-page .episode-roleplay-actions { gap: .75rem; }
+
+.episode-roleplay-page .episode-roleplay-entry-context h1 {
+  margin-block: 0 4px;
+}
+
+.episode-roleplay-context-page .episode-roleplay-actions {
+  gap: 12px;
+}
+
 .episode-roleplay-context-page .episode-roleplay-enter {
   min-height: 48px;
-  padding-inline: 1.1rem;
+  padding-inline: 22px;
   font-weight: 650;
 }
+
+/* Earlier Episodes List */
 .episode-roleplay-earlier {
-  margin-block: 1.75rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--line, #35374c);
+  margin-block: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
 }
+
 .episode-roleplay-earlier h2 {
-  margin: 0 .65rem .55rem;
-  font-size: 1rem;
-  color: var(--muted, #bcb8d5);
+  margin: 0 4px 10px;
+  font: 600 14.5px / 1.4 var(--font);
+  color: var(--muted);
 }
+
 .episode-roleplay-earlier ul {
   padding: 0;
   margin: 0;
   list-style: none;
+  display: grid;
+  gap: 6px;
 }
-.episode-roleplay-earlier li + li { border-top: 1px solid var(--line, #35374c); }
+
 .episode-roleplay-earlier a {
   display: flex;
   justify-content: space-between;
   align-items: center;
   min-height: 48px;
-  padding-inline: .65rem;
-  color: inherit;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 74%, var(--page));
+  color: var(--text);
   text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
-.episode-roleplay-earlier a:hover { background: var(--surface, #161829); }
-.episode-roleplay-earlier a > span { color: var(--muted, #bcb8d5); font-size: .875rem; }
+
+.episode-roleplay-earlier a:hover {
+  background: var(--surface);
+  border-color: var(--sky-line);
+}
+
+.episode-roleplay-earlier a > span {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
 .episode-roleplay-navigation {
-  gap: .65rem;
-  margin: 1.15rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line, #35374c);
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
+
+.episode-roleplay-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  color: var(--link);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.episode-roleplay-navigation a:hover {
+  background: var(--hover);
+  border-color: var(--sky-line);
+}
+
 .episode-roleplay-navigation a.ui-btn {
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
   text-decoration: none;
 }
+
 .episode-roleplay-navigation button {
-  background: transparent;
-  color: inherit;
+  background: var(--hover);
+  color: var(--text);
 }
 
-.episode-roleplay-turns .conversation-speaker { flex-wrap: wrap; }
+/* Turn Cues & Relationship Milestones */
+.episode-roleplay-turns .conversation-speaker {
+  flex-wrap: wrap;
+}
+
 .episode-roleplay-turns .scene-cue {
-  margin: .75rem 0 .5rem;
-  padding-inline-start: .65rem;
+  margin: 10px 0 6px;
+  padding: 4px 0 4px 12px;
   border-inline-start: 2px solid var(--accent-line);
   color: var(--muted);
-  font: .875rem/1.6 var(--font);
+  font: 13.5px / 1.6 var(--font);
 }
+
 .scene-milestone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-block: 16px 10px;
   color: var(--accent-hover);
   text-align: center;
-  font-size: .8125rem;
-  letter-spacing: .08em;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }

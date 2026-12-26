@@ -1,6 +1,9 @@
 import { Speaker } from './conversation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChatComposer, ChatProgress, questionLimit, type ComposerContext, type ComposerControls, type ComposerStarter } from './chat-composer'
+import { Icon } from '../post/icons'
+import { ChatCompanion } from './companion/ChatCompanion'
+import { CompanionConversationTracker } from './companion/controller'
 import {
   assertionLabel,
   explorationContentHref,
@@ -125,6 +128,10 @@ function ExplorationPanel({
   const entrySession = useRef<{ id: string; request?: Promise<ExplorationSession> } | undefined>(undefined)
   const heading = useRef<HTMLHeadingElement>(null)
   const dock = useRef<HTMLDivElement>(null)
+  const companionTrackerRef = useRef<CompanionConversationTracker | null>(null)
+  if (!companionTrackerRef.current) companionTrackerRef.current = new CompanionConversationTracker()
+  const companionTracker = companionTrackerRef.current
+  const [companionActive, setCompanionActive] = useState(false)
   const turns = session?.turns ?? noTurns
   const lastCompleted = latestCompletedExplorationTurn(turns)
   const running = turns.find((turn) => turn.status === 'running')
@@ -193,27 +200,6 @@ function ExplorationPanel({
   useEffect(() => {
     if (new URLSearchParams(location.search).get('explore') === '1' && !location.hash)
       heading.current?.scrollIntoView()
-    const viewport = window.visualViewport
-    const element = dock.current
-    if (!element) return
-    const root = document.documentElement
-    function syncKeyboard() {
-      if (!element) return
-      const inset = viewport ? Math.max(0, root.clientHeight - viewport.height - viewport.offsetTop) : 0
-      element.style.setProperty('--exploration-keyboard', inset + 'px')
-      root.style.setProperty('--conversation-clearance', Math.ceil(root.clientHeight - element.getBoundingClientRect().top) + 'px')
-    }
-    const observer = new ResizeObserver(syncKeyboard)
-    observer.observe(element)
-    syncKeyboard()
-    viewport?.addEventListener('resize', syncKeyboard)
-    viewport?.addEventListener('scroll', syncKeyboard)
-    return () => {
-      observer.disconnect()
-      root.style.removeProperty('--conversation-clearance')
-      viewport?.removeEventListener('resize', syncKeyboard)
-      viewport?.removeEventListener('scroll', syncKeyboard)
-    }
   }, [])
 
   function openEntry(id: string) {
@@ -563,10 +549,13 @@ function ExplorationPanel({
     <details className="exploration-sessions" open={overview ? true : undefined} onToggle={(event) => {
       if (event.currentTarget.open) void listSessions()
     }}>
-      <summary>我的对话</summary>
-      <div>
-        <button type="button" disabled={busy || Boolean(attempt)} onClick={() => void createSession()}>
-          {createAttempt.current ? '重试' : '开新对话'}
+      <summary>
+        <Icon name="clock" size={14} />
+        <span>我的对话</span>
+      </summary>
+      <div className="exploration-sessions-panel">
+        <button type="button" className="exploration-session-new" disabled={busy || Boolean(attempt)} onClick={() => void createSession()}>
+          {createAttempt.current ? '重试' : '＋ 开新对话'}
         </button>
         {sessions?.map((item) => (
           <button key={item.id} type="button" aria-pressed={item.id === session?.sessionId}
@@ -574,8 +563,8 @@ function ExplorationPanel({
             {normalizeSessionTitle(item.title)}
           </button>
         ))}
+        {listError && <div className="exploration-sessions-err" role="status">{listError} <button type="button" onClick={() => void listSessions()}>重试</button></div>}
       </div>
-      {listError && <div role="status">{listError} <button type="button" onClick={() => void listSessions()}>重试</button></div>}
     </details>
   )
   const loading = accountPending || Boolean(readerId && !session)
@@ -655,7 +644,20 @@ function ExplorationPanel({
   const fullChatHref = chapter || person
     ? explorationSessionUrl(work.href + '?explore=1', session?.sessionId ?? selected)
     : undefined
-  const detailStarters: ComposerStarter[] = companionTopics(currentPosition.contextKind ?? 'work', work, currentChapter)
+  const personPrompts = person
+    ? [
+        `${person.name}在这部作品里最关键的选择是什么？`,
+        `${person.name}和身边其他角色之间有什么隐含关系？`,
+        `目前出场剧情里，${person.name}有哪些容易被忽略的细节？`,
+        `${person.name}的性格反差或成长变化体现在哪里？`,
+      ]
+    : []
+  const rawTopics = [
+    ...personPrompts,
+    ...companionTopics(currentPosition.contextKind ?? 'work', work, currentChapter),
+  ]
+  const detailStarters: ComposerStarter[] = [...new Set(rawTopics)]
+    .slice(0, 4)
     .map(prompt => ({ icon: 'spark', label: prompt, prompt }))
   const dockScope = person ? '角色' : scene ? '本幕' : chapter ? '本章' : '作品'
   const dockTitle = person?.name || scene?.title || chapter?.title || work.title
@@ -667,70 +669,138 @@ function ExplorationPanel({
     onJumpToThread: () => heading.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
     fullChatHref,
   }
+  const showPersonCompanion = Boolean(person && !isWorkPage && !stageKey)
+  const companionSnap = showPersonCompanion
+    ? companionTracker.sync({
+        accountId,
+        guestId,
+        work: work.slug,
+        chapter: 'character-profile',
+        revision: undefined,
+        sceneId: 'character-profile:' + person!.slug,
+        rawSceneCharacter: person!.slug,
+        sessionId: sessionId ?? selected,
+        initialTurnCount: turns.length,
+      })
+    : undefined
+  const companionNode = showPersonCompanion && person && companionSnap ? (
+    <ChatCompanion
+      work={work.slug}
+      sceneCharacter={person.slug}
+      cast={[person]}
+      visible={!accountPending && !accountError}
+      readingHistory={false}
+      keyboardOpen={false}
+      conversationId={companionSnap.localConversationId}
+      skipEntrance={companionSnap.skipEntrance}
+      tracker={companionTracker}
+      eventTick={0}
+      onStageActiveChange={setCompanionActive}
+    />
+  ) : null
+  const hasConversation = Boolean(turns.length || attempt)
   return (
-    <section className="exploration" aria-labelledby="exploration">
-      <header>
-        <div>
+    <section
+      className="exploration"
+      data-has-messages={hasConversation ? 'true' : undefined}
+      data-has-person={person ? 'true' : undefined}
+      data-companion-active={companionActive ? '1' : undefined}
+      aria-labelledby="exploration"
+    >
+      <header className="exploration-head">
+        <div className="exploration-head-copy">
           <h2 id="exploration" ref={heading}>聊聊《{work.title}》</h2>
-          <p>{context}</p>
+          {context && <p className="exploration-context">{context}</p>}
         </div>
-        {fullChatHref ? (
-          <a href={fullChatHref}>回到作品对话</a>
-        ) : restoredHref ? (
-          <a href={contentHref(restoredHref) ?? restoredHref}>接着读</a>
-        ) : null}
+        <div className="exploration-head-actions">
+          {!stageKey && sessionMenu}
+          {fullChatHref ? (
+            <a className="exploration-full-link" href={fullChatHref}>
+              <span>回到作品对话</span>
+              <Icon name="forward" size={13} />
+            </a>
+          ) : restoredHref ? (
+            <a className="exploration-full-link" href={contentHref(restoredHref) ?? restoredHref}>
+              <span>接着读</span>
+              <Icon name="forward" size={13} />
+            </a>
+          ) : null}
+        </div>
       </header>
-      {!stageKey && sessionMenu}
-      {readerId && (
-        <div ref={thread} className="exploration-turns" role="log" aria-label="对话记录">
-          {turns.map((turn) => (
-            <article key={turn.id}>
-              <h3 className="conversation-reader">{turn.question}</h3>
-              <Speaker mode=""/>
-              <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
-              {turn.status !== 'completed' && <AnswerProcess turn={turn}/>}
+      <div className="exploration-body">
+        {readerId && (
+          <div ref={thread} className="exploration-turns" role="log" aria-label="对话记录">
+            {turns.map((turn) => (
+              <article key={turn.id} className="exploration-turn">
+                <h3 className="conversation-reader">{displayQuestion(turn.question)}</h3>
+                <Speaker mode=""/>
+                <AnswerContent turn={turn} linkTo={contentHref} paragraphClass="exploration-answer"/>
+                {turn.status !== 'completed' && <AnswerProcess turn={turn}/>}
 
-              <OutcomeAction turn={turn} locked={busy || Boolean(running || attempt)}
-                onRetry={() => retry(turn)}/>
-              {turn.status === 'interrupted' && <p className="exploration-meta">已停止</p>}
-              {turn.id === lastCompleted?.id && Boolean(turn.followUps?.length) &&
-                <nav className="wc-follow" aria-label="接着聊">
-                  <small>接着聊</small>
-                  <div className="wc-follow-list">
-                    {turn.followUps?.map(question => <button type="button" key={question}
-                      disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}>{question}</button>)}
-                  </div>
-                </nav>}
-              {turn.status === 'interrupted' && !running && !attempt && (
-                <button disabled={busy} type="button" onClick={() => retry(turn)}>再问一次</button>
-              )}
-              {(!turn.streamVersion || turn.status !== 'running') && Boolean(turn.cards?.length || turn.research?.length) && <details className="conversation-sources">
-                <summary>回看线索</summary>
-                {!!turn.research?.length && <ResearchPanel turn={turn} linkTo={contentHref}/>}
-                <CitedWebPages turn={turn}/>
-                <ul className="exploration-cards">
-                {turn.cards?.filter(card => card.kind !== 'web').map((card) => {
-                  const href = contentHref(card.href)
-                  return (
-                    <li key={card.id}>
-                      <small>{assertionLabel(card) ?? cardLabel[card.kind] ?? '相关内容'}</small>
-                      <strong>{href ? <a href={href}>{card.title || '查看原文'}</a> : card.title}</strong>
-                      {card.text && <p>{card.text}</p>}
-                      {card.source && <small>{card.source}</small>}
-                    </li>
-                  )
-                })}
-              </ul></details>}
-            </article>
-          ))}
-          {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id}>
-            <h3 className="conversation-reader">{attempt.question}</h3>
-            {!error && <ChatProgress>正在发送…</ChatProgress>}
-          </article>}
-          {loading && !session && !connectionIssue && <p className="exploration-meta">正在加载对话…</p>}
-          {!loading && !missingSession && !attempt && turns.length === 0 && <p className="exploration-meta">你想聊哪段剧情，或是哪个角色？</p>}
-        </div>
-      )}
+                <OutcomeAction turn={turn} locked={busy || Boolean(running || attempt)}
+                  onRetry={() => retry(turn)}/>
+                {turn.status === 'interrupted' && <p className="exploration-meta">已停止</p>}
+                {turn.id === lastCompleted?.id && Boolean(turn.followUps?.length) &&
+                  <nav className="wc-follow" aria-label="接着聊">
+                    <small>接着聊</small>
+                    <div className="wc-follow-list">
+                      {turn.followUps?.map(question => <button type="button" key={question}
+                        disabled={busy || Boolean(running || attempt)} onClick={() => sendQuestion(question, currentPosition)}>{question}</button>)}
+                    </div>
+                  </nav>}
+                {turn.status === 'interrupted' && !running && !attempt && (
+                  <button disabled={busy} type="button" className="exploration-inline-retry" onClick={() => retry(turn)}>再问一次</button>
+                )}
+                {(!turn.streamVersion || turn.status !== 'running') && Boolean(turn.cards?.length || turn.research?.length) && <details className="conversation-sources">
+                  <summary>回看线索</summary>
+                  {!!turn.research?.length && <ResearchPanel turn={turn} linkTo={contentHref}/>}
+                  <CitedWebPages turn={turn}/>
+                  <ul className="exploration-cards">
+                  {turn.cards?.filter(card => card.kind !== 'web').map((card) => {
+                    const href = contentHref(card.href)
+                    return (
+                      <li key={card.id}>
+                        <small>{assertionLabel(card) ?? cardLabel[card.kind] ?? '相关内容'}</small>
+                        <strong>{href ? <a href={href}>{card.title || '查看原文'}</a> : card.title}</strong>
+                        {card.text && <p>{card.text}</p>}
+                        {card.source && <small>{card.source}</small>}
+                      </li>
+                    )
+                  })}
+                </ul></details>}
+              </article>
+            ))}
+            {attempt && !turns.some(turn => turn.id === attempt.id) && <article key={attempt.id} className="exploration-turn">
+              <h3 className="conversation-reader">{displayQuestion(attempt.question)}</h3>
+              {!error && <ChatProgress>正在发送…</ChatProgress>}
+            </article>}
+            {loading && !session && !connectionIssue && <p className="exploration-meta">正在加载对话…</p>}
+          </div>
+        )}
+        {!loading && !missingSession && !hasConversation && (
+          <div className="exploration-empty">
+            <p className="exploration-empty-lead">
+              {person ? `围绕${person.name}的动机、关系与关键剧情，向 Folio 提问：` : '你想聊哪段剧情，或是哪个角色？'}
+            </p>
+            {detailStarters.length > 0 && (
+              <div className="exploration-starter-grid" aria-label="快捷提问">
+                {detailStarters.map(item => (
+                  <button
+                    key={item.prompt}
+                    type="button"
+                    className="exploration-starter-btn"
+                    disabled={controls.mode !== 'ready' || busy}
+                    onClick={() => submit(item.prompt)}
+                  >
+                    <span>{item.label}</span>
+                    <Icon name="arrow" size={14} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
       <div className="exploration-dock" ref={dock}>
         <div className="exploration-dock-inner">
           {!accountPending && !accountError ? (
@@ -739,10 +809,11 @@ function ExplorationPanel({
               send={submit}
               context={composerContext}
               starters={detailStarters}
+              topSlot={companionNode}
               label={person ? `关于${person.name}的问题` : scene ? '关于这个场景的问题' : '关于这部作品的问题'}
               placeholder={person ? `关于${person.name}，你想问 Folio 什么？` : scene ? '想聊这一幕的哪一段？' : '关于这部作品，你想聊什么？'}
             >
-              {guestId && !accountId && !controls.loginHref && <a href={loginHref()}>登录保存对话</a>}
+              {guestId && !accountId && !controls.loginHref && <a className="exploration-save-link" href={loginHref()}>登录保存对话</a>}
             </ChatComposer>
           ) : accountPending ? (
             <div className="exploration-dock-card" role="status">

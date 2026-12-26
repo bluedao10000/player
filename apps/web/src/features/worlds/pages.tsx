@@ -21,7 +21,7 @@ import { WorkChat } from './work-chat'
 import { WorkOverview } from './work-overview'
 import { workSelection } from './work-selection'
 import type { EpisodeRoleplayTarget } from './episode-roleplay-links'
-import { characterRoleplayLinks } from './roleplay-status'
+import { resolveCharacterRoleplay } from './roleplay-status'
 
 function WorldTrail({ work }: { work: WorldCard }) {
   return (
@@ -118,52 +118,76 @@ export function PersonPage({
 }: CharacterDetail) {
   return (
     <Layout active="cast">
-      <WorldTrail work={work} />
-      <header className="person-opening">
-        {character.portrait && (
-          <ResponsiveArtwork
-            reference={character.portrait}
-            sizes="(max-width: 600px) min(calc(100vw - 32px), 430px), min(42vw, 350px)"
-            widths={thumbnailWidths}
-            alt={character.name}
-            fetchPriority="high"
-          />
-        )}
-        <div>
-          <small className="world-kicker">{work.title} · 角色</small>
-          <h1>{character.name}</h1>
-          <p className="person-role">{character.role}</p>
-          {intro && <p id="character-intro">{intro}</p>}
-          <CharacterConversationLinks work={work} character={character} appearances={appearances} />
+      <div className="person-page">
+        <WorldTrail work={work} />
+        <header className="person-opening">
+          <div className="person-identity">
+            {character.portrait && (
+              <div className="person-portrait-frame">
+                <ResponsiveArtwork
+                  reference={character.portrait}
+                  sizes="(max-width: 680px) 112px, 224px"
+                  widths={thumbnailWidths}
+                  alt={character.name}
+                  fetchPriority="high"
+                />
+              </div>
+            )}
+            <div className="person-title-block">
+              <div className="person-meta-row">
+                <a className="person-work-link" href={work.href}>{work.title}</a>
+                {appearances.length > 0 && <span className="person-meta-dot" aria-hidden="true">·</span>}
+                {appearances.length > 0 && <span className="person-meta-count">出场 {appearances.length} 集</span>}
+              </div>
+              <h1>{character.name}</h1>
+              <p className="person-role">{character.role}</p>
+            </div>
+          </div>
+          <div className="person-profile">
+            {intro && <p id="character-intro" className="person-bio">{intro}</p>}
+            <CharacterConversationLinks work={work} character={character} appearances={appearances} />
+          </div>
+        </header>
+        <div className="world-body">
+          <Exploration work={work} person={character} chapters={appearances} />
+          {appearances.length > 0 && (
+            <section className="world-section" aria-label="出场章节">
+              <SectionHeader>出场章节</SectionHeader>
+              <ChapterList work={work} chapters={appearances} />
+            </section>
+          )}
         </div>
-      </header>
-      <div className="world-body">
-        <Exploration work={work} person={character} chapters={appearances} />
-        <section className="world-section" aria-label="出场章节">
-          <SectionHeader>出场章节</SectionHeader>
-          <ChapterList work={work} chapters={appearances} />
-        </section>
       </div>
     </Layout>
   )
 }
 
 function CharacterConversationLinks({ work, character, appearances }: Pick<CharacterDetail, 'work' | 'character' | 'appearances'>) {
-  const [roleplay, setRoleplay] = useState<{ work: string; character: string; appearances: ChapterCard[]; href: string }>()
+  const [roleplay, setRoleplay] = useState<{ work: string; character: string; appearances: ChapterCard[]; href: string; episode?: number }>()
   useEffect(() => {
     const controller = new AbortController()
-    void characterRoleplayLinks(work.slug, character.slug, appearances, controller.signal).then(links => {
+    void resolveCharacterRoleplay(work.slug, character, appearances, controller.signal).then(match => {
       if (!controller.signal.aborted) {
-        setRoleplay(links[0] && { work: work.slug, character: character.slug, appearances, href: links[0].href })
+        setRoleplay(match && { work: work.slug, character: character.slug, appearances, href: match.href, episode: match.episode })
       }
     })
     return () => controller.abort()
-  }, [work.slug, character.slug, appearances])
-  const href = roleplay?.work === work.slug && roleplay.character === character.slug && roleplay.appearances === appearances ? roleplay.href : undefined
+  }, [work.slug, character.slug, character.name, appearances])
+  const match = roleplay?.work === work.slug && roleplay.character === character.slug && roleplay.appearances === appearances ? roleplay : undefined
   return (
     <nav className="world-conversation-actions" aria-label="对话方式">
-      <a href="#exploration">和 Folio 聊聊{character.name}</a>
-      {href && <a href={href}>和{character.name}说话</a>}
+      {match && (
+        <a className="world-action-primary" href={match.href}>
+          和{character.name}说话
+          {match.episode ? <small>第 {match.episode} 集</small> : null}
+          <Icon name="arrow" size={15} />
+        </a>
+      )}
+      <a className={match ? 'world-action-secondary' : 'world-action-primary'} href="#exploration">和 Folio 聊聊{character.name}</a>
+      <a className="world-action-ghost" href={`${work.href}?explore=1`}>
+        进入作品对话
+        <Icon name="forward" size={13} />
+      </a>
     </nav>
   )
 }
