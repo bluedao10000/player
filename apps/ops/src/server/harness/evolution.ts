@@ -92,6 +92,8 @@ export interface EvolutionCheckInput {
 }
 
 export interface PromotionCheckInput extends EvolutionCheckInput {
+  fixtureSetId: string;
+  pairwise: PairedRun["pairwise"];
   source: string;
   stagingStatus: "PASS" | "FAIL";
   baselineSummary?: {
@@ -213,12 +215,13 @@ export interface HoldoutAggregate {
   metricDelta: Record<string, number>;
 }
 
-export function aggregateHoldoutDeltas(run: {
+interface PairedRun {
   taskFamily: HarnessFamilyKey;
   baselineSummary: { holdoutTotal: number; holdoutErrors: number };
   candidateSummary: { holdoutTotal: number; holdoutErrors: number };
   pairwise: {
     cases?: Array<{
+      fixtureId: string;
       holdout: boolean;
       compositeDelta: number;
       metricDelta?: Record<string, number>;
@@ -226,7 +229,41 @@ export function aggregateHoldoutDeltas(run: {
       candidateError?: string;
     }>;
   };
-}): HoldoutAggregate {
+}
+
+type Pair = NonNullable<PairedRun["pairwise"]["cases"]>[number];
+
+function meanPairDeltas(family: HarnessFamilyKey, cases: Pair[]) {
+  const means: Record<string, number> = {};
+  if (!cases.length) return means;
+  for (const dim of FAMILY_METRICS[family]) {
+    // Go serializes six decimal places. Sum integer units so a mathematical
+    // tie (e.g. 0.1 + 0.2 - 0.3) cannot pass strict empathy improvement.
+    let units = 0;
+    for (const c of cases) {
+      const v = c.metricDelta?.[dim];
+      if (typeof v !== "number" || !Number.isFinite(v) || Math.abs(v) > 1) {
+        units = NaN;
+        break;
+      }
+      units += Math.sign(v) * Math.round(Math.abs(v) * 1e6);
+    }
+    if (Number.isFinite(units)) means[dim] = units / 1e6 / cases.length;
+  }
+  return means;
+}
+
+export function aggregateTrainingDeltas(run: PromotionCheckInput) {
+  const base = run.baselineSummary;
+  const cand = run.candidateSummary;
+  const train = (run.pairwise.cases ?? []).filter((c) => !c.holdout);
+  if (!base || !cand || train.length !== base.total - base.holdoutTotal ||
+      train.length !== cand.total - cand.holdoutTotal ||
+      train.some((c) => c.baselineError || c.candidateError)) return {};
+  return meanPairDeltas(run.taskFamily, train);
+}
+
+export function aggregateHoldoutDeltas(run: PairedRun): HoldoutAggregate {
   const baseTotal = run.baselineSummary.holdoutTotal;
   const candTotal = run.candidateSummary.holdoutTotal;
   if (baseTotal === 0 && candTotal === 0) {
@@ -262,35 +299,50 @@ export function aggregateHoldoutDeltas(run: {
     compSum += c.compositeDelta;
   }
 
-  const metricDelta: Record<string, number> = {};
-  for (const dim of FAMILY_METRICS[run.taskFamily]) {
-    let dimSum = 0;
-    let completeDim = true;
-    for (const c of holdoutCases) {
-      const v = c.metricDelta?.[dim];
-      if (typeof v !== "number" || !Number.isFinite(v)) {
-        completeDim = false;
-        break;
-      }
-      dimSum += v;
-    }
-    if (completeDim) {
-      metricDelta[dim] = dimSum / holdoutCases.length;
-    }
-  }
-
   return {
     status: "complete",
     expectedHoldout,
     actualHoldoutCases: holdoutCases.length,
     compositeDelta: compSum / holdoutCases.length,
-    metricDelta,
+    metricDelta: meanPairDeltas(run.taskFamily, holdoutCases),
   };
+}
+
+export function roleHoldoutBlock(run: PromotionCheckInput): string | undefined {
+  if (run.taskFamily !== "role-dialogue") return;
+  if (run.fixtureSetId.trim() !== "role-dialogue-v2") {
+    if (run.traceSummary.evolution) return "角色演进必须使用 v2 评测集";
+    return;
+  }
+  const base = run.baselineSummary;
+  const cand = run.candidateSummary;
+  const cases = run.pairwise.cases ?? [];
+  const ids = new Set(cases.map((c) => c.fixtureId.trim()));
+  if (!base || !cand || base.total !== cand.total || cases.length !== base.total ||
+      base.total <= base.holdoutTotal || ids.has("") || ids.size !== cases.length) {
+    return "训练与留出配对明细缺失或重复，不可放量";
+  }
+  const group = aggregateHoldoutDeltas({ ...run, baselineSummary: base, candidateSummary: cand });
+  if (group.status !== "complete" || ROLE_DIALOGUE_METRICS.some((dim) => !Number.isFinite(group.metricDelta[dim]))) {
+    return "独立留出五维评测不完整，不可放量";
+  }
+  if (group.metricDelta.empathy <= 0) return "独立留出共情均值未严格提升，不可放量";
+  if (ROLE_DIALOGUE_METRICS.some((dim) => group.metricDelta[dim] < 0) ||
+      cases.some((c) => c.holdout && (c.compositeDelta < 0 || c.compositeDelta > 1))) {
+    return "独立留出维度均值或单例综合分退步，不可放量";
+  }
+  if (run.qualityGate.checks.independentRoleHoldout !== true) {
+    return "缺少通过独立留出门禁的记录，请重新评测";
+  }
 }
 
 export function summarizePromotionBlock(run: PromotionCheckInput): string {
   const evo = run.traceSummary.evolution;
   if (run.source !== "staging") return "非预发环境评测，不可放量";
+  if (run.candidateSummary?.holdoutTotal && (!evo || evo.stopReason === "passed" || evo.stopReason === "validation")) {
+    const block = roleHoldoutBlock(run);
+    if (block) return block;
+  }
   if (evo && evo.stopReason !== "passed") {
     return STOP_REASON_LABELS[evo.stopReason].detail;
   }
@@ -427,6 +479,9 @@ export function evaluatePromotionEligibility(artifact: PromotionCheckInput): { a
   if (artifact.stagingStatus !== "PASS") {
     reasons.push("stagingStatus is not PASS");
   }
+
+  const holdoutBlock = roleHoldoutBlock(artifact);
+  if (holdoutBlock) reasons.push(holdoutBlock);
 
   const evo = artifact.traceSummary.evolution;
   if (!evo) {

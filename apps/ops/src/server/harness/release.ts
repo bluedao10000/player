@@ -69,6 +69,8 @@ export function planPromote(
     | "candidateSummary"
     | "metrics"
     | "traceSummary"
+    | "fixtureSetId"
+    | "pairwise"
   >,
   input: Pick<PromoteRequest, "canaryPercent" | "thresholds">,
 ): PlannedPointerUpdate {

@@ -36,6 +36,7 @@ export {
   STOP_REASON_LABELS,
   STORY_QA_METRICS,
   aggregateHoldoutDeltas,
+  aggregateTrainingDeltas,
   evaluatePromotionEligibility,
   explainEvolutionFocus,
   getMetricLabel,

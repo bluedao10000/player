@@ -37,6 +37,9 @@ func renderArtifact(raw []byte) (string, error) {
 		len(a.CandidateConfig.Parameters) == 0 {
 		return "", errors.New("invalid or gated staging artifact")
 	}
+	if err := harness.VerifyRoleHoldoutForRelease(a); err != nil {
+		return "", err
+	}
 	if err := verifyRenderEvolutionGate(a); err != nil {
 		return "", err
 	}

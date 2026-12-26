@@ -32,7 +32,7 @@ func main() {
 	const root = "apps/agent/evals/harness/"
 	m := must(harness.DecodeManifest(must(os.ReadFile(root + "propose-compose-role-dialogue-v2-manifest.json"))))
 	set := must(harness.DecodeFixtureSet(must(os.ReadFile(root + "role-dialogue-v2.json"))))
-	for _, scenario := range []string{"empathy", "voice", "pass", "holdout", "equal", "technical"} {
+	for _, scenario := range []string{"empathy", "voice", "pass", "holdout", "train-only", "equal", "technical"} {
 		provider := harness.StagingProviderFunc(func(_ context.Context, r harness.StagingCompletionRequest, _ func(string) error) (harness.StagingCompletionResponse, error) {
 			reply := harness.StagingCompletionResponse{Model: r.Model, TTFTMs: 10, TotalMs: 25}
 			if r.TaskFamily == "role-dialogue-blind-judge" {
@@ -41,6 +41,9 @@ func main() {
 					empathy = 0.9
 					if scenario == "holdout" && strings.HasPrefix(r.CaseID, "H2-") {
 						voice = 0.73
+					}
+					if scenario == "train-only" && strings.HasPrefix(r.CaseID, "H2-") {
+						empathy = 0.8
 					}
 					if scenario == "equal" || scenario == "empathy" && !strings.Contains(r.Input, "FIXTURE_CAND2") {
 						empathy = 0.8

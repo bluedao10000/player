@@ -11,6 +11,7 @@ import { authorize, editorEmailHeader } from "../src/server/access";
 import {
   STOP_REASON_LABELS,
   aggregateHoldoutDeltas,
+  aggregateTrainingDeltas,
   canPromoteArtifact,
   computeArtifactSha256,
   evaluateAutoRollback,
@@ -506,6 +507,7 @@ function buildEvolutionArtifact(
     evolutionPassed: true,
     ...(isRole
       ? {
+          independentRoleHoldout: true,
           empathyStrictImprovement: true,
           empathyNoRegression: true,
           livelinessNoRegression: true,
@@ -522,6 +524,7 @@ function buildEvolutionArtifact(
   const evolution = overrides.evolution ?? defaultEvo;
   return buildArtifact({
     taskFamily: family,
+    fixtureSetId: isRole ? "role-dialogue-v2" : "story-qa-v1",
     runId: overrides.runId ?? `srun-evo-${family}-001`,
     selectedCandidateId: selectedId,
     baselineCandidateId: baselineId,
@@ -572,6 +575,12 @@ function buildEvolutionArtifact(
       casesImproved: 12,
       casesRegressed: 0,
       casesTied: 0,
+      cases: Array.from({ length: 12 }, (_, i) => ({
+        fixtureId: `case-${i}`, holdout: i >= 8, winner: "candidate" as const,
+        baselineComposite: baseComp, candidateComposite: candComp, compositeDelta: compDelta,
+        metricDelta: { ...deltaMetrics },
+        baselineTtftMs: 120, candidateTtftMs: 100, baselineTotalMs: 400, candidateTotalMs: 360,
+      })),
     },
     metrics: overrides.metrics ?? {
       baseline: baseMetrics,
@@ -939,6 +948,67 @@ test("Evolution import allows training failures (holdoutTotal=0) while manual & 
   }
 });
 
+test("Role v2 preserves historical PASS reports but rechecks independent evidence before promotion", async () => {
+  const runsRoute = await import("../app/api/harness/runs/route");
+  const promoteRoute = await import("../app/api/harness/release/promote/route");
+  const mutations: Record<string, (a: EvalArtifact) => void> = {
+    legacy: (a) => { delete a.qualityGate.checks.independentRoleHoldout; },
+    missing: (a) => { delete a.pairwise.cases; },
+    duplicate: (a) => { a.pairwise.cases![8].fixtureId = a.pairwise.cases![0].fixtureId; },
+    incomplete: (a) => { delete a.pairwise.cases![8].metricDelta!.voice; },
+    regression: (a) => { a.pairwise.cases![8].metricDelta!.emotion = -0.01; },
+    flat: (a) => {
+      for (const c of a.pairwise.cases!) if (c.holdout) c.metricDelta!.empathy = 0;
+    },
+    tie: (a) => {
+      [0.1, 0.2, -0.3, 0].forEach((d, i) => { a.pairwise.cases![8 + i].metricDelta!.empathy = d; });
+    },
+  };
+  for (const [name, mutate] of Object.entries(mutations)) {
+    const a = buildEvolutionArtifact("role-dialogue", { runId: `srun-role-proof-${name}` });
+    mutate(a);
+    a.artifactSha256 = computeArtifactSha256(a as unknown as Record<string, unknown>);
+    assert.equal((await runsRoute.POST(jsonReq("http://localhost/api/harness/runs", a))).status, 201, name);
+    assert.equal(canPromoteArtifact(parseAndVerifyArtifact(a)).allowed, false, name);
+    const res = await promoteRoute.POST(jsonReq("http://localhost/api/harness/release/promote", {
+      taskFamily: "role-dialogue", runId: a.runId, canaryPercent: 10, reason: "reject insufficient independent evidence",
+    }));
+    assert.equal(res.status, 422, name);
+
+    // Traditional single-pass v2 runs must not bypass this check either.
+    delete a.traceSummary.evolution;
+    delete a.qualityGate.checks.evolutionPassed;
+    assert.equal(canPromoteArtifact(a).allowed, false, name);
+  }
+});
+
+test("Summary warns about the active pre-upgrade role v2 run even after a newer pass", async () => {
+  const runsRoute = await import("../app/api/harness/runs/route");
+  const summaryRoute = await import("../app/api/harness/summary/route");
+  const old = buildEvolutionArtifact("role-dialogue", { runId: "srun-role-before-upgrade" });
+  delete old.qualityGate.checks.independentRoleHoldout;
+  old.artifactSha256 = computeArtifactSha256(old as unknown as Record<string, unknown>);
+  const newer = buildEvolutionArtifact("role-dialogue", { runId: "srun-role-after-upgrade" });
+  newer.createdAt = "2026-12-22T07:00:00Z";
+  newer.artifactSha256 = computeArtifactSha256(newer as unknown as Record<string, unknown>);
+  for (const run of [old, newer]) {
+    assert.equal((await runsRoute.POST(jsonReq("http://localhost/api/harness/runs", run))).status, 201);
+  }
+  // Simulate an already-live pointer or an old candidate restored by rollback.
+  await db.pool.query(
+    `UPDATE harness.release_pointers SET state='canary', canary_percent=5,
+       active_candidate_id=$1, active_run_id=$2, active_artifact_sha256=$3 WHERE task_family='role-dialogue'`,
+    [old.selectedCandidateId, old.runId, old.artifactSha256],
+  );
+  const summary = await (await summaryRoute.GET()).json();
+  const family = summary.families["role-dialogue"];
+  assert.equal(family.latestRun.runId, newer.runId);
+  assert.equal(family.pointer.activeRunId, old.runId);
+  assert.equal(family.pointer.canaryPercent, 5);
+  assert.match(family.activeHoldoutBlock, /独立留出门禁/);
+  assert.equal(summary.families["story-qa"].activeHoldoutBlock, undefined);
+});
+
 test("Cross-language Go CLI evolution artifacts pass double-parse and promotion gates", async () => {
   let cliDir = process.env.FOLIO_HARNESS_TEST_ARTIFACT_DIR?.trim();
   if (!cliDir) {
@@ -950,6 +1020,7 @@ test("Cross-language Go CLI evolution artifacts pass double-parse and promotion 
     { file: "empathy.json", expectPromo: true, expectStop: "passed" },
     { file: "voice.json", expectPromo: true, expectStop: "passed" },
     { file: "pass.json", expectPromo: true, expectStop: "passed" },
+    { file: "train-only.json", expectPromo: false, expectStop: "validation" },
     { file: "holdout.json", expectPromo: false, expectStop: "validation" },
     { file: "equal.json", expectPromo: false, expectStop: "budget" },
     { file: "technical.json", expectPromo: false, expectStop: "technical" },
@@ -962,6 +1033,16 @@ test("Cross-language Go CLI evolution artifacts pass double-parse and promotion 
     assert.equal(second.artifactSha256, first.artifactSha256);
     assert.equal(second.traceSummary.evolution?.stopReason, c.expectStop);
     assert.equal(canPromoteArtifact(second).allowed, c.expectPromo);
+    if (c.file === "train-only.json") {
+      assert.equal(second.traceSummary.evolution?.rounds.at(-1)?.delta.empathy, 0.1);
+      assert.equal(aggregateTrainingDeltas(second).empathy, 0.1);
+      assert.ok(second.metrics.delta!.empathy > 0);
+      assert.equal(aggregateHoldoutDeltas(second).metricDelta.empathy, 0);
+      assert.equal(second.qualityGate.checks.independentRoleHoldout, false);
+      assert.equal(second.qualityGate.status, "FAIL");
+      assert.equal(second.stagingStatus, "FAIL");
+      assert.match(summarizePromotionBlock(second), /独立留出共情/);
+    }
   }
 
   // Regression: holdout.json true holdout voice delta is -0.070 (not overall -0.023333).
@@ -984,6 +1065,7 @@ test("Cross-language Go CLI evolution artifacts pass double-parse and promotion 
 test("Holdout aggregation distinguishes not_run, incomplete, and complete without guessing", () => {
   // Missing pairwise.cases when holdoutTotal > 0 -> incomplete (never guesses from overall metrics).
   const missingCases = buildEvolutionArtifact("role-dialogue", { runId: "srun-holdout-missing" });
+  delete missingCases.pairwise.cases;
   const incomplete = aggregateHoldoutDeltas(missingCases);
   assert.equal(incomplete.status, "incomplete");
   assert.deepEqual(incomplete.metricDelta, {});

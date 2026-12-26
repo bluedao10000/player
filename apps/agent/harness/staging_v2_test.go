@@ -472,7 +472,7 @@ func TestRoleDialogueV2DimensionRegressionBlocksBothGatesWithReasons(t *testing.
 		})
 	}
 
-	t.Run("equal empathy, characterConsistency, and liveliness with higher composite passes both gates", func(t *testing.T) {
+	t.Run("equal holdout empathy fails both gates despite higher composite", func(t *testing.T) {
 		m, set := makeTestRoleplayFixtureSet(t, RoleDialogueV2FixtureSetID, []string{"第一轮", "第二轮"}, []string{"留出轮"})
 		candEqual := QualityMetrics{Voice: 0.92, Emotion: 0.90, Empathy: 0.82, CharacterConsistency: 0.82, Liveliness: 0.82}
 		provider := StagingProviderFunc(func(_ context.Context, req StagingCompletionRequest, _ func(string) error) (StagingCompletionResponse, error) {
@@ -493,8 +493,9 @@ func TestRoleDialogueV2DimensionRegressionBlocksBothGatesWithReasons(t *testing.
 		if err != nil {
 			t.Fatal(err)
 		}
-		if artifact.QualityGate.Status != "PASS" || artifact.StagingStatus != "PASS" {
-			t.Fatalf("expected equal guarded dims with higher composite to PASS, got gate=%+v staging=%s reasons=%v", artifact.QualityGate, artifact.StagingStatus, artifact.StagingReasons)
+		if artifact.Pairwise.CompositeDelta <= 0 || artifact.QualityGate.Checks[roleHoldoutCheck] ||
+			artifact.QualityGate.Status != "FAIL" || artifact.StagingStatus != "FAIL" {
+			t.Fatalf("expected equal holdout empathy with higher composite to FAIL, got gate=%+v staging=%s reasons=%v", artifact.QualityGate, artifact.StagingStatus, artifact.StagingReasons)
 		}
 	})
 }
@@ -788,4 +789,53 @@ func TestStagingEnableThinkingEnvAndProtocolIsolation(t *testing.T) {
 			})
 		}
 	})
+}
+
+func TestRoleHoldoutIdenticalRepliesCannotWinFromJudgeNoise(t *testing.T) {
+	m, set := makeTestRoleplayFixtureSet(t, RoleDialogueV2FixtureSetID, []string{"训练"}, []string{"留出"})
+	for _, rounds := range []int{0, 3} {
+		holdoutJudges, holdoutReplies := 0, 0
+		provider := StagingProviderFunc(func(_ context.Context, r StagingCompletionRequest, _ func(string) error) (StagingCompletionResponse, error) {
+			isHoldout := r.CaseID == "RD-HOLD-1"
+			resp := StagingCompletionResponse{Model: r.Model, TTFTMs: 5, TotalMs: 20}
+			if r.TaskFamily == "role-dialogue-blind-judge" {
+				if isHoldout {
+					holdoutJudges++
+				}
+				resp.Text = `{"voice":0.8,"emotion":0.8,"empathy":0.8,"characterConsistency":0.8,"liveliness":0.8}`
+				// A repeated evaluation of the identical holdout answer would
+				// spuriously reward the candidate just for being second.
+				if strings.Contains(r.Input, "训练候选") || holdoutJudges > 1 {
+					resp.Text = `{"voice":0.8,"emotion":0.8,"empathy":0.9,"characterConsistency":0.8,"liveliness":0.8}`
+				}
+			} else {
+				resp.Text = `{"mood":"calm","cue":"","line":"嗯，我在听。"}`
+				if isHoldout {
+					holdoutReplies++
+				} else if strings.Contains(r.System, "Offline Candidate Strategy:") {
+					resp.Text = `{"mood":"calm","cue":"","line":"训练候选，我懂你的难处。"}`
+				}
+			}
+			return resp, nil
+		})
+
+		a, err := EvaluateStaging(context.Background(), m, set, provider, StagingEvalOptions{EvolutionRounds: rounds})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if holdoutJudges != 1 || holdoutReplies != 2 {
+			t.Fatalf("rounds=%d want two fresh generations and one blind judgment, got %d and %d", rounds, holdoutReplies, holdoutJudges)
+		}
+		if a.Pairwise.MetricDelta[MetricEmpathy] <= 0 || !a.QualityGate.Checks["holdoutNoRegression"] ||
+			a.QualityGate.Checks[roleHoldoutCheck] || a.StagingStatus != "FAIL" || a.QualityGate.Status != "FAIL" ||
+			!strings.Contains(strings.Join(a.QualityGate.Reasons, " "), "holdout empathy must strictly improve") {
+			t.Fatalf("rounds=%d training gain and holdout tie must fail: %+v, metrics=%+v", rounds, a.QualityGate, a.Pairwise.MetricDelta)
+		}
+		if rounds > 0 {
+			evo := a.TraceSummary.Evolution
+			if evo.StopReason != EvolutionStopValidation || len(evo.Rounds) != 1 || evo.Rounds[0].Delta[MetricEmpathy] <= 0 {
+				t.Fatalf("failed holdout must not feed a retry: %+v", evo)
+			}
+		}
+	}
 }

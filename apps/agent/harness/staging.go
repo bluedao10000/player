@@ -535,6 +535,13 @@ type StagingEvalOptions struct {
 	QualityGatePolicy   *QualityGatePolicy
 	StagingPolicy       *StagingPolicy
 	Now                 func() time.Time
+
+	// Shared by the sequential baseline and candidate evaluations of one run.
+	roleJudgeScores map[roleJudgeKey]QualityMetrics
+}
+
+type roleJudgeKey struct {
+	fixtureID, payloadHash string
 }
 
 // EvaluateStaging runs baseline and selected candidate against the fixed
@@ -617,6 +624,9 @@ func EvaluateStaging(
 	trainingHash := TrainingFixturesHash(set.Fixtures)
 
 	roleDialogueV2 := isRoleDialogueV2(manifest.TaskFamily, set.ID)
+	if roleDialogueV2 {
+		opts.roleJudgeScores = make(map[roleJudgeKey]QualityMetrics)
+	}
 	metricDims := AllMetricDimensions
 	if manifest.ProposeCompose != nil && len(manifest.ProposeCompose.Metrics) > 0 {
 		metricDims = append([]string(nil), manifest.ProposeCompose.Metrics...)
@@ -821,6 +831,11 @@ func assembleStagingArtifact(in stagingArtifactInput) (EvalArtifact, error) {
 	}
 	if roleDialogueV2 {
 		dimChecks := evaluateRoleDialogueV2DimensionGates(baseSide.Metrics, candSide.Metrics)
+		holdout := roleDialogueV2DimGate{checkName: roleHoldoutCheck, ok: true}
+		if err := roleHoldoutError(baseSide, candSide, pairwise); err != nil {
+			holdout.ok, holdout.reason = false, err.Error()
+		}
+		dimChecks = append(dimChecks, holdout)
 		for _, dc := range dimChecks {
 			qualityGate.Checks[dc.checkName] = dc.ok
 			if !dc.ok {
@@ -1244,7 +1259,7 @@ func buildStagingRunner(manifest Manifest, fixtureSetID string, provider Staging
 					tr.SetError("blind_judge_failed", decErr.Error())
 					return tr, fmt.Errorf("roleplay blind judge: %w", decErr)
 				}
-				scored, judgeErr := evaluateRoleplayBlindJudge(ctx, provider, cfg.Model, rc, capturedResult, roleDialogueV2)
+				scored, judgeErr := evaluateRoleplayBlindJudge(ctx, provider, cfg.Model, rc, capturedResult, roleDialogueV2, opts.roleJudgeScores)
 				if judgeErr != nil {
 					tr.SetError("blind_judge_failed", judgeErr.Error())
 					return tr, fmt.Errorf("roleplay blind judge: %w", judgeErr)
@@ -1603,6 +1618,7 @@ func evaluateRoleplayBlindJudge(
 	rc RoleplayCase,
 	res RoleplayResult,
 	withLiveliness bool,
+	scoresByInput map[roleJudgeKey]QualityMetrics,
 ) (QualityMetrics, error) {
 	if provider == nil {
 		return QualityMetrics{}, errors.New("blind judge: provider is required")
@@ -1650,6 +1666,16 @@ func evaluateRoleplayBlindJudge(
 		return QualityMetrics{}, fmt.Errorf("blind judge: marshal payload: %w", err)
 	}
 
+	// The same scene, history and generated turns cannot earn a win from
+	// independent judge noise. Never reuse scores across fixtures or runs.
+	var key roleJudgeKey
+	if scoresByInput != nil {
+		key = roleJudgeKey{rc.ID, RequestFingerprint(payloadRaw)}
+		if scores, ok := scoresByInput[key]; ok {
+			return scores, nil
+		}
+	}
+
 	systemPrompt := roleplayBlindJudgeSystemPrompt
 	if withLiveliness {
 		systemPrompt = roleplayBlindJudgeV2SystemPrompt
@@ -1668,7 +1694,11 @@ func evaluateRoleplayBlindJudge(
 		return QualityMetrics{}, fmt.Errorf("blind judge: provider error: %w", err)
 	}
 	if withLiveliness {
-		return parseBlindRoleplayV2Scores(resp.Text)
+		scores, err := parseBlindRoleplayV2Scores(resp.Text)
+		if err == nil && scoresByInput != nil {
+			scoresByInput[key] = scores
+		}
+		return scores, err
 	}
 	return parseBlindRoleplayScores(resp.Text)
 }
