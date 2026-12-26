@@ -51,13 +51,15 @@ async function watch(p: ReleasePointer, counts?: Counts) {
   if (!p.activeRunId || p.canaryPercent <= 0 || !counts) return;
   const sampleSize = counts.ok + counts.error + counts.timeout;
   const r = await autoRollbackRelease({
-    taskFamily: p.taskFamily, sampleSize, errorRate: (counts.error + counts.timeout) / sampleSize,
+    taskFamily: p.taskFamily, expectedVersion: p.version, sampleSize,
+    errorRate: (counts.error + counts.timeout) / sampleSize,
     timeoutRate: counts.timeout / sampleSize, reason: "最近 15 分钟的真实候选请求",
-  }, actor, p.version);
+  }, actor);
   console.error(p.taskFamily, p.activeRunId, counts, r.rolledBack ? "rolled back" : "observed");
 }
 
 async function release(p: ReleasePointer) {
+  if (p.state !== "canary" && p.state !== "active") return [];
   if (!p.activeRunId || p.canaryPercent <= 0 || p.activeCandidateId === "baseline") return [];
   const a = await localRun(p.activeRunId);
   if (!eligible(a) || p.activeArtifactSha256 !== a.artifactSha256 ||

@@ -189,14 +189,15 @@ export function HarnessDesk({ compact = false }: { compact?: boolean }) {
         body: JSON.stringify({
           taskFamily: family,
           expectedVersion: pointer.version,
-          reason: `Ops 面板手动回滚至 ${pointer.previousCandidateId}`,
+          reason: "Ops 面板手动回滚",
         }),
       });
-      const payload = (await response.json()) as { error?: string };
-      if (!response.ok) {
+      const payload = (await response.json()) as { error?: string; pointer?: ReleasePointer };
+      if (!response.ok || !payload.pointer) {
         setNotice(payload.error || "回滚失败");
       } else {
-        setNotice(`${family} 已回滚至上一指针 ${pointer.previousCandidateId}（Artifact 保留）`);
+        const restored = payload.pointer;
+        setNotice(`${family} 已回滚至 ${restored.activeCandidateId}（候选流量 ${restored.canaryPercent}%）`);
         await load();
       }
     } catch {
